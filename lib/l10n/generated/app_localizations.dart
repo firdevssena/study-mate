@@ -1,0 +1,668 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('tr'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Mate'**
+  String get appTitle;
+
+  /// No description provided for @tabFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get tabFocus;
+
+  /// No description provided for @tabWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'My World'**
+  String get tabWorld;
+
+  /// No description provided for @tabStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get tabStats;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
+  /// No description provided for @phaseFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get phaseFocus;
+
+  /// No description provided for @phaseShortBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get phaseShortBreak;
+
+  /// No description provided for @phaseLongBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get phaseLongBreak;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @giveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get giveUp;
+
+  /// No description provided for @skipBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip break'**
+  String get skipBreak;
+
+  /// No description provided for @pausesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pauses left'**
+  String pausesLeft(int count);
+
+  /// No description provided for @noPausesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'No pauses left, you\'ve got this!'**
+  String get noPausesLeft;
+
+  /// No description provided for @pausedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Come back within {minutes} min or your plant will wilt.'**
+  String pausedHint(int minutes);
+
+  /// No description provided for @growing.
+  ///
+  /// In en, this message translates to:
+  /// **'Growing: {name}'**
+  String growing(String name);
+
+  /// No description provided for @giveUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up this session?'**
+  String get giveUpTitle;
+
+  /// No description provided for @giveUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your newest plant will wilt a little. One completed session brings it back.'**
+  String get giveUpBody;
+
+  /// No description provided for @giveUpGraceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You just started, nothing will wilt.'**
+  String get giveUpGraceBody;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
+  /// No description provided for @giveUpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get giveUpConfirm;
+
+  /// No description provided for @sessionDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete!'**
+  String get sessionDoneTitle;
+
+  /// No description provided for @rewardMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'+{minutes} min studied'**
+  String rewardMinutes(int minutes);
+
+  /// No description provided for @rewardCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins'**
+  String rewardCoins(int coins);
+
+  /// No description provided for @newLevelUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'New unlocked: {name}'**
+  String newLevelUnlocked(String name);
+
+  /// No description provided for @revived.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wilted plants are fresh again 🌱'**
+  String get revived;
+
+  /// No description provided for @wiltedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plant wilted a bit'**
+  String get wiltedTitle;
+
+  /// No description provided for @notWiltedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended'**
+  String get notWiltedTitle;
+
+  /// No description provided for @pauseTooLongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The pause was too long'**
+  String get pauseTooLongTitle;
+
+  /// No description provided for @breakDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break\'s over'**
+  String get breakDoneTitle;
+
+  /// No description provided for @breakDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for another focus session?'**
+  String get breakDoneBody;
+
+  /// No description provided for @startBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Start break'**
+  String get startBreak;
+
+  /// No description provided for @startFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get startFocus;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @notifFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session complete 🎉'**
+  String get notifFocusTitle;
+
+  /// No description provided for @notifFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new plant is ready. Time for a break!'**
+  String get notifFocusBody;
+
+  /// No description provided for @notifBreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break\'s over'**
+  String get notifBreakTitle;
+
+  /// No description provided for @notifBreakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s grow something new.'**
+  String get notifBreakBody;
+
+  /// No description provided for @motivationDone0.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job, one step closer! 🌟'**
+  String get motivationDone0;
+
+  /// No description provided for @motivationDone1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your garden thanks you 🌳'**
+  String get motivationDone1;
+
+  /// No description provided for @motivationDone2.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus looks good on you ✨'**
+  String get motivationDone2;
+
+  /// No description provided for @motivationDone3.
+  ///
+  /// In en, this message translates to:
+  /// **'Little sessions, big dreams 💪'**
+  String get motivationDone3;
+
+  /// No description provided for @motivationDone4.
+  ///
+  /// In en, this message translates to:
+  /// **'You showed up, that\'s what matters 💛'**
+  String get motivationDone4;
+
+  /// No description provided for @motivationWilt0.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree is a little thirsty 🌱 One more session?'**
+  String get motivationWilt0;
+
+  /// No description provided for @motivationWilt1.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone needs a pause. Come back when you\'re ready 💛'**
+  String get motivationWilt1;
+
+  /// No description provided for @motivationWilt2.
+  ///
+  /// In en, this message translates to:
+  /// **'No worries, it\'ll bloom again with the next session 🌸'**
+  String get motivationWilt2;
+
+  /// No description provided for @motivationWilt3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s you will thank today\'s you for trying again ✨'**
+  String get motivationWilt3;
+
+  /// No description provided for @motivationWilt4.
+  ///
+  /// In en, this message translates to:
+  /// **'Small steps still count. Let\'s try a shorter one? 🐢'**
+  String get motivationWilt4;
+
+  /// No description provided for @chooseThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your world'**
+  String get chooseThemeTitle;
+
+  /// No description provided for @chooseThemeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to grow while you study? You can switch any time.'**
+  String get chooseThemeBody;
+
+  /// No description provided for @continueBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueBtn;
+
+  /// No description provided for @coins.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins'**
+  String coins(int coins);
+
+  /// No description provided for @themeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min in this world'**
+  String themeMinutes(int minutes);
+
+  /// No description provided for @changeTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Change world'**
+  String get changeTheme;
+
+  /// No description provided for @levels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get levels;
+
+  /// No description provided for @myCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'My collection'**
+  String get myCollection;
+
+  /// No description provided for @emptyCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a focus session to grow your first one!'**
+  String get emptyCollection;
+
+  /// No description provided for @unlockWithTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at {minutes} min'**
+  String unlockWithTime(int minutes);
+
+  /// No description provided for @buyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} 🪙'**
+  String buyFor(int price);
+
+  /// No description provided for @selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selected;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @notEnoughCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough coins yet, keep studying!'**
+  String get notEnoughCoins;
+
+  /// No description provided for @unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked: {name}'**
+  String unlocked(String name);
+
+  /// No description provided for @statsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statsToday;
+
+  /// No description provided for @statsWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get statsWeek;
+
+  /// No description provided for @statsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get statsTotal;
+
+  /// No description provided for @statsStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get statsStreak;
+
+  /// No description provided for @statsLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get statsLongest;
+
+  /// No description provided for @statsSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get statsSessions;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String days(int count);
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get last7Days;
+
+  /// No description provided for @settingsTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get settingsTimer;
+
+  /// No description provided for @focusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus length'**
+  String get focusMinutes;
+
+  /// No description provided for @shortBreakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get shortBreakMinutes;
+
+  /// No description provided for @longBreakMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get longBreakMinutes;
+
+  /// No description provided for @longBreakEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Long break after'**
+  String get longBreakEvery;
+
+  /// No description provided for @sessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions'**
+  String sessionsCount(int count);
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get languageSystem;
+
+  /// No description provided for @settingsAppliesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer changes apply to the next session.'**
+  String get settingsAppliesNext;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loading;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGeneric;
+
+  /// No description provided for @semanticTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes {seconds} seconds left'**
+  String semanticTimer(int minutes, int seconds);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -1,0 +1,316 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Study Mate';
+
+  @override
+  String get tabFocus => 'Odak';
+
+  @override
+  String get tabWorld => 'Dünyam';
+
+  @override
+  String get tabStats => 'İstatistik';
+
+  @override
+  String get tabSettings => 'Ayarlar';
+
+  @override
+  String get phaseFocus => 'Odak';
+
+  @override
+  String get phaseShortBreak => 'Kısa mola';
+
+  @override
+  String get phaseLongBreak => 'Uzun mola';
+
+  @override
+  String get start => 'Başlat';
+
+  @override
+  String get pause => 'Duraklat';
+
+  @override
+  String get resume => 'Devam et';
+
+  @override
+  String get giveUp => 'Vazgeç';
+
+  @override
+  String get skipBreak => 'Molayı geç';
+
+  @override
+  String pausesLeft(int count) {
+    return '$count duraklatma hakkın var';
+  }
+
+  @override
+  String get noPausesLeft => 'Duraklatma hakkın bitti, başarabilirsin!';
+
+  @override
+  String pausedHint(int minutes) {
+    return 'Duraklatıldı. $minutes dk içinde dönmezsen fidanın solar.';
+  }
+
+  @override
+  String growing(String name) {
+    return 'Büyüyor: $name';
+  }
+
+  @override
+  String get giveUpTitle => 'Bu seanstan vazgeçilsin mi?';
+
+  @override
+  String get giveUpBody =>
+      'En yeni fidanın biraz solacak. Tamamlanan bir seans onu geri canlandırır.';
+
+  @override
+  String get giveUpGraceBody => 'Daha yeni başladın, hiçbir şey solmayacak.';
+
+  @override
+  String get keepGoing => 'Devam edeyim';
+
+  @override
+  String get giveUpConfirm => 'Vazgeç';
+
+  @override
+  String get sessionDoneTitle => 'Seans tamamlandı!';
+
+  @override
+  String rewardMinutes(int minutes) {
+    return '+$minutes dk çalıştın';
+  }
+
+  @override
+  String rewardCoins(int coins) {
+    return '+$coins coin';
+  }
+
+  @override
+  String newLevelUnlocked(String name) {
+    return 'Yeni kilit açıldı: $name';
+  }
+
+  @override
+  String get revived => 'Solan fidanların yeniden canlandı 🌱';
+
+  @override
+  String get wiltedTitle => 'Fidanın biraz soldu';
+
+  @override
+  String get notWiltedTitle => 'Seans bitti';
+
+  @override
+  String get pauseTooLongTitle => 'Mola biraz uzun sürdü';
+
+  @override
+  String get breakDoneTitle => 'Mola bitti';
+
+  @override
+  String get breakDoneBody => 'Yeni bir odak seansına hazır mısın?';
+
+  @override
+  String get startBreak => 'Molayı başlat';
+
+  @override
+  String get startFocus => 'Odaklanmaya başla';
+
+  @override
+  String get ok => 'Tamam';
+
+  @override
+  String get notifFocusTitle => 'Odak seansı tamamlandı 🎉';
+
+  @override
+  String get notifFocusBody => 'Yeni fidanın hazır. Mola zamanı!';
+
+  @override
+  String get notifBreakTitle => 'Mola bitti';
+
+  @override
+  String get notifBreakBody => 'Hadi yeni bir şey büyütelim.';
+
+  @override
+  String get motivationDone0 => 'Harika iş, bir adım daha yakınsın! 🌟';
+
+  @override
+  String get motivationDone1 => 'Bahçen sana teşekkür ediyor 🌳';
+
+  @override
+  String get motivationDone2 => 'Odaklanmak sana çok yakışıyor ✨';
+
+  @override
+  String get motivationDone3 => 'Küçük seanslar, büyük hayaller 💪';
+
+  @override
+  String get motivationDone4 => 'Geldin ve yaptın, önemli olan bu 💛';
+
+  @override
+  String get motivationWilt0 =>
+      'Ağacın biraz susadı 🌱 Bir seans daha ister misin?';
+
+  @override
+  String get motivationWilt1 =>
+      'Herkesin molaya ihtiyacı olur. Hazır olunca dön 💛';
+
+  @override
+  String get motivationWilt2 =>
+      'Merak etme, bir sonraki seansla yeniden açacak 🌸';
+
+  @override
+  String get motivationWilt3 =>
+      'Yarınki sen, bugün tekrar denediğin için teşekkür edecek ✨';
+
+  @override
+  String get motivationWilt4 =>
+      'Küçük adımlar da sayılır. Daha kısa bir seans dener misin? 🐢';
+
+  @override
+  String get chooseThemeTitle => 'Dünyanı seç';
+
+  @override
+  String get chooseThemeBody =>
+      'Çalışırken ne büyütmek istersin? İstediğin zaman değiştirebilirsin.';
+
+  @override
+  String get continueBtn => 'Devam';
+
+  @override
+  String coins(int coins) {
+    return '$coins coin';
+  }
+
+  @override
+  String themeMinutes(int minutes) {
+    return 'Bu dünyada $minutes dk';
+  }
+
+  @override
+  String get changeTheme => 'Dünya değiştir';
+
+  @override
+  String get levels => 'Seviyeler';
+
+  @override
+  String get myCollection => 'Koleksiyonum';
+
+  @override
+  String get emptyCollection => 'İlkini büyütmek için bir odak seansı tamamla!';
+
+  @override
+  String unlockWithTime(int minutes) {
+    return '$minutes dk\'da açılır';
+  }
+
+  @override
+  String buyFor(int price) {
+    return '$price 🪙';
+  }
+
+  @override
+  String get selected => 'Seçili';
+
+  @override
+  String get select => 'Seç';
+
+  @override
+  String get notEnoughCoins => 'Henüz yeterli coin yok, çalışmaya devam!';
+
+  @override
+  String unlocked(String name) {
+    return 'Kilit açıldı: $name';
+  }
+
+  @override
+  String get statsToday => 'Bugün';
+
+  @override
+  String get statsWeek => 'Bu hafta';
+
+  @override
+  String get statsTotal => 'Toplam';
+
+  @override
+  String get statsStreak => 'Seri';
+
+  @override
+  String get statsLongest => 'En uzun seri';
+
+  @override
+  String get statsSessions => 'Seans';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String days(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get last7Days => 'Son 7 gün';
+
+  @override
+  String get settingsTimer => 'Zamanlayıcı';
+
+  @override
+  String get focusMinutes => 'Odak süresi';
+
+  @override
+  String get shortBreakMinutes => 'Kısa mola';
+
+  @override
+  String get longBreakMinutes => 'Uzun mola';
+
+  @override
+  String get longBreakEvery => 'Uzun mola sıklığı';
+
+  @override
+  String sessionsCount(int count) {
+    return '$count seansta bir';
+  }
+
+  @override
+  String get settingsAppearance => 'Görünüm';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get languageSystem => 'Cihaz dili';
+
+  @override
+  String get settingsAppliesNext =>
+      'Zamanlayıcı değişiklikleri bir sonraki seansta geçerli olur.';
+
+  @override
+  String get loading => 'Yükleniyor…';
+
+  @override
+  String get errorGeneric => 'Bir şeyler ters gitti. Lütfen tekrar dene.';
+
+  @override
+  String semanticTimer(int minutes, int seconds) {
+    return '$minutes dakika $seconds saniye kaldı';
+  }
+}

@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "fruit_garden",
+      "order": 0,
+      "emoji": "🌳",
+      "name": {
+        "tr": "Meyve Bahçesi",
+        "en": "Fruit Garden"
+      },
+      "description": {
+        "tr": "Her seans bahçene bir meyve ağacı diker.",
+        "en": "Every session plants a fruit tree in your garden."
+      },
+      "levels": [
+        {
+          "id": "fruit_garden.apple",
+          "order": 0,
+          "emoji": "🍎",
+          "name": {
+            "tr": "Elma",
+            "en": "Apple"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "fruit_garden.orange",
+          "order": 1,
+          "emoji": "🍊",
+          "name": {
+            "tr": "Portakal",
+            "en": "Orange"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.cherry",
+          "order": 2,
+          "emoji": "🍒",
+          "name": {
+            "tr": "Kiraz",
+            "en": "Cherry"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.pear",
+          "order": 3,
+          "emoji": "🍐",
+          "name": {
+            "tr": "Armut",
+            "en": "Pear"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.peach",
+          "order": 4,
+          "emoji": "🍑",
+          "name": {
+            "tr": "Şeftali",
+            "en": "Peach"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.lemon",
+          "order": 5,
+          "emoji": "🍋",
+          "name": {
+            "tr": "Limon",
+            "en": "Lemon"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.mango",
+          "order": 6,
+          "emoji": "🥭",
+          "name": {
+            "tr": "Mango",
+            "en": "Mango"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "fruit_garden.coconut",
+          "order": 7,
+          "emoji": "🥥",
+          "name": {
+            "tr": "Hindistan Cevizi",
+            "en": "Coconut"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "order": 1,
+      "emoji": "🌍",
+      "name": {
+        "tr": "Ülkeler",
+        "en": "Countries"
+      },
+      "description": {
+        "tr": "Çalıştıkça yeni şehirleri ve ülkeleri keşfet.",
+        "en": "Discover new cities and countries as you study."
+      },
+      "levels": [
+        {
+          "id": "countries.istanbul",
+          "order": 0,
+          "emoji": "🕌",
+          "name": {
+            "tr": "İstanbul",
+            "en": "Istanbul"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "countries.paris",
+          "order": 1,
+          "emoji": "🗼",
+          "name": {
+            "tr": "Paris",
+            "en": "Paris"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.rome",
+          "order": 2,
+          "emoji": "🏛️",
+          "name": {
+            "tr": "Roma",
+            "en": "Rome"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.tokyo",
+          "order": 3,
+          "emoji": "🗾",
+          "name": {
+            "tr": "Tokyo",
+            "en": "Tokyo"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.cairo",
+          "order": 4,
+          "emoji": "🐫",
+          "name": {
+            "tr": "Kahire",
+            "en": "Cairo"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.new_york",
+          "order": 5,
+          "emoji": "🗽",
+          "name": {
+            "tr": "New York",
+            "en": "New York"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.rio",
+          "order": 6,
+          "emoji": "🏖️",
+          "name": {
+            "tr": "Rio de Janeiro",
+            "en": "Rio de Janeiro"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "countries.sydney",
+          "order": 7,
+          "emoji": "🦘",
+          "name": {
+            "tr": "Sidney",
+            "en": "Sydney"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "aquarium",
+      "order": 2,
+      "emoji": "🐠",
+      "name": {
+        "tr": "Akvaryum",
+        "en": "Aquarium"
+      },
+      "description": {
+        "tr": "Her seans akvaryumuna yeni bir deniz canlısı ekler.",
+        "en": "Every session adds a sea creature to your aquarium."
+      },
+      "levels": [
+        {
+          "id": "aquarium.goldfish",
+          "order": 0,
+          "emoji": "🐟",
+          "name": {
+            "tr": "Japon Balığı",
+            "en": "Goldfish"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "aquarium.tropical",
+          "order": 1,
+          "emoji": "🐠",
+          "name": {
+            "tr": "Tropikal Balık",
+            "en": "Tropical Fish"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.blowfish",
+          "order": 2,
+          "emoji": "🐡",
+          "name": {
+            "tr": "Balon Balığı",
+            "en": "Pufferfish"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.shrimp",
+          "order": 3,
+          "emoji": "🦐",
+          "name": {
+            "tr": "Karides",
+            "en": "Shrimp"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.crab",
+          "order": 4,
+          "emoji": "🦀",
+          "name": {
+            "tr": "Yengeç",
+            "en": "Crab"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.octopus",
+          "order": 5,
+          "emoji": "🐙",
+          "name": {
+            "tr": "Ahtapot",
+            "en": "Octopus"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.turtle",
+          "order": 6,
+          "emoji": "🐢",
+          "name": {
+            "tr": "Kaplumbağa",
+            "en": "Turtle"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "aquarium.dolphin",
+          "order": 7,
+          "emoji": "🐬",
+          "name": {
+            "tr": "Yunus",
+            "en": "Dolphin"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "space_station",
+      "order": 3,
+      "emoji": "🚀",
+      "name": {
+        "tr": "Uzay İstasyonu",
+        "en": "Space Station"
+      },
+      "description": {
+        "tr": "İstasyonunu modül modül büyüt, gezegenlere ulaş.",
+        "en": "Grow your station module by module and reach new planets."
+      },
+      "levels": [
+        {
+          "id": "space_station.module",
+          "order": 0,
+          "emoji": "🛰️",
+          "name": {
+            "tr": "Ana Modül",
+            "en": "Core Module"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "space_station.rocket",
+          "order": 1,
+          "emoji": "🚀",
+          "name": {
+            "tr": "Roket",
+            "en": "Rocket"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.moon",
+          "order": 2,
+          "emoji": "🌙",
+          "name": {
+            "tr": "Ay",
+            "en": "Moon"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.mars",
+          "order": 3,
+          "emoji": "🔴",
+          "name": {
+            "tr": "Mars",
+            "en": "Mars"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.saturn",
+          "order": 4,
+          "emoji": "🪐",
+          "name": {
+            "tr": "Satürn",
+            "en": "Saturn"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.comet",
+          "order": 5,
+          "emoji": "☄️",
+          "name": {
+            "tr": "Kuyruklu Yıldız",
+            "en": "Comet"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.star",
+          "order": 6,
+          "emoji": "⭐",
+          "name": {
+            "tr": "Yıldız",
+            "en": "Star"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "space_station.galaxy",
+          "order": 7,
+          "emoji": "🌌",
+          "name": {
+            "tr": "Galaksi",
+            "en": "Galaxy"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "town",
+      "order": 4,
+      "emoji": "🏡",
+      "name": {
+        "tr": "Kasaba Kur",
+        "en": "Build a Town"
+      },
+      "description": {
+        "tr": "Her seans kasabana yeni bir bina kazandırır.",
+        "en": "Every session adds a new building to your town."
+      },
+      "levels": [
+        {
+          "id": "town.house",
+          "order": 0,
+          "emoji": "🏠",
+          "name": {
+            "tr": "Ev",
+            "en": "House"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "town.bakery",
+          "order": 1,
+          "emoji": "🥐",
+          "name": {
+            "tr": "Fırın",
+            "en": "Bakery"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.library",
+          "order": 2,
+          "emoji": "📚",
+          "name": {
+            "tr": "Kütüphane",
+            "en": "Library"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.park",
+          "order": 3,
+          "emoji": "⛲",
+          "name": {
+            "tr": "Park",
+            "en": "Park"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.school",
+          "order": 4,
+          "emoji": "🏫",
+          "name": {
+            "tr": "Okul",
+            "en": "School"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.market",
+          "order": 5,
+          "emoji": "🏪",
+          "name": {
+            "tr": "Market",
+            "en": "Market"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.tower",
+          "order": 6,
+          "emoji": "🏰",
+          "name": {
+            "tr": "Kale",
+            "en": "Castle"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "town.stadium",
+          "order": 7,
+          "emoji": "🏟️",
+          "name": {
+            "tr": "Stadyum",
+            "en": "Stadium"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "animal_shelter",
+      "order": 5,
+      "emoji": "🐾",
+      "name": {
+        "tr": "Hayvan Barınağı",
+        "en": "Animal Shelter"
+      },
+      "description": {
+        "tr": "Çalıştıkça yeni dostlar sahiplen.",
+        "en": "Adopt new friends as you study."
+      },
+      "levels": [
+        {
+          "id": "animal_shelter.cat",
+          "order": 0,
+          "emoji": "🐱",
+          "name": {
+            "tr": "Kedi",
+            "en": "Cat"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "animal_shelter.dog",
+          "order": 1,
+          "emoji": "🐶",
+          "name": {
+            "tr": "Köpek",
+            "en": "Dog"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.rabbit",
+          "order": 2,
+          "emoji": "🐰",
+          "name": {
+            "tr": "Tavşan",
+            "en": "Rabbit"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.hamster",
+          "order": 3,
+          "emoji": "🐹",
+          "name": {
+            "tr": "Hamster",
+            "en": "Hamster"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.parrot",
+          "order": 4,
+          "emoji": "🦜",
+          "name": {
+            "tr": "Papağan",
+            "en": "Parrot"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.hedgehog",
+          "order": 5,
+          "emoji": "🦔",
+          "name": {
+            "tr": "Kirpi",
+            "en": "Hedgehog"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.fox",
+          "order": 6,
+          "emoji": "🦊",
+          "name": {
+            "tr": "Tilki",
+            "en": "Fox"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "animal_shelter.panda",
+          "order": 7,
+          "emoji": "🐼",
+          "name": {
+            "tr": "Panda",
+            "en": "Panda"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    },
+    {
+      "id": "seasons",
+      "order": 6,
+      "emoji": "🍂",
+      "name": {
+        "tr": "Mevsimler",
+        "en": "Seasons"
+      },
+      "description": {
+        "tr": "Mevsimler boyunca değişen manzaralar topla.",
+        "en": "Collect landscapes through the seasons."
+      },
+      "levels": [
+        {
+          "id": "seasons.spring",
+          "order": 0,
+          "emoji": "🌸",
+          "name": {
+            "tr": "İlkbahar",
+            "en": "Spring"
+          },
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false
+        },
+        {
+          "id": "seasons.tulip",
+          "order": 1,
+          "emoji": "🌷",
+          "name": {
+            "tr": "Lale Bahçesi",
+            "en": "Tulip Garden"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.summer",
+          "order": 2,
+          "emoji": "🌻",
+          "name": {
+            "tr": "Yaz",
+            "en": "Summer"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.beach",
+          "order": 3,
+          "emoji": "🏝️",
+          "name": {
+            "tr": "Kumsal",
+            "en": "Beach"
+          },
+          "requiredMinutes": 360,
+          "coinPrice": 300,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.autumn",
+          "order": 4,
+          "emoji": "🍁",
+          "name": {
+            "tr": "Sonbahar",
+            "en": "Autumn"
+          },
+          "requiredMinutes": 600,
+          "coinPrice": 500,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.harvest",
+          "order": 5,
+          "emoji": "🎃",
+          "name": {
+            "tr": "Hasat",
+            "en": "Harvest"
+          },
+          "requiredMinutes": 900,
+          "coinPrice": 750,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.winter",
+          "order": 6,
+          "emoji": "⛄",
+          "name": {
+            "tr": "Kış",
+            "en": "Winter"
+          },
+          "requiredMinutes": 1500,
+          "coinPrice": 1200,
+          "adUnlockable": true
+        },
+        {
+          "id": "seasons.aurora",
+          "order": 7,
+          "emoji": "🌌",
+          "name": {
+            "tr": "Kutup Işıkları",
+            "en": "Northern Lights"
+          },
+          "requiredMinutes": 2400,
+          "coinPrice": 1800,
+          "adUnlockable": true
+        }
+      ]
+    }
+  ]
+}

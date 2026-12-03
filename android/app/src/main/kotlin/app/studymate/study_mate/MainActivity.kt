@@ -1,0 +1,5 @@
+package app.studymate.study_mate
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

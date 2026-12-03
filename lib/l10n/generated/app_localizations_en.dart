@@ -1,0 +1,322 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Study Mate';
+
+  @override
+  String get tabFocus => 'Focus';
+
+  @override
+  String get tabWorld => 'My World';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get phaseFocus => 'Focus';
+
+  @override
+  String get phaseShortBreak => 'Short break';
+
+  @override
+  String get phaseLongBreak => 'Long break';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get giveUp => 'Give up';
+
+  @override
+  String get skipBreak => 'Skip break';
+
+  @override
+  String pausesLeft(int count) {
+    return '$count pauses left';
+  }
+
+  @override
+  String get noPausesLeft => 'No pauses left, you\'ve got this!';
+
+  @override
+  String pausedHint(int minutes) {
+    return 'Paused. Come back within $minutes min or your plant will wilt.';
+  }
+
+  @override
+  String growing(String name) {
+    return 'Growing: $name';
+  }
+
+  @override
+  String get giveUpTitle => 'Give up this session?';
+
+  @override
+  String get giveUpBody =>
+      'Your newest plant will wilt a little. One completed session brings it back.';
+
+  @override
+  String get giveUpGraceBody => 'You just started, nothing will wilt.';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
+  String get giveUpConfirm => 'Give up';
+
+  @override
+  String get sessionDoneTitle => 'Session complete!';
+
+  @override
+  String rewardMinutes(int minutes) {
+    return '+$minutes min studied';
+  }
+
+  @override
+  String rewardCoins(int coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String newLevelUnlocked(String name) {
+    return 'New unlocked: $name';
+  }
+
+  @override
+  String get revived => 'Your wilted plants are fresh again 🌱';
+
+  @override
+  String get wiltedTitle => 'Your plant wilted a bit';
+
+  @override
+  String get notWiltedTitle => 'Session ended';
+
+  @override
+  String get pauseTooLongTitle => 'The pause was too long';
+
+  @override
+  String get breakDoneTitle => 'Break\'s over';
+
+  @override
+  String get breakDoneBody => 'Ready for another focus session?';
+
+  @override
+  String get startBreak => 'Start break';
+
+  @override
+  String get startFocus => 'Start focus';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get notifFocusTitle => 'Focus session complete 🎉';
+
+  @override
+  String get notifFocusBody => 'Your new plant is ready. Time for a break!';
+
+  @override
+  String get notifBreakTitle => 'Break\'s over';
+
+  @override
+  String get notifBreakBody => 'Let\'s grow something new.';
+
+  @override
+  String get motivationDone0 => 'Great job, one step closer! 🌟';
+
+  @override
+  String get motivationDone1 => 'Your garden thanks you 🌳';
+
+  @override
+  String get motivationDone2 => 'Focus looks good on you ✨';
+
+  @override
+  String get motivationDone3 => 'Little sessions, big dreams 💪';
+
+  @override
+  String get motivationDone4 => 'You showed up, that\'s what matters 💛';
+
+  @override
+  String get motivationWilt0 =>
+      'Your tree is a little thirsty 🌱 One more session?';
+
+  @override
+  String get motivationWilt1 =>
+      'Everyone needs a pause. Come back when you\'re ready 💛';
+
+  @override
+  String get motivationWilt2 =>
+      'No worries, it\'ll bloom again with the next session 🌸';
+
+  @override
+  String get motivationWilt3 =>
+      'Tomorrow\'s you will thank today\'s you for trying again ✨';
+
+  @override
+  String get motivationWilt4 =>
+      'Small steps still count. Let\'s try a shorter one? 🐢';
+
+  @override
+  String get chooseThemeTitle => 'Choose your world';
+
+  @override
+  String get chooseThemeBody =>
+      'What would you like to grow while you study? You can switch any time.';
+
+  @override
+  String get continueBtn => 'Continue';
+
+  @override
+  String coins(int coins) {
+    return '$coins coins';
+  }
+
+  @override
+  String themeMinutes(int minutes) {
+    return '$minutes min in this world';
+  }
+
+  @override
+  String get changeTheme => 'Change world';
+
+  @override
+  String get levels => 'Levels';
+
+  @override
+  String get myCollection => 'My collection';
+
+  @override
+  String get emptyCollection =>
+      'Complete a focus session to grow your first one!';
+
+  @override
+  String unlockWithTime(int minutes) {
+    return 'Unlocks at $minutes min';
+  }
+
+  @override
+  String buyFor(int price) {
+    return '$price 🪙';
+  }
+
+  @override
+  String get selected => 'Selected';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get notEnoughCoins => 'Not enough coins yet, keep studying!';
+
+  @override
+  String unlocked(String name) {
+    return 'Unlocked: $name';
+  }
+
+  @override
+  String get statsToday => 'Today';
+
+  @override
+  String get statsWeek => 'This week';
+
+  @override
+  String get statsTotal => 'Total';
+
+  @override
+  String get statsStreak => 'Streak';
+
+  @override
+  String get statsLongest => 'Best streak';
+
+  @override
+  String get statsSessions => 'Sessions';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get settingsTimer => 'Timer';
+
+  @override
+  String get focusMinutes => 'Focus length';
+
+  @override
+  String get shortBreakMinutes => 'Short break';
+
+  @override
+  String get longBreakMinutes => 'Long break';
+
+  @override
+  String get longBreakEvery => 'Long break after';
+
+  @override
+  String sessionsCount(int count) {
+    return '$count sessions';
+  }
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'Device language';
+
+  @override
+  String get settingsAppliesNext => 'Timer changes apply to the next session.';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get errorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String semanticTimer(int minutes, int seconds) {
+    return '$minutes minutes $seconds seconds left';
+  }
+}

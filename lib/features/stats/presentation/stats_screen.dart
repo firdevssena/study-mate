@@ -29,7 +29,9 @@ class StatsScreen extends ConsumerWidget {
         loading: () => Center(child: Text(l.loading)),
         error: (_, _) => Center(child: Text(l.errorGeneric)),
         data: (s) => ListView(
-          padding: const EdgeInsets.all(16),
+          // Room for the translucent tab bar drawn over the body.
+          padding: const EdgeInsets.all(16) +
+              EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           children: [
             GridView.count(
               crossAxisCount: 2,

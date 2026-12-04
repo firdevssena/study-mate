@@ -378,4 +378,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ambientSoundBody =>
       'Uzayda alçak bir uğultu, su altında kabarcık ve su sesi';
+
+  @override
+  String themeRetired(String name, String next) {
+    return '\"$name\" dünyası kaldırıldı. Seni $next dünyasına taşıdık; coin ve dakikaların yerinde.';
+  }
+
+  @override
+  String get panelExpand => 'Paneli büyüt';
+
+  @override
+  String get panelCollapse => 'Paneli küçült';
 }

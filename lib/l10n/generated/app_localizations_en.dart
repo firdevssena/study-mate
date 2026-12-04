@@ -384,4 +384,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ambientSoundBody =>
       'A low hum in space, bubbles and water under the sea';
+
+  @override
+  String themeRetired(String name, String next) {
+    return 'The \"$name\" world was retired. We moved you to $next; your coins and minutes are safe.';
+  }
+
+  @override
+  String get panelExpand => 'Expand panel';
+
+  @override
+  String get panelCollapse => 'Shrink panel';
 }

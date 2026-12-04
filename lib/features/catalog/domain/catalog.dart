@@ -252,6 +252,7 @@ class StudyTheme {
     this.scene,
     this.freeScene,
     this.ambientSound,
+    this.hidden = false,
   });
 
   factory StudyTheme.fromJson(Map<String, Object?> j) {
@@ -278,6 +279,7 @@ class StudyTheme {
           ? FreeSceneSpec.fromJson(raw)
           : null,
       ambientSound: j['ambientSound'] as String?,
+      hidden: (j['hidden'] as bool?) ?? false,
     );
   }
 
@@ -298,6 +300,9 @@ class StudyTheme {
 
   /// Optional looping asset (e.g. `assets/audio/space_hum.mp3`).
   final String? ambientSound;
+
+  /// Retired: kept so old progress still resolves, never offered in the UI.
+  final bool hidden;
 
   Level? levelById(String id) {
     for (final l in levels) {
@@ -326,6 +331,18 @@ class Catalog {
       if (t.id == id) return t;
     }
     return null;
+  }
+
+  /// Themes the UI offers (retired ones left out).
+  List<StudyTheme> get visibleThemes => [for (final t in themes) if (!t.hidden) t];
+
+  /// The theme a user with [selectedId] should move to: null if their own
+  /// is still offered, otherwise the first visible one.
+  String? replacementFor(String? selectedId) {
+    if (selectedId == null) return null;
+    final t = themeById(selectedId);
+    if (t != null && !t.hidden) return null;
+    return visibleThemes.first.id;
   }
 
   StudyTheme? themeOfLevel(String levelId) {

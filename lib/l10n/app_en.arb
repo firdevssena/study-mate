@@ -258,5 +258,18 @@
   },
   "tapThemeToChange": "Tap to change world",
   "ambientSound": "Ambient sound",
-  "ambientSoundBody": "A low hum in space, bubbles and water under the sea"
+  "ambientSoundBody": "A low hum in space, bubbles and water under the sea",
+  "themeRetired": "The \"{name}\" world was retired. We moved you to {next}; your coins and minutes are safe.",
+  "@themeRetired": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "panelExpand": "Expand panel",
+  "panelCollapse": "Shrink panel"
 }

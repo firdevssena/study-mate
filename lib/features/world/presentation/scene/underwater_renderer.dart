@@ -29,7 +29,10 @@ class UnderwaterRenderer extends FreeRenderer {
   Color get _sandDark => color('sandDark', const Color(0xFFC9AE78));
   Color get _rock => color('rock', const Color(0xFF5B6B7A));
 
-  static const _floorY = 0.86;
+  /// Sand line. Life stays in the top ~72% of the canvas: in portrait the
+  /// canvas is exactly screen-high, and the bottom quarter sits behind the
+  /// timer panel and tab bar.
+  static const _floorY = 0.66;
 
   @override
   List<Color> get backdrop => [_top, _sandDark];
@@ -94,7 +97,7 @@ class UnderwaterRenderer extends FreeRenderer {
         Paint()
           ..shader = ui.Gradient.linear(Offset(0, h * _floorY), Offset(0, h), [_sand, _sandDark]));
     for (final (x, y, s) in Motion.scatter(spec.seed + 7, 60)) {
-      canvas.drawCircle(Offset(x * w, h * (_floorY + 0.03 + y * 0.12)), 1.5 + s * 2.5,
+      canvas.drawCircle(Offset(x * w, h * (_floorY + 0.03 + y * 0.2)), 1.5 + s * 2.5,
           Paint()..color = _sandDark.withValues(alpha: 0.6));
     }
 

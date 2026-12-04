@@ -106,5 +106,8 @@
   "worldSceneLabel": "{name}: {built} / {total} kazanıldı",
   "tapThemeToChange": "Dünyayı değiştirmek için dokun",
   "ambientSound": "Ortam sesi",
-  "ambientSoundBody": "Uzayda alçak bir uğultu, su altında kabarcık ve su sesi"
+  "ambientSoundBody": "Uzayda alçak bir uğultu, su altında kabarcık ve su sesi",
+  "themeRetired": "\"{name}\" dünyası kaldırıldı. Seni {next} dünyasına taşıdık; coin ve dakikaların yerinde.",
+  "panelExpand": "Paneli büyüt",
+  "panelCollapse": "Paneli küçült"
 }

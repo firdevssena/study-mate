@@ -37,6 +37,7 @@ Future<void> showSessionResultSheet(
 
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     showDragHandle: true,
     builder: (ctx) => SafeArea(
       child: Padding(

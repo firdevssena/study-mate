@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +8,7 @@ import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../catalog/domain/catalog.dart' show SceneType;
 import '../application/scene_sprites.dart';
+import '../domain/viewport.dart';
 import '../domain/world_scene.dart';
 import 'scene/scene_kit.dart';
 import 'scene/scene_renderer.dart';
@@ -17,15 +16,17 @@ import 'scene/scene_renderer.dart';
 export 'scene/scene_kit.dart' show SceneCelebration;
 
 /// Builds the scene for a progress snapshot.
-WorldScene sceneFromSnapshot(ProgressSnapshot s, {double? constructionFraction}) =>
-    WorldSceneRules.build(
-      theme: s.theme,
-      themeMinutes: s.themeMinutes,
-      unlockedIds: s.unlockedIds,
-      items: s.placedItems,
-      selectedLevelId: s.selectedLevel.id,
-      constructionFraction: constructionFraction,
-    );
+WorldScene sceneFromSnapshot(
+  ProgressSnapshot s, {
+  double? constructionFraction,
+}) => WorldSceneRules.build(
+  theme: s.theme,
+  themeMinutes: s.themeMinutes,
+  unlockedIds: s.unlockedIds,
+  items: s.placedItems,
+  selectedLevelId: s.selectedLevel.id,
+  constructionFraction: constructionFraction,
+);
 
 /// The world of one theme, whatever its kind (grid town, space,
 /// underwater). This shell owns time, zoom, taps and accessibility; the
@@ -43,7 +44,7 @@ class WorldSceneView extends ConsumerStatefulWidget {
     this.animate = true,
     this.onPlotTap,
     this.celebration,
-    this.bottomInset = 0,
+    this.obscured = EdgeInsets.zero,
   });
 
   final WorldScene scene;
@@ -57,9 +58,9 @@ class WorldSceneView extends ConsumerStatefulWidget {
   final void Function(PlotView plot)? onPlotTap;
   final SceneCelebration? celebration;
 
-  /// Viewport height hidden behind an overlapping panel; the initial view
-  /// is centred on the part that stays visible.
-  final double bottomInset;
+  /// Parts of the viewport covered by floating panels; the first view
+  /// centres the world's focus point in what stays visible.
+  final EdgeInsets obscured;
 
   @override
   ConsumerState<WorldSceneView> createState() => _WorldSceneViewState();
@@ -72,9 +73,12 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   final _emoji = EmojiCache();
   final _transform = TransformationController();
   late final Ticker _ticker = createTicker(
-      (elapsed) => _clock.value = _offset + elapsed.inMicroseconds / 1e6);
+    (elapsed) => _clock.value = _offset + elapsed.inMicroseconds / 1e6,
+  );
   late final _celebrate = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1500));
+    vsync: this,
+    duration: const Duration(milliseconds: 1500),
+  );
   late final _evening = AnimationController(vsync: this, value: widget.evening);
   var _offset = 0.0;
   var _motionAllowed = true;
@@ -94,8 +98,12 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     super.didUpdateWidget(old);
     _maybeCelebrate(old.celebration);
     if (old.evening != widget.evening) {
-      _evening.animateTo(widget.evening,
-          duration: _motionAllowed ? const Duration(milliseconds: 1500) : Duration.zero);
+      _evening.animateTo(
+        widget.evening,
+        duration: _motionAllowed
+            ? const Duration(milliseconds: 1500)
+            : Duration.zero,
+      );
     }
   }
 
@@ -132,35 +140,97 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     super.dispose();
   }
 
-  void _fit(Size viewport, Size world, double coverAmount) {
-    if (_fittedFor == viewport && _fittedTheme == widget.scene.theme.id) return;
+  ViewportFit? _fitResult;
+
+  /// Fits the world once per viewport size and theme (rotation, new world);
+  /// afterwards the user's own zoom and pan are kept.
+  ViewportFit _fit(Size viewport, Size world, SceneRenderer r) {
+    final cached = _fitResult;
+    if (cached != null &&
+        _fittedFor == viewport &&
+        _fittedTheme == widget.scene.theme.id) {
+      return cached;
+    }
     _fittedFor = viewport;
     _fittedTheme = widget.scene.theme.id;
-    final visibleH = viewport.height - widget.bottomInset;
-    // Between "whole world visible" and "viewport filled", then centred.
-    final cover = math.max(viewport.width / world.width, visibleH / world.height);
-    final contain = math.min(viewport.width / world.width, visibleH / world.height);
-    // Never leave empty strips at the sides.
-    final scale = math.max(contain + (cover - contain) * coverAmount,
-        viewport.width / world.width);
-    final dx = (viewport.width - world.width * scale) / 2;
-    final dy = (visibleH - world.height * scale) / 2;
+    final o = widget.obscured;
+    final fit = ViewportRules.fit(
+      canvas: (width: world.width, height: world.height),
+      viewport: (width: viewport.width, height: viewport.height),
+      obscured: (left: o.left, top: o.top, right: o.right, bottom: o.bottom),
+      focus: r.focus,
+      zoom: r.initialZoom,
+      devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
+    );
     _transform.value = Matrix4.identity()
-      ..translateByDouble(dx, dy, 0, 1)
-      ..scaleByDouble(scale, scale, 1, 1);
+      ..translateByDouble(fit.dx, fit.dy, 0, 1)
+      ..scaleByDouble(fit.scale, fit.scale, 1, 1);
+    return _fitResult = fit;
   }
+
+  /// Screen-reader buttons for every item, following the world as it is
+  /// panned and zoomed; items off screen are pinned to the nearest edge so
+  /// they stay reachable. Pointers pass through to the world.
+  Widget _a11yTargets(
+    WorldScene scene,
+    SceneRenderer renderer,
+    Size viewport,
+  ) =>
+      // No IgnorePointer: it would also block the screen-reader taps. Empty
+      // boxes are not hit by pointers anyway, so touches reach the world.
+      AnimatedBuilder(
+        animation: _transform,
+        builder: (context, _) => Stack(
+          children: [
+            for (final p in scene.plots)
+              () {
+                final r = MatrixUtils.transformRect(
+                  _transform.value,
+                  renderer.homeRect(p),
+                );
+                final w = r.width.clamp(44.0, viewport.width);
+                final h = r.height.clamp(44.0, viewport.height);
+                final left = r.left.clamp(0.0, viewport.width - w);
+                final top = r.top.clamp(0.0, viewport.height - h);
+                return Positioned(
+                  left: left,
+                  top: top,
+                  width: w,
+                  height: h,
+                  child: Semantics(
+                    button: true,
+                    container: true,
+                    label: p.level.name.of(context.lang),
+                    onTap: () => _tap(p),
+                    child: const SizedBox.expand(),
+                  ),
+                );
+              }(),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    _motionAllowed = !ref.watch(settingsProvider.select((s) => s.reduceMotion)) &&
+    _motionAllowed =
+        !ref.watch(settingsProvider.select((s) => s.reduceMotion)) &&
         !MediaQuery.disableAnimationsOf(context);
     _syncTicker();
 
     final scene = widget.scene;
+    // Show the world only once its images are decoded, so nothing pops in
+    // or flickers while panning.
+    final sprites = ref.watch(sceneSpritesProvider(scene.theme.id));
+    if (!sprites.hasValue && !sprites.hasError) {
+      return const ColoredBox(
+        color: Color(0xFF1B2433),
+        child: SizedBox.expand(),
+      );
+    }
     final renderer = SceneRenderer.of(
       scene: scene,
-      sprites: ref.watch(sceneSpritesProvider(scene.theme.id)).value ?? const {},
+      sprites: sprites.value ?? const {},
       emoji: _emoji,
       labels: {
         for (final p in scene.plots)
@@ -185,24 +255,15 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       child: Stack(
         children: [
           Positioned.fill(
-            child: RepaintBoundary(child: CustomPaint(painter: renderer.background(frame))),
+            child: RepaintBoundary(
+              child: CustomPaint(painter: renderer.background(frame)),
+            ),
           ),
           Positioned.fill(
-            child: RepaintBoundary(child: CustomPaint(painter: renderer.foreground(frame))),
+            child: RepaintBoundary(
+              child: CustomPaint(painter: renderer.foreground(frame)),
+            ),
           ),
-          // Screen-reader targets; pointers pass through to the detector.
-          if (widget.interactive)
-            for (final p in scene.plots)
-              Positioned.fromRect(
-                rect: renderer.homeRect(p),
-                child: Semantics(
-                  button: true,
-                  container: true,
-                  label: p.level.name.of(context.lang),
-                  onTap: () => _tap(p),
-                  child: const SizedBox.expand(),
-                ),
-              ),
         ],
       ),
     );
@@ -218,81 +279,89 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     }
 
     final label = l.worldSceneLabel(
-        scene.theme.name.of(context.lang), scene.builtCount, scene.plots.length);
+      scene.theme.name.of(context.lang),
+      scene.builtCount,
+      scene.plots.length,
+    );
     final tint = renderer.eveningTint;
     final overlay = renderer.viewportOverlay(frame);
 
-    return LayoutBuilder(builder: (context, box) {
-      final viewport = box.biggest;
-      Widget body;
-      if (widget.interactive) {
-        _fit(viewport, size, renderer.coverAmount);
-        final contain = math.min(
-            viewport.width / size.width, (viewport.height - widget.bottomInset) / size.height);
-        final margin = size.width * 0.1;
-        body = InteractiveViewer(
-          transformationController: _transform,
-          constrained: false,
-          minScale: contain * 0.9,
-          maxScale: 3,
-          boundaryMargin:
-              EdgeInsets.fromLTRB(margin, margin, margin, margin + widget.bottomInset),
-          child: world,
-        );
-      } else {
-        body = FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: world);
-      }
+    return LayoutBuilder(
+      builder: (context, box) {
+        final viewport = box.biggest;
+        Widget body;
+        if (widget.interactive) {
+          final fit = _fit(viewport, size, renderer);
+          // No boundary margin + min zoom = cover: the world always fills
+          // the screen and panning stops at its edges.
+          body = InteractiveViewer(
+            transformationController: _transform,
+            constrained: false,
+            minScale: fit.minScale,
+            maxScale: fit.maxScale,
+            boundaryMargin: EdgeInsets.zero,
+            child: world,
+          );
+        } else {
+          body = FittedBox(
+            fit: BoxFit.cover,
+            clipBehavior: Clip.hardEdge,
+            child: world,
+          );
+        }
 
-      final content = Semantics(
-        label: label,
-        container: true,
-        child: ClipRect(
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: renderer.backdrop,
+        final content = Semantics(
+          label: label,
+          container: true,
+          child: ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: renderer.backdrop,
+                    ),
                   ),
                 ),
-              ),
-              body,
-              if (overlay != null) IgnorePointer(child: overlay),
-              if (tint != null)
-                IgnorePointer(
-                  child: AnimatedBuilder(
-                    animation: _evening,
-                    builder: (_, _) => _evening.value <= 0.001
-                        ? const SizedBox.expand()
-                        : DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  for (final c in tint)
-                                    c.withValues(alpha: c.a * _evening.value),
-                                ],
+                body,
+                if (overlay != null) IgnorePointer(child: overlay),
+                if (widget.interactive) _a11yTargets(scene, renderer, viewport),
+                if (tint != null)
+                  IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _evening,
+                      builder: (_, _) => _evening.value <= 0.001
+                          ? const SizedBox.expand()
+                          : DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    for (final c in tint)
+                                      c.withValues(alpha: c.a * _evening.value),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-      );
-      if (!widget.interactive) return content;
-      // Light status bar over dark space.
-      return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: scene.type == SceneType.space
-            ? SystemUiOverlayStyle.light
-            : SystemUiOverlayStyle.dark,
-        child: content,
-      );
-    });
+        );
+        if (!widget.interactive) return content;
+        // Light status bar over dark space.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: scene.type == SceneType.space
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: content,
+        );
+      },
+    );
   }
 }

@@ -16,6 +16,7 @@ Future<void> showBuildingSheet(
 }) =>
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (_) => _BuildingSheet(plot: plot, themeId: themeId),
     );

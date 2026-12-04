@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
+import 'features/catalog/presentation/retired_theme_guard.dart';
 import 'features/onboarding/presentation/theme_picker_screen.dart';
 import 'features/settings/application/settings_controller.dart';
 import 'features/settings/presentation/settings_screen.dart';
@@ -91,8 +92,11 @@ class _HomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: AmbientSoundHost(child: shell),
+      // Worlds run behind a translucent tab bar.
+      extendBody: true,
+      body: RetiredThemeGuard(child: AmbientSoundHost(child: shell)),
       bottomNavigationBar: NavigationBar(
+        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.86),
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),

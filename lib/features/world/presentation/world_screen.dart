@@ -47,7 +47,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final selected = ref.watch(settingsProvider.select((s) => s.selectedThemeId));
-    final themes = ref.watch(catalogProvider).value?.themes ?? const [];
+    final themes = ref.watch(catalogProvider).value?.visibleThemes ?? const [];
     final timer = ref.watch(timerControllerProvider);
     // Follow a world switch made elsewhere (e.g. the focus tab's picker).
     ref.listen(settingsProvider.select((s) => s.selectedThemeId),
@@ -124,7 +124,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
             Positioned(
               left: 24,
               right: 24,
-              bottom: 20,
+              bottom: 20 + MediaQuery.paddingOf(context).bottom,
               child: FilledButton.icon(
                 onPressed: active != null
                     ? null

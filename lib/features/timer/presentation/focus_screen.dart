@@ -28,6 +28,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     with WidgetsBindingObserver {
   Timer? _ticker;
   SceneCelebration? _celebration;
+  var _collapsed = false;
 
   @override
   void initState() {
@@ -63,7 +64,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
       ..notificationText = (phase) => phase == Phase.focus
           ? (title: l.notifFocusTitle, body: l.notifFocusBody)
           : (title: l.notifBreakTitle, body: l.notifBreakBody);
-    unawaited(ref.read(sessionNotifierProvider).requestPermission().catchError((_) {}));
+    unawaited(
+      ref.read(sessionNotifierProvider).requestPermission().catchError((_) {}),
+    );
     await c.start();
   }
 
@@ -71,8 +74,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     final l = context.l10n;
     final c = ref.read(timerControllerProvider.notifier);
     if (a.phase != Phase.focus) return c.cancel();
-    final penalized =
-        a.cancelIsPenalized(DateTime.now(), ref.read(settingsProvider).timer);
+    final penalized = a.cancelIsPenalized(
+      DateTime.now(),
+      ref.read(settingsProvider).timer,
+    );
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -80,11 +85,13 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
         content: Text(penalized ? l.giveUpBody : l.giveUpGraceBody),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l.giveUpConfirm)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.giveUpConfirm),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l.keepGoing)),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.keepGoing),
+          ),
         ],
       ),
     );
@@ -94,14 +101,21 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
   /// Shows the finished session: the new building pops into the world,
   /// then the result sheet opens.
   void _onEvent(SessionEvent event) {
-    final motion = !ref.read(settingsProvider).reduceMotion &&
+    final motion =
+        !ref.read(settingsProvider).reduceMotion &&
         !MediaQuery.disableAnimationsOf(context);
     if (event case FocusCompleted(:final reward)
         when reward.builtLevelId != null && motion) {
-      setState(() => _celebration = SceneCelebration(
-          levelId: reward.builtLevelId!, coins: reward.coins));
+      setState(
+        () => _celebration = SceneCelebration(
+          levelId: reward.builtLevelId!,
+          coins: reward.coins,
+        ),
+      );
       Future<void>.delayed(const Duration(milliseconds: 1300), () {
-        if (mounted) showSessionResultSheet(context, event, onStartNext: _start);
+        if (mounted) {
+          showSessionResultSheet(context, event, onStartNext: _start);
+        }
       });
       return;
     }
@@ -110,8 +124,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
 
   void _openPicker() {
     if (ref.read(timerControllerProvider).active != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.lockedDuringSession)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.lockedDuringSession)));
       return;
     }
     showWorldPicker(context);
@@ -140,148 +155,314 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     final building = active != null && phase == Phase.focus;
     final scene = progress == null
         ? null
-        : sceneFromSnapshot(progress,
-            constructionFraction: building ? fraction : null);
+        : sceneFromSnapshot(
+            progress,
+            constructionFraction: building ? fraction : null,
+          );
+
+    final type = progress?.theme.sceneType ?? SceneType.isoGrid;
+    void pause() => ref.read(timerControllerProvider.notifier).pause();
+    void resume() => ref.read(timerControllerProvider.notifier).resume();
 
     return Scaffold(
-      body: LayoutBuilder(builder: (context, box) {
-        const overlap = 28.0;
-        final h = box.maxHeight;
-        final sceneH = math.min(h * 0.6, h - 290);
-        final panelTop = sceneH - overlap;
-        final ring = [box.maxWidth * 0.5, h - panelTop - 175, 220.0]
-            .reduce(math.min)
-            .clamp(96.0, 220.0);
+      body: LayoutBuilder(
+        builder: (context, box) {
+          // With the tab bar drawn over the body, its height arrives here as
+          // bottom padding; the status bar as top padding.
+          final pad = MediaQuery.paddingOf(context);
+          final w = box.maxWidth, h = box.maxHeight;
+          const gap = 12.0;
+          final landscape = w > h * 1.15;
+          final collapsed = _collapsed;
 
-        return Stack(
-          children: [
-            // The world runs behind the panel too (the glass panel in space
-            // blurs it); the initial view centres on the part above it.
-            Positioned.fill(
-              child: scene == null
-                  ? const SizedBox.shrink()
-                  : WorldSceneView(
-                      key: ValueKey(scene.theme.id),
-                      scene: scene,
-                      evening: phase == Phase.focus ? 0 : 1,
-                      bottomInset: h - panelTop,
-                      celebration: _celebration,
-                      onPlotTap: (p) => showBuildingSheet(context,
-                          plot: p, themeId: scene.theme.id),
-                    ),
-            ),
-            Positioned(
-              top: MediaQuery.paddingOf(context).top + 8,
-              left: 16,
-              right: 16,
-              child: Row(
-                children: [
-                  if (progress != null)
-                    Flexible(
-                      child: _ThemePill(
-                        label: '${progress.theme.emoji} '
-                            '${progress.theme.name.of(context.lang)}',
-                        hint: l.tapThemeToChange,
-                        onTap: _openPicker,
-                      ),
-                    ),
-                  const SizedBox(width: 8),
-                  _PhaseChip(label: l.phaseName(phase)),
-                ],
+          // Panel geometry: a floating card over the full-screen world.
+          final panelW = landscape
+              ? math.min(360.0, w * 0.42)
+              // Phones: full width; tablets: a centred card, not a banner.
+              : math.min(520.0, w - 2 * gap - pad.left - pad.right);
+          final fullH = landscape
+              ? h - pad.top - pad.bottom - 2 * gap
+              : math.min(h * 0.4, 360.0);
+          final panelH = collapsed ? 76.0 : fullH;
+          final ring = math.min(panelW * 0.55, fullH - 180).clamp(90.0, 210.0);
+          final obscured = landscape
+              ? EdgeInsets.only(
+                  right: panelW + 2 * gap + pad.right,
+                  top: pad.top,
+                )
+              : EdgeInsets.only(
+                  bottom: panelH + gap + pad.bottom,
+                  top: pad.top,
+                );
+
+          // Takes the panel's own context, so text uses the panel's theme
+          // (light text on the dark space glass).
+          Widget expanded(BuildContext context) => Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(
+                level != null && phase == Phase.focus
+                    ? l.growing(level.name.of(context.lang))
+                    : ' ',
+                style: Theme.of(context).textTheme.titleMedium,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
-            Positioned(
-              top: panelTop,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: ThemedPanel(
-                type: progress?.theme.sceneType ?? SceneType.isoGrid,
-                // Built inside the panel so text picks up its theme.
-                builder: (context) => Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        level != null && phase == Phase.focus
-                            ? l.growing(level.name.of(context.lang))
-                            : ' ',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      _TimerRing(
-                        remainingSeconds: remaining,
-                        fraction: fraction,
-                        size: ring,
-                      ),
-                      if (active?.isPaused ?? false)
-                        Text(
-                          l.pausedHint(config.maxPauseSeconds ~/ 60),
-                          textAlign: TextAlign.center,
+              _TimerRing(
+                remainingSeconds: remaining,
+                fraction: fraction,
+                size: ring,
+              ),
+              if (active?.isPaused ?? false)
+                Text(
+                  l.pausedHint(config.maxPauseSeconds ~/ 60),
+                  textAlign: TextAlign.center,
+                )
+              else if (active != null && active.phase == Phase.focus)
+                Text(
+                  active.canPause(config)
+                      ? l.pausesLeft(
+                          config.maxPausesPerSession - active.pauseCount,
                         )
-                      else if (active != null && active.phase == Phase.focus)
-                        Text(
-                          active.canPause(config)
-                              ? l.pausesLeft(config.maxPausesPerSession -
-                                  active.pauseCount)
-                              : l.noPausesLeft,
-                          style: Theme.of(context).textTheme.bodySmall,
+                      : l.noPausesLeft,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              _Controls(
+                active: active,
+                config: config,
+                onStart: _start,
+                onPause: pause,
+                onResume: resume,
+                onCancel: () => _confirmCancel(active!),
+              ),
+            ],
+          );
+
+          return Stack(
+            children: [
+              // The world fills the whole screen: under the status bar, behind
+              // the tab bar and the floating panels.
+              Positioned.fill(
+                child: scene == null
+                    ? const SizedBox.shrink()
+                    : WorldSceneView(
+                        key: ValueKey(scene.theme.id),
+                        scene: scene,
+                        evening: phase == Phase.focus ? 0 : 1,
+                        obscured: obscured,
+                        celebration: _celebration,
+                        onPlotTap: (p) => showBuildingSheet(
+                          context,
+                          plot: p,
+                          themeId: scene.theme.id,
                         ),
-                      _Controls(
-                        active: active,
-                        config: config,
-                        onStart: _start,
-                        onPause: () =>
-                            ref.read(timerControllerProvider.notifier).pause(),
-                        onResume: () =>
-                            ref.read(timerControllerProvider.notifier).resume(),
-                        onCancel: () => _confirmCancel(active!),
+                      ),
+              ),
+              Positioned(
+                top: pad.top + 8,
+                left: 16 + pad.left,
+                right: (landscape ? panelW + 2 * gap : 16) + pad.right,
+                child: Row(
+                  children: [
+                    if (progress != null)
+                      Flexible(
+                        child: _ThemePill(
+                          label:
+                              '${progress.theme.emoji} ${progress.theme.name.of(context.lang)}',
+                          hint: l.tapThemeToChange,
+                          onTap: _openPicker,
+                        ),
+                      ),
+                    const SizedBox(width: 8),
+                    _PhaseChip(label: l.phaseName(phase)),
+                  ],
+                ),
+              ),
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeOutCubic,
+                right: landscape ? gap + pad.right : (w - panelW) / 2,
+                bottom: gap + pad.bottom,
+                width: panelW,
+                height: panelH,
+                child: ThemedPanel(
+                  type: type,
+                  // Built inside the panel so text picks up its theme.
+                  builder: (context) => Column(
+                    children: [
+                      _PanelHandle(
+                        collapsed: collapsed,
+                        label: collapsed ? l.panelExpand : l.panelCollapse,
+                        onToggle: () =>
+                            setState(() => _collapsed = !_collapsed),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+                          child: collapsed
+                              ? _CompactBar(
+                                  remainingSeconds: remaining,
+                                  fraction: fraction,
+                                  active: active,
+                                  onStart: _start,
+                                  onPause: pause,
+                                  onResume: resume,
+                                )
+                              : expanded(context),
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Grab bar on top of the panel: tap or swipe to shrink it to one line,
+/// so the whole world is visible.
+class _PanelHandle extends StatelessWidget {
+  const _PanelHandle({
+    required this.collapsed,
+    required this.label,
+    required this.onToggle,
+  });
+  final bool collapsed;
+  final String label;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onToggle,
+      onVerticalDragEnd: (d) {
+        final v = d.primaryVelocity ?? 0;
+        if ((v > 150 && !collapsed) || (v < -150 && collapsed)) onToggle();
+      },
+      child: SizedBox(
+        height: collapsed ? 18 : 22,
+        width: double.infinity,
+        child: Center(
+          child: Container(
+            width: 40,
+            height: 5,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.onSurface
+                  .withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(3),
             ),
-          ],
-        );
-      }),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The panel when shrunk: time, a thin progress bar and the main button.
+class _CompactBar extends StatelessWidget {
+  const _CompactBar({
+    required this.remainingSeconds,
+    required this.fraction,
+    required this.active,
+    required this.onStart,
+    required this.onPause,
+    required this.onResume,
+  });
+
+  final int remainingSeconds;
+  final double fraction;
+  final ActiveSession? active;
+  final VoidCallback onStart, onPause, onResume;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final m = remainingSeconds ~/ 60, s = remainingSeconds % 60;
+    final a = active;
+    final (IconData icon, String label, VoidCallback onTap) = a == null
+        ? (Icons.play_arrow_rounded, l.start, onStart)
+        : a.isPaused
+        ? (Icons.play_arrow_rounded, l.resume, onResume)
+        : (Icons.pause_rounded, l.pause, onPause);
+    return Row(
+      children: [
+        Semantics(
+          label: l.semanticTimer(m, s),
+          child: ExcludeSemantics(
+            child: Text(
+              '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: LinearProgressIndicator(
+            value: fraction,
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        const SizedBox(width: 12),
+        FilledButton.icon(
+          onPressed: onTap,
+          icon: Icon(icon),
+          label: Text(label),
+        ),
+      ],
     );
   }
 }
 
 class _ThemePill extends StatelessWidget {
-  const _ThemePill({required this.label, required this.hint, required this.onTap});
+  const _ThemePill({
+    required this.label,
+    required this.hint,
+    required this.onTap,
+  });
   final String label, hint;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        hint: hint,
-        child: Material(
-          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
-          shape: const StadiumBorder(),
-          elevation: 2,
-          child: InkWell(
-            customBorder: const StadiumBorder(),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(label,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ),
-                  const Icon(Icons.expand_more),
-                ],
+    button: true,
+    hint: hint,
+    child: Material(
+      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+      shape: const StadiumBorder(),
+      elevation: 2,
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
-            ),
+              const Icon(Icons.expand_more),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _PhaseChip extends StatelessWidget {
@@ -295,11 +476,15 @@ class _PhaseChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: Color.alphaBlend(
-            cs.primary.withValues(alpha: 0.14), cs.surface.withValues(alpha: 0.92)),
+          cs.primary.withValues(alpha: 0.14),
+          cs.surface.withValues(alpha: 0.92),
+        ),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(label,
-          style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600)),
+      child: Text(
+        label,
+        style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }
@@ -338,9 +523,9 @@ class _TimerRing extends StatelessWidget {
                   child: Text(
                     '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
                     style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                          fontWeight: FontWeight.w600,
-                        ),
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
@@ -395,7 +580,8 @@ class _Controls extends StatelessWidget {
               ? FilledButton(onPressed: onResume, child: Text(l.resume))
               : FilledButton(
                   onPressed: a.canPause(config) ? onPause : null,
-                  child: Text(l.pause)),
+                  child: Text(l.pause),
+                ),
         ),
       ],
     );

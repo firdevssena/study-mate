@@ -33,6 +33,13 @@ class SpaceRenderer extends FreeRenderer {
   @override
   List<Color> get backdrop => [_top, _bottom];
 
+  /// Slightly zoomed in on the station, so it sits above the timer panel.
+  @override
+  double get initialZoom => 1.25;
+
+  @override
+  (double, double) get focus => (0.5, 0.47);
+
   @override
   CustomPainter background(SceneFrame f) => FnPainter(
         (c, s) => _paintSky(c, f),

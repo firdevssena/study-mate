@@ -27,8 +27,6 @@ abstract class FreeRenderer extends SceneRenderer {
   @override
   Size get size => Size(w, h);
 
-  @override
-  double get coverAmount => 0.35;
 
   Color color(String name, Color fallback) => hexColor(spec.colors[name], fallback);
 

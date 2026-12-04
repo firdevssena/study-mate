@@ -16,7 +16,7 @@ class ThemedPanel extends StatelessWidget {
   /// Builds the content with the panel's theme in its context.
   final WidgetBuilder builder;
 
-  static const _radius = BorderRadius.vertical(top: Radius.circular(28));
+  static const _radius = BorderRadius.all(Radius.circular(28));
   static const neon = Color(0xFF7CF5FF);
   static const sea = Color(0xFF0E7C86);
 

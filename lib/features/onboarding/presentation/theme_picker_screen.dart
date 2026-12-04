@@ -50,7 +50,7 @@ class _ThemePickerScreenState extends ConsumerState<ThemePickerScreen> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    for (final t in c.themes)
+                    for (final t in c.visibleThemes)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Card(

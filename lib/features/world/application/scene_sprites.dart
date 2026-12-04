@@ -1,6 +1,8 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/painting.dart' show AssetImage, ImageConfiguration;
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../catalog/data/catalog_repository.dart';
@@ -8,18 +10,24 @@ import '../../catalog/domain/catalog.dart';
 
 /// Every sprite name a theme's scene may use (see assets/worlds/README.md).
 Set<String> spriteNamesFor(StudyTheme theme) {
-  final s = theme.scene;
-  if (s == null) return const {};
+  final iso = theme.scene;
+  final free = theme.freeScene;
+  if (iso == null && free == null) return const {};
   return {
     'plot_locked',
     'plot_empty',
-    ?s.groundSprite,
+    ?iso?.groundSprite,
     for (final l in theme.levels)
       if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted'],
-    for (final d in s.decorations) ?d.sprite,
-    for (final w in s.walkers) ?w.sprite,
+    for (final d in iso?.decorations ?? const <SceneDecoration>[]) ?d.sprite,
+    for (final w in iso?.walkers ?? const <SceneWalker>[]) ?w.sprite,
+    for (final d in free?.decorations ?? const <FreeDecoration>[]) ?d.sprite,
   };
 }
+
+/// Where a theme's sprite [name] lives, or null without an asset folder.
+String? spritePath(StudyTheme theme, String name) =>
+    theme.scene?.assetPath(name) ?? theme.freeScene?.assetPath(name);
 
 /// Loads the sprites that actually exist in the app bundle, keyed by
 /// sprite name. Missing files are simply absent, and the scene draws the
@@ -28,8 +36,7 @@ final sceneSpritesProvider =
     FutureProvider.family<Map<String, ui.Image>, String>((ref, themeId) async {
   final catalog = await ref.watch(catalogProvider.future);
   final theme = catalog.themeById(themeId);
-  final spec = theme?.scene;
-  if (theme == null || spec?.assetDir == null) return const {};
+  if (theme == null || spritePath(theme, 'x') == null) return const {};
 
   final Set<String> bundled;
   try {
@@ -39,12 +46,15 @@ final sceneSpritesProvider =
     return const {};
   }
 
+  final dpr = WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
   final images = <String, ui.Image>{};
   for (final name in spriteNamesFor(theme)) {
-    final path = spec!.assetPath(name)!;
+    final path = spritePath(theme, name)!;
     if (!bundled.contains(path)) continue;
     try {
-      final data = await rootBundle.load(path);
+      // Picks the @2x / @3x variant that matches the screen, if bundled.
+      final key = await AssetImage(path).obtainKey(ImageConfiguration(devicePixelRatio: dpr));
+      final data = await rootBundle.load(key.name);
       final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
       images[name] = (await codec.getNextFrame()).image;
     } catch (_) {

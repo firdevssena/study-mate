@@ -45,9 +45,11 @@ abstract class SceneRenderer {
   /// Scene size in scene units.
   Size get size;
 
-  /// Initial zoom between fitting the whole world (0) and filling the
-  /// viewport (1). Free worlds keep their edges in view.
-  double get coverAmount => 1;
+  /// Canvas point (0–1) the first view is centred on.
+  (double, double) get focus => (0.5, 0.5);
+
+  /// First zoom, relative to "just covers the screen".
+  double get initialZoom => 1;
 
   /// Behind the world when zoomed out (top, bottom).
   List<Color> get backdrop;

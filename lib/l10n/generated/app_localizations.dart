@@ -739,6 +739,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A low hum in space, bubbles and water under the sea'**
   String get ambientSoundBody;
+
+  /// No description provided for @themeRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'The \"{name}\" world was retired. We moved you to {next}; your coins and minutes are safe.'**
+  String themeRetired(String name, String next);
+
+  /// No description provided for @panelExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand panel'**
+  String get panelExpand;
+
+  /// No description provided for @panelCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Shrink panel'**
+  String get panelCollapse;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,7 @@ import 'world_scene_view.dart';
 /// Horizontal carousel with a large live preview of every world.
 Future<void> showWorldPicker(BuildContext context) => showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => FractionallySizedBox(
@@ -40,7 +41,7 @@ class _WorldPickerState extends ConsumerState<_WorldPicker> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final themes = ref.watch(catalogProvider).value?.themes ?? const [];
+    final themes = ref.watch(catalogProvider).value?.visibleThemes ?? const [];
     final current = ref.watch(settingsProvider.select((s) => s.selectedThemeId));
     if (themes.isEmpty) return Center(child: Text(l.loading));
     _pages ??= () {

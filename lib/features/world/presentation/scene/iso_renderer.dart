@@ -26,6 +26,14 @@ class IsoRenderer extends SceneRenderer {
   @override
   Size get size => Size(g.width, g.height);
 
+  /// Zoomed in a little at first, so the town (not the sky) fills the part
+  /// of the screen above the timer panel; the user can zoom out.
+  @override
+  double get initialZoom => 1.3;
+
+  @override
+  (double, double) get focus => (0.5, 0.6);
+
   @override
   List<Color> get backdrop => const [Color(0xFFCDEBF7), Color(0xFFEAF4DF)];
 
@@ -62,6 +70,11 @@ class IsoRenderer extends SceneRenderer {
   // ---------------------------------------------------------------- ground
 
   void _paintGround(Canvas canvas, Size size) {
+    // Sky is part of the canvas, so it pans with the island (no fixed strip).
+    canvas.drawRect(
+        Offset.zero & size,
+        Paint()
+          ..shader = ui.Gradient.linear(Offset.zero, Offset(0, size.height), backdrop));
     final s = g.spec;
     final ground = hexColor(s.groundColor, const Color(0xFF8BC86A));
     final edge = hexColor(s.edgeColor, const Color(0xFF6FAE52));

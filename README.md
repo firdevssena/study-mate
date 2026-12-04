@@ -43,10 +43,14 @@ lib/
     catalog/       tema/level modelleri + kaynak (şimdi JSON asset, sonra Firestore)
     progress/      kilit kuralları (saf) + ilerleme servisi (coin, fidan, solma)
     stats/         saf istatistik hesapları + ekran
-    world/         "Dünyam" ekranı (koleksiyon + level'lar)
+    world/         dünya sahneleri: domain (sahne durumu, izometrik ızgara, saf hareket
+                   fonksiyonları), application (görsel yükleme, ortam sesi), presentation
+                   (sahne kabuğu + tema türüne göre renderer: isoGrid, space, underwater)
     onboarding/    tema seçimi
     settings/      süreler, görünüm, dil
-assets/catalog/catalog.json   7 tema × 8 level (kod dışında, uzaktan güncellenebilir)
+assets/catalog/catalog.json   7 tema × 8 level + sahne yerleşimleri (kod dışında, uzaktan güncellenebilir)
+assets/worlds/<tema>/         sahne görselleri (yoksa emoji / kodla çizim), bkz. assets/worlds/README.md
+shaders/water_edge.frag       su altı kenar dalgası ve ışık deseni
 ```
 
 - **Durum yönetimi:** Riverpod 3 (`Notifier`, `FutureProvider`)

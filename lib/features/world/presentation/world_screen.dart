@@ -1,172 +1,157 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
-import '../../catalog/domain/catalog.dart';
+import '../../catalog/data/catalog_repository.dart';
 import '../../progress/application/progress_service.dart';
+import '../../settings/application/settings_controller.dart';
+import '../../timer/application/timer_controller.dart';
+import '../../timer/domain/pomodoro.dart';
+import 'building_sheet.dart';
+import 'world_scene_view.dart';
 
-class WorldScreen extends ConsumerWidget {
+/// "My World": the selected world full screen (no timer). The tabs on top
+/// browse other worlds without switching; a button switches.
+class WorldScreen extends ConsumerStatefulWidget {
   const WorldScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    final snap = ref.watch(progressProvider);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(snap.value?.theme.name.of(context.lang) ?? l.tabWorld),
-        actions: [
-          TextButton.icon(
-            onPressed: () => context.push('/themes'),
-            icon: const Icon(Icons.swap_horiz),
-            label: Text(l.changeTheme),
-          ),
-        ],
-      ),
-      body: snap.when(
-        loading: () => Center(child: Text(l.loading)),
-        error: (_, _) => Center(child: Text(l.errorGeneric)),
-        data: (s) => s == null
-            ? const SizedBox.shrink()
-            : ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      Chip(label: Text('🪙 ${l.coins(s.coins)}')),
-                      Chip(label: Text('⏱️ ${l.themeMinutes(s.themeMinutes)}')),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(l.myCollection,
-                      style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 8),
-                  _Collection(snapshot: s),
-                  const SizedBox(height: 24),
-                  Text(l.levels, style: Theme.of(context).textTheme.titleLarge),
-                  const SizedBox(height: 8),
-                  for (final level in s.theme.levels)
-                    _LevelTile(level: level, snapshot: s),
-                ],
-              ),
-      ),
-    );
-  }
+  ConsumerState<WorldScreen> createState() => _WorldScreenState();
 }
 
-class _Collection extends StatelessWidget {
-  const _Collection({required this.snapshot});
-  final ProgressSnapshot snapshot;
+class _WorldScreenState extends ConsumerState<WorldScreen> {
+  String? _viewing;
+  Timer? _tick;
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  /// Construction moves in stages, so a slow refresh is enough here.
+  void _syncTick(bool building) {
+    if (building && _tick == null) {
+      _tick = Timer.periodic(const Duration(seconds: 10), (_) {
+        if (mounted) setState(() {});
+      });
+    } else if (!building && _tick != null) {
+      _tick!.cancel();
+      _tick = null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (snapshot.plants.isEmpty) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Text(context.l10n.emptyCollection, textAlign: TextAlign.center),
-        ),
-      );
-    }
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final p in snapshot.plants)
-              Opacity(
-                opacity: p.wilted ? 0.35 : 1,
-                child: Text(
-                  p.wilted
-                      ? '🥀'
-                      : (snapshot.theme.levelById(p.levelId)?.emoji ?? '🌱'),
-                  style: const TextStyle(fontSize: 32),
+    final l = context.l10n;
+    final selected = ref.watch(settingsProvider.select((s) => s.selectedThemeId));
+    final themes = ref.watch(catalogProvider).value?.themes ?? const [];
+    final timer = ref.watch(timerControllerProvider);
+    // Follow a world switch made elsewhere (e.g. the focus tab's picker).
+    ref.listen(settingsProvider.select((s) => s.selectedThemeId),
+        (_, _) => setState(() => _viewing = null));
+    final viewing = _viewing ?? selected;
+    if (viewing == null) return const SizedBox.shrink();
+
+    final snap = ref.watch(worldSnapshotProvider(viewing));
+    final active = timer.active;
+    final phase = active?.phase ?? timer.nextPhase;
+    final building = active != null && phase == Phase.focus && viewing == selected;
+    _syncTick(building);
+    final cs = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: snap.when(
+              loading: () => Center(child: Text(l.loading)),
+              error: (_, _) => Center(child: Text(l.errorGeneric)),
+              data: (s) => s == null
+                  ? const SizedBox.shrink()
+                  : WorldSceneView(
+                      key: ValueKey(s.theme.id),
+                      scene: sceneFromSnapshot(s,
+                          constructionFraction: building
+                              ? active.progress(DateTime.now())
+                              : null),
+                      evening: phase == Phase.focus ? 0 : 1,
+                      onPlotTap: (p) => showBuildingSheet(context,
+                          plot: p, themeId: s.theme.id),
+                    ),
+            ),
+          ),
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    children: [
+                      for (final t in themes)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChoiceChip(
+                            label: Text('${t.emoji} ${t.name.of(context.lang)}'),
+                            selected: t.id == viewing,
+                            backgroundColor: cs.surface.withValues(alpha: 0.9),
+                            onSelected: (_) => setState(() => _viewing = t.id),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
+                if (snap.value case final s?)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Wrap(
+                      spacing: 6,
+                      children: [
+                        _Stat('🪙 ${l.coins(s.coins)}'),
+                        _Stat('⏱️ ${l.themeMinutes(s.themeMinutes)}'),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (viewing != selected)
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 20,
+              child: FilledButton.icon(
+                onPressed: active != null
+                    ? null
+                    : () => ref.read(settingsProvider.notifier).selectTheme(viewing),
+                icon: const Icon(Icons.swap_horiz),
+                label: Text(active != null ? l.lockedDuringSession : l.studyInThisWorld),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
 }
 
-class _LevelTile extends ConsumerWidget {
-  const _LevelTile({required this.level, required this.snapshot});
-  final Level level;
-  final ProgressSnapshot snapshot;
+class _Stat extends StatelessWidget {
+  const _Stat(this.text);
+  final String text;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
-    final unlocked = snapshot.isUnlocked(level);
-    final selected = snapshot.selectedLevel.id == level.id;
-    final service = ref.read(progressServiceProvider);
-    final name = level.name.of(context.lang);
-
-    Widget trailing;
-    if (selected) {
-      trailing = Chip(label: Text(l.selected));
-    } else if (unlocked) {
-      trailing = OutlinedButton(
-        onPressed: () => service.selectLevel(snapshot.theme.id, level.id),
-        child: Text(l.select),
-      );
-    } else {
-      trailing = FilledButton.tonal(
-        onPressed: () async {
-          final ok = await service.buyLevel(level);
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(ok ? l.unlocked(name) : l.notEnoughCoins)));
-        },
-        child: Text(l.buyFor(level.coinPrice)),
-      );
-    }
-
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            Opacity(
-              opacity: unlocked ? 1 : 0.4,
-              child: Text(level.emoji, style: const TextStyle(fontSize: 36)),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w600, fontSize: 16)),
-                  if (!unlocked) ...[
-                    const SizedBox(height: 4),
-                    Text(l.unlockWithTime(level.requiredMinutes),
-                        style: Theme.of(context).textTheme.bodySmall),
-                    const SizedBox(height: 6),
-                    LinearProgressIndicator(
-                      value: level.requiredMinutes == 0
-                          ? 1
-                          : (snapshot.themeMinutes / level.requiredMinutes)
-                              .clamp(0, 1),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            trailing,
-          ],
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(14),
         ),
-      ),
-    );
-  }
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          child: Text(text, style: Theme.of(context).textTheme.labelLarge),
+        ),
+      );
 }

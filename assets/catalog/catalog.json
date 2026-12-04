@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "themes": [
     {
       "id": "fruit_garden",
@@ -246,7 +246,21 @@
           },
           "requiredMinutes": 0,
           "coinPrice": 0,
-          "adUnlockable": false
+          "adUnlockable": false,
+          "place": {
+            "motion": "school",
+            "size": 0.075,
+            "zone": [
+              0.08,
+              0.92,
+              0.3,
+              0.52
+            ],
+            "seed": 11,
+            "x": 0.15,
+            "y": 0.925
+          },
+          "sprite": "goldfish"
         },
         {
           "id": "aquarium.tropical",
@@ -258,7 +272,21 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "school",
+            "size": 0.075,
+            "zone": [
+              0.08,
+              0.92,
+              0.44,
+              0.66
+            ],
+            "seed": 23,
+            "x": 0.267,
+            "y": 0.968
+          },
+          "sprite": "tropical"
         },
         {
           "id": "aquarium.blowfish",
@@ -270,7 +298,21 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "cruise",
+            "size": 0.1,
+            "zone": [
+              0.15,
+              0.85,
+              0.32,
+              0.6
+            ],
+            "seed": 37,
+            "x": 0.383,
+            "y": 0.925
+          },
+          "sprite": "blowfish"
         },
         {
           "id": "aquarium.shrimp",
@@ -282,7 +324,22 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "crawl",
+            "size": 0.055,
+            "zone": [
+              0.12,
+              0.5,
+              0.885,
+              0.885
+            ],
+            "speed": 0.025,
+            "seed": 3,
+            "x": 0.5,
+            "y": 0.968
+          },
+          "sprite": "shrimp"
         },
         {
           "id": "aquarium.crab",
@@ -294,7 +351,22 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "sidestep",
+            "size": 0.075,
+            "zone": [
+              0.5,
+              0.92,
+              0.915,
+              0.915
+            ],
+            "speed": 0.035,
+            "seed": 4,
+            "x": 0.617,
+            "y": 0.925
+          },
+          "sprite": "crab"
         },
         {
           "id": "aquarium.octopus",
@@ -306,7 +378,15 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "perch",
+            "x": 0.8,
+            "y": 0.69,
+            "size": 0.11,
+            "period": 12
+          },
+          "sprite": "octopus"
         },
         {
           "id": "aquarium.turtle",
@@ -318,7 +398,23 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "pass",
+            "size": 0.14,
+            "zone": [
+              0,
+              1,
+              0.36,
+              0.5
+            ],
+            "period": 40,
+            "duration": 16,
+            "seed": 8,
+            "x": 0.733,
+            "y": 0.968
+          },
+          "sprite": "turtle"
         },
         {
           "id": "aquarium.dolphin",
@@ -330,9 +426,101 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "dash",
+            "size": 0.16,
+            "zone": [
+              0,
+              1,
+              0.1,
+              0.2
+            ],
+            "period": 18,
+            "duration": 3.5,
+            "seed": 9,
+            "x": 0.85,
+            "y": 0.925
+          },
+          "sprite": "dolphin"
         }
-      ]
+      ],
+      "sceneType": "underwater",
+      "ambientSound": "assets/audio/underwater.mp3",
+      "scene": {
+        "size": {
+          "w": 1000,
+          "h": 1100
+        },
+        "assetDir": "assets/worlds/aquarium",
+        "seed": 11,
+        "colors": {
+          "top": "#4FD6E0",
+          "bottom": "#06305E",
+          "sand": "#E8D2A0",
+          "sandDark": "#C9AE78",
+          "rock": "#5B6B7A"
+        },
+        "decorations": [
+          {
+            "type": "rock",
+            "x": 0.8,
+            "y": 0.79,
+            "size": 0.26
+          },
+          {
+            "type": "rock",
+            "x": 0.12,
+            "y": 0.86,
+            "size": 0.16
+          },
+          {
+            "type": "coral",
+            "x": 0.3,
+            "y": 0.86,
+            "size": 0.09,
+            "emoji": "🪸"
+          },
+          {
+            "type": "coral",
+            "x": 0.62,
+            "y": 0.88,
+            "size": 0.08,
+            "emoji": "🪸"
+          },
+          {
+            "type": "seaweed",
+            "x": 0.06,
+            "y": 0.88,
+            "size": 0.2
+          },
+          {
+            "type": "seaweed",
+            "x": 0.42,
+            "y": 0.9,
+            "size": 0.16
+          },
+          {
+            "type": "seaweed",
+            "x": 0.93,
+            "y": 0.9,
+            "size": 0.22
+          },
+          {
+            "type": "seaweed",
+            "x": 0.68,
+            "y": 0.86,
+            "size": 0.14
+          },
+          {
+            "type": "shell",
+            "x": 0.52,
+            "y": 0.95,
+            "size": 0.04,
+            "emoji": "🐚"
+          }
+        ]
+      }
     },
     {
       "id": "space_station",
@@ -357,7 +545,14 @@
           },
           "requiredMinutes": 0,
           "coinPrice": 0,
-          "adUnlockable": false
+          "adUnlockable": false,
+          "place": {
+            "motion": "station",
+            "x": 0.5,
+            "y": 0.47,
+            "size": 0.2
+          },
+          "sprite": "module"
         },
         {
           "id": "space_station.rocket",
@@ -369,7 +564,14 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "docked",
+            "x": 0.66,
+            "y": 0.41,
+            "size": 0.09
+          },
+          "sprite": "rocket"
         },
         {
           "id": "space_station.moon",
@@ -381,7 +583,22 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.07,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.3,
+              "ry": 0.1,
+              "period": 70,
+              "phase": 0.12
+            }
+          },
+          "sprite": "moon"
         },
         {
           "id": "space_station.mars",
@@ -393,7 +610,22 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.085,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.38,
+              "ry": 0.19,
+              "period": 100,
+              "phase": 0.62
+            }
+          },
+          "sprite": "mars"
         },
         {
           "id": "space_station.saturn",
@@ -405,7 +637,22 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.15,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.42,
+              "ry": 0.31,
+              "period": 150,
+              "phase": 0.86
+            }
+          },
+          "sprite": "saturn"
         },
         {
           "id": "space_station.comet",
@@ -417,7 +664,23 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "pass",
+            "x": 0.14,
+            "y": 0.34,
+            "size": 0.08,
+            "zone": [
+              0,
+              1,
+              0.12,
+              0.34
+            ],
+            "period": 24,
+            "duration": 7,
+            "seed": 5
+          },
+          "sprite": "comet"
         },
         {
           "id": "space_station.star",
@@ -429,7 +692,15 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "pulse",
+            "x": 0.84,
+            "y": 0.12,
+            "size": 0.13,
+            "period": 4
+          },
+          "sprite": "star"
         },
         {
           "id": "space_station.galaxy",
@@ -441,9 +712,34 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "place": {
+            "motion": "spin",
+            "x": 0.2,
+            "y": 0.13,
+            "size": 0.24,
+            "period": 90
+          },
+          "sprite": "galaxy"
         }
-      ]
+      ],
+      "sceneType": "space",
+      "ambientSound": "assets/audio/space_hum.mp3",
+      "scene": {
+        "size": {
+          "w": 1000,
+          "h": 1100
+        },
+        "assetDir": "assets/worlds/space_station",
+        "seed": 7,
+        "colors": {
+          "top": "#070720",
+          "bottom": "#24104A",
+          "nebula": "#7B4FD6",
+          "nebula2": "#2EC5CE",
+          "neon": "#7CF5FF"
+        }
+      }
     },
     {
       "id": "town",
@@ -468,7 +764,15 @@
           },
           "requiredMinutes": 0,
           "coinPrice": 0,
-          "adUnlockable": false
+          "adUnlockable": false,
+          "tile": {
+            "x": 3,
+            "y": 3
+          },
+          "sprite": "house",
+          "effects": [
+            "smoke"
+          ]
         },
         {
           "id": "town.bakery",
@@ -480,7 +784,15 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 5,
+            "y": 3
+          },
+          "sprite": "bakery",
+          "effects": [
+            "smoke"
+          ]
         },
         {
           "id": "town.library",
@@ -492,7 +804,12 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 5,
+            "y": 5
+          },
+          "sprite": "library"
         },
         {
           "id": "town.park",
@@ -504,7 +821,15 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 3,
+            "y": 5
+          },
+          "sprite": "park",
+          "effects": [
+            "fountain"
+          ]
         },
         {
           "id": "town.school",
@@ -516,7 +841,12 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 1,
+            "y": 3
+          },
+          "sprite": "school"
         },
         {
           "id": "town.market",
@@ -528,7 +858,12 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 7,
+            "y": 3
+          },
+          "sprite": "market"
         },
         {
           "id": "town.tower",
@@ -540,7 +875,15 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 7,
+            "y": 5
+          },
+          "sprite": "tower",
+          "effects": [
+            "flag"
+          ]
         },
         {
           "id": "town.stadium",
@@ -552,9 +895,289 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "tile": {
+            "x": 5,
+            "y": 7
+          },
+          "sprite": "stadium"
         }
-      ]
+      ],
+      "scene": {
+        "grid": {
+          "w": 9,
+          "h": 9
+        },
+        "tile": {
+          "w": 128,
+          "h": 64
+        },
+        "assetDir": "assets/worlds/town",
+        "background": {
+          "type": "grass",
+          "sprite": "ground_grass",
+          "color": "#8BC86A",
+          "edgeColor": "#6FAE52"
+        },
+        "decorations": [
+          {
+            "type": "path",
+            "rect": [
+              0,
+              4,
+              9,
+              1
+            ],
+            "sprite": "path",
+            "color": "#C9A66B"
+          },
+          {
+            "type": "path",
+            "rect": [
+              4,
+              0,
+              1,
+              9
+            ],
+            "sprite": "path",
+            "color": "#C9A66B"
+          },
+          {
+            "type": "water",
+            "rect": [
+              1,
+              6,
+              2,
+              2
+            ],
+            "sprite": "water",
+            "color": "#6EC6E8",
+            "anim": "shimmer"
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 0,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 2,
+            "y": 0,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 6,
+            "y": 0,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 0,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 2,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 2,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 5,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 8,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 6,
+            "y": 8,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 3,
+            "y": 8,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 8,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 6,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 2,
+            "y": 1,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "pine",
+            "x": 7,
+            "y": 1,
+            "emoji": "🌲",
+            "sprite": "pine",
+            "anim": "sway"
+          },
+          {
+            "type": "pine",
+            "x": 1,
+            "y": 1,
+            "emoji": "🌲",
+            "sprite": "pine",
+            "anim": "sway"
+          },
+          {
+            "type": "fence",
+            "x": 5,
+            "y": 2,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 6,
+            "y": 2,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 7,
+            "y": 2,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 8,
+            "y": 2,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "flowers",
+            "x": 2,
+            "y": 2,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 6,
+            "y": 6,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 3,
+            "y": 6,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 7,
+            "y": 7,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "dock",
+            "x": 3,
+            "y": 7,
+            "emoji": "🛶",
+            "sprite": "dock"
+          },
+          {
+            "type": "rock",
+            "x": 1,
+            "y": 8,
+            "emoji": "🪨",
+            "sprite": "rock"
+          }
+        ],
+        "walkers": [
+          {
+            "emoji": "🚶",
+            "sprite": "villager",
+            "speed": 0.6,
+            "path": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                4
+              ]
+            ]
+          },
+          {
+            "emoji": "🚶‍♀️",
+            "sprite": "villager_2",
+            "speed": 0.45,
+            "path": [
+              [
+                4,
+                8
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "animal_shelter",

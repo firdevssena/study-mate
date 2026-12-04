@@ -47,6 +47,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_ui: ^1.1.7
+  just_audio: ^0.10.6
+  audio_session: ^0.2.4
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +71,12 @@ flutter:
   generate: true
   assets:
     - assets/catalog/
+    - assets/worlds/town/
+    - assets/worlds/space_station/
+    - assets/worlds/aquarium/
+    - assets/audio/
+  shaders:
+    - shaders/water_edge.frag
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

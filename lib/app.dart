@@ -10,6 +10,7 @@ import 'features/settings/application/settings_controller.dart';
 import 'features/settings/presentation/settings_screen.dart';
 import 'features/stats/presentation/stats_screen.dart';
 import 'features/timer/presentation/focus_screen.dart';
+import 'features/world/application/ambient_sound.dart';
 import 'features/world/presentation/world_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
@@ -90,7 +91,7 @@ class _HomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      body: shell,
+      body: AmbientSoundHost(child: shell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>

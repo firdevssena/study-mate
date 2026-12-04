@@ -10,6 +10,11 @@ import '../../settings/application/settings_controller.dart';
 import '../application/timer_controller.dart';
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
+import '../../catalog/domain/catalog.dart' show SceneType;
+import '../../world/presentation/building_sheet.dart';
+import '../../world/presentation/themed_panel.dart';
+import '../../world/presentation/world_picker_sheet.dart';
+import '../../world/presentation/world_scene_view.dart';
 import 'session_result_sheet.dart';
 
 class FocusScreen extends ConsumerStatefulWidget {
@@ -22,6 +27,7 @@ class FocusScreen extends ConsumerStatefulWidget {
 class _FocusScreenState extends ConsumerState<FocusScreen>
     with WidgetsBindingObserver {
   Timer? _ticker;
+  SceneCelebration? _celebration;
 
   @override
   void initState() {
@@ -85,6 +91,32 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     if (ok ?? false) await c.cancel();
   }
 
+  /// Shows the finished session: the new building pops into the world,
+  /// then the result sheet opens.
+  void _onEvent(SessionEvent event) {
+    final motion = !ref.read(settingsProvider).reduceMotion &&
+        !MediaQuery.disableAnimationsOf(context);
+    if (event case FocusCompleted(:final reward)
+        when reward.builtLevelId != null && motion) {
+      setState(() => _celebration = SceneCelebration(
+          levelId: reward.builtLevelId!, coins: reward.coins));
+      Future<void>.delayed(const Duration(milliseconds: 1300), () {
+        if (mounted) showSessionResultSheet(context, event, onStartNext: _start);
+      });
+      return;
+    }
+    showSessionResultSheet(context, event, onStartNext: _start);
+  }
+
+  void _openPicker() {
+    if (ref.read(timerControllerProvider).active != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.lockedDuringSession)));
+      return;
+    }
+    showWorldPicker(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -95,7 +127,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     ref.listen(timerControllerProvider.select((s) => s.event), (_, event) {
       if (event == null) return;
       ref.read(timerControllerProvider.notifier).consumeEvent();
-      showSessionResultSheet(context, event, onStartNext: _start);
+      _onEvent(event);
     });
 
     final now = DateTime.now();
@@ -105,72 +137,151 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
         active?.remainingSeconds(now) ?? config.minutesFor(phase) * 60;
     final fraction = active?.progress(now) ?? 0.0;
     final level = progress?.selectedLevel;
+    final building = active != null && phase == Phase.focus;
+    final scene = progress == null
+        ? null
+        : sceneFromSnapshot(progress,
+            constructionFraction: building ? fraction : null);
 
     return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) => SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: box.maxHeight - 40),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: LayoutBuilder(builder: (context, box) {
+        const overlap = 28.0;
+        final h = box.maxHeight;
+        final sceneH = math.min(h * 0.6, h - 290);
+        final panelTop = sceneH - overlap;
+        final ring = [box.maxWidth * 0.5, h - panelTop - 175, 220.0]
+            .reduce(math.min)
+            .clamp(96.0, 220.0);
+
+        return Stack(
+          children: [
+            // The world runs behind the panel too (the glass panel in space
+            // blurs it); the initial view centres on the part above it.
+            Positioned.fill(
+              child: scene == null
+                  ? const SizedBox.shrink()
+                  : WorldSceneView(
+                      key: ValueKey(scene.theme.id),
+                      scene: scene,
+                      evening: phase == Phase.focus ? 0 : 1,
+                      bottomInset: h - panelTop,
+                      celebration: _celebration,
+                      onPlotTap: (p) => showBuildingSheet(context,
+                          plot: p, themeId: scene.theme.id),
+                    ),
+            ),
+            Positioned(
+              top: MediaQuery.paddingOf(context).top + 8,
+              left: 16,
+              right: 16,
+              child: Row(
                 children: [
+                  if (progress != null)
+                    Flexible(
+                      child: _ThemePill(
+                        label: '${progress.theme.emoji} '
+                            '${progress.theme.name.of(context.lang)}',
+                        hint: l.tapThemeToChange,
+                        onTap: _openPicker,
+                      ),
+                    ),
+                  const SizedBox(width: 8),
                   _PhaseChip(label: l.phaseName(phase)),
-                  const SizedBox(height: 12),
-                  _Scene(
-                    height: (box.maxHeight * 0.28).clamp(120.0, 220.0),
-                    plantEmoji: level?.emoji ?? '🌱',
-                    growth: phase == Phase.focus ? fraction : 1,
-                    studying: active != null && !active.isPaused &&
-                        phase == Phase.focus,
+                ],
+              ),
+            ),
+            Positioned(
+              top: panelTop,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: ThemedPanel(
+                type: progress?.theme.sceneType ?? SceneType.isoGrid,
+                // Built inside the panel so text picks up its theme.
+                builder: (context) => Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Text(
+                        level != null && phase == Phase.focus
+                            ? l.growing(level.name.of(context.lang))
+                            : ' ',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      _TimerRing(
+                        remainingSeconds: remaining,
+                        fraction: fraction,
+                        size: ring,
+                      ),
+                      if (active?.isPaused ?? false)
+                        Text(
+                          l.pausedHint(config.maxPauseSeconds ~/ 60),
+                          textAlign: TextAlign.center,
+                        )
+                      else if (active != null && active.phase == Phase.focus)
+                        Text(
+                          active.canPause(config)
+                              ? l.pausesLeft(config.maxPausesPerSession -
+                                  active.pauseCount)
+                              : l.noPausesLeft,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      _Controls(
+                        active: active,
+                        config: config,
+                        onStart: _start,
+                        onPause: () =>
+                            ref.read(timerControllerProvider.notifier).pause(),
+                        onResume: () =>
+                            ref.read(timerControllerProvider.notifier).resume(),
+                        onCancel: () => _confirmCancel(active!),
+                      ),
+                    ],
                   ),
-                  if (level != null && phase == Phase.focus)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(l.growing(level.name.of(context.lang)),
-                          style: Theme.of(context).textTheme.titleMedium),
-                    ),
-                  const SizedBox(height: 16),
-                  _TimerRing(
-                    remainingSeconds: remaining,
-                    fraction: fraction,
-                    size: [box.maxWidth * 0.6, box.maxHeight * 0.3, 240.0]
-                        .reduce(math.min),
+                ),
+              ),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+}
+
+class _ThemePill extends StatelessWidget {
+  const _ThemePill({required this.label, required this.hint, required this.onTap});
+  final String label, hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        hint: hint,
+        child: Material(
+          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+          shape: const StadiumBorder(),
+          elevation: 2,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(label,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w600)),
                   ),
-                  const SizedBox(height: 16),
-                  if (active?.isPaused ?? false)
-                    Text(
-                      l.pausedHint(config.maxPauseSeconds ~/ 60),
-                      textAlign: TextAlign.center,
-                    )
-                  else if (active != null && active.phase == Phase.focus)
-                    Text(
-                      active.canPause(config)
-                          ? l.pausesLeft(
-                              config.maxPausesPerSession - active.pauseCount)
-                          : l.noPausesLeft,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  const SizedBox(height: 16),
-                  _Controls(
-                    active: active,
-                    config: config,
-                    onStart: _start,
-                    onPause: () =>
-                        ref.read(timerControllerProvider.notifier).pause(),
-                    onResume: () =>
-                        ref.read(timerControllerProvider.notifier).resume(),
-                    onCancel: () => _confirmCancel(active!),
-                  ),
+                  const Icon(Icons.expand_more),
                 ],
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 class _PhaseChip extends StatelessWidget {
@@ -183,133 +294,14 @@ class _PhaseChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: cs.primary.withValues(alpha: 0.12),
+        color: Color.alphaBlend(
+            cs.primary.withValues(alpha: 0.14), cs.surface.withValues(alpha: 0.92)),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(label,
           style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600)),
     );
   }
-}
-
-/// Placeholder scene: the venue, the desk, the character and the growing
-/// item. Real art (Rive character, SVG venues) replaces it in phase 4.
-class _Scene extends StatelessWidget {
-  const _Scene({
-    required this.height,
-    required this.plantEmoji,
-    required this.growth,
-    required this.studying,
-  });
-
-  final double height;
-  final String plantEmoji;
-  final double growth;
-  final bool studying;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: Container(
-        height: height,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [cs.surfaceContainerHighest, cs.primary.withValues(alpha: 0.18)],
-          ),
-        ),
-        child: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            const Positioned(top: 18, left: 24, child: Text('☕', style: TextStyle(fontSize: 28))),
-            const Positioned(top: 18, right: 24, child: Text('🪟', style: TextStyle(fontSize: 28))),
-            Positioned(
-              bottom: 28,
-              left: 40,
-              child: _Bobbing(
-                active: studying,
-                child: Text('🧑‍💻', style: TextStyle(fontSize: height * 0.3)),
-              ),
-            ),
-            Positioned(
-              bottom: 28,
-              right: 40,
-              child: AnimatedScale(
-                duration: const Duration(milliseconds: 600),
-                scale: 0.4 + 0.6 * growth.clamp(0, 1),
-                alignment: Alignment.bottomCenter,
-                child: Text(plantEmoji, style: TextStyle(fontSize: height * 0.3)),
-              ),
-            ),
-            Container(
-              height: 28,
-              decoration: BoxDecoration(
-                color: const Color(0xFFB98B5E),
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Simple looping "typing" motion; stops when paused.
-class _Bobbing extends StatefulWidget {
-  const _Bobbing({required this.active, required this.child});
-  final bool active;
-  final Widget child;
-
-  @override
-  State<_Bobbing> createState() => _BobbingState();
-}
-
-class _BobbingState extends State<_Bobbing>
-    with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 900));
-
-  @override
-  void initState() {
-    super.initState();
-    _sync();
-  }
-
-  @override
-  void didUpdateWidget(covariant _Bobbing oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _sync();
-  }
-
-  void _sync() {
-    final reduceMotion =
-        WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
-    if (widget.active && !reduceMotion) {
-      if (!_c.isAnimating) _c.repeat(reverse: true);
-    } else {
-      _c.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _c,
-        builder: (_, child) => Transform.translate(
-            offset: Offset(0, -4 * Curves.easeInOut.transform(_c.value)),
-            child: child),
-        child: widget.child,
-      );
 }
 
 class _TimerRing extends StatelessWidget {

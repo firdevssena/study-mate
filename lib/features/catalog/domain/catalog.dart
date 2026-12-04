@@ -14,6 +14,176 @@ class LocalizedText {
       values[languageCode] ?? values['en'] ?? values.values.first;
 }
 
+/// A cell on a theme's isometric grid.
+class TilePos {
+  const TilePos(this.x, this.y);
+
+  /// Accepts `{"x": 1, "y": 2}` or `[1, 2]`.
+  factory TilePos.fromJson(Object? j) => switch (j) {
+    [final int x, final int y] => TilePos(x, y),
+    {'x': final int x, 'y': final int y} => TilePos(x, y),
+    _ => throw FormatException('Bad tile: $j'),
+  };
+
+  final int x, y;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TilePos && other.x == x && other.y == y;
+
+  @override
+  int get hashCode => Object.hash(x, y);
+
+  @override
+  String toString() => '($x, $y)';
+}
+
+/// A rectangle of tiles: `[x, y, w, h]`.
+class TileRect {
+  const TileRect(this.x, this.y, this.w, this.h);
+
+  factory TileRect.fromJson(Object? j) => switch (j) {
+    [final int x, final int y, final int w, final int h] => TileRect(
+      x,
+      y,
+      w,
+      h,
+    ),
+    _ => throw FormatException('Bad rect: $j'),
+  };
+
+  final int x, y, w, h;
+
+  Iterable<TilePos> get tiles sync* {
+    for (var j = y; j < y + h; j++) {
+      for (var i = x; i < x + w; i++) {
+        yield TilePos(i, j);
+      }
+    }
+  }
+}
+
+/// Scenery that is not a level: flat ground (paths, water) when it has a
+/// [rect], or a standing object (tree, fence, …) when it has a tile [at].
+class SceneDecoration {
+  const SceneDecoration({
+    required this.type,
+    this.at,
+    this.rect,
+    this.sprite,
+    this.emoji,
+    this.anim,
+    this.color,
+  });
+
+  factory SceneDecoration.fromJson(Map<String, Object?> j) => SceneDecoration(
+    type: j['type']! as String,
+    at: j.containsKey('x') ? TilePos(j['x']! as int, j['y']! as int) : null,
+    rect: j['rect'] == null ? null : TileRect.fromJson(j['rect']),
+    sprite: j['sprite'] as String?,
+    emoji: j['emoji'] as String?,
+    anim: j['anim'] as String?,
+    color: j['color'] as String?,
+  );
+
+  final String type;
+  final TilePos? at;
+  final TileRect? rect;
+  final String? sprite;
+  final String? emoji;
+
+  /// `sway`, `shimmer`, … (ignored when motion is reduced).
+  final String? anim;
+
+  /// `#RRGGBB`, used for flat ground when there is no sprite.
+  final String? color;
+
+  bool get isGround => rect != null;
+}
+
+/// A small character walking back and forth along [path].
+class SceneWalker {
+  const SceneWalker({
+    required this.path,
+    this.emoji = '🚶',
+    this.sprite,
+    this.speed = 0.5,
+  });
+
+  factory SceneWalker.fromJson(Map<String, Object?> j) => SceneWalker(
+    path: [for (final p in j['path']! as List) TilePos.fromJson(p)],
+    emoji: (j['emoji'] as String?) ?? '🚶',
+    sprite: j['sprite'] as String?,
+    speed: ((j['speed'] as num?) ?? 0.5).toDouble(),
+  );
+
+  final List<TilePos> path;
+  final String emoji;
+  final String? sprite;
+
+  /// Tiles per second.
+  final double speed;
+}
+
+/// How a theme's world is laid out and drawn. Sprites are file names
+/// (without `.png`) inside [assetDir]; missing ones fall back to emoji.
+class SceneSpec {
+  const SceneSpec({
+    required this.gridW,
+    required this.gridH,
+    this.tileW = 128,
+    this.tileH = 64,
+    this.assetDir,
+    this.groundType = 'grass',
+    this.groundSprite,
+    this.groundColor = '#8BC86A',
+    this.edgeColor = '#6FAE52',
+    this.decorations = const [],
+    this.walkers = const [],
+  });
+
+  factory SceneSpec.fromJson(Map<String, Object?> j) {
+    final grid = Map<String, Object?>.from(j['grid']! as Map);
+    final tile = Map<String, Object?>.from((j['tile'] as Map?) ?? const {});
+    final bg = Map<String, Object?>.from((j['background'] as Map?) ?? const {});
+    return SceneSpec(
+      gridW: grid['w']! as int,
+      gridH: grid['h']! as int,
+      tileW: (tile['w'] as int?) ?? 128,
+      tileH: (tile['h'] as int?) ?? 64,
+      assetDir: j['assetDir'] as String?,
+      groundType: (bg['type'] as String?) ?? 'grass',
+      groundSprite: bg['sprite'] as String?,
+      groundColor: (bg['color'] as String?) ?? '#8BC86A',
+      edgeColor: (bg['edgeColor'] as String?) ?? '#6FAE52',
+      decorations: [
+        for (final d in (j['decorations'] as List?) ?? const [])
+          SceneDecoration.fromJson(Map<String, Object?>.from(d as Map)),
+      ],
+      walkers: [
+        for (final w in (j['walkers'] as List?) ?? const [])
+          SceneWalker.fromJson(Map<String, Object?>.from(w as Map)),
+      ],
+    );
+  }
+
+  final int gridW, gridH;
+
+  /// 2:1 isometric tile size in scene units (Kenney-compatible).
+  final int tileW, tileH;
+  final String? assetDir;
+  final String groundType;
+  final String? groundSprite;
+  final String groundColor;
+  final String edgeColor;
+  final List<SceneDecoration> decorations;
+  final List<SceneWalker> walkers;
+
+  /// Full asset path for a sprite name, or null without an asset folder.
+  String? assetPath(String? sprite) =>
+      sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';
+}
+
 class Level {
   const Level({
     required this.id,
@@ -23,17 +193,39 @@ class Level {
     required this.requiredMinutes,
     required this.coinPrice,
     required this.adUnlockable,
+    this.tile,
+    this.sprite,
+    this.effects = const [],
+    this.place,
   });
 
   factory Level.fromJson(Map<String, Object?> j) => Level(
-        id: j['id']! as String,
-        order: j['order']! as int,
-        name: LocalizedText.fromJson(j['name']),
-        emoji: j['emoji']! as String,
-        requiredMinutes: j['requiredMinutes']! as int,
-        coinPrice: j['coinPrice']! as int,
-        adUnlockable: (j['adUnlockable'] as bool?) ?? false,
-      );
+    id: j['id']! as String,
+    order: j['order']! as int,
+    name: LocalizedText.fromJson(j['name']),
+    emoji: j['emoji']! as String,
+    requiredMinutes: j['requiredMinutes']! as int,
+    coinPrice: j['coinPrice']! as int,
+    adUnlockable: (j['adUnlockable'] as bool?) ?? false,
+    tile: j['tile'] == null ? null : TilePos.fromJson(j['tile']),
+    sprite: j['sprite'] as String?,
+    effects: [...?(j['effects'] as List?)?.cast<String>()],
+    place: j['place'] == null
+        ? null
+        : Placement.fromJson(Map<String, Object?>.from(j['place']! as Map)),
+  );
+
+  /// Where and how it moves in a free (non-grid) scene.
+  final Placement? place;
+
+  /// Where the level stands in the world; null = automatic layout.
+  final TilePos? tile;
+
+  /// Sprite base name; stages use `<sprite>_foundation`, `_half`, `_wilted`.
+  final String? sprite;
+
+  /// Looping effects when built: `smoke`, `fountain`, `flag`.
+  final List<String> effects;
 
   final String id;
   final int order;
@@ -56,19 +248,38 @@ class StudyTheme {
     required this.description,
     required this.emoji,
     required this.levels,
+    this.sceneType = SceneType.isoGrid,
+    this.scene,
+    this.freeScene,
+    this.ambientSound,
   });
 
-  factory StudyTheme.fromJson(Map<String, Object?> j) => StudyTheme(
-        id: j['id']! as String,
-        order: j['order']! as int,
-        name: LocalizedText.fromJson(j['name']),
-        description: LocalizedText.fromJson(j['description']),
-        emoji: j['emoji']! as String,
-        levels: [
-          for (final l in j['levels']! as List)
-            Level.fromJson(Map<String, Object?>.from(l as Map)),
-        ]..sort((a, b) => a.order.compareTo(b.order)),
-      );
+  factory StudyTheme.fromJson(Map<String, Object?> j) {
+    final type =
+        SceneType.values.asNameMap()[j['sceneType']] ?? SceneType.isoGrid;
+    final raw = j['scene'] == null
+        ? null
+        : Map<String, Object?>.from(j['scene']! as Map);
+    return StudyTheme(
+      id: j['id']! as String,
+      order: j['order']! as int,
+      name: LocalizedText.fromJson(j['name']),
+      description: LocalizedText.fromJson(j['description']),
+      emoji: j['emoji']! as String,
+      levels: [
+        for (final l in j['levels']! as List)
+          Level.fromJson(Map<String, Object?>.from(l as Map)),
+      ]..sort((a, b) => a.order.compareTo(b.order)),
+      sceneType: type,
+      scene: type == SceneType.isoGrid && raw != null
+          ? SceneSpec.fromJson(raw)
+          : null,
+      freeScene: type != SceneType.isoGrid && raw != null
+          ? FreeSceneSpec.fromJson(raw)
+          : null,
+      ambientSound: j['ambientSound'] as String?,
+    );
+  }
 
   final String id;
   final int order;
@@ -76,6 +287,17 @@ class StudyTheme {
   final LocalizedText description;
   final String emoji;
   final List<Level> levels;
+
+  final SceneType sceneType;
+
+  /// Hand-made grid layout (isoGrid); null = automatic layout with emoji.
+  final SceneSpec? scene;
+
+  /// Layout of a space / underwater world.
+  final FreeSceneSpec? freeScene;
+
+  /// Optional looping asset (e.g. `assets/audio/space_hum.mp3`).
+  final String? ambientSound;
 
   Level? levelById(String id) {
     for (final l in levels) {
@@ -89,12 +311,12 @@ class Catalog {
   const Catalog({required this.version, required this.themes});
 
   factory Catalog.fromJson(Map<String, Object?> j) => Catalog(
-        version: j['version']! as int,
-        themes: [
-          for (final t in j['themes']! as List)
-            StudyTheme.fromJson(Map<String, Object?>.from(t as Map)),
-        ]..sort((a, b) => a.order.compareTo(b.order)),
-      );
+    version: j['version']! as int,
+    themes: [
+      for (final t in j['themes']! as List)
+        StudyTheme.fromJson(Map<String, Object?>.from(t as Map)),
+    ]..sort((a, b) => a.order.compareTo(b.order)),
+  );
 
   final int version;
   final List<StudyTheme> themes;
@@ -105,4 +327,177 @@ class Catalog {
     }
     return null;
   }
+
+  StudyTheme? themeOfLevel(String levelId) {
+    for (final t in themes) {
+      if (t.levelById(levelId) != null) return t;
+    }
+    return null;
+  }
+}
+
+/// How a theme's world is staged. New types get their own renderer; the
+/// rest of the app only sees levels and their states.
+enum SceneType { isoGrid, space, underwater }
+
+double _d(Object? v, [double fallback = 0]) =>
+    (v as num?)?.toDouble() ?? fallback;
+
+/// An elliptical orbit in normalised scene coordinates.
+class Orbit {
+  const Orbit({
+    required this.cx,
+    required this.cy,
+    required this.rx,
+    required this.ry,
+    required this.period,
+    this.phase = 0,
+  });
+
+  factory Orbit.fromJson(Map<String, Object?> j) {
+    final c = (j['center'] as List?) ?? const [0.5, 0.5];
+    return Orbit(
+      cx: _d(c[0], 0.5),
+      cy: _d(c[1], 0.5),
+      rx: _d(j['rx']),
+      ry: _d(j['ry']),
+      period: _d(j['period'], 60),
+      phase: _d(j['phase']),
+    );
+  }
+
+  final double cx, cy, rx, ry;
+
+  /// Seconds per lap.
+  final double period;
+
+  /// 0–1, where on the ellipse it starts (and rests when motion is off).
+  final double phase;
+}
+
+/// Where a level lives in a free scene and how it moves. All positions are
+/// normalised (0–1) to the scene size, so layouts are resolution-free.
+///
+/// Motions: `station`, `docked`, `orbit`, `pass`, `pulse`, `spin` (space);
+/// `school`, `cruise`, `crawl`, `sidestep`, `perch`, `dash` (underwater).
+class Placement {
+  const Placement({
+    required this.motion,
+    this.x = 0.5,
+    this.y = 0.5,
+    this.size = 0.1,
+    this.orbit,
+    this.zone = const (0.1, 0.9, 0.3, 0.7),
+    this.period = 20,
+    this.duration = 6,
+    this.speed = 0.05,
+    this.seed = 1,
+  });
+
+  factory Placement.fromJson(Map<String, Object?> j) {
+    final z = j['zone'] as List?;
+    return Placement(
+      motion: j['motion']! as String,
+      x: _d(j['x'], 0.5),
+      y: _d(j['y'], 0.5),
+      size: _d(j['size'], 0.1),
+      orbit: j['orbit'] == null
+          ? null
+          : Orbit.fromJson(Map<String, Object?>.from(j['orbit']! as Map)),
+      zone: z == null
+          ? const (0.1, 0.9, 0.3, 0.7)
+          : (_d(z[0]), _d(z[1]), _d(z[2]), _d(z[3])),
+      period: _d(j['period'], 20),
+      duration: _d(j['duration'], 6),
+      speed: _d(j['speed'], 0.05),
+      seed: (j['seed'] as int?) ?? 1,
+    );
+  }
+
+  final String motion;
+
+  /// Home position: where it rests, is built, or waits locked.
+  final double x, y;
+
+  /// Width as a fraction of the scene width.
+  final double size;
+  final Orbit? orbit;
+
+  /// Area it may move in: (xMin, xMax, yMin, yMax).
+  final (double, double, double, double) zone;
+
+  /// Seconds per cycle (pass interval, spin / pulse period).
+  final double period;
+
+  /// Seconds a pass takes to cross the scene.
+  final double duration;
+
+  /// Normalised units per second for walkers.
+  final double speed;
+  final int seed;
+}
+
+/// Scenery of a free scene (rocks, coral, seaweed, …).
+class FreeDecoration {
+  const FreeDecoration({
+    required this.type,
+    required this.x,
+    required this.y,
+    this.size = 0.08,
+    this.emoji,
+    this.sprite,
+  });
+
+  factory FreeDecoration.fromJson(Map<String, Object?> j) => FreeDecoration(
+    type: j['type']! as String,
+    x: _d(j['x']),
+    y: _d(j['y']),
+    size: _d(j['size'], 0.08),
+    emoji: j['emoji'] as String?,
+    sprite: j['sprite'] as String?,
+  );
+
+  final String type;
+  final double x, y, size;
+  final String? emoji, sprite;
+}
+
+class FreeSceneSpec {
+  const FreeSceneSpec({
+    this.width = 1000,
+    this.height = 1400,
+    this.assetDir,
+    this.seed = 1,
+    this.colors = const {},
+    this.decorations = const [],
+  });
+
+  factory FreeSceneSpec.fromJson(Map<String, Object?> j) {
+    final size = Map<String, Object?>.from((j['size'] as Map?) ?? const {});
+    return FreeSceneSpec(
+      width: _d(size['w'], 1000),
+      height: _d(size['h'], 1400),
+      assetDir: j['assetDir'] as String?,
+      seed: (j['seed'] as int?) ?? 1,
+      colors: Map<String, String>.from((j['colors'] as Map?) ?? const {}),
+      decorations: [
+        for (final d in (j['decorations'] as List?) ?? const [])
+          FreeDecoration.fromJson(Map<String, Object?>.from(d as Map)),
+      ],
+    );
+  }
+
+  /// Virtual canvas in scene units (portrait).
+  final double width, height;
+  final String? assetDir;
+
+  /// Seed for star fields, bubbles, glow dots: same picture every run.
+  final int seed;
+
+  /// Named `#RRGGBB` colours (top, bottom, nebula, …).
+  final Map<String, String> colors;
+  final List<FreeDecoration> decorations;
+
+  String? assetPath(String? sprite) =>
+      sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';
 }

@@ -1,0 +1,93 @@
+import 'dart:async';
+
+import 'package:audio_session/audio_session.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:just_audio/just_audio.dart';
+
+import '../../progress/application/progress_service.dart';
+import '../../settings/application/settings_controller.dart';
+
+/// Plays the selected world's looping ambience (space hum, water and
+/// bubbles) while the app is in the foreground and the setting is on. The
+/// audio mixes with the user's own music instead of stopping it. Nothing
+/// happens until the setting is turned on, or when the theme has no sound
+/// file bundled yet.
+class AmbientSoundHost extends ConsumerStatefulWidget {
+  const AmbientSoundHost({super.key, required this.child});
+  final Widget child;
+
+  @override
+  ConsumerState<AmbientSoundHost> createState() => _AmbientSoundHostState();
+}
+
+class _AmbientSoundHostState extends ConsumerState<AmbientSoundHost>
+    with WidgetsBindingObserver {
+  AudioPlayer? _player;
+  String? _wanted;
+  var _resumed = true;
+  var _sessionReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final resumed = state == AppLifecycleState.resumed;
+    if (resumed != _resumed) setState(() => _resumed = resumed);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_player?.dispose());
+    super.dispose();
+  }
+
+  Future<void> _sync(String? asset) async {
+    if (asset == _wanted) return;
+    _wanted = asset;
+    await _player?.stop();
+    if (asset == null) return;
+    try {
+      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
+      if (!bundled.contains(asset) || _wanted != asset) return;
+      if (!_sessionReady) {
+        final session = await AudioSession.instance;
+        await session.configure(const AudioSessionConfiguration(
+          avAudioSessionCategory: AVAudioSessionCategory.ambient,
+          avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.mixWithOthers,
+          androidAudioAttributes: AndroidAudioAttributes(
+            contentType: AndroidAudioContentType.music,
+            usage: AndroidAudioUsage.game,
+          ),
+          androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
+          androidWillPauseWhenDucked: false,
+        ));
+        _sessionReady = true;
+      }
+      final p = _player ??= AudioPlayer();
+      await p.setAsset(asset);
+      await p.setLoopMode(LoopMode.one);
+      await p.setVolume(0.35);
+      if (_wanted == asset) unawaited(p.play());
+    } catch (_) {
+      // Sound is a nicety; the app works silently.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = ref.watch(settingsProvider.select((s) => s.ambientSound));
+    final asset = ref.watch(progressProvider.select((s) => s.value?.theme.ambientSound));
+    final wanted = on && _resumed ? asset : null;
+    if (wanted != _wanted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sync(wanted));
+    }
+    return widget.child;
+  }
+}

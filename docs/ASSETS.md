@@ -29,7 +29,7 @@ Tümü ücretsiz ve ticari kullanıma açık olmalı (CC0, MIT, OFL). CC-BY-SA, 
 - Ülkeler: 8 şehir simgesi + harita arka planı
 - Akvaryum: 8 canlı + akvaryum arka planı
 - Uzay İstasyonu: 8 öğe + uzay arka planı
-- Kasaba Kur: 8 bina + zemin
+- Kasaba Kur: 8 bina + zemin (dosya adları ve ölçüler: `assets/worlds/README.md`)
 - Hayvan Barınağı: 8 hayvan + barınak arka planı
 - Mevsimler: 8 manzara
 
@@ -38,3 +38,11 @@ Tümü ücretsiz ve ticari kullanıma açık olmalı (CC0, MIT, OFL). CC-BY-SA, 
 - Splash
 - Mağaza ekran görüntüleri (6.9" iPhone, 13" iPad, Android telefon)
 - Play Store öne çıkan görsel (1024×500)
+
+### Dünya sahneleri (izometrik)
+- Açı: 2:1 izometrik, karo 128 × 64 birim. Kenney izometrik setleriyle uyumlu.
+- Her tema `assets/worlds/<tema>/` altında; yerleşim `catalog.json` içindeki `scene` (ızgara, zemin, süsler, yürüyenler) ve level'ların `tile` / `sprite` alanlarında.
+- Görsel yoksa emoji yedeği çizilir, uygulama görselsiz de çalışır.
+- Temanın `sceneType` alanı sahne türünü seçer: `isoGrid` (Kasaba ve diğerleri), `space` (Uzay İstasyonu), `underwater` (Akvaryum). Serbest sahnelerde (uzay, su altı) konum ve hareket level'ın `place` alanında tutulur (`motion`, `orbit`, `zone`, `size`, `seed`).
+- Ortam sesleri (`assets/audio/`) de CC0 olmalı (ör. freesound.org CC0 filtresi, Kenney).
+- Yapay zekâ ile üretilmiş görseller (Midjourney, DALL·E vb.) CC0 değildir; kullanılacaksa önce bu dosyadaki lisans kuralı güncellenmeli.

@@ -10,6 +10,7 @@ import 'package:study_mate/data/app_database.dart';
 import 'package:study_mate/features/catalog/data/catalog_repository.dart';
 import 'package:study_mate/features/catalog/domain/catalog.dart';
 import 'package:study_mate/features/progress/application/progress_service.dart';
+import 'package:study_mate/features/settings/application/settings_controller.dart';
 import 'package:study_mate/features/timer/application/timer_controller.dart';
 import 'package:study_mate/features/timer/data/notification_service.dart';
 import 'package:study_mate/features/timer/domain/pomodoro.dart';
@@ -82,12 +83,35 @@ void main() {
     final event = state().event as FocusCompleted;
     expect(event.reward.minutes, 25);
     expect(event.reward.coins, 25);
+    expect(event.reward.builtLevelId, 'fruit_garden.apple');
     expect(state().nextPhase, Phase.shortBreak);
 
     final snap = (await c.read(progressServiceProvider).snapshot())!;
     expect(snap.coins, 25);
     expect(snap.themeMinutes, 25);
     expect(snap.plants, hasLength(1));
+    expect(snap.levelMinutes, {'fruit_garden.apple': 25});
+    expect(snap.openedAt(snap.theme.levels.first), now.subtract(const Duration(minutes: 5)),
+        reason: 'first level opens with its first build (session end)');
+  });
+
+  test('other worlds can be read without switching', () async {
+    final service = c.read(progressServiceProvider);
+    final town = (await service.snapshot(themeId: 'town'))!;
+    expect(town.theme.id, 'town');
+    expect(town.selectedLevel.id, 'town.house');
+    expect(c.read(settingsProvider).selectedThemeId, 'fruit_garden');
+
+    // Buying a level of a non-selected world charges and opens that world.
+    final db = c.read(databaseProvider);
+    await db.into(db.coinLedger).insert(
+        CoinLedgerCompanion.insert(delta: 50, reason: 'test', createdAt: now));
+    final bakery = town.theme.levelById('town.bakery')!;
+    expect(await service.buyLevel(bakery), isTrue);
+    final after = (await service.snapshot(themeId: 'town'))!;
+    expect(after.isUnlocked(bakery), isTrue);
+    expect(after.unlockedAt[bakery.id], now);
+    expect(after.coins, 0);
   });
 
   test('giving up after grace wilts the newest plant; next session revives',

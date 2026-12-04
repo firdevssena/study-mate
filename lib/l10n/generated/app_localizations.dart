@@ -631,6 +631,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} minutes {seconds} seconds left'**
   String semanticTimer(int minutes, int seconds);
+
+  /// No description provided for @studyInThisWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in this world'**
+  String get studyInThisWorld;
+
+  /// No description provided for @currentWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get currentWorld;
+
+  /// No description provided for @lockedDuringSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t change this during a session.'**
+  String get lockedDuringSession;
+
+  /// No description provided for @buildThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Build this'**
+  String get buildThis;
+
+  /// No description provided for @buildingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to build'**
+  String get buildingNext;
+
+  /// No description provided for @underConstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Under construction'**
+  String get underConstruction;
+
+  /// No description provided for @builtTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Built {count} times'**
+  String builtTimes(int count);
+
+  /// No description provided for @notBuiltYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not built yet. Build it with a focus session!'**
+  String get notBuiltYet;
+
+  /// No description provided for @openedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened: {date}'**
+  String openedOn(String date);
+
+  /// No description provided for @minutesOnBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'You studied {minutes} min on this'**
+  String minutesOnBuilding(int minutes);
+
+  /// No description provided for @wiltedBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit run-down. The next session repairs it.'**
+  String get wiltedBuilding;
+
+  /// No description provided for @lockedNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens after {minutes} min or for {price} coins'**
+  String lockedNeeds(int minutes, int price);
+
+  /// No description provided for @reduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get reduceMotion;
+
+  /// No description provided for @reduceMotionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns off world animations'**
+  String get reduceMotionBody;
+
+  /// No description provided for @worldSceneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {built} of {total} earned'**
+  String worldSceneLabel(String name, int built, int total);
+
+  /// No description provided for @tapThemeToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change world'**
+  String get tapThemeToChange;
+
+  /// No description provided for @ambientSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient sound'**
+  String get ambientSound;
+
+  /// No description provided for @ambientSoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A low hum in space, bubbles and water under the sea'**
+  String get ambientSoundBody;
 }
 
 class _AppLocalizationsDelegate

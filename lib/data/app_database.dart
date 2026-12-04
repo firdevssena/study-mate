@@ -79,6 +79,28 @@ class AppDatabase extends _$AppDatabase {
   Future<Set<String>> unlockedIds() async =>
       (await select(unlocks).get()).map((u) => u.itemId).toSet();
 
+  /// When each explicitly unlocked level of a theme was opened.
+  Future<Map<String, DateTime>> unlockDates(String themeId) async => {
+        for (final u in await (select(unlocks)
+              ..where((u) => u.themeId.equals(themeId)))
+            .get())
+          u.itemId: u.unlockedAt,
+      };
+
+  /// Completed focus minutes per level of a theme.
+  Future<Map<String, int>> levelMinutes(String themeId) async {
+    final sum = focusSessions.creditedMinutes.sum();
+    final q = selectOnly(focusSessions)
+      ..addColumns([focusSessions.levelId, sum])
+      ..where(focusSessions.themeId.equals(themeId) &
+          focusSessions.status.equals('completed'))
+      ..groupBy([focusSessions.levelId]);
+    return {
+      for (final r in await q.get())
+        ?r.read(focusSessions.levelId): r.read(sum) ?? 0,
+    };
+  }
+
   Future<List<FocusSession>> completedFocusSessions() => (select(focusSessions)
         ..where((s) => s.status.equals('completed') & s.phase.equals('focus'))
         ..orderBy([(s) => OrderingTerm.asc(s.endedAt)]))

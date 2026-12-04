@@ -11,6 +11,8 @@ class AppSettings {
     required this.themeMode,
     required this.locale,
     required this.selectedThemeId,
+    this.reduceMotion = false,
+    this.ambientSound = false,
   });
 
   final TimerConfig timer;
@@ -21,6 +23,13 @@ class AppSettings {
 
   /// null until the user picks a theme in onboarding.
   final String? selectedThemeId;
+
+  /// In-app switch that turns world animations off (the system's
+  /// "reduce motion" setting does the same).
+  final bool reduceMotion;
+
+  /// Looping world ambience (space hum, water). Off by default.
+  final bool ambientSound;
 }
 
 class SettingsController extends Notifier<AppSettings> {
@@ -30,7 +39,9 @@ class SettingsController extends Notifier<AppSettings> {
       _every = 'timer.every',
       _mode = 'ui.themeMode',
       _locale = 'ui.locale',
-      _theme = 'game.themeId';
+      _theme = 'game.themeId',
+      _reduceMotion = 'ui.reduceMotion',
+      _ambient = 'ui.ambientSound';
 
   @override
   AppSettings build() {
@@ -48,6 +59,8 @@ class SettingsController extends Notifier<AppSettings> {
           ThemeMode.system,
       locale: localeCode == null ? null : Locale(localeCode),
       selectedThemeId: p.getString(_theme),
+      reduceMotion: p.getBool(_reduceMotion) ?? false,
+      ambientSound: p.getBool(_ambient) ?? false,
     );
   }
 
@@ -68,6 +81,16 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setLocale(Locale? l) async {
     final p = ref.read(sharedPreferencesProvider);
     l == null ? await p.remove(_locale) : await p.setString(_locale, l.languageCode);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setReduceMotion(bool v) async {
+    await ref.read(sharedPreferencesProvider).setBool(_reduceMotion, v);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setAmbientSound(bool v) async {
+    await ref.read(sharedPreferencesProvider).setBool(_ambient, v);
     ref.invalidateSelf();
   }
 

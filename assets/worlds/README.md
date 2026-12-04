@@ -1,0 +1,49 @@
+# Dünya görselleri
+
+Her temanın görselleri `assets/worlds/<tema>/` altında durur (ör. `assets/worlds/town/`). Dosya adları `assets/catalog/catalog.json` içindeki `sprite` alanlarından gelir. **Bir dosya yoksa uygulama o öğeyi emoji ile çizer**, yani görseller tek tek eklenebilir.
+
+Yeni klasörü `pubspec.yaml` içindeki `flutter > assets` listesine eklemeyi unutma.
+
+## Ölçü ve açı
+- 2:1 izometrik (Kenney izometrik setleriyle aynı açı). Karo: 128 × 64 birim (`scene.tile`).
+- PNG, şeffaf arka plan, @1x için 256 px genişlik önerilir (yakınlaştırmada keskin kalsın).
+- Bina ve süsler **alttan ortalanır**; görselin alt kenarı zemine değer, gölge görselin içinde kalır.
+- Zemin karoları (`ground_grass`, `path`, `water`) karo genişliğinde çizilir, alt köşesi karonun alt köşesine oturur.
+
+## Kasaba Kur (`assets/worlds/town/`)
+| Dosya | Ne |
+|---|---|
+| `house.png`, `bakery.png`, `library.png`, `park.png`, `school.png`, `market.png`, `tower.png`, `stadium.png` | Tamamlanmış binalar |
+| `<bina>_foundation.png` | İnşaat: temel (tohum aşaması) |
+| `<bina>_half.png` | İnşaat: yarım, iskeleli (genç aşama) |
+| `<bina>_wilted.png` | Solmuş / harap hâli (yoksa gri tonlu çizilir) |
+| `plot_locked.png` | Kilitli arsa tabelası |
+| `ground_grass.png`, `path.png`, `water.png` | Zemin karoları |
+| `tree.png`, `pine.png`, `fence.png`, `flowers.png`, `dock.png`, `rock.png` | Süsler |
+| `villager.png`, `villager_2.png` | Yürüyen köylüler (sola bakan) |
+
+## Uzay İstasyonu (`assets/worlds/space_station/`)
+Serbest sahne (ızgara yok), tuval 1000 × 1100 birim. Görseller **ortalanarak** çizilir, genişlik `place.size` ile belirlenir.
+
+| Dosya | Ne |
+|---|---|
+| `module.png`, `rocket.png`, `moon.png`, `mars.png`, `saturn.png`, `comet.png`, `star.png`, `galaxy.png` | Tamamlanmış hâller |
+| `<öğe>_foundation.png` / `<öğe>_half.png` | Gezegende toz bulutu / yarı saydam; modül ve roketde iskelet / yarım |
+| `<öğe>_wilted.png` | Sönük hâl (yoksa gri tonlu çizilir) |
+
+Görsel yoksa her öğe kodla çizilir (istasyon, gezegenler, galaksi, kuyruklu yıldız).
+
+## Akvaryum (`assets/worlds/aquarium/`)
+Serbest sahne, tuval 1000 × 1100 birim. Canlılar **sola bakar** (yandan görünüm); sağa yüzerken uygulama aynalar.
+
+| Dosya | Ne |
+|---|---|
+| `goldfish.png`, `tropical.png`, `blowfish.png`, `shrimp.png`, `crab.png`, `octopus.png`, `turtle.png`, `dolphin.png` | Canlılar |
+| `<canlı>_foundation.png` / `<canlı>_half.png` | Yumurta / yavru |
+| `<canlı>_wilted.png` | Solgun, saklanan hâl |
+| `plot_locked.png` | Kilitli istiridye |
+
+## Ortam sesleri (`assets/audio/`)
+`space_hum.mp3`, `underwater.mp3`: kesintisiz döngü olacak şekilde kesilmiş, CC0. Dosya yoksa uygulama sessiz çalışır. Ayarlar > "Ortam sesi" ile açılır (varsayılan kapalı).
+
+Lisans kuralları için bkz. `docs/ASSETS.md`. Her kaynak `assets/LICENSES.md` dosyasına yazılır.

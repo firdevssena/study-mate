@@ -196,5 +196,67 @@
         "type": "int"
       }
     }
-  }
+  },
+  "studyInThisWorld": "Study in this world",
+  "currentWorld": "You are here",
+  "lockedDuringSession": "Can't change this during a session.",
+  "buildThis": "Build this",
+  "buildingNext": "Next to build",
+  "underConstruction": "Under construction",
+  "builtTimes": "Built {count} times",
+  "@builtTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notBuiltYet": "Not built yet. Build it with a focus session!",
+  "openedOn": "Opened: {date}",
+  "@openedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesOnBuilding": "You studied {minutes} min on this",
+  "@minutesOnBuilding": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "wiltedBuilding": "A bit run-down. The next session repairs it.",
+  "lockedNeeds": "Opens after {minutes} min or for {price} coins",
+  "@lockedNeeds": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "reduceMotion": "Reduce motion",
+  "reduceMotionBody": "Turns off world animations",
+  "worldSceneLabel": "{name}: {built} of {total} earned",
+  "@worldSceneLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "built": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tapThemeToChange": "Tap to change world",
+  "ambientSound": "Ambient sound",
+  "ambientSoundBody": "A low hum in space, bubbles and water under the sea"
 }

@@ -319,4 +319,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String semanticTimer(int minutes, int seconds) {
     return '$minutes minutes $seconds seconds left';
   }
+
+  @override
+  String get studyInThisWorld => 'Study in this world';
+
+  @override
+  String get currentWorld => 'You are here';
+
+  @override
+  String get lockedDuringSession => 'Can\'t change this during a session.';
+
+  @override
+  String get buildThis => 'Build this';
+
+  @override
+  String get buildingNext => 'Next to build';
+
+  @override
+  String get underConstruction => 'Under construction';
+
+  @override
+  String builtTimes(int count) {
+    return 'Built $count times';
+  }
+
+  @override
+  String get notBuiltYet => 'Not built yet. Build it with a focus session!';
+
+  @override
+  String openedOn(String date) {
+    return 'Opened: $date';
+  }
+
+  @override
+  String minutesOnBuilding(int minutes) {
+    return 'You studied $minutes min on this';
+  }
+
+  @override
+  String get wiltedBuilding => 'A bit run-down. The next session repairs it.';
+
+  @override
+  String lockedNeeds(int minutes, int price) {
+    return 'Opens after $minutes min or for $price coins';
+  }
+
+  @override
+  String get reduceMotion => 'Reduce motion';
+
+  @override
+  String get reduceMotionBody => 'Turns off world animations';
+
+  @override
+  String worldSceneLabel(String name, int built, int total) {
+    return '$name: $built of $total earned';
+  }
+
+  @override
+  String get tapThemeToChange => 'Tap to change world';
+
+  @override
+  String get ambientSound => 'Ambient sound';
+
+  @override
+  String get ambientSoundBody =>
+      'A low hum in space, bubbles and water under the sea';
 }

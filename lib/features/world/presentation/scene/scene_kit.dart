@@ -1,0 +1,184 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:material_ui/material_ui.dart';
+
+/// A just-finished session: the built level pops in with coins and confetti.
+class SceneCelebration {
+  SceneCelebration({required this.levelId, required this.coins});
+  final String levelId;
+  final int coins;
+}
+
+/// A tap on an actor (the puffer fish inflates).
+typedef SceneTap = ({String levelId, double at});
+
+/// Everything that changes between frames, shared by all renderers.
+class SceneFrame {
+  SceneFrame({
+    required this.clock,
+    required this.celebrate,
+    required this.evening,
+    required this.lastTap,
+    required this.animate,
+    this.celebration,
+  });
+
+  /// Seconds since the scene started moving.
+  final ValueListenable<double> clock;
+
+  /// 0→1 while the end-of-session celebration plays.
+  final Animation<double> celebrate;
+
+  /// 0 = focus light, 1 = break light.
+  final Animation<double> evening;
+  final ValueListenable<SceneTap?> lastTap;
+
+  /// False with reduced motion or in still previews: everything at home.
+  final bool animate;
+  final SceneCelebration? celebration;
+
+  Listenable get repaint => Listenable.merge([clock, celebrate, evening, lastTap]);
+
+  double get t => clock.value;
+
+  bool isCelebrating(String levelId) =>
+      celebration?.levelId == levelId && celebrate.value > 0 && celebrate.value < 1;
+
+  /// Pop-in scale for the level being celebrated (1 otherwise).
+  double popScale(String levelId) {
+    if (!isCelebrating(levelId)) return 1;
+    final k = Curves.elasticOut.transform((celebrate.value / 0.55).clamp(0, 1));
+    return 0.3 + 0.7 * k;
+  }
+}
+
+/// Caches laid-out emoji and labels: building text layouts every frame
+/// would be the most expensive part of painting.
+class EmojiCache {
+  final _cache = <String, TextPainter>{};
+
+  TextPainter get(String text, double size, {Color? color, FontWeight? weight}) {
+    final key = '$text|$size|$color|$weight';
+    return _cache[key] ??= TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(fontSize: size, height: 1, color: color, fontWeight: weight),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+  }
+
+  /// Draws [text] centred on (cx, cy).
+  void paintCentered(Canvas canvas, String text, double cx, double cy, double size) {
+    final tp = get(text, size);
+    tp.paint(canvas, Offset(cx - tp.width / 2, cy - tp.height / 2));
+  }
+
+  void dispose() {
+    for (final t in _cache.values) {
+      t.dispose();
+    }
+    _cache.clear();
+  }
+}
+
+Color hexColor(String? hex, Color fallback) {
+  if (hex == null || hex.length != 7) return fallback;
+  final v = int.tryParse(hex.substring(1), radix: 16);
+  return v == null ? fallback : Color(0xFF000000 | v);
+}
+
+const grayscale = ColorFilter.matrix([
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0, 0, 0, 1, 0,
+]);
+
+/// Rotates hues by [turns] (0–1) — the octopus changing colour.
+ColorFilter hueRotate(double turns) {
+  final a = turns * 2 * math.pi;
+  final c = math.cos(a), s = math.sin(a);
+  return ColorFilter.matrix([
+    0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928, 0, 0, //
+    0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.140, 0.072 - c * 0.072 - s * 0.283, 0, 0,
+    0.213 - c * 0.213 - s * 0.787, 0.715 - c * 0.715 + s * 0.715, 0.072 + c * 0.928 + s * 0.072, 0, 0,
+    0, 0, 0, 1, 0,
+  ]);
+}
+
+/// Small rounded label (locked requirements, star counts).
+void drawPill(Canvas canvas, EmojiCache emoji, String text, double cx, double cy,
+    {double fontSize = 15, Color background = const Color(0xE6FFFFFF), Color color = const Color(0xFF3B3326)}) {
+  final tp = emoji.get(text, fontSize, color: color, weight: FontWeight.w700);
+  final r = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset(cx, cy), width: tp.width + 14, height: tp.height + 8),
+      const Radius.circular(10));
+  canvas.drawRRect(r, Paint()..color = background);
+  tp.paint(canvas, Offset(cx - tp.width / 2, cy - tp.height / 2));
+}
+
+/// Draws a sprite fitted to [width], bottom-centred at (cx, bottom).
+void drawSprite(Canvas canvas, ui.Image img, double cx, double bottom, double width,
+    {Paint? paint}) {
+  final h = width * img.height / img.width;
+  canvas.drawImageRect(
+      img,
+      Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+      Rect.fromLTWH(cx - width / 2, bottom - h, width, h),
+      paint ?? (Paint()..filterQuality = FilterQuality.medium));
+}
+
+/// Draws a sprite centred at (cx, cy) with [width].
+void drawSpriteCentered(Canvas canvas, ui.Image img, double cx, double cy, double width,
+    {Paint? paint}) {
+  final h = width * img.height / img.width;
+  drawSprite(canvas, img, cx, cy + h / 2, width, paint: paint);
+}
+
+const _confettiColors = [
+  Color(0xFFFF6B6B),
+  Color(0xFFFFC94D),
+  Color(0xFF4ECDC4),
+  Color(0xFF5B8DEF),
+  Color(0xFFB07CF7),
+  Color(0xFF7ED957),
+];
+
+/// Confetti and "+N 🪙" rising from (cx, top).
+void paintCelebration(Canvas canvas, SceneFrame f, double cx, double top) {
+  final c = f.celebration;
+  final v = f.celebrate.value;
+  if (c == null || v <= 0 || v >= 1) return;
+  final rnd = math.Random(7);
+  for (var i = 0; i < 28; i++) {
+    final angle = math.pi * (0.15 + 0.7 * rnd.nextDouble());
+    final speed = 0.6 + rnd.nextDouble() * 0.6;
+    final x = cx + math.cos(angle) * speed * v * 120 * (i.isEven ? 1 : -1);
+    final y = top - math.sin(angle) * speed * v * 150 + 220 * v * v;
+    canvas.save();
+    canvas.translate(x, y);
+    canvas.rotate(v * 10 * speed + i);
+    canvas.drawRect(
+        const Rect.fromLTWH(-4, -2, 8, 4),
+        Paint()..color = _confettiColors[i % _confettiColors.length].withValues(alpha: (1 - v).clamp(0, 1)));
+    canvas.restore();
+  }
+  final a = (v < 0.15 ? v / 0.15 : (1 - v) / 0.85).clamp(0.0, 1.0);
+  final tp = TextPainter(
+    text: TextSpan(
+      text: '+${c.coins} 🪙',
+      style: TextStyle(
+        fontSize: 26,
+        fontWeight: FontWeight.w800,
+        color: const Color(0xFFFFB300).withValues(alpha: a),
+        shadows: [Shadow(color: Colors.black.withValues(alpha: 0.3 * a), blurRadius: 4)],
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  tp.paint(canvas, Offset(cx - tp.width / 2, top - 30 - 50 * v));
+  tp.dispose();
+}

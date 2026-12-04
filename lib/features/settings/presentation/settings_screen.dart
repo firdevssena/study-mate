@@ -74,6 +74,18 @@ class SettingsScreen extends ConsumerWidget {
               onSelectionChanged: (v) => c.setThemeMode(v.first),
             ),
           ),
+          SwitchListTile(
+            title: Text(l.reduceMotion),
+            subtitle: Text(l.reduceMotionBody),
+            value: s.reduceMotion,
+            onChanged: c.setReduceMotion,
+          ),
+          SwitchListTile(
+            title: Text(l.ambientSound),
+            subtitle: Text(l.ambientSoundBody),
+            value: s.ambientSound,
+            onChanged: c.setAmbientSound,
+          ),
           _Header(l.settingsLanguage),
           for (final (code, label) in [
             (null, l.languageSystem),

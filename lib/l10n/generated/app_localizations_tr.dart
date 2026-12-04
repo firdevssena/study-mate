@@ -313,4 +313,69 @@ class AppLocalizationsTr extends AppLocalizations {
   String semanticTimer(int minutes, int seconds) {
     return '$minutes dakika $seconds saniye kaldı';
   }
+
+  @override
+  String get studyInThisWorld => 'Bu dünyada çalış';
+
+  @override
+  String get currentWorld => 'Şu an buradasın';
+
+  @override
+  String get lockedDuringSession => 'Seans sürerken değiştirilemez.';
+
+  @override
+  String get buildThis => 'Bunu inşa et';
+
+  @override
+  String get buildingNext => 'Sıradaki inşaat';
+
+  @override
+  String get underConstruction => 'İnşaat sürüyor';
+
+  @override
+  String builtTimes(int count) {
+    return '$count kez inşa edildi';
+  }
+
+  @override
+  String get notBuiltYet => 'Henüz inşa edilmedi. Bir odak seansıyla yap!';
+
+  @override
+  String openedOn(String date) {
+    return 'Açıldı: $date';
+  }
+
+  @override
+  String minutesOnBuilding(int minutes) {
+    return 'Bunun için $minutes dk çalıştın';
+  }
+
+  @override
+  String get wiltedBuilding => 'Biraz harap oldu. Sonraki seansla onarılır.';
+
+  @override
+  String lockedNeeds(int minutes, int price) {
+    return '$minutes dk çalışınca ya da $price coin ile açılır';
+  }
+
+  @override
+  String get reduceMotion => 'Azaltılmış hareket';
+
+  @override
+  String get reduceMotionBody => 'Dünyadaki animasyonları kapatır';
+
+  @override
+  String worldSceneLabel(String name, int built, int total) {
+    return '$name: $built / $total kazanıldı';
+  }
+
+  @override
+  String get tapThemeToChange => 'Dünyayı değiştirmek için dokun';
+
+  @override
+  String get ambientSound => 'Ortam sesi';
+
+  @override
+  String get ambientSoundBody =>
+      'Uzayda alçak bir uğultu, su altında kabarcık ve su sesi';
 }

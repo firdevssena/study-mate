@@ -1,0 +1,207 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:study_mate/app.dart';
+import 'package:study_mate/core/providers.dart';
+import 'package:study_mate/data/app_database.dart';
+import 'package:study_mate/features/catalog/data/catalog_repository.dart';
+import 'package:study_mate/features/catalog/domain/catalog.dart';
+import 'package:study_mate/features/timer/data/notification_service.dart';
+
+class _Cat implements CatalogSource {
+  @override
+  Future<Catalog> load() async => Catalog.fromJson(
+      jsonDecode(File('assets/catalog/catalog.json').readAsStringSync())
+          as Map<String, Object?>);
+}
+
+class _NoNotif implements SessionNotifier {
+  @override
+  Future<void> cancelSessionEnd() async {}
+  @override
+  Future<void> init() async {}
+  @override
+  Future<void> requestPermission() async {}
+  @override
+  Future<void> scheduleSessionEnd(
+      {required DateTime at, required String title, required String body}) async {}
+}
+
+void main() {
+  testWidgets('Kasaba: build → pop → result → building; give up → ruined',
+      (tester) async {
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(
+        {'ui.locale': 'tr', 'game.themeId': 'town'});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    var now = DateTime(2026, 12, 4, 9);
+
+    Future<void> settle([int rounds = 5, int ms = 300]) async {
+      for (var i = 0; i < rounds; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump(Duration(milliseconds: ms));
+      }
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(db),
+        catalogSourceProvider.overrideWithValue(_Cat()),
+        sessionNotifierProvider.overrideWithValue(_NoNotif()),
+        clockProvider.overrideWithValue(() => now),
+      ],
+      child: const StudyMateApp(),
+    ));
+    await settle();
+
+    expect(find.text('🏡 Kasaba Kur'), findsOneWidget);
+    expect(find.bySemanticsLabel('Kasaba Kur: 0 / 8 kazanıldı'), findsOneWidget);
+
+    // A full focus session builds the house.
+    await tester.tap(find.text('Başlat'));
+    await settle(2);
+    expect(find.text('Duraklat'), findsOneWidget);
+    now = now.add(const Duration(minutes: 26));
+    await settle(3, 1000);
+    // The pop animation plays first, then the result sheet opens.
+    await settle(4, 500);
+    expect(find.text('Seans tamamlandı!'), findsOneWidget);
+    expect(find.bySemanticsLabel('Kasaba Kur: 1 / 8 kazanıldı'), findsOneWidget);
+    await tester.tap(find.text('Tamam'));
+    await settle(2);
+
+    // The building sheet in the world tab knows about it.
+    await tester.tap(find.text('Dünyam').last);
+    await settle(3);
+    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
+    await settle(2);
+    expect(find.text('1 kez inşa edildi'), findsOneWidget);
+    expect(find.text('Bunun için 25 dk çalıştın'), findsOneWidget);
+    expect(find.text('Sıradaki inşaat'), findsOneWidget);
+    await tester.tapAt(const Offset(20, 120)); // close the sheet
+    await settle(2);
+
+    // A locked plot offers the coin unlock.
+    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Fırın'));
+    await settle(2);
+    expect(find.text('60 dk çalışınca ya da 50 coin ile açılır'), findsOneWidget);
+    expect(find.text('50 🪙'), findsOneWidget);
+    await tester.tapAt(const Offset(20, 120));
+    await settle(2);
+
+    // Giving up after the grace period ruins the house.
+    await tester.tap(find.text('Odak').last);
+    await settle(2);
+    await tester.tap(find.text('Odaklanmaya başla').evaluate().isEmpty
+        ? find.text('Başlat')
+        : find.text('Odaklanmaya başla'));
+    await settle(2);
+    // After a focus the next phase is a break: skip it, then start focus.
+    if (find.text('Molayı geç').evaluate().isNotEmpty) {
+      await tester.tap(find.text('Molayı geç'));
+      await settle(3);
+      if (find.text('Tamam').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Tamam'));
+        await settle(2);
+      }
+      await tester.tap(find.text('Başlat'));
+      await settle(2);
+    }
+    now = now.add(const Duration(minutes: 3));
+    await tester.tap(find.text('Vazgeç').first);
+    await settle(2);
+    await tester.tap(find.text('Vazgeç').last); // confirm in the dialog
+    await settle(3);
+    expect(find.text('Fidanın biraz soldu'), findsOneWidget);
+    await tester.tap(find.text('Tamam'));
+    await settle(2);
+
+    await tester.tap(find.text('Dünyam').last);
+    await settle(3);
+    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
+    await settle(2);
+    expect(find.text('Biraz harap oldu. Sonraki seansla onarılır.'),
+        findsOneWidget);
+
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (themeId, title, first, locked, lockedText) in [
+    ('space_station', '🚀 Uzay İstasyonu', 'Ana Modül', 'Roket',
+        '60 dk çalışınca ya da 50 coin ile açılır'),
+    ('aquarium', '🐠 Akvaryum', 'Japon Balığı', 'Tropikal Balık',
+        '60 dk çalışınca ya da 50 coin ile açılır'),
+  ]) {
+    testWidgets('$title: build in a free world, tap items', (tester) async {
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final semantics = tester.ensureSemantics();
+      SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': themeId});
+      final prefs = await SharedPreferences.getInstance();
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      var now = DateTime(2026, 12, 4, 9);
+
+      Future<void> settle([int rounds = 5, int ms = 300]) async {
+        for (var i = 0; i < rounds; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+          await tester.pump(Duration(milliseconds: ms));
+        }
+      }
+
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          databaseProvider.overrideWithValue(db),
+          catalogSourceProvider.overrideWithValue(_Cat()),
+          sessionNotifierProvider.overrideWithValue(_NoNotif()),
+          clockProvider.overrideWithValue(() => now),
+        ],
+        child: const StudyMateApp(),
+      ));
+      await settle();
+      expect(find.text(title), findsOneWidget);
+
+      await tester.tap(find.text('Başlat'));
+      await settle(2);
+      now = now.add(const Duration(minutes: 26));
+      await settle(3, 1000);
+      await settle(4, 500);
+      expect(find.text('Seans tamamlandı!'), findsOneWidget);
+      await tester.tap(find.text('Tamam'));
+      await settle(2);
+
+      await tester.tap(find.text('Dünyam').last);
+      await settle(3);
+      // Through the screen-reader action: items move, and may be panned away.
+      tester.semantics.tap(find.semantics.byLabel(first));
+      await settle(2);
+      expect(find.text('1 kez inşa edildi'), findsOneWidget);
+      await tester.tapAt(const Offset(20, 120));
+      await settle(2);
+
+      tester.semantics.tap(find.semantics.byLabel(locked));
+      await settle(2);
+      expect(find.text(lockedText), findsOneWidget);
+      await tester.tapAt(const Offset(20, 120));
+      await settle(2);
+
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      semantics.dispose();
+    });
+  }
+}

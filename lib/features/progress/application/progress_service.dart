@@ -6,6 +6,7 @@ import '../../../data/app_database.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/domain/catalog.dart';
 import '../../settings/application/settings_controller.dart';
+import '../../world/domain/world_scene.dart';
 import '../domain/progress_rules.dart';
 
 class ProgressSnapshot {
@@ -16,6 +17,8 @@ class ProgressSnapshot {
     required this.unlockedIds,
     required this.plants,
     required this.selectedLevel,
+    this.unlockedAt = const {},
+    this.levelMinutes = const {},
   });
 
   final StudyTheme theme;
@@ -24,6 +27,25 @@ class ProgressSnapshot {
   final Set<String> unlockedIds;
   final List<Plant> plants;
   final Level selectedLevel;
+
+  /// When explicitly unlocked levels were opened (time / coins / …).
+  final Map<String, DateTime> unlockedAt;
+
+  /// Completed focus minutes spent building each level.
+  final Map<String, int> levelMinutes;
+
+  /// The level's opening date: its unlock, or else its first build.
+  DateTime? openedAt(Level l) {
+    final unlock = unlockedAt[l.id];
+    if (unlock != null) return unlock;
+    for (final p in plants) {
+      if (p.levelId == l.id) return p.createdAt;
+    }
+    return null;
+  }
+
+  List<PlacedItem> get placedItems =>
+      [for (final p in plants) (levelId: p.levelId, wilted: p.wilted)];
 
   bool isUnlocked(Level l, [ProgressRules rules = const ProgressRules()]) =>
       rules.isUnlocked(
@@ -46,7 +68,11 @@ class Reward {
     required this.coins,
     required this.newLevels,
     required this.revivedCount,
+    this.builtLevelId,
   });
+
+  /// The level that got built (for the world's "pop" animation).
+  final String? builtLevelId;
   final int minutes;
   final int coins;
   final List<Level> newLevels;
@@ -62,8 +88,9 @@ class ProgressService {
 
   String _levelKey(String themeId) => 'game.level.$themeId';
 
-  Future<ProgressSnapshot?> snapshot() async {
-    final themeId = _ref.read(settingsProvider).selectedThemeId;
+  /// Progress in [themeId], or in the selected theme when omitted.
+  Future<ProgressSnapshot?> snapshot({String? themeId}) async {
+    themeId ??= _ref.read(settingsProvider).selectedThemeId;
     if (themeId == null) return null;
     final catalog = await _ref.read(catalogProvider.future);
     final theme = catalog.themeById(themeId) ?? catalog.themes.first;
@@ -85,14 +112,21 @@ class ProgressService {
       unlockedIds: unlocked,
       plants: await _db.plantsFor(theme.id),
       selectedLevel: selected,
+      unlockedAt: await _db.unlockDates(theme.id),
+      levelMinutes: await _db.levelMinutes(theme.id),
     );
+  }
+
+  void _changed() {
+    _ref.invalidate(progressProvider);
+    _ref.invalidate(worldSnapshotProvider);
   }
 
   Future<void> selectLevel(String themeId, String levelId) async {
     await _ref
         .read(sharedPreferencesProvider)
         .setString(_levelKey(themeId), levelId);
-    _ref.invalidate(progressProvider);
+    _changed();
   }
 
   /// Saves a finished focus session and grants its rewards atomically.
@@ -154,12 +188,13 @@ class ProgressService {
         }
       }
     });
-    _ref.invalidate(progressProvider);
+    _changed();
     return Reward(
       minutes: minutes,
       coins: coins,
       newLevels: newLevels,
       revivedCount: revived,
+      builtLevelId: snap?.selectedLevel.id,
     );
   }
 
@@ -198,13 +233,15 @@ class ProgressService {
         }
       }
     });
-    _ref.invalidate(progressProvider);
+    _changed();
     return wilted;
   }
 
   /// Spends coins to open a level. Returns false if not affordable.
   Future<bool> buyLevel(Level level) async {
-    final snap = await snapshot();
+    final catalog = await _ref.read(catalogProvider.future);
+    final snap =
+        await snapshot(themeId: catalog.themeOfLevel(level.id)?.id);
     if (snap == null) return false;
     if (!rules.canBuy(
         level: level,
@@ -228,7 +265,7 @@ class ProgressService {
             unlockedAt: now,
           ));
     });
-    _ref.invalidate(progressProvider);
+    _changed();
     return true;
   }
 }
@@ -238,4 +275,11 @@ final progressServiceProvider = Provider(ProgressService.new);
 final progressProvider = FutureProvider<ProgressSnapshot?>((ref) {
   ref.watch(settingsProvider.select((s) => s.selectedThemeId));
   return ref.read(progressServiceProvider).snapshot();
+});
+
+/// Progress of any theme, for browsing other worlds without switching.
+final worldSnapshotProvider =
+    FutureProvider.family<ProgressSnapshot?, String>((ref, themeId) {
+  ref.watch(settingsProvider.select((s) => s.selectedThemeId));
+  return ref.read(progressServiceProvider).snapshot(themeId: themeId);
 });

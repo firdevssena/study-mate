@@ -81,7 +81,12 @@ class WorldScene {
     required this.spec,
     required this.plots,
     this.history = const [],
+    this.progress,
   });
+
+  /// The running focus session's progress (0–1) while something is being
+  /// built, else null.
+  final double? progress;
 
   /// Every grown item with its date (orchard trees need age and order).
   final List<({String levelId, bool wilted, DateTime at})> history;
@@ -256,6 +261,12 @@ class WorldSceneRules {
         stage: stage,
       ));
     }
-    return WorldScene(theme: theme, spec: specFor(theme), plots: plots, history: history);
+    return WorldScene(
+      theme: theme,
+      spec: specFor(theme),
+      plots: plots,
+      history: history,
+      progress: plots.any((p) => p.status == PlotStatus.construction) ? constructionFraction : null,
+    );
   }
 }

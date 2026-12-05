@@ -94,7 +94,7 @@ class OrchardRenderer extends FreeRenderer {
       DayLight.sunset => [const Color(0xFF7A5BA6), const Color(0xFFF49A73), const Color(0xFFFFD39B)],
     };
     canvas.drawRect(Rect.fromLTWH(0, 0, w, skyH),
-        Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, skyH), sky));
+        Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, skyH), sky, evenStops(sky.length)));
     final sun = switch (light) {
       DayLight.morning => Offset(w * 0.15, h * 0.12),
       DayLight.noon => Offset(w * 0.5, h * 0.06),

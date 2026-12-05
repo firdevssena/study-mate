@@ -290,5 +290,57 @@
         "type": "int"
       }
     }
+  },
+  "greetingIstanbul": "Merhaba",
+  "factIstanbul": "Istanbul is the only major city spread across two continents.",
+  "greetingParis": "Bonjour",
+  "factParis": "The Eiffel Tower grows about 15 cm in the summer heat.",
+  "greetingRome": "Ciao",
+  "factRome": "Thousands of euros in coins are thrown into the Trevi Fountain every day.",
+  "greetingTokyo": "Konnichiwa",
+  "factTokyo": "Tokyo is the most populous metropolitan area in the world.",
+  "greetingCairo": "Marhaba",
+  "factCairo": "The Pyramids of Giza are the only Wonder of the Ancient World still standing.",
+  "greetingNewYork": "Hello",
+  "factNewYork": "More than 800 languages are spoken in New York.",
+  "greetingRio": "Olá",
+  "factRio": "Christ the Redeemer was completed in 1931.",
+  "greetingSydney": "G'day",
+  "factSydney": "The Opera House roof is covered by more than a million tiles.",
+  "passport": "Passport",
+  "passportHint": "Every session flies to a city and adds a stamp.",
+  "localTime": "Local time {time}",
+  "visitedOn": "Visited: {date}",
+  "minutesInCity": "You studied {minutes} min here",
+  "notVisitedYet": "Not visited yet",
+  "backToMap": "Back to the map",
+  "flyingTo": "Flying to: {name}",
+  "@localTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@visitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutesInCity": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@flyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

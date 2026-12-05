@@ -12,6 +12,8 @@ import 'features/settings/presentation/settings_screen.dart';
 import 'features/stats/presentation/stats_screen.dart';
 import 'features/timer/presentation/focus_screen.dart';
 import 'features/world/application/ambient_sound.dart';
+import 'features/world/presentation/tour/city_screen.dart';
+import 'features/world/presentation/tour/passport_screen.dart';
 import 'features/world/presentation/world_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 
@@ -29,6 +31,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding',
         builder: (_, _) => const ThemePickerScreen(isOnboarding: true),
       ),
+      GoRoute(
+        path: '/city/:id',
+        builder: (_, state) => CityScreen(
+          levelId: state.pathParameters['id']!,
+          stamp: state.uri.queryParameters['stamp'] == '1',
+        ),
+      ),
+      GoRoute(path: '/passport', builder: (_, _) => const PassportScreen()),
       GoRoute(
         path: '/themes',
         builder: (_, _) => const ThemePickerScreen(isOnboarding: false),

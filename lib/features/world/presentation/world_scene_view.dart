@@ -274,6 +274,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
           if (p.status == PlotStatus.locked)
             p.level.id:
                 '🔒 ${l.minutesShort(p.level.requiredMinutes)} · ${p.level.coinPrice}🪙',
+        // Localised names, for renderers that write them on the scene.
+        for (final p in scene.plots) 'name:${p.level.id}': p.level.name.of(context.lang),
       },
     );
     final frame = SceneFrame(

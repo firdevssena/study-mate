@@ -16,6 +16,7 @@ Set<String> spriteNamesFor(StudyTheme theme) {
   return {
     'plot_locked',
     'plot_empty',
+    'plane',
     ?iso?.groundSprite,
     for (final l in theme.levels)
       if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted'],

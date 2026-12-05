@@ -102,6 +102,9 @@ class EmojiCache {
   }
 }
 
+/// Evenly spaced stops; gradients with more than two colours need them.
+List<double>? evenStops(int n) => n <= 2 ? null : [for (var i = 0; i < n; i++) i / (n - 1)];
+
 Color hexColor(String? hex, Color fallback) {
   if (hex == null || hex.length != 7) return fallback;
   final v = int.tryParse(hex.substring(1), radix: 16);

@@ -5,10 +5,29 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../timer/application/timer_controller.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../catalog/domain/catalog.dart' show SceneType;
 import '../domain/world_scene.dart';
 
 /// Details of one building: name, opening date, minutes, and the actions
 /// that used to live in the level list (build next / unlock with coins).
+/// What a tap on a world item opens: a visited World Tour city opens its
+/// scene; everything else opens the info sheet.
+void openWorldItem(
+  BuildContext context, {
+  required PlotView plot,
+  required String themeId,
+  required SceneType type,
+  DateTime? plantedAt,
+}) {
+  if (type == SceneType.worldTour && plot.stars > 0) {
+    context.push('/city/${plot.level.id}');
+    return;
+  }
+  showBuildingSheet(context, plot: plot, themeId: themeId, plantedAt: plantedAt);
+}
+
 Future<void> showBuildingSheet(
   BuildContext context, {
   required PlotView plot,

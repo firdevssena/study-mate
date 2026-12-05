@@ -9,6 +9,9 @@ import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../timer/application/timer_controller.dart';
 import '../../timer/domain/pomodoro.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../catalog/domain/catalog.dart' show SceneType;
 import 'building_sheet.dart';
 import 'world_scene_view.dart';
 
@@ -114,6 +117,12 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       children: [
                         _Stat('🪙 ${l.coins(s.coins)}'),
                         _Stat('⏱️ ${l.themeMinutes(s.themeMinutes)}'),
+                        if (s.theme.sceneType == SceneType.worldTour)
+                          ActionChip(
+                            avatar: const Icon(Icons.menu_book, size: 18),
+                            label: Text(l.passport),
+                            onPressed: () => context.push('/passport'),
+                          ),
                       ],
                     ),
                   ),

@@ -52,7 +52,7 @@ void main() {
     });
 
     test('themes without a scene get an automatic layout', () {
-      final garden = catalog.themeById('countries')!;
+      final garden = catalog.themeById('seasons')!; // the only grid theme left without a hand-made scene
       expect(garden.scene, isNull);
       final scene = WorldSceneRules.build(
         theme: garden,

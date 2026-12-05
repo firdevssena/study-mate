@@ -787,6 +787,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new area opened!'**
   String get zoneOpened;
+
+  /// No description provided for @greetingIstanbul.
+  ///
+  /// In en, this message translates to:
+  /// **'Merhaba'**
+  String get greetingIstanbul;
+
+  /// No description provided for @factIstanbul.
+  ///
+  /// In en, this message translates to:
+  /// **'Istanbul is the only major city spread across two continents.'**
+  String get factIstanbul;
+
+  /// No description provided for @greetingParis.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonjour'**
+  String get greetingParis;
+
+  /// No description provided for @factParis.
+  ///
+  /// In en, this message translates to:
+  /// **'The Eiffel Tower grows about 15 cm in the summer heat.'**
+  String get factParis;
+
+  /// No description provided for @greetingRome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ciao'**
+  String get greetingRome;
+
+  /// No description provided for @factRome.
+  ///
+  /// In en, this message translates to:
+  /// **'Thousands of euros in coins are thrown into the Trevi Fountain every day.'**
+  String get factRome;
+
+  /// No description provided for @greetingTokyo.
+  ///
+  /// In en, this message translates to:
+  /// **'Konnichiwa'**
+  String get greetingTokyo;
+
+  /// No description provided for @factTokyo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokyo is the most populous metropolitan area in the world.'**
+  String get factTokyo;
+
+  /// No description provided for @greetingCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Marhaba'**
+  String get greetingCairo;
+
+  /// No description provided for @factCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'The Pyramids of Giza are the only Wonder of the Ancient World still standing.'**
+  String get factCairo;
+
+  /// No description provided for @greetingNewYork.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get greetingNewYork;
+
+  /// No description provided for @factNewYork.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 800 languages are spoken in New York.'**
+  String get factNewYork;
+
+  /// No description provided for @greetingRio.
+  ///
+  /// In en, this message translates to:
+  /// **'Olá'**
+  String get greetingRio;
+
+  /// No description provided for @factRio.
+  ///
+  /// In en, this message translates to:
+  /// **'Christ the Redeemer was completed in 1931.'**
+  String get factRio;
+
+  /// No description provided for @greetingSydney.
+  ///
+  /// In en, this message translates to:
+  /// **'G\'day'**
+  String get greetingSydney;
+
+  /// No description provided for @factSydney.
+  ///
+  /// In en, this message translates to:
+  /// **'The Opera House roof is covered by more than a million tiles.'**
+  String get factSydney;
+
+  /// No description provided for @passport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get passport;
+
+  /// No description provided for @passportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every session flies to a city and adds a stamp.'**
+  String get passportHint;
+
+  /// No description provided for @localTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Local time {time}'**
+  String localTime(String time);
+
+  /// No description provided for @visitedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited: {date}'**
+  String visitedOn(String date);
+
+  /// No description provided for @minutesInCity.
+  ///
+  /// In en, this message translates to:
+  /// **'You studied {minutes} min here'**
+  String minutesInCity(int minutes);
+
+  /// No description provided for @notVisitedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visited yet'**
+  String get notVisitedYet;
+
+  /// No description provided for @backToMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the map'**
+  String get backToMap;
+
+  /// No description provided for @flyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Flying to: {name}'**
+  String flyingTo(String name);
 }
 
 class _AppLocalizationsDelegate

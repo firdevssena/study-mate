@@ -54,7 +54,17 @@ Park sahnesi, tuval 1600 × 1100. Hayvanlar 3/4 yandan, **sola bakar**.
 ## Meyve Bahçesi (`assets/worlds/fruit_garden/`)
 Bahçe sahnesi, tuval 2800 × 1100 (soldan sağa ılıman, Akdeniz, tropik). Ağaçlar şimdilik kodla çiziliyor; mevsim ve olgunluk hâlleri de kodda.
 
+## Dünya Turu (`assets/worlds/countries/`)
+Harita tuvali 2400 × 1350 (eşdikdörtgen; enlem 75°K … 58°G). Şehir iğneleri enlem/boylamdan yerleşir.
+
+| Dosya | Ne |
+|---|---|
+| `plane.png` | Haritadaki uçak (kuzeydoğuya bakan) |
+| `map.png` | İsteğe bağlı: elle çizilmiş harita (şimdilik kodla çiziliyor) |
+
+Şehir sahneleri (`lib/features/world/presentation/tour/city_screen.dart`) şimdilik kodla çiziliyor. Damgalarda şehir adı ve tarih kodla yazılır.
+
 ## Ortam sesleri (`assets/audio/`)
-`space_hum.mp3`, `underwater.mp3`, `park.mp3`, `orchard.mp3`: kesintisiz döngü olacak şekilde kesilmiş, CC0. Dosya yoksa uygulama sessiz çalışır. Ayarlar > "Ortam sesi" ile açılır (varsayılan kapalı).
+`space_hum.mp3`, `underwater.mp3`, `park.mp3`, `orchard.mp3`, `world_tour.mp3`; şehirler için `cities/<şehir>.mp3`: kesintisiz döngü olacak şekilde kesilmiş, CC0. Dosya yoksa uygulama sessiz çalışır. Ayarlar > "Ortam sesi" ile açılır (varsayılan kapalı).
 
 Lisans kuralları için bkz. `docs/ASSETS.md`. Her kaynak `assets/LICENSES.md` dosyasına yazılır.

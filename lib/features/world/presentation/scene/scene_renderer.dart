@@ -7,6 +7,7 @@ import '../../domain/world_scene.dart';
 import 'iso_renderer.dart';
 import 'orchard_renderer.dart';
 import 'park_renderer.dart';
+import 'tour_renderer.dart';
 import 'scene_kit.dart';
 import 'space_renderer.dart';
 import 'underwater_renderer.dart';
@@ -33,6 +34,8 @@ abstract class SceneRenderer {
           IsoRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.space =>
           SpaceRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
+        SceneType.worldTour =>
+          TourRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.orchard =>
           OrchardRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.park =>

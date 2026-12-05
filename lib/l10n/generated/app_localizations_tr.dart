@@ -408,4 +408,87 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get zoneOpened => 'Yeni bölge açıldı!';
+
+  @override
+  String get greetingIstanbul => 'Merhaba';
+
+  @override
+  String get factIstanbul => 'İstanbul, iki kıtaya yayılan tek büyük şehirdir.';
+
+  @override
+  String get greetingParis => 'Bonjour';
+
+  @override
+  String get factParis => 'Eiffel Kulesi yaz sıcağında yaklaşık 15 cm uzar.';
+
+  @override
+  String get greetingRome => 'Ciao';
+
+  @override
+  String get factRome =>
+      'Trevi Çeşmesi\'ne her gün binlerce euro bozuk para atılır.';
+
+  @override
+  String get greetingTokyo => 'Konnichiwa';
+
+  @override
+  String get factTokyo => 'Tokyo, dünyanın en kalabalık metropol bölgesidir.';
+
+  @override
+  String get greetingCairo => 'Marhaba';
+
+  @override
+  String get factCairo =>
+      'Giza piramitleri, antik dünyanın yedi harikasından ayakta kalan tek eserdir.';
+
+  @override
+  String get greetingNewYork => 'Hello';
+
+  @override
+  String get factNewYork => 'New York\'ta 800\'den fazla dil konuşulur.';
+
+  @override
+  String get greetingRio => 'Olá';
+
+  @override
+  String get factRio => 'Kurtarıcı İsa heykeli 1931\'de tamamlandı.';
+
+  @override
+  String get greetingSydney => 'G\'day';
+
+  @override
+  String get factSydney =>
+      'Opera Binası\'nın çatısı bir milyondan fazla karoyla kaplıdır.';
+
+  @override
+  String get passport => 'Pasaport';
+
+  @override
+  String get passportHint => 'Her seans bir şehre uçar ve bir damga basar.';
+
+  @override
+  String localTime(String time) {
+    return 'Yerel saat $time';
+  }
+
+  @override
+  String visitedOn(String date) {
+    return 'Ziyaret: $date';
+  }
+
+  @override
+  String minutesInCity(int minutes) {
+    return 'Burada $minutes dk çalıştın';
+  }
+
+  @override
+  String get notVisitedYet => 'Henüz gidilmedi';
+
+  @override
+  String get backToMap => 'Haritaya dön';
+
+  @override
+  String flyingTo(String name) {
+    return 'Uçuyor: $name';
+  }
 }

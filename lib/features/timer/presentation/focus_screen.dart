@@ -10,6 +10,8 @@ import '../../settings/application/settings_controller.dart';
 import '../application/timer_controller.dart';
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../catalog/domain/catalog.dart' show SceneType;
 import '../../world/presentation/building_sheet.dart';
 import '../../world/presentation/themed_panel.dart';
@@ -112,10 +114,18 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
           coins: reward.coins,
         ),
       );
+      final tour = ref.read(progressProvider).value?.theme.sceneType == SceneType.worldTour;
       Future<void>.delayed(const Duration(milliseconds: 1300), () {
-        if (mounted) {
-          showSessionResultSheet(context, event, onStartNext: _start);
+        if (!mounted) return;
+        if (tour) {
+          // The plane lands: a stamp, then the new city opens.
+          context.push('/city/${reward.builtLevelId}?stamp=1');
+          Future<void>.delayed(const Duration(milliseconds: 2300), () {
+            if (mounted) showSessionResultSheet(context, event, onStartNext: _start);
+          });
+          return;
         }
+        showSessionResultSheet(context, event, onStartNext: _start);
       });
       return;
     }
@@ -276,6 +286,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                       ),
                     const SizedBox(width: 8),
                     _PhaseChip(label: l.phaseName(phase)),
+                    if (type == SceneType.worldTour) ...[
+                      const SizedBox(width: 8),
+                      _PassportChip(label: l.passport),
+                    ],
                   ],
                 ),
               ),
@@ -464,6 +478,23 @@ class _ThemePill extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _PassportChip extends StatelessWidget {
+  const _PassportChip({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+        shape: const StadiumBorder(),
+        elevation: 2,
+        child: IconButton(
+          tooltip: label,
+          icon: const Icon(Icons.menu_book),
+          onPressed: () => context.push('/passport'),
+        ),
+      );
 }
 
 class _PhaseChip extends StatelessWidget {

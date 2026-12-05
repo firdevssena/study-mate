@@ -415,4 +415,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zoneOpened => 'A new area opened!';
+
+  @override
+  String get greetingIstanbul => 'Merhaba';
+
+  @override
+  String get factIstanbul =>
+      'Istanbul is the only major city spread across two continents.';
+
+  @override
+  String get greetingParis => 'Bonjour';
+
+  @override
+  String get factParis =>
+      'The Eiffel Tower grows about 15 cm in the summer heat.';
+
+  @override
+  String get greetingRome => 'Ciao';
+
+  @override
+  String get factRome =>
+      'Thousands of euros in coins are thrown into the Trevi Fountain every day.';
+
+  @override
+  String get greetingTokyo => 'Konnichiwa';
+
+  @override
+  String get factTokyo =>
+      'Tokyo is the most populous metropolitan area in the world.';
+
+  @override
+  String get greetingCairo => 'Marhaba';
+
+  @override
+  String get factCairo =>
+      'The Pyramids of Giza are the only Wonder of the Ancient World still standing.';
+
+  @override
+  String get greetingNewYork => 'Hello';
+
+  @override
+  String get factNewYork => 'More than 800 languages are spoken in New York.';
+
+  @override
+  String get greetingRio => 'Olá';
+
+  @override
+  String get factRio => 'Christ the Redeemer was completed in 1931.';
+
+  @override
+  String get greetingSydney => 'G\'day';
+
+  @override
+  String get factSydney =>
+      'The Opera House roof is covered by more than a million tiles.';
+
+  @override
+  String get passport => 'Passport';
+
+  @override
+  String get passportHint => 'Every session flies to a city and adds a stamp.';
+
+  @override
+  String localTime(String time) {
+    return 'Local time $time';
+  }
+
+  @override
+  String visitedOn(String date) {
+    return 'Visited: $date';
+  }
+
+  @override
+  String minutesInCity(int minutes) {
+    return 'You studied $minutes min here';
+  }
+
+  @override
+  String get notVisitedYet => 'Not visited yet';
+
+  @override
+  String get backToMap => 'Back to the map';
+
+  @override
+  String flyingTo(String name) {
+    return 'Flying to: $name';
+  }
 }

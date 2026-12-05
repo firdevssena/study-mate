@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "themes": [
     {
       "id": "fruit_garden",
@@ -393,14 +393,14 @@
     {
       "id": "countries",
       "order": 1,
-      "emoji": "🌍",
+      "emoji": "✈️",
       "name": {
-        "tr": "Ülkeler",
-        "en": "Countries"
+        "tr": "Dünya Turu",
+        "en": "World Tour"
       },
       "description": {
-        "tr": "Çalıştıkça yeni şehirleri ve ülkeleri keşfet.",
-        "en": "Discover new cities and countries as you study."
+        "tr": "Her seans seni yeni bir şehre uçurur, pasaportuna damga basılır.",
+        "en": "Every session flies you to a new city and stamps your passport."
       },
       "levels": [
         {
@@ -413,19 +413,39 @@
           },
           "requiredMinutes": 0,
           "coinPrice": 0,
-          "adUnlockable": false
+          "adUnlockable": false,
+          "sprite": "istanbul",
+          "place": {
+            "motion": "pin",
+            "x": 0.5805,
+            "y": 0.2556,
+            "size": 0.03,
+            "tz": "Europe/Istanbul",
+            "lat": 41.01,
+            "lon": 28.98
+          }
         },
         {
           "id": "countries.paris",
           "order": 1,
-          "emoji": "🗼",
+          "emoji": "🥐",
           "name": {
             "tr": "Paris",
             "en": "Paris"
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "paris",
+          "place": {
+            "motion": "pin",
+            "x": 0.5065,
+            "y": 0.1965,
+            "size": 0.03,
+            "tz": "Europe/Paris",
+            "lat": 48.86,
+            "lon": 2.35
+          }
         },
         {
           "id": "countries.rome",
@@ -437,19 +457,39 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "rome",
+          "place": {
+            "motion": "pin",
+            "x": 0.5347,
+            "y": 0.2489,
+            "size": 0.03,
+            "tz": "Europe/Rome",
+            "lat": 41.9,
+            "lon": 12.5
+          }
         },
         {
           "id": "countries.tokyo",
           "order": 3,
-          "emoji": "🗾",
+          "emoji": "🗼",
           "name": {
             "tr": "Tokyo",
             "en": "Tokyo"
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "tokyo",
+          "place": {
+            "motion": "pin",
+            "x": 0.8881,
+            "y": 0.2956,
+            "size": 0.03,
+            "tz": "Asia/Tokyo",
+            "lat": 35.68,
+            "lon": 139.7
+          }
         },
         {
           "id": "countries.cairo",
@@ -461,7 +501,17 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "cairo",
+          "place": {
+            "motion": "pin",
+            "x": 0.5868,
+            "y": 0.338,
+            "size": 0.03,
+            "tz": "Africa/Cairo",
+            "lat": 30.04,
+            "lon": 31.24
+          }
         },
         {
           "id": "countries.new_york",
@@ -473,7 +523,17 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "new_york",
+          "place": {
+            "motion": "pin",
+            "x": 0.2944,
+            "y": 0.2578,
+            "size": 0.03,
+            "tz": "America/New_York",
+            "lat": 40.71,
+            "lon": -74.0
+          }
         },
         {
           "id": "countries.rio",
@@ -485,7 +545,17 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "rio",
+          "place": {
+            "motion": "pin",
+            "x": 0.38,
+            "y": 0.7361,
+            "size": 0.03,
+            "tz": "America/Sao_Paulo",
+            "lat": -22.9,
+            "lon": -43.2
+          }
         },
         {
           "id": "countries.sydney",
@@ -497,9 +567,37 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "sydney",
+          "place": {
+            "motion": "pin",
+            "x": 0.92,
+            "y": 0.8186,
+            "size": 0.03,
+            "tz": "Australia/Sydney",
+            "lat": -33.87,
+            "lon": 151.2
+          }
         }
-      ]
+      ],
+      "sceneType": "worldTour",
+      "ambientSound": "assets/audio/world_tour.mp3",
+      "scene": {
+        "size": {
+          "w": 2400,
+          "h": 1350
+        },
+        "assetDir": "assets/worlds/countries",
+        "seed": 5,
+        "colors": {
+          "ocean": "#8FD3D8",
+          "oceanDeep": "#5FB4C2",
+          "land": "#F2D6A2",
+          "landEdge": "#C9A46B",
+          "paper": "#F6EBD2",
+          "route": "#B5523B"
+        }
+      }
     },
     {
       "id": "aquarium",

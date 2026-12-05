@@ -76,7 +76,9 @@ flutter:
     - assets/worlds/aquarium/
     - assets/worlds/zoo/
     - assets/worlds/fruit_garden/
+    - assets/worlds/countries/
     - assets/audio/
+    - assets/audio/cities/
   shaders:
     - shaders/water_edge.frag
 

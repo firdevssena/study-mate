@@ -407,6 +407,14 @@ class AmbientSpec {
     this.react = 'jump',
     this.requires,
     this.sound,
+    this.layer = 'mid',
+    this.flock = 0,
+    this.tilt = 0,
+    this.period = 30,
+    this.every = 240,
+    this.duration = 10,
+    this.alpha = 1,
+    this.reach = 0.05,
   });
 
   factory AmbientSpec.fromJson(Map<String, Object?> j) {
@@ -436,6 +444,14 @@ class AmbientSpec {
       react: (j['react'] as String?) ?? 'jump',
       requires: j['requires'] as String?,
       sound: j['sound'] as String?,
+      layer: (j['layer'] as String?) ?? 'mid',
+      flock: (j['flock'] as int?) ?? 0,
+      tilt: _d(j['tilt']),
+      period: _d(j['period'], 30),
+      every: _d(j['every'], 240),
+      duration: _d(j['duration'], 10),
+      alpha: _d(j['alpha'], 1),
+      reach: _d(j['reach'], 0.05),
     );
   }
 
@@ -484,6 +500,31 @@ class AmbientSpec {
 
   /// Optional tap sound (played only with ambient sound on).
   final String? sound;
+
+  /// Depth in space and under water: `back` (smaller, fainter, slower,
+  /// less parallax), `mid` or `front`.
+  final String layer;
+
+  /// A school: this many small fish drawn as one moving object.
+  final int flock;
+
+  /// Orbits: tilt of the ellipse (radians) and seconds per lap.
+  final double tilt, period;
+
+  /// Rare visitors: about one every [every] seconds, staying [duration].
+  final double every, duration;
+
+  /// Opacity (a faint far-away whale).
+  final double alpha;
+
+  /// Tether length of a floating astronaut (scene coordinates).
+  final double reach;
+
+  int get layerIndex => switch (layer) {
+    'back' => 0,
+    'front' => 2,
+    _ => 1,
+  };
 
   String emojiOf(int i) => emojis[i < emojis.length ? i : emojis.length - 1];
   String? spriteOf(int i) =>

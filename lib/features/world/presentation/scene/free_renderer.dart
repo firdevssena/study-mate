@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../catalog/domain/catalog.dart';
+import '../../domain/ambient.dart';
 import '../../domain/free_scene.dart';
 import '../../domain/world_scene.dart';
 import 'scene_kit.dart';
@@ -41,7 +42,22 @@ abstract class FreeRenderer extends SceneRenderer {
   /// Radius of an actor in scene units.
   double radius(Actor a) => a.size * w / 2;
 
-  ui.Image? sprite(PlotView p, [String suffix = '']) {
+  @override
+  Offset ambientPoint(double x, double y) => Offset(x * w, y * h);
+
+  @override
+  double ambientWidth(AmbientPose a) => a.spec.size * a.scale * w;
+
+  /// The far layer slides a quarter as much as the world when panned.
+  @override
+  Offset parallax(int layer, SceneFrame f) {
+    if (layer != 0) return Offset.zero;
+    final v = f.view?.call();
+    if (v == null) return Offset.zero;
+    return (v.center - Offset(w / 2, h / 2)) * 0.25;
+  }
+
+    ui.Image? sprite(PlotView p, [String suffix = '']) {
     final s = p.level.sprite;
     return s == null ? null : sprites['$s$suffix'];
   }

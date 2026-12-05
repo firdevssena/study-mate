@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "themes": [
     {
       "id": "fruit_garden",
@@ -894,9 +894,169 @@
             "y": 0.75,
             "size": 0.04,
             "emoji": "🐚"
+          },
+          {
+            "type": "anemone",
+            "x": 0.2,
+            "y": 0.69,
+            "size": 0.09
           }
+        ],
+        "regions": [
+          {
+            "id": "midwater",
+            "type": "water",
+            "x": 0.5,
+            "y": 0.37,
+            "rx": 0.3,
+            "ry": 0.08
+          },
+          {
+            "id": "upper",
+            "type": "water",
+            "x": 0.5,
+            "y": 0.2,
+            "rx": 0.38,
+            "ry": 0.09
+          },
+          {
+            "id": "floor",
+            "type": "sand",
+            "x": 0.45,
+            "y": 0.636,
+            "rx": 0.3,
+            "ry": 0.014
+          },
+          {
+            "id": "rock_face",
+            "type": "rock",
+            "x": 0.71,
+            "y": 0.555,
+            "rx": 0.02,
+            "ry": 0.012
+          }
+        ],
+        "perches": [
+          [
+            0.06,
+            0.62
+          ],
+          [
+            0.42,
+            0.645
+          ],
+          [
+            0.93,
+            0.62
+          ],
+          [
+            0.68,
+            0.615
+          ]
         ]
-      }
+      },
+      "ambient": [
+        {
+          "kind": "school",
+          "motion": "school",
+          "emoji": "🐟",
+          "sprite": "school_fish",
+          "flock": 10,
+          "region": "midwater",
+          "x": 0.62,
+          "y": 0.52,
+          "speed": 0.02,
+          "size": 0.022,
+          "seed": 4,
+          "night": "slow",
+          "react": "scatter"
+        },
+        {
+          "kind": "jellyfish",
+          "motion": "jelly",
+          "emoji": "🪼",
+          "sprite": "jellyfish",
+          "count": 2,
+          "region": "upper",
+          "speed": 0.006,
+          "size": 0.05,
+          "seed": 2,
+          "night": "glow",
+          "react": "rise"
+        },
+        {
+          "kind": "clownfish",
+          "motion": "nest",
+          "emoji": "🐠",
+          "sprite": "clownfish",
+          "x": 0.2,
+          "y": 0.66,
+          "size": 0.04,
+          "seed": 6,
+          "night": "sleep",
+          "react": "hide"
+        },
+        {
+          "kind": "seahorse",
+          "motion": "anchor",
+          "emoji": "",
+          "sprite": "seahorse",
+          "size": 0.045,
+          "seed": 3,
+          "night": "sleep",
+          "react": "curl"
+        },
+        {
+          "kind": "ray",
+          "motion": "ray",
+          "emoji": "",
+          "sprite": "ray",
+          "region": "floor",
+          "speed": 0.012,
+          "size": 0.09,
+          "seed": 5,
+          "night": "sleep",
+          "react": "flee"
+        },
+        {
+          "id": "jellyfish_far",
+          "kind": "jellyfish",
+          "motion": "jelly",
+          "emoji": "🪼",
+          "sprite": "jellyfish",
+          "region": "upper",
+          "layer": "back",
+          "speed": 0.004,
+          "size": 0.05,
+          "seed": 9,
+          "night": "glow",
+          "react": "rise"
+        },
+        {
+          "kind": "starfish",
+          "motion": "roam",
+          "emoji": "⭐",
+          "sprite": "starfish",
+          "region": "rock_face",
+          "speed": 0.0015,
+          "size": 0.035,
+          "seed": 8,
+          "night": "keep",
+          "react": "jump"
+        },
+        {
+          "kind": "urchin",
+          "motion": "spot",
+          "emoji": "",
+          "sprite": "urchin",
+          "x": 0.56,
+          "y": 0.68,
+          "size": 0.035,
+          "seed": 1,
+          "night": "keep",
+          "react": "bristle"
+        }
+      ]
     },
     {
       "id": "space_station",
@@ -1114,8 +1274,188 @@
           "nebula": "#7B4FD6",
           "nebula2": "#2EC5CE",
           "neon": "#7CF5FF"
+        },
+        "regions": [
+          {
+            "id": "station_ring",
+            "type": "orbit",
+            "x": 0.5,
+            "y": 0.47,
+            "rx": 0.16,
+            "ry": 0.06
+          },
+          {
+            "id": "near_orbit",
+            "type": "orbit",
+            "x": 0.5,
+            "y": 0.47,
+            "rx": 0.26,
+            "ry": 0.05
+          },
+          {
+            "id": "far_orbit",
+            "type": "orbit",
+            "x": 0.5,
+            "y": 0.47,
+            "rx": 0.22,
+            "ry": 0.06
+          },
+          {
+            "id": "belt_high",
+            "type": "belt",
+            "x": 0.5,
+            "y": 0.27,
+            "rx": 0.5,
+            "ry": 0.03
+          },
+          {
+            "id": "belt_low",
+            "type": "belt",
+            "x": 0.5,
+            "y": 0.66,
+            "rx": 0.5,
+            "ry": 0.025
+          }
+        ],
+        "perches": [
+          [
+            0.45,
+            0.445
+          ],
+          [
+            0.55,
+            0.445
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      },
+      "ambient": [
+        {
+          "id": "satellite_a",
+          "kind": "satellite",
+          "motion": "orbit",
+          "emoji": "🛰️",
+          "sprite": "satellite",
+          "region": "near_orbit",
+          "tilt": 0.5,
+          "period": 40,
+          "size": 0.045,
+          "seed": 1,
+          "night": "keep",
+          "react": "blink"
+        },
+        {
+          "kind": "astronaut",
+          "motion": "tether",
+          "emoji": "🧑‍🚀",
+          "sprite": "astronaut",
+          "count": 2,
+          "reach": 0.06,
+          "size": 0.05,
+          "seed": 2,
+          "night": "hide",
+          "react": "flip",
+          "requires": "space_station.module"
+        },
+        {
+          "kind": "drone",
+          "motion": "orbit",
+          "emoji": "🤖",
+          "sprite": "drone",
+          "region": "station_ring",
+          "tilt": 0.15,
+          "period": 24,
+          "x": 0.4,
+          "y": 0.51,
+          "size": 0.035,
+          "seed": 3,
+          "night": "home",
+          "react": "beep",
+          "requires": "space_station.module",
+          "sound": "assets/audio/ambient/robot_beep.mp3"
+        },
+        {
+          "id": "satellite_b",
+          "kind": "satellite",
+          "motion": "orbit",
+          "emoji": "🛰️",
+          "sprite": "satellite",
+          "region": "far_orbit",
+          "tilt": -0.6,
+          "period": 55,
+          "size": 0.04,
+          "seed": 4,
+          "night": "keep",
+          "react": "blink"
+        },
+        {
+          "id": "asteroids_high",
+          "kind": "asteroid",
+          "motion": "drift",
+          "emoji": "",
+          "sprite": [
+            "asteroid_1",
+            "asteroid_2"
+          ],
+          "count": 2,
+          "region": "belt_high",
+          "layer": "back",
+          "speed": 0.006,
+          "size": 0.04,
+          "seed": 5,
+          "night": "keep",
+          "react": "nudge"
+        },
+        {
+          "id": "asteroids_low",
+          "kind": "asteroid",
+          "motion": "drift",
+          "emoji": "",
+          "sprite": [
+            "asteroid_3",
+            "asteroid_1"
+          ],
+          "count": 2,
+          "region": "belt_low",
+          "layer": "back",
+          "speed": 0.005,
+          "size": 0.035,
+          "seed": 6,
+          "night": "keep",
+          "react": "nudge"
+        },
+        {
+          "kind": "ufo",
+          "motion": "rare",
+          "emoji": "🛸",
+          "sprite": "ufo",
+          "every": 240,
+          "duration": 10,
+          "y": 0.1,
+          "size": 0.07,
+          "seed": 7,
+          "night": "hide",
+          "react": "lights"
+        },
+        {
+          "kind": "whale",
+          "motion": "rare",
+          "emoji": "🐋",
+          "sprite": "space_whale",
+          "every": 600,
+          "duration": 45,
+          "y": 0.3,
+          "size": 0.3,
+          "layer": "back",
+          "alpha": 0.35,
+          "seed": 8,
+          "night": "keep",
+          "react": "none"
         }
-      }
+      ]
     },
     {
       "id": "town",

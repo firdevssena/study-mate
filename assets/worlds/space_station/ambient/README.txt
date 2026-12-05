@@ -1,0 +1,1 @@
+Ortam canlilari (seviye degil): astronaut, drone, satellite, asteroid_1..3, ufo, space_whale (.png, alttan ortali). Istege bagli 4 kareli serit: astronaut_wave. Gorsel yoksa emoji ya da kodla cizim kullanilir.

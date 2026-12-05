@@ -79,6 +79,10 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     with TickerProviderStateMixin {
   final _clock = ValueNotifier<double>(0);
   final _lastTap = ValueNotifier<SceneTap?>(null);
+
+  /// Last tap per ambient creature (and per kind): its reaction, and a
+  /// nudged asteroid keeps its new course.
+  final _ambientTaps = <String, double>{};
   final _emoji = EmojiCache();
   final _transform = TransformationController();
   late final Ticker _ticker = createTicker(
@@ -163,8 +167,10 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   /// ambient sound on). No sheet, no stats: it is not a level.
   void _react(String id) {
     HapticFeedback.lightImpact();
-    _lastTap.value = (levelId: 'ambient:$id', at: _clock.value, pos: null);
     final specId = id.split('#').first;
+    _ambientTaps[id] = _clock.value;
+    _ambientTaps[specId] = _clock.value;
+    _lastTap.value = (levelId: 'ambient:$id', at: _clock.value, pos: null);
     for (final a in widget.scene.theme.ambient) {
       if (a.id == specId && a.sound != null && ref.read(settingsProvider).ambientSound) {
         unawaited(playAmbientSfx(a.sound!));
@@ -313,6 +319,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       revealing: _revealing,
       reveal: _reveal,
       view: widget.interactive ? _visibleRect : null,
+      ambientTaps: _ambientTaps,
     );
     _checkReveal(scene);
     final size = renderer.size;

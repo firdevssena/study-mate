@@ -51,11 +51,7 @@ class ParkRenderer extends FreeRenderer {
 
   Offset p(Pt q) => Offset(q.$1 * w, q.$2 * h);
 
-  @override
-  Offset ambientGround(AmbientPose a) => Offset(a.x * w, a.y * h);
 
-  @override
-  double ambientWidth(AmbientPose a) => a.spec.size * a.scale * w;
 
   // ------------------------------------------------------------- background
 

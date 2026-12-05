@@ -32,6 +32,7 @@ class SceneFrame {
     this.revealing = const {},
     Animation<double>? reveal,
     this.view,
+    this.ambientTaps = const {},
   })  : now = now ?? DateTime.now(),
         reveal = reveal ?? const AlwaysStoppedAnimation(1);
 
@@ -63,6 +64,10 @@ class SceneFrame {
   /// The part of the scene on screen right now (scene units); null when
   /// everything is visible (previews). Off-screen life is not drawn.
   final Rect? Function()? view;
+
+  /// When each ambient creature was last tapped (scene clock), by pose id
+  /// and by spec id (a whole school scatters).
+  final Map<String, double> ambientTaps;
 
   /// Night or break: ambient life sleeps or goes home.
   bool get night => AmbientRules.isNight(evening: evening.value, now: now);

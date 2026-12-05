@@ -11,6 +11,7 @@ library;
 import 'dart:math' as math;
 
 import '../../catalog/domain/catalog.dart';
+import 'float_motion.dart';
 import 'free_scene.dart';
 import 'park.dart';
 import 'world_scene.dart';
@@ -40,7 +41,7 @@ enum AmbientAct {
 
 /// Where one ambient creature is and what it does.
 class AmbientPose {
-  const AmbientPose({
+  AmbientPose({
     required this.spec,
     required this.index,
     required this.x,
@@ -50,7 +51,13 @@ class AmbientPose {
     this.dy = 0,
     this.k = 0,
     this.lift = 0,
-  });
+    int? layer,
+    this.spin = 0,
+    this.turning = false,
+    this.glow = false,
+    this.bubbles = false,
+    this.anchor,
+  }) : layer = layer ?? spec.layerIndex;
 
   final AmbientSpec spec;
 
@@ -68,6 +75,26 @@ class AmbientPose {
   /// Height above the ground, in scene units (perched, flying, climbing).
   final double lift;
 
+  /// Depth band: 0 back, 1 middle, 2 front (an orbit swaps sides).
+  final int layer;
+
+  /// Turn about its own centre (radians): tumbling asteroids, drifting
+  /// astronauts.
+  final double spin;
+
+  /// Swims on curves: the art turns smoothly instead of flipping, and
+  /// tilts with its course.
+  final bool turning;
+
+  /// Glows in the dark (jellyfish at night).
+  final bool glow;
+
+  /// A few bubbles rise from it (a seahorse swimming, a school turning).
+  final bool bubbles;
+
+  /// Where its tether is clipped on (astronauts).
+  final Pt? anchor;
+
   /// Stable id used for taps: `<spec id>#<member>`.
   String get id => '${spec.id}#$index';
   bool get visible => act != AmbientAct.hidden;
@@ -78,7 +105,7 @@ class AmbientPose {
   /// Size factor of this member (chicks are smaller than the hen).
   double get scale => index == 0 ? 1 : spec.small;
 
-  AmbientPose copyWith({double? x, double? y, AmbientAct? act, double? lift}) => AmbientPose(
+  AmbientPose copyWith({double? x, double? y, AmbientAct? act, double? lift, bool? glow}) => AmbientPose(
         spec: spec,
         index: index,
         x: x ?? this.x,
@@ -88,6 +115,12 @@ class AmbientPose {
         dy: dy,
         k: k,
         lift: lift ?? this.lift,
+        layer: layer,
+        spin: spin,
+        turning: turning,
+        glow: glow ?? this.glow,
+        bubbles: bubbles,
+        anchor: anchor,
       );
 }
 
@@ -187,7 +220,9 @@ class AmbientRules {
   /// count.
   static int baseMovers(WorldScene scene) => scene.type == SceneType.isoGrid
       ? 0
-      : FreeSceneRules.allActors(scene, 0, animate: true).where((a) => a.free).length +
+      : FreeSceneRules.allActors(scene, 0, animate: true)
+              .where((a) => a.free || scene.plotFor(a.levelId)?.level.place?.motion == 'orbit')
+              .length +
           (FreeSceneRules.ambientMoving[scene.type] ?? 0);
 
   /// Room left for ambient life in the moving-object budget.
@@ -201,15 +236,18 @@ class AmbientRules {
 
   /// Every ambient creature of [scene] at time [t], after trimming to the
   /// budget and stepping around level animals and buildings.
+  ///
+  /// [taps]: when each creature was last tapped (scene clock), by pose id
+  /// and by spec id; a school scatters, an asteroid takes a new course.
   static List<AmbientPose> poses(WorldScene scene, double t,
-      {required bool animate, required bool night}) {
+      {required bool animate, required bool night, Map<String, double> taps = const {}}) {
     final world = AmbientWorld.of(scene.theme);
     final specs = present(scene.theme, builtIds(scene));
     final counts = trim(specs, room(scene));
     final out = [
       for (var i = 0; i < specs.length; i++)
         for (var m = 0; m < counts[i]; m++)
-          pose(specs[i], m, world, t, animate: animate, night: night),
+          ...poseAll(specs[i], m, world, t, animate: animate, night: night, taps: taps),
     ];
     return avoid(out, obstaclesOf(scene, t, animate: animate), world);
   }
@@ -234,13 +272,17 @@ class AmbientRules {
     ];
   }
 
+  /// Motions that step around obstacles (fliers, swimmers in open water,
+  /// orbits and creatures on a fixed spot don't).
+  static const _grounded = {'roam', 'path', 'line', 'shore', 'drift'};
+
   /// Pushes ground creatures out of [obstacles]; obstacles never move.
   static List<AmbientPose> avoid(List<AmbientPose> poses, List<Obstacle> obstacles, AmbientWorld w,
-      {int iterations = 2}) {
+      {int iterations = 4}) {
     if (obstacles.isEmpty) return poses;
     return [
       for (final p in poses)
-        if (!p.visible || p.airborne || p.spec.motion == 'spot' || p.lift > 0)
+        if (!p.visible || !_grounded.contains(p.spec.motion) || p.lift > 0)
           p
         else
           () {
@@ -266,20 +308,59 @@ class AmbientRules {
   /// Half the body width, in real units.
   static double radius(AmbientPose p, AmbientWorld w) => p.spec.size * p.scale * w.sizeUnit * 0.4;
 
-  /// One member's pose at [t].
+  /// One member's pose at [t] (the leader, for a school).
   static AmbientPose pose(AmbientSpec s, int i, AmbientWorld w, double t,
-      {required bool animate, required bool night}) {
+          {required bool animate, required bool night, Map<String, double> taps = const {}}) =>
+      poseAll(s, i, w, t, animate: animate, night: night, taps: taps).first;
+
+  /// Every drawn creature of member [i]: one, or a whole school.
+  ///
+  /// At night: `sleep`, `hide`, `home` (go to x, y), `perch`; or keep
+  /// going: `keep`, `glow` (and shine), `slow` (fish slow down and gather
+  /// by the rocks at x, y).
+  static List<AmbientPose> poseAll(AmbientSpec s, int i, AmbientWorld w, double t,
+      {required bool animate, required bool night, Map<String, double> taps = const {}}) {
+    if (s.motion == 'school') return _school(s, w, t, animate: animate, night: night, taps: taps);
     if (night) {
+      switch (s.night) {
+        case 'keep':
+          if (animate) return [_moving(s, i, w, t, taps)];
+        case 'glow':
+          return [(animate ? _moving(s, i, w, t, taps) : _rest(s, i, w, night: true)).copyWith(glow: true)];
+        case 'slow':
+          if (animate) return [_moving(s, i, w, t * 0.35, taps)];
+      }
       final rest = _rest(s, i, w, night: true);
-      return switch (s.night) {
-        'hide' => rest.copyWith(act: AmbientAct.hidden),
-        'home' => AmbientPose(
-            spec: s, index: i, x: s.x + i * 0.12, y: s.y, act: AmbientAct.sleep, lift: s.lift),
-        _ => rest.copyWith(act: AmbientAct.sleep),
-      };
+      return [
+        switch (s.night) {
+          'hide' => rest.copyWith(act: AmbientAct.hidden),
+          'home' => AmbientPose(
+              spec: s, index: i, x: s.x + i * 0.04, y: s.y, act: AmbientAct.sleep, lift: s.lift),
+          'keep' || 'slow' => rest,
+          _ => rest.copyWith(act: AmbientAct.sleep),
+        },
+      ];
     }
-    if (!animate) return _rest(s, i, w, night: false);
+    if (!animate) return [_rest(s, i, w, night: false)];
+    return [_moving(s, i, w, t, taps)];
+  }
+
+  static double? _age(Map<String, double> taps, String key, double t) {
+    final at = taps[key];
+    return at == null ? null : t - at;
+  }
+
+  static AmbientPose _moving(AmbientSpec s, int i, AmbientWorld w, double t, Map<String, double> taps) {
+    final age = _age(taps, '${s.id}#$i', t);
     return switch (s.motion) {
+      'jelly' => _jelly(s, i, w, t, age),
+      'anchor' => _anchor(s, i, w, t),
+      'nest' => _nest(s, i, t, age),
+      'ray' => _ray(s, i, w, t, age),
+      'tether' => _tether(s, i, w, t),
+      'orbit' => _orbit(s, i, w, t),
+      'drift' => _drift(s, i, w, t, age),
+      'rare' => _rare(s, i, t),
       'roam' => _roam(s, i, w, t),
       'path' => _path(s, i, w, t),
       'line' => _line(s, i, w, t),
@@ -338,6 +419,28 @@ class AmbientRules {
         return at(x, y, AmbientAct.perch, dx: face);
       case 'spot':
         return at(s.x + i * 0.12, s.y, AmbientAct.idle, dx: face, lift: s.lift);
+      case 'jelly' || 'ray':
+        final r = w.region(s.region);
+        if (r == null) break;
+        final g = FloatMotion.glide(t: 0, seed: s.seed + i * 37, cx: r.x, cy: r.y, rx: r.rx, ry: r.ry);
+        return at(g.x, g.y, night && s.motion == 'ray' ? AmbientAct.sleep : AmbientAct.idle, dx: face);
+      case 'anchor':
+        if (w.perches.isEmpty) break;
+        final p = w.perches[(s.seed + i) % w.perches.length];
+        return at(p.x, p.y, AmbientAct.idle, dx: face);
+      case 'nest':
+        return at(s.x, s.y, AmbientAct.rest, dx: face);
+      case 'tether':
+        if (w.perches.isEmpty) break;
+        final p = w.perches[(s.seed + i) % w.perches.length];
+        final a = s.seed * 1.3 + i * 2.0;
+        return AmbientPose(
+            spec: s, index: i, x: p.x + math.cos(a) * s.reach, y: p.y + math.sin(a) * s.reach * 0.7,
+            act: AmbientAct.idle, dx: face, anchor: (p.x, p.y));
+      case 'orbit' || 'drift':
+        return _moving(s, i, w, 0, const {}).copyWith(act: AmbientAct.idle);
+      case 'rare':
+        return at(s.x, s.y, AmbientAct.hidden);
     }
     return at(s.x, s.y, AmbientAct.idle, dx: face, lift: s.lift);
   }
@@ -552,5 +655,237 @@ class AmbientRules {
     return AmbientPose(
         spec: s, index: i, x: s.x + i * 0.12, y: s.y, act: act,
         dx: (s.seed + i).isEven ? -1 : 1, lift: s.lift, k: k);
+  }
+
+  // ------------------------------------------------- water and space
+
+  /// A school of small fish: one moving object, [AmbientSpec.flock] fish.
+  static List<AmbientPose> _school(AmbientSpec s, AmbientWorld w, double t,
+      {required bool animate, required bool night, required Map<String, double> taps}) {
+    final r = w.region(s.region);
+    if (r == null || s.flock <= 0) return const [];
+    // At night they slow down and gather by the rocks (x, y).
+    final (cx, cy, rx, ry) = night ? (s.x, s.y, r.rx * 0.3, r.ry * 0.4) : (r.x, r.y, r.rx, r.ry);
+    final tt = animate ? (night ? t * 0.35 : t) : 0.0;
+    final age = animate ? _age(taps, s.id, t) : null;
+    final fish = FloatMotion.school(
+      t: tt,
+      seed: s.seed,
+      n: s.flock,
+      cx: cx,
+      cy: cy,
+      rx: rx,
+      ry: ry,
+      spread: s.size * 2.2,
+      aspect: w.sx / w.sy,
+      pace: s.speed / 0.02,
+      tapAge: age,
+      minGap: s.size * 0.7,
+    );
+    // Bubbles when the school swings round.
+    final lead = FloatMotion.glide(t: tt - 0.8, seed: s.seed, cx: cx, cy: cy, rx: rx, ry: ry, pace: s.speed / 0.02);
+    final turning = animate && lead.dx.sign != fish.first.dx.sign;
+    return [
+      for (final (j, f) in fish.indexed)
+        AmbientPose(
+          spec: s,
+          index: j,
+          x: f.x,
+          y: f.y,
+          dx: f.dx,
+          dy: f.dy,
+          act: animate ? AmbientAct.swim : AmbientAct.idle,
+          turning: true,
+          bubbles: turning && j % 4 == 0,
+        ),
+    ];
+  }
+
+  /// Jellyfish: pulses up, sinks slowly, drifts on a lazy curve; a tap
+  /// sends it up a little.
+  static AmbientPose _jelly(AmbientSpec s, int i, AmbientWorld w, double t, double? age) {
+    final r = w.region(s.region)!;
+    final g = FloatMotion.glide(t: t, seed: s.seed + i * 37, cx: r.x, cy: r.y, rx: r.rx, ry: r.ry, pace: s.speed / 0.02);
+    const beat = 3.2;
+    final c = ((t + i * 1.1) % beat) / beat;
+    // Quick rise while contracting, slow sink after: periodic, so it never leaves.
+    final rise = c < 0.27 ? c / 0.27 : 1 - (c - 0.27) / 0.73;
+    final up = rise * r.ry * 0.25 + (age == null ? 0 : FloatMotion.outAndBack(age, 1.4) * r.ry * 0.6);
+    return AmbientPose(spec: s, index: i, x: g.x, y: g.y - up, act: AmbientAct.swim, dx: g.dx, dy: g.dy, k: c);
+  }
+
+  /// Seahorse: tail wrapped round a seaweed, swaying; now and then a short
+  /// swim (with bubbles) to the next one.
+  static AmbientPose _anchor(AmbientSpec s, int i, AmbientWorld w, double t) {
+    final ps = w.perches;
+    const hold = 28.0, swim = 6.0;
+    final tt = t + i * 9 + s.seed * 3;
+    final n = (tt / (hold + swim)).floor();
+    final local = tt % (hold + swim);
+    final from = ps[(s.seed + i + n) % ps.length];
+    final to = ps[(s.seed + i + n + 1) % ps.length];
+    if (local < hold) {
+      return AmbientPose(
+          spec: s, index: i, x: from.x + math.sin(t * 1.1 + i) * 0.004, y: from.y,
+          act: AmbientAct.idle, dx: math.sin(t * 0.2 + i) >= 0 ? 1 : -1, k: local / hold);
+    }
+    final q = (local - hold) / swim;
+    final e = q * q * (3 - 2 * q);
+    final bulge = math.sin(math.pi * q) * 0.05;
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: from.x + (to.x - from.x) * e,
+      y: from.y + (to.y - from.y) * e - bulge,
+      act: AmbientAct.swim,
+      dx: to.x - from.x,
+      dy: (to.y - from.y) - math.cos(math.pi * q) * 0.05,
+      k: q,
+      turning: true,
+      bubbles: true,
+    );
+  }
+
+  /// Clownfish: in and out of its anemone (x, y); a tap sends it inside.
+  static AmbientPose _nest(AmbientSpec s, int i, double t, double? age) {
+    const out = 9.0, inside = 5.0;
+    final tt = (t + s.seed * 2.3 + i * 4) % (out + inside);
+    if (tt >= out || (age != null && age >= 0 && age < 4)) {
+      return AmbientPose(spec: s, index: i, x: s.x, y: s.y, act: AmbientAct.rest, k: tt / (out + inside));
+    }
+    // A small loop above the anemone, easing out and back in.
+    final k = tt / out;
+    final reach = math.sin(math.pi * k);
+    final a = k * 2 * math.pi + s.seed;
+    final x = s.x + math.cos(a) * 0.035 * reach;
+    final y = s.y - 0.025 * reach + math.sin(a) * 0.012 * reach;
+    return AmbientPose(
+        spec: s, index: i, x: x, y: y, act: AmbientAct.swim,
+        dx: -math.sin(a), dy: math.cos(a) * 0.3, k: k, turning: true);
+  }
+
+  /// Stingray: glides low over the sand, now and then buries itself (only
+  /// the eyes show); a tap makes it shoot out and away, then settle back.
+  static AmbientPose _ray(AmbientSpec s, int i, AmbientWorld w, double t, double? age) {
+    final r = w.region(s.region)!;
+    const go = 28.0, buried = 12.0;
+    final tt = t + i * 13;
+    final m = _moved(tt, go, buried);
+    final g = FloatMotion.glide(t: m, seed: s.seed + i * 37, cx: r.x, cy: r.y, rx: r.rx, ry: r.ry, pace: s.speed / 0.02);
+    final fleeing = age != null && age >= 0 && age < 5;
+    final flee = fleeing ? FloatMotion.outAndBack(age, 5) : 0.0;
+    final len = math.sqrt(g.dx * g.dx + g.dy * g.dy);
+    final (ux, uy) = len < 1e-9 ? (1.0, 0.0) : (g.dx / len, g.dy / len);
+    final x = g.x + ux * flee * r.rx * 0.5;
+    final onSand = tt % (go + buried) >= go;
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: x.clamp(r.x - r.rx, r.x + r.rx),
+      y: g.y,
+      act: onSand && !fleeing ? AmbientAct.rest : AmbientAct.swim,
+      dx: g.dx,
+      dy: g.dy,
+      k: (tt % (go + buried)) / (go + buried),
+      turning: true,
+    );
+  }
+
+  /// Astronaut on a tether: floats around its clip point, repairs panels,
+  /// and now and then moves to the next clip point along the station.
+  static AmbientPose _tether(AmbientSpec s, int i, AmbientWorld w, double t) {
+    final ps = w.perches;
+    const stay = 31.0, move = 9.0;
+    final tt = t + i * 17 + s.seed * 5;
+    final n = (tt / (stay + move)).floor();
+    final local = tt % (stay + move);
+    final from = ps[(s.seed + i + n) % ps.length];
+    final to = ps[(s.seed + i + n + 1) % ps.length];
+    final q = local < stay ? 0.0 : (local - stay) / move;
+    final e = q * q * (3 - 2 * q);
+    final ax = from.x + (to.x - from.x) * e, ay = from.y + (to.y - from.y) * e;
+    final a = s.seed * 1.3 + i * 2.0 + t * 0.12;
+    final reach = s.reach * (0.8 + 0.2 * math.sin(t * 0.5 + i));
+    final x = ax + math.cos(a) * reach, y = ay + math.sin(a) * reach * 0.7;
+    final repairing = local >= 8 && local < 16;
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: x,
+      y: y,
+      act: q > 0 ? AmbientAct.swim : (repairing ? AmbientAct.special : AmbientAct.idle),
+      dx: -math.sin(a),
+      dy: math.cos(a),
+      k: local < stay ? local / stay : q,
+      spin: 0.25 * math.sin(t * 0.3 + i),
+      anchor: (ax, ay),
+    );
+  }
+
+  /// Satellites and the drone: a tilted orbit; in front of its centre for
+  /// half a lap, behind it for the other half.
+  static AmbientPose _orbit(AmbientSpec s, int i, AmbientWorld w, double t) {
+    final r = w.region(s.region)!;
+    final o = FloatMotion.orbit(
+        t: t, cx: r.x, cy: r.y, rx: r.rx, ry: r.ry, tilt: s.tilt, period: s.period, phase: s.seed * 0.17 + i / math.max(1, s.count));
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: o.x,
+      y: o.y,
+      act: AmbientAct.fly,
+      dx: o.dx,
+      dy: o.dy,
+      k: (t % 2) / 2,
+      layer: o.z >= 0 ? 2 : 0,
+      spin: s.tilt + math.sin(t * 0.2 + i) * 0.1,
+    );
+  }
+
+  /// Asteroids: drift slowly across a band and tumble; a tap pushes one
+  /// onto a new course (it stays on it).
+  static AmbientPose _drift(AmbientSpec s, int i, AmbientWorld w, double t, double? age) {
+    final r = w.region(s.region)!;
+    final rnd = math.Random(s.seed * 97 + i);
+    final x0 = rnd.nextDouble(), phase = rnd.nextDouble() * 6.28;
+    final dir = rnd.nextBool() ? 1.0 : -1.0;
+    final speed = s.speed * (0.7 + rnd.nextDouble() * 0.6);
+    // Wraps off-canvas (outside 0–1), so it is never seen jumping.
+    final span = 1.3;
+    final x = ((x0 + dir * t * speed) % span + span) % span - 0.15;
+    final push = age == null ? 0.0 : FloatMotion.nudge(age) * (i.isEven ? 1 : -1);
+    final y = (r.y + r.ry * 0.8 * math.sin(t * 0.03 + phase) + push * r.ry * 0.9)
+        .clamp(r.y - r.ry, r.y + r.ry);
+    final spinRate = (0.15 + rnd.nextDouble() * 0.3) * (rnd.nextBool() ? 1 : -1) * (1 + push.abs() * 2);
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: x,
+      y: y,
+      act: AmbientAct.fly,
+      dx: dir,
+      dy: math.cos(t * 0.03 + phase) * 0.03,
+      spin: t * spinRate + phase,
+    );
+  }
+
+  /// A rare visitor (a friendly saucer, a far-away star whale): crosses
+  /// the scene now and then, waving halfway.
+  static AmbientPose _rare(AmbientSpec s, int i, double t) {
+    final k = FloatMotion.rare(t, s.seed + i, every: s.every, duration: s.duration);
+    if (k == null) return AmbientPose(spec: s, index: i, x: s.x, y: s.y, act: AmbientAct.hidden);
+    final left = FloatMotion.rareFromLeft(t, s.seed + i, s.every);
+    final x = left ? -0.15 + 1.3 * k : 1.15 - 1.3 * k;
+    final y = s.y + 0.02 * math.sin(k * 4 * math.pi);
+    return AmbientPose(
+      spec: s,
+      index: i,
+      x: x,
+      y: y,
+      act: k > 0.42 && k < 0.58 ? AmbientAct.special : AmbientAct.fly,
+      dx: left ? 1 : -1,
+      dy: 0.02 * math.cos(k * 4 * math.pi),
+      k: k,
+    );
   }
 }

@@ -55,7 +55,8 @@ class FreeSceneRules {
   static const bubbleCount = 8;
   static const ambientMoving = {
     SceneType.space: 4,
-    SceneType.underwater: bubbleCount,
+    // The bubbles rise as one group (like a school of small fish).
+    SceneType.underwater: 1,
     // Drifting clouds and fireflies (birds are ambient life now).
     SceneType.park: 2,
   };

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/ambient.dart';
 import '../../domain/free_scene.dart';
 import '../../domain/motion.dart';
 import '../../domain/world_scene.dart';
@@ -13,6 +14,10 @@ import 'scene_renderer.dart';
 /// Deep space: a 3-layer parallax star field and nebula behind a small
 /// station, with planets on their orbits, a comet, a pulsing star and a
 /// spiral galaxy. Everything has a drawn fallback, so it works before art.
+/// Ambient life floats in depth layers: tethered astronauts, a drone and
+/// satellites on tilted orbits (behind the station for half a lap),
+/// tumbling asteroids far away, and now and then a friendly saucer or a
+/// faint star whale.
 class SpaceRenderer extends FreeRenderer {
   SpaceRenderer({
     required super.scene,
@@ -131,9 +136,16 @@ class SpaceRenderer extends FreeRenderer {
 
   static const _farMotions = {'spin', 'pulse'};
 
+  @override
+  bool get ambientShadows => false;
+
   void _paintObjects(Canvas canvas, SceneFrame f) {
     final t = f.animate ? f.t : 0.0;
     final actors = actorsAt(f);
+    final ambient = ambientPoses(f);
+    for (final a in ambient) {
+      if (a.layer == 0) paintAmbient(canvas, a, f);
+    }
     int layer(Actor a) {
       final m = plotOf(a).level.place!.motion;
       return _farMotions.contains(m) ? 0 : (m == 'pass' ? 1 : 2);
@@ -149,6 +161,11 @@ class SpaceRenderer extends FreeRenderer {
       _actor(canvas, a, p, t, f);
       canvas.restore();
     }
+    for (final layer in [1, 2]) {
+      for (final a in ambient) {
+        if (a.layer == layer) paintAmbient(canvas, a, f);
+      }
+    }
 
     // Break: the station slips into a planet's shadow; windows light up.
     final e = f.evening.value;
@@ -158,6 +175,7 @@ class SpaceRenderer extends FreeRenderer {
       for (final a in ordered) {
         if (plotOf(a).level.place!.motion == 'station' && plotOf(a).status != PlotStatus.locked) {
           _windows(canvas, pos(a), radius(a), e, glowOnly: true);
+          _crewInside(canvas, pos(a), radius(a), ambient, e);
         }
       }
     }
@@ -331,6 +349,17 @@ class SpaceRenderer extends FreeRenderer {
             ..style = PaintingStyle.stroke
             ..strokeWidth = r * 0.04
             ..color = const Color(0xFFFF3B3B).withValues(alpha: a));
+    }
+  }
+
+  /// Astronauts gone in for the night: their silhouettes in the windows.
+  void _crewInside(Canvas canvas, Offset c, double r, List<AmbientPose> ambient, double evening) {
+    final inside = ambient.where((a) => a.spec.kind == 'astronaut' && !a.visible).length;
+    final paint = Paint()..color = const Color(0xFF1B2140).withValues(alpha: 0.85 * evening);
+    for (var i = 0; i < inside && i < 2; i++) {
+      final o = c + Offset((i == 0 ? -1 : 1) * r * 0.28, r * 0.02);
+      canvas.drawCircle(o - Offset(0, r * 0.035), r * 0.03, paint);
+      canvas.drawOval(Rect.fromCenter(center: o + Offset(0, r * 0.045), width: r * 0.09, height: r * 0.07), paint);
     }
   }
 

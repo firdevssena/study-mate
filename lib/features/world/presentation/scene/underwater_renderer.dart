@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/ambient.dart';
 import '../../domain/free_scene.dart';
 import '../../domain/motion.dart';
 import '../../domain/world_scene.dart';
@@ -14,7 +15,10 @@ import 'scene_renderer.dart';
 
 /// Inside the sea: turquoise to deep blue, sun rays from a wavy surface,
 /// sand, rocks, coral and swaying seaweed. Creatures live in their own
-/// depth bands; locked ones wait as closed oysters on the sand.
+/// depth bands; locked ones wait as closed oysters on the sand. Ambient
+/// life (a school of small fish, jellyfish, a clownfish in its anemone, a
+/// seahorse, a stingray, a starfish and an urchin) is drawn in depth
+/// layers: far ones smaller, fainter and with less parallax.
 class UnderwaterRenderer extends FreeRenderer {
   UnderwaterRenderer({
     required super.scene,
@@ -39,6 +43,9 @@ class UnderwaterRenderer extends FreeRenderer {
 
   @override
   Widget viewportOverlay(SceneFrame f) => WaterEdgeOverlay(frame: f);
+
+  @override
+  bool get ambientShadows => false;
 
   @override
   CustomPainter background(SceneFrame f) =>
@@ -114,6 +121,8 @@ class UnderwaterRenderer extends FreeRenderer {
           _rockShape(canvas, c, r);
         case 'seaweed':
           _seaweed(canvas, c, r * 2, t, d.x);
+        case 'anemone':
+          break; // drawn with the life, so a clownfish can hide in it
         default:
           emoji.paintCentered(canvas, d.emoji ?? '•', c.dx, c.dy - r * 0.6, r * 2);
       }
@@ -155,9 +164,36 @@ class UnderwaterRenderer extends FreeRenderer {
 
   // ------------------------------------------------------------------ life
 
+  void _anemone(Canvas canvas, Offset base, double size, double t) {
+    canvas.drawOval(Rect.fromCenter(center: base, width: size * 0.7, height: size * 0.18),
+        Paint()..color = const Color(0xFFB84A7A));
+    for (var i = 0; i < 11; i++) {
+      final k = i / 10 - 0.5;
+      final sway = math.sin(t * 1.6 + i * 0.7) * size * 0.06;
+      final tip = base + Offset(k * size * 0.8 + sway, -size * (0.45 + 0.1 * math.cos(i * 1.3)));
+      canvas.drawPath(
+          Path()
+            ..moveTo(base.dx + k * size * 0.5, base.dy)
+            ..quadraticBezierTo(base.dx + k * size * 0.7, base.dy - size * 0.25, tip.dx, tip.dy),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = size * 0.07
+            ..strokeCap = StrokeCap.round
+            ..color = Color.lerp(const Color(0xFFFF7FB0), const Color(0xFFFFB86B), (i % 3) / 2)!);
+      canvas.drawCircle(tip, size * 0.04, Paint()..color = const Color(0xFFFFE0EC));
+    }
+  }
+
   void _paintLife(Canvas canvas, SceneFrame f) {
     final t = f.animate ? f.t : 0.0;
     final actors = actorsAt(f);
+    final ambient = ambientPoses(f);
+    bool hiding(AmbientPose a) => a.spec.motion == 'nest' && a.act != AmbientAct.swim;
+
+    // Far layer first, behind the level creatures.
+    for (final a in ambient) {
+      if (a.layer == 0) paintAmbient(canvas, a, f);
+    }
 
     for (final a in actors) {
       final p = plotOf(a);
@@ -170,6 +206,19 @@ class UnderwaterRenderer extends FreeRenderer {
       popAround(canvas, f, p.level.id, pos(a));
       _creature(canvas, a, p, t, f);
       canvas.restore();
+    }
+
+    // A clownfish at home sits inside its anemone; the rest swim in front.
+    for (final a in ambient) {
+      if (a.layer > 0 && hiding(a)) paintAmbient(canvas, a, f);
+    }
+    for (final d in spec.decorations) {
+      if (d.type == 'anemone') _anemone(canvas, Offset(d.x * w, d.y * h), d.size * w, t);
+    }
+    for (final layer in [1, 2]) {
+      for (final a in ambient) {
+        if (a.layer == layer && !hiding(a)) paintAmbient(canvas, a, f);
+      }
     }
 
     if (f.animate) {
@@ -197,6 +246,8 @@ class UnderwaterRenderer extends FreeRenderer {
         canvas.drawCircle(c, 2 + s * 1.5, Paint()..color = col.withValues(alpha: e * (0.4 + 0.6 * tw)));
       }
     }
+    // Jellyfish shine through the dark.
+    paintAmbientGlow(canvas, ambient, f);
 
     for (final a in actors) {
       final p = plotOf(a);

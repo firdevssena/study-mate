@@ -46,8 +46,8 @@ class IsoRenderer extends SceneRenderer {
   CustomPainter background(SceneFrame f) => FnPainter(_paintGround, key: paintKey);
 
   @override
-  Offset ambientGround(AmbientPose a) {
-    final (cx, cy) = g.center(a.x, a.y);
+  Offset ambientPoint(double x, double y) {
+    final (cx, cy) = g.center(x, y);
     return Offset(cx, cy + g.tileH * 0.08);
   }
 

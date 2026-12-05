@@ -88,57 +88,90 @@ abstract class SceneRenderer {
   // ------------------------------------------------------- ambient life
 
   late final ambientArtist = AmbientArtist(sprites: sprites, emoji: emoji);
-  (double, bool, bool, List<AmbientPose>)? _ambientMemo;
+  (double, bool, bool, int, List<AmbientPose>)? _ambientMemo;
 
   /// Ambient creatures at the frame's time (empty for worlds without).
   List<AmbientPose> ambientPoses(SceneFrame f) {
     if (scene.theme.ambient.isEmpty) return const [];
     final t = f.animate ? f.t : 0.0;
     final night = f.night;
+    final taps = Object.hashAll(f.ambientTaps.values);
     final m = _ambientMemo;
-    if (m != null && m.$1 == t && m.$2 == night && m.$3 == f.animate) return m.$4;
-    final poses = AmbientRules.poses(scene, t, animate: f.animate, night: night);
-    _ambientMemo = (t, night, f.animate, poses);
+    if (m != null && m.$1 == t && m.$2 == night && m.$3 == f.animate && m.$4 == taps) return m.$5;
+    final poses = AmbientRules.poses(scene, t, animate: f.animate, night: night, taps: f.ambientTaps);
+    _ambientMemo = (t, night, f.animate, taps, poses);
     return poses;
   }
 
-  /// Where a creature's feet are, in scene units.
-  Offset ambientGround(AmbientPose a) => Offset.zero;
+  /// A point of the scene's ambient coordinates in scene units.
+  Offset ambientPoint(double x, double y) => Offset.zero;
 
-  /// Its body width, in scene units.
+  /// Where a creature's feet are, in scene units (far ones shifted for
+  /// parallax).
+  Offset ambientGround(AmbientPose a, SceneFrame f) => ambientPoint(a.x, a.y) + parallax(a.layer, f);
+
+  /// Far layers move less when the world is panned.
+  Offset parallax(int layer, SceneFrame f) => Offset.zero;
+
+  /// Its body width, in scene units (before the depth scale).
   double ambientWidth(AmbientPose a) => 30;
+
+  /// Far creatures are smaller and fainter.
+  static double depthScale(int layer) => layer == 0 ? 0.6 : 1;
+
+  /// Shadows on the ground (not in water or space).
+  bool get ambientShadows => true;
 
   /// Heading right on screen (art faces left).
   bool ambientFacesRight(AmbientPose a) => a.dx > 0;
 
   /// Seconds since this creature was tapped, while it still reacts.
   double? ambientTapAge(AmbientPose a, SceneFrame f) {
-    final tap = f.lastTap.value;
-    if (!f.animate || tap == null || tap.levelId != 'ambient:${a.id}') return null;
-    return f.t - tap.at;
+    if (!f.animate) return null;
+    final at = f.ambientTaps[a.id];
+    return at == null ? null : f.t - at;
   }
 
   /// Draws [a] (skipped when off screen).
   void paintAmbient(Canvas canvas, AmbientPose a, SceneFrame f) {
     if (!a.visible) return;
-    final g = ambientGround(a);
-    if (!f.onScreen(g - Offset(0, a.lift))) return;
+    final g = ambientGround(a, f);
+    final w = ambientWidth(a) * depthScale(a.layer);
+    if (!f.onScreen(g - Offset(0, a.lift), w * 2)) return;
+    final alpha = a.spec.alpha * (a.layer == 0 ? 0.6 : 1);
+    if (alpha < 1) {
+      canvas.saveLayer(Rect.fromCircle(center: g, radius: w * 3),
+          Paint()..color = Colors.black.withValues(alpha: alpha));
+    }
+    final anchor = a.anchor;
     ambientArtist.paint(canvas, a,
         ground: g,
-        width: ambientWidth(a),
+        width: w,
         faceRight: ambientFacesRight(a),
         t: f.animate ? f.t : 0,
-        tapAge: ambientTapAge(a, f));
+        tapAge: ambientTapAge(a, f),
+        shadow: ambientShadows,
+        anchor: anchor == null ? null : ambientPoint(anchor.$1, anchor.$2) + parallax(a.layer, f));
+    if (alpha < 1) canvas.restore();
+  }
+
+  /// Glows that shine through the night overlay (jellyfish).
+  void paintAmbientGlow(Canvas canvas, List<AmbientPose> poses, SceneFrame f) {
+    for (final a in poses) {
+      if (!a.visible || !a.glow) continue;
+      final w = ambientWidth(a) * depthScale(a.layer);
+      ambientArtist.glowOver(canvas, a, ground: ambientGround(a, f), width: w, t: f.animate ? f.t : 0);
+    }
   }
 
   /// The ambient creature at [p] (its id), front-most first. A tap on it
   /// only makes it react; it never opens a level.
   String? ambientAt(Offset p, SceneFrame f) {
-    final poses = ambientPoses(f);
+    final poses = [...ambientPoses(f)]..sort((a, b) => a.layer.compareTo(b.layer));
     for (final a in poses.reversed) {
       if (!a.visible) continue;
-      final w = ambientWidth(a);
-      final c = AmbientArtist.bodyCenter(ambientGround(a), w, a);
+      final w = ambientWidth(a) * depthScale(a.layer);
+      final c = AmbientArtist.bodyCenter(ambientGround(a, f), w, a);
       if ((c - p).distance <= (w * 0.7 < 26 ? 26 : w * 0.7)) return a.id;
     }
     return null;

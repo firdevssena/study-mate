@@ -74,7 +74,9 @@ flutter:
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/
+    - assets/worlds/space_station/ambient/
     - assets/worlds/aquarium/
+    - assets/worlds/aquarium/ambient/
     - assets/worlds/zoo/
     - assets/worlds/zoo/ambient/
     - assets/worlds/fruit_garden/

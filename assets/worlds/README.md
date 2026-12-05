@@ -35,6 +35,8 @@ Serbest sahne (ızgara yok), tuval 1000 × 1100 birim. Görseller **ortalanarak*
 
 Görsel yoksa her öğe kodla çizilir (istasyon, gezegenler, galaksi, kuyruklu yıldız).
 
+Ortam canlıları (seviye değil) `assets/worlds/space_station/ambient/` altında: `astronaut`, `drone`, `satellite`, `asteroid_1`…`asteroid_3`, `ufo`, `space_whale`. Astronot el sallama için `astronaut_wave.png` (yan yana 4 kare). Asteroitler görsel yokken kodla çizilir.
+
 ## Akvaryum (`assets/worlds/aquarium/`)
 Serbest sahne, tuval 1000 × 1100 birim. Canlılar **sola bakar** (yandan görünüm); sağa yüzerken uygulama aynalar.
 
@@ -44,6 +46,8 @@ Serbest sahne, tuval 1000 × 1100 birim. Canlılar **sola bakar** (yandan görü
 | `<canlı>_foundation.png` / `<canlı>_half.png` | Yumurta / yavru |
 | `<canlı>_wilted.png` | Solgun, saklanan hâl |
 | `plot_locked.png` | Kilitli istiridye |
+
+Ortam canlıları (seviye değil) `assets/worlds/aquarium/ambient/` altında: `school_fish` (tek balık; sürüyü kod kurar), `jellyfish`, `clownfish`, `seahorse`, `ray`, `starfish`, `urchin`. Nabız ve kanat için `jellyfish_swim.png`, `ray_swim.png` (yan yana 4 kare). Deniz atı, vatoz ve kestane görsel yokken kodla çizilir. Anemon kodla çizilen bir süstür.
 
 ## Hayvanat Bahçesi (`assets/worlds/zoo/`)
 Park sahnesi, tuval 1600 × 1100. Hayvanlar 3/4 yandan, **sola bakar**.

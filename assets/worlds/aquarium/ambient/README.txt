@@ -1,0 +1,1 @@
+Ortam canlilari (seviye degil): school_fish (tek balik; suruyu kod kurar), jellyfish, clownfish, seahorse, ray, starfish, urchin (.png, sola bakan, alttan ortali). Istege bagli 4 kareli seritler: jellyfish_swim, ray_swim. Gorsel yoksa emoji ya da kodla cizim kullanilir.

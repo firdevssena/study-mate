@@ -3,8 +3,13 @@
 /// only draw what this returns.
 library;
 
+import 'dart:math' as math;
+
 import '../../catalog/domain/catalog.dart';
 import 'motion.dart';
+import 'park.dart';
+
+export 'park.dart' show AnimalState;
 import 'world_scene.dart';
 
 /// One drawn thing belonging to a level (a fish of a school, a planet, …).
@@ -18,6 +23,8 @@ class Actor {
     this.facing = 1,
     this.visible = true,
     this.free = false,
+    this.state,
+    this.k = 0,
   });
 
   final String levelId;
@@ -32,6 +39,10 @@ class Actor {
 
   /// Moving on its own path (built and healthy) rather than at home.
   final bool free;
+
+  /// Park animals: what it is doing, and how far into it (0–1).
+  final AnimalState? state;
+  final double k;
 }
 
 class FreeSceneRules {
@@ -45,6 +56,8 @@ class FreeSceneRules {
   static const ambientMoving = {
     SceneType.space: 4,
     SceneType.underwater: bubbleCount,
+    // Three birds, drifting clouds, fireflies.
+    SceneType.park: 5,
   };
 
   static const _travelling = {'pass', 'dash', 'school', 'cruise', 'crawl', 'sidestep'};
@@ -62,8 +75,13 @@ class FreeSceneRules {
 
   /// The actors of [plot] at time [t]. With [animate] off (reduced
   /// motion, previews) everything sits still at home.
-  static List<Actor> actors(PlotView plot, Placement p, double t, {required bool animate}) {
+  static List<Actor> actors(PlotView plot, Placement p, double t,
+      {required bool animate, FreeSceneSpec? spec}) {
     final id = plot.level.id;
+    if (p.motion == 'roam') {
+      final region = spec?.region(p.region);
+      if (region != null) return _roam(plot, p, region, t, animate);
+    }
     final (hx, hy) = home(p);
     Actor at(double x, double y, {int i = 0, double facing = -1, bool visible = true, bool free = false}) =>
         Actor(levelId: id, index: i, x: x, y: y, size: p.size, facing: facing, visible: visible, free: free);
@@ -123,11 +141,76 @@ class FreeSceneRules {
     }
   }
 
+  /// Park animals of one kind: a small herd that roams its habitat when
+  /// built; a baby in the middle while growing; asleep in the shade when
+  /// wilted; nobody (just the entrance sign) while locked.
+  static List<Actor> _roam(PlotView plot, Placement p, FreeRegion r, double t, bool animate) {
+    Actor at(double x, double y,
+            {int i = 0, double facing = -1, AnimalState? state, double k = 0, bool free = false}) =>
+        Actor(levelId: plot.level.id, index: i, x: x, y: y, size: p.size,
+            facing: facing, state: state, k: k, free: free);
+    switch (plot.status) {
+      case PlotStatus.locked:
+      case PlotStatus.empty:
+        return [at(p.x, p.y)];
+      case PlotStatus.construction:
+        return [at(r.x, r.y, state: AnimalState.idle)];
+      case PlotStatus.wilted:
+        return [at(r.x + r.rx * 0.55, r.y - r.ry * 0.2, state: AnimalState.sleep)];
+      case PlotStatus.built:
+        final n = math.min(plot.stars, p.herd).clamp(1, 8);
+        if (!animate) {
+          return [
+            for (var i = 0; i < n; i++)
+              at(r.x + (i - (n - 1) / 2) * r.rx * 0.45, r.y + (i.isOdd ? r.ry * 0.25 : 0),
+                  i: i, state: AnimalState.idle),
+          ];
+        }
+        return [
+          for (var i = 0; i < n; i++)
+            () {
+              final pose = Roam.at(
+                t: t,
+                seed: p.seed + i * 131,
+                region: r,
+                speed: p.speed,
+                sleepy: p.special == 'sleepy',
+                special: p.special != null && p.special != 'sleepy',
+              );
+              return at(pose.x, pose.y,
+                  i: i, facing: pose.facing, state: pose.state, k: pose.k, free: true);
+            }(),
+        ];
+    }
+  }
+
   /// Every actor of the scene at [t] (front-most last: sorted by y).
-  static List<Actor> allActors(WorldScene scene, double t, {required bool animate}) => [
-        for (final plot in scene.plots)
-          if (plot.level.place case final p?) ...actors(plot, p, t, animate: animate),
-      ]..sort((a, b) => a.y.compareTo(b.y));
+  /// In a park, roaming animals are pushed apart so none walk through
+  /// each other.
+  static List<Actor> allActors(WorldScene scene, double t, {required bool animate}) {
+    final spec = scene.theme.freeScene;
+    final all = [
+      for (final plot in scene.plots)
+        if (plot.level.place case final p?) ...actors(plot, p, t, animate: animate, spec: spec),
+    ];
+    if (scene.type == SceneType.park && spec != null) {
+      final idx = [for (var i = 0; i < all.length; i++) if (all[i].state != null) i];
+      if (idx.length > 1) {
+        final moved = Roam.separate(
+          [for (final i in idx) (all[i].x, all[i].y)],
+          [for (final i in idx) all[i].size * spec.width * 0.4],
+          w: spec.width,
+          h: spec.height,
+        );
+        for (var j = 0; j < idx.length; j++) {
+          final a = all[idx[j]];
+          all[idx[j]] = Actor(levelId: a.levelId, index: a.index, x: moved[j].$1, y: moved[j].$2,
+              size: a.size, facing: a.facing, visible: a.visible, free: a.free, state: a.state, k: a.k);
+        }
+      }
+    }
+    return all..sort((a, b) => a.y.compareTo(b.y));
+  }
 
   /// Actors plus ambient movers (bubbles, star layers) — kept within
   /// [maxMovingObjects].

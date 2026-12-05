@@ -143,6 +143,8 @@ void main() {
         '60 dk çalışınca ya da 50 coin ile açılır'),
     ('aquarium', '🐠 Akvaryum', 'Japon Balığı', 'Tropikal Balık',
         '60 dk çalışınca ya da 50 coin ile açılır'),
+    ('zoo', '🦁 Hayvanat Bahçesi', 'Tavşan', 'Penguen',
+        '60 dk çalışınca ya da 50 coin ile açılır'),
   ]) {
     testWidgets('$title: build in a free world, tap items', (tester) async {
       tester.view.physicalSize = const Size(390 * 3, 844 * 3);

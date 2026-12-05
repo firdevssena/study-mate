@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import 'legacy_ids.dart';
+
 part 'app_database.g.dart';
 
 /// Every finished or abandoned session. `synced` is for phase 3, when
@@ -58,8 +60,35 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
       : super(executor ?? driftDatabase(name: 'study_mate'));
 
+  /// 2: Animal Shelter ids renamed to Zoo ids (see legacy_ids.dart).
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await renameLegacyIds();
+        },
+      );
+
+  /// Rewrites old theme / level ids in every table. Nothing is deleted.
+  Future<void> renameLegacyIds() async {
+    for (final MapEntry(key: from, value: to) in legacyLevelIds.entries) {
+      for (final sql in [
+        'UPDATE focus_sessions SET level_id = ? WHERE level_id = ?',
+        'UPDATE plants SET level_id = ? WHERE level_id = ?',
+        'UPDATE unlocks SET item_id = ? WHERE item_id = ?',
+      ]) {
+        await customUpdate(sql, variables: [Variable(to), Variable(from)]);
+      }
+    }
+    for (final MapEntry(key: from, value: to) in legacyThemeIds.entries) {
+      for (final table in ['focus_sessions', 'plants', 'unlocks']) {
+        await customUpdate('UPDATE $table SET theme_id = ? WHERE theme_id = ?',
+            variables: [Variable(to), Variable(from)]);
+      }
+    }
+  }
 
   Future<int> coinBalance() async {
     final sum = coinLedger.delta.sum();

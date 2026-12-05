@@ -355,7 +355,13 @@ class Catalog {
 
 /// How a theme's world is staged. New types get their own renderer; the
 /// rest of the app only sees levels and their states.
-enum SceneType { isoGrid, space, underwater }
+enum SceneType { isoGrid, space, underwater, park }
+
+typedef Pt = (double, double);
+
+List<Pt> _pts(Object? j) => [
+  for (final p in (j as List?) ?? const []) (_d((p as List)[0]), _d(p[1])),
+];
 
 double _d(Object? v, [double fallback = 0]) =>
     (v as num?)?.toDouble() ?? fallback;
@@ -409,6 +415,9 @@ class Placement {
     this.duration = 6,
     this.speed = 0.05,
     this.seed = 1,
+    this.region,
+    this.herd = 1,
+    this.special,
   });
 
   factory Placement.fromJson(Map<String, Object?> j) {
@@ -428,10 +437,22 @@ class Placement {
       duration: _d(j['duration'], 6),
       speed: _d(j['speed'], 0.05),
       seed: (j['seed'] as int?) ?? 1,
+      region: j['region'] as String?,
+      herd: (j['herd'] as int?) ?? 1,
+      special: j['special'] as String?,
     );
   }
 
   final String motion;
+
+  /// Park: the habitat it roams (a [FreeRegion] id).
+  final String? region;
+
+  /// Park: most animals of this kind at once (one more per build).
+  final int herd;
+
+  /// Park: its own little act (`spray`, `leaves`, `dive`, `oneLeg`, …).
+  final String? special;
 
   /// Home position: where it rests, is built, or waits locked.
   final double x, y;
@@ -487,6 +508,11 @@ class FreeSceneSpec {
     this.seed = 1,
     this.colors = const {},
     this.decorations = const [],
+    this.regions = const [],
+    this.river = const [],
+    this.paths = const [],
+    this.bridges = const [],
+    this.lanterns = const [],
   });
 
   factory FreeSceneSpec.fromJson(Map<String, Object?> j) {
@@ -501,6 +527,14 @@ class FreeSceneSpec {
         for (final d in (j['decorations'] as List?) ?? const [])
           FreeDecoration.fromJson(Map<String, Object?>.from(d as Map)),
       ],
+      regions: [
+        for (final r in (j['regions'] as List?) ?? const [])
+          FreeRegion.fromJson(Map<String, Object?>.from(r as Map)),
+      ],
+      river: _pts(j['river']),
+      paths: [for (final p in (j['paths'] as List?) ?? const []) _pts(p)],
+      bridges: _pts(j['bridges']),
+      lanterns: _pts(j['lanterns']),
     );
   }
 
@@ -515,6 +549,55 @@ class FreeSceneSpec {
   final Map<String, String> colors;
   final List<FreeDecoration> decorations;
 
+  /// Park habitats, separated by water, rock and plants (no fences).
+  final List<FreeRegion> regions;
+
+  /// Park: a stream (polyline), visitor paths, bridges and lanterns.
+  final List<Pt> river;
+  final List<List<Pt>> paths;
+  final List<Pt> bridges;
+  final List<Pt> lanterns;
+
+  FreeRegion? region(String? id) {
+    for (final r in regions) {
+      if (r.id == id) return r;
+    }
+    return null;
+  }
+
   String? assetPath(String? sprite) =>
       sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';
+}
+
+/// An elliptical habitat in a park (normalised centre and radii).
+class FreeRegion {
+  const FreeRegion({
+    required this.id,
+    required this.type,
+    required this.x,
+    required this.y,
+    required this.rx,
+    required this.ry,
+  });
+
+  factory FreeRegion.fromJson(Map<String, Object?> j) => FreeRegion(
+    id: j['id']! as String,
+    type: j['type']! as String,
+    x: _d(j['x']),
+    y: _d(j['y']),
+    rx: _d(j['rx'], 0.1),
+    ry: _d(j['ry'], 0.1),
+  );
+
+  final String id;
+
+  /// `savanna`, `pond`, `trees`, `rocks`, `bamboo`, `waterhole`, `flowers`.
+  final String type;
+  final double x, y, rx, ry;
+
+  /// Is (px, py) inside the ellipse scaled by [k]?
+  bool contains(double px, double py, [double k = 1]) {
+    final dx = (px - x) / (rx * k), dy = (py - y) / (ry * k);
+    return dx * dx + dy * dy <= 1;
+  }
 }

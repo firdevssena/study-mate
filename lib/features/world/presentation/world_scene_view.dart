@@ -1,5 +1,5 @@
 import 'package:flutter/scheduler.dart' show Ticker;
-import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:flutter/services.dart' show HapticFeedback, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -124,6 +124,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   }
 
   void _tap(PlotView p) {
+    HapticFeedback.selectionClick();
     _lastTap.value = (levelId: p.level.id, at: _clock.value);
     widget.onPlotTap?.call(p);
   }

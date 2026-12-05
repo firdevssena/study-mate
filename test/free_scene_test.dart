@@ -32,7 +32,7 @@ void main() {
     test('scene types: space, underwater, the rest isoGrid', () {
       expect(space.sceneType, SceneType.space);
       expect(sea.sceneType, SceneType.underwater);
-      for (final t in catalog.themes.where((t) => t != space && t != sea)) {
+      for (final t in catalog.themes.where((t) => t != space && t != sea && t.id != 'zoo')) {
         expect(t.sceneType, SceneType.isoGrid, reason: t.id);
         expect(t.freeScene, isNull);
       }

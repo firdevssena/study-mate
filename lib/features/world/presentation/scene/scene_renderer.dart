@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../catalog/domain/catalog.dart';
 import '../../domain/world_scene.dart';
 import 'iso_renderer.dart';
+import 'park_renderer.dart';
 import 'scene_kit.dart';
 import 'space_renderer.dart';
 import 'underwater_renderer.dart';
@@ -31,6 +32,8 @@ abstract class SceneRenderer {
           IsoRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.space =>
           SpaceRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
+        SceneType.park =>
+          ParkRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.underwater =>
           UnderwaterRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
       };

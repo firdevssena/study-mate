@@ -24,7 +24,7 @@ class ThemedPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final child = Builder(builder: builder);
     return switch (type) {
-      SceneType.isoGrid => DecoratedBox(
+      SceneType.isoGrid || SceneType.park => DecoratedBox(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.93),
           borderRadius: _radius,

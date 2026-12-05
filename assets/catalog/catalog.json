@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "themes": [
     {
       "id": "fruit_garden",
@@ -1180,104 +1180,435 @@
       }
     },
     {
-      "id": "animal_shelter",
+      "id": "zoo",
       "order": 5,
-      "emoji": "🐾",
+      "emoji": "🦁",
       "name": {
-        "tr": "Hayvan Barınağı",
-        "en": "Animal Shelter"
+        "tr": "Hayvanat Bahçesi",
+        "en": "Zoo"
       },
       "description": {
-        "tr": "Çalıştıkça yeni dostlar sahiplen.",
-        "en": "Adopt new friends as you study."
+        "tr": "Çalıştıkça hayvanat bahçene yeni hayvanlar gelir.",
+        "en": "New animals come to your zoo as you study."
+      },
+      "sceneType": "park",
+      "ambientSound": "assets/audio/park.mp3",
+      "scene": {
+        "size": {
+          "w": 1600,
+          "h": 1100
+        },
+        "assetDir": "assets/worlds/zoo",
+        "seed": 21,
+        "colors": {
+          "skyTop": "#6B4C9A",
+          "skyMid": "#F08A6C",
+          "skyLow": "#FFD39B",
+          "hills": "#8FAE7A",
+          "hillsFar": "#B8A6C8",
+          "grass": "#8CC46A",
+          "grassDark": "#77B058",
+          "water": "#69C3E0",
+          "path": "#E3C88F"
+        },
+        "regions": [
+          {
+            "id": "trees",
+            "type": "trees",
+            "x": 0.2,
+            "y": 0.37,
+            "rx": 0.1,
+            "ry": 0.07
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 0.16,
+            "y": 0.56,
+            "rx": 0.12,
+            "ry": 0.08
+          },
+          {
+            "id": "savanna",
+            "type": "savanna",
+            "x": 0.46,
+            "y": 0.45,
+            "rx": 0.13,
+            "ry": 0.1
+          },
+          {
+            "id": "meadow",
+            "type": "flowers",
+            "x": 0.44,
+            "y": 0.64,
+            "rx": 0.09,
+            "ry": 0.05
+          },
+          {
+            "id": "rocks",
+            "type": "rocks",
+            "x": 0.68,
+            "y": 0.33,
+            "rx": 0.08,
+            "ry": 0.06
+          },
+          {
+            "id": "waterhole",
+            "type": "waterhole",
+            "x": 0.71,
+            "y": 0.56,
+            "rx": 0.08,
+            "ry": 0.055
+          },
+          {
+            "id": "bamboo",
+            "type": "bamboo",
+            "x": 0.88,
+            "y": 0.43,
+            "rx": 0.08,
+            "ry": 0.08
+          }
+        ],
+        "river": [
+          [
+            0.31,
+            0.24
+          ],
+          [
+            0.33,
+            0.36
+          ],
+          [
+            0.29,
+            0.47
+          ],
+          [
+            0.32,
+            0.6
+          ],
+          [
+            0.29,
+            0.74
+          ]
+        ],
+        "paths": [
+          [
+            [
+              0.04,
+              0.7
+            ],
+            [
+              0.18,
+              0.68
+            ],
+            [
+              0.31,
+              0.52
+            ],
+            [
+              0.45,
+              0.57
+            ],
+            [
+              0.58,
+              0.5
+            ],
+            [
+              0.79,
+              0.48
+            ],
+            [
+              0.98,
+              0.58
+            ]
+          ],
+          [
+            [
+              0.57,
+              0.24
+            ],
+            [
+              0.58,
+              0.38
+            ],
+            [
+              0.56,
+              0.5
+            ],
+            [
+              0.6,
+              0.64
+            ],
+            [
+              0.58,
+              0.76
+            ]
+          ]
+        ],
+        "bridges": [
+          [
+            0.31,
+            0.525
+          ]
+        ],
+        "lanterns": [
+          [
+            0.24,
+            0.62
+          ],
+          [
+            0.4,
+            0.55
+          ],
+          [
+            0.52,
+            0.53
+          ],
+          [
+            0.66,
+            0.49
+          ],
+          [
+            0.86,
+            0.5
+          ],
+          [
+            0.58,
+            0.32
+          ],
+          [
+            0.6,
+            0.66
+          ]
+        ],
+        "decorations": [
+          {
+            "type": "bush",
+            "x": 0.06,
+            "y": 0.4,
+            "size": 0.05,
+            "emoji": "🌳"
+          },
+          {
+            "type": "bush",
+            "x": 0.36,
+            "y": 0.3,
+            "size": 0.045,
+            "emoji": "🌳"
+          },
+          {
+            "type": "bush",
+            "x": 0.8,
+            "y": 0.62,
+            "size": 0.045,
+            "emoji": "🌳"
+          },
+          {
+            "type": "bush",
+            "x": 0.95,
+            "y": 0.3,
+            "size": 0.05,
+            "emoji": "🌲"
+          },
+          {
+            "type": "flowers",
+            "x": 0.1,
+            "y": 0.72,
+            "size": 0.03,
+            "emoji": "🌼"
+          },
+          {
+            "type": "flowers",
+            "x": 0.5,
+            "y": 0.71,
+            "size": 0.03,
+            "emoji": "🌷"
+          },
+          {
+            "type": "flowers",
+            "x": 0.75,
+            "y": 0.7,
+            "size": 0.03,
+            "emoji": "🌻"
+          },
+          {
+            "type": "flowers",
+            "x": 0.92,
+            "y": 0.68,
+            "size": 0.03,
+            "emoji": "🌸"
+          }
+        ]
       },
       "levels": [
         {
-          "id": "animal_shelter.cat",
+          "id": "zoo.rabbit",
           "order": 0,
-          "emoji": "🐱",
-          "name": {
-            "tr": "Kedi",
-            "en": "Cat"
-          },
-          "requiredMinutes": 0,
-          "coinPrice": 0,
-          "adUnlockable": false
-        },
-        {
-          "id": "animal_shelter.dog",
-          "order": 1,
-          "emoji": "🐶",
-          "name": {
-            "tr": "Köpek",
-            "en": "Dog"
-          },
-          "requiredMinutes": 60,
-          "coinPrice": 50,
-          "adUnlockable": true
-        },
-        {
-          "id": "animal_shelter.rabbit",
-          "order": 2,
-          "emoji": "🐰",
+          "emoji": "🐇",
           "name": {
             "tr": "Tavşan",
             "en": "Rabbit"
           },
-          "requiredMinutes": 180,
-          "coinPrice": 150,
-          "adUnlockable": true
+          "requiredMinutes": 0,
+          "coinPrice": 0,
+          "adUnlockable": false,
+          "sprite": "rabbit",
+          "place": {
+            "motion": "roam",
+            "region": "meadow",
+            "herd": 3,
+            "size": 0.035,
+            "speed": 0.02,
+            "seed": 101,
+            "x": 0.44,
+            "y": 0.682
+          }
         },
         {
-          "id": "animal_shelter.hamster",
-          "order": 3,
-          "emoji": "🐹",
+          "id": "zoo.penguin",
+          "order": 1,
+          "emoji": "🐧",
           "name": {
-            "tr": "Hamster",
-            "en": "Hamster"
+            "tr": "Penguen",
+            "en": "Penguin"
+          },
+          "requiredMinutes": 60,
+          "coinPrice": 50,
+          "adUnlockable": true,
+          "sprite": "penguin",
+          "place": {
+            "motion": "roam",
+            "region": "pond",
+            "herd": 3,
+            "size": 0.035,
+            "speed": 0.015,
+            "seed": 118,
+            "x": 0.16,
+            "y": 0.628,
+            "special": "dive"
+          }
+        },
+        {
+          "id": "zoo.flamingo",
+          "order": 2,
+          "emoji": "🦩",
+          "name": {
+            "tr": "Flamingo",
+            "en": "Flamingo"
+          },
+          "requiredMinutes": 180,
+          "coinPrice": 150,
+          "adUnlockable": true,
+          "sprite": "flamingo",
+          "place": {
+            "motion": "roam",
+            "region": "pond",
+            "herd": 3,
+            "size": 0.045,
+            "speed": 0.01,
+            "seed": 135,
+            "x": 0.16,
+            "y": 0.628,
+            "special": "oneLeg"
+          }
+        },
+        {
+          "id": "zoo.zebra",
+          "order": 3,
+          "emoji": "🦓",
+          "name": {
+            "tr": "Zebra",
+            "en": "Zebra"
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "zebra",
+          "place": {
+            "motion": "roam",
+            "region": "savanna",
+            "herd": 2,
+            "size": 0.06,
+            "speed": 0.02,
+            "seed": 152,
+            "x": 0.46,
+            "y": 0.535
+          }
         },
         {
-          "id": "animal_shelter.parrot",
+          "id": "zoo.giraffe",
           "order": 4,
-          "emoji": "🦜",
+          "emoji": "🦒",
           "name": {
-            "tr": "Papağan",
-            "en": "Parrot"
+            "tr": "Zürafa",
+            "en": "Giraffe"
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "giraffe",
+          "place": {
+            "motion": "roam",
+            "region": "trees",
+            "herd": 1,
+            "size": 0.08,
+            "speed": 0.012,
+            "seed": 169,
+            "x": 0.2,
+            "y": 0.429,
+            "special": "leaves"
+          }
         },
         {
-          "id": "animal_shelter.hedgehog",
+          "id": "zoo.elephant",
           "order": 5,
-          "emoji": "🦔",
+          "emoji": "🐘",
           "name": {
-            "tr": "Kirpi",
-            "en": "Hedgehog"
+            "tr": "Fil",
+            "en": "Elephant"
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "elephant",
+          "place": {
+            "motion": "roam",
+            "region": "waterhole",
+            "herd": 1,
+            "size": 0.09,
+            "speed": 0.01,
+            "seed": 186,
+            "x": 0.71,
+            "y": 0.607,
+            "special": "spray"
+          }
         },
         {
-          "id": "animal_shelter.fox",
+          "id": "zoo.lion",
           "order": 6,
-          "emoji": "🦊",
+          "emoji": "🦁",
           "name": {
-            "tr": "Tilki",
-            "en": "Fox"
+            "tr": "Aslan",
+            "en": "Lion"
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "lion",
+          "place": {
+            "motion": "roam",
+            "region": "rocks",
+            "herd": 1,
+            "size": 0.07,
+            "speed": 0.012,
+            "seed": 203,
+            "x": 0.68,
+            "y": 0.381,
+            "special": "sleepy"
+          }
         },
         {
-          "id": "animal_shelter.panda",
+          "id": "zoo.panda",
           "order": 7,
           "emoji": "🐼",
           "name": {
@@ -1286,7 +1617,19 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "panda",
+          "place": {
+            "motion": "roam",
+            "region": "bamboo",
+            "herd": 1,
+            "size": 0.07,
+            "speed": 0.008,
+            "seed": 220,
+            "x": 0.88,
+            "y": 0.498,
+            "special": "bamboo"
+          }
         }
       ]
     },

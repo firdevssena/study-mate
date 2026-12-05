@@ -47,7 +47,7 @@ class Roam {
   }
 
   static _Plan _plan(int seed, FreeRegion r, double speed, bool sleepy, bool special) {
-    final key = '$seed|${r.id}|$speed|$sleepy|$special';
+    final key = '$seed|${r.id}|${r.x}|${r.y}|${r.rx}|${r.ry}|$speed|$sleepy|$special';
     return _plans[key] ??= () {
       final rnd = math.Random(seed);
       final home = pointIn(r, rnd);

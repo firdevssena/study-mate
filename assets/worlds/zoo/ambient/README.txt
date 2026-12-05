@@ -1,0 +1,1 @@
+Ortam hayvanlari (seviye degil): duck, peacock, squirrel, bird, butterfly, turtle, keeper (.png, sola bakan, alttan ortali). Yuruyus icin istege bagli <ad>_walk.png: yan yana 4 kare. Bkz. ../../README.md

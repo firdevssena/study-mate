@@ -4,13 +4,15 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../catalog/domain/catalog.dart';
+import '../../domain/ambient.dart';
 import '../../domain/world_scene.dart';
 import 'scene_kit.dart';
 import 'scene_renderer.dart';
 
 /// Isometric grid worlds (Kasaba and the automatic layouts): ground,
-/// paths and plots are painted once; buildings, decorations and walkers
-/// are drawn back to front every frame.
+/// paths and plots are painted once; buildings, decorations and ambient
+/// life (villagers, a dog, hens, ducks, birds) are drawn back to front
+/// every frame.
 class IsoRenderer extends SceneRenderer {
   IsoRenderer({
     required super.scene,
@@ -42,6 +44,19 @@ class IsoRenderer extends SceneRenderer {
 
   @override
   CustomPainter background(SceneFrame f) => FnPainter(_paintGround, key: paintKey);
+
+  @override
+  Offset ambientGround(AmbientPose a) {
+    final (cx, cy) = g.center(a.x, a.y);
+    return Offset(cx, cy + g.tileH * 0.08);
+  }
+
+  @override
+  double ambientWidth(AmbientPose a) => a.spec.size * a.scale * g.tileW;
+
+  /// On screen, x - y grows to the right.
+  @override
+  bool ambientFacesRight(AmbientPose a) => a.dx - a.dy > 0;
 
   @override
   CustomPainter foreground(SceneFrame f) =>
@@ -175,6 +190,7 @@ class IsoRenderer extends SceneRenderer {
     'dock': 0.32,
     'rock': 0.26,
     'bench': 0.28,
+    'kennel': 0.3,
   };
 
   void _paintObjects(Canvas canvas, SceneFrame f) {
@@ -217,21 +233,13 @@ class IsoRenderer extends SceneRenderer {
       ));
     }
 
-    if (f.animate) {
-      for (final (i, w) in spec.walkers.indexed) {
-        final pos = _walkerAt(w, t + i * 3.7);
-        if (pos == null) continue;
-        final (x, y, facingRight) = pos;
-        items.add((WorldSceneRules.depth(x, y) + 0.01, () {
-          final (cx, cy) = g.center(x, y);
-          final bob = (math.sin(t * 9 + i).abs()) * 2.5;
-          canvas.save();
-          canvas.translate(cx, g.baseY(cy) - 6 - bob);
-          if (facingRight) canvas.scale(-1, 1);
-          _thing(canvas, sprites[w.sprite], w.emoji, 0, 0, g.tileW * 0.22);
-          canvas.restore();
-        }));
-      }
+    for (final a in ambientPoses(f)) {
+      if (!a.visible) continue;
+      // Flying birds pass over everything; perched ones sit just in front.
+      final depth = a.act == AmbientAct.fly
+          ? double.infinity
+          : WorldSceneRules.depth(a.x, a.y) + (a.lift > 0 ? 0.3 : 0.01);
+      items.add((depth, () => paintAmbient(canvas, a, f)));
     }
 
     items.sort((a, b) => a.$1.compareTo(b.$1));
@@ -392,33 +400,6 @@ class IsoRenderer extends SceneRenderer {
         );
       }
     }
-  }
-
-  /// Fractional tile position and facing of a walker going back and forth.
-  (double, double, bool)? _walkerAt(SceneWalker w, double t) {
-    if (w.path.length < 2) return null;
-    final segs = <double>[];
-    for (var i = 1; i < w.path.length; i++) {
-      final a = w.path[i - 1], b = w.path[i];
-      segs.add(math.sqrt(math.pow(b.x - a.x, 2) + math.pow(b.y - a.y, 2)));
-    }
-    final total = segs.fold<double>(0, (a, b) => a + b);
-    if (total == 0) return null;
-    final d = (t * w.speed) % (2 * total);
-    final forward = d <= total;
-    var s = forward ? d : 2 * total - d;
-    for (var i = 0; i < segs.length; i++) {
-      if (s <= segs[i] || i == segs.length - 1) {
-        final a = w.path[i], b = w.path[i + 1];
-        final k = segs[i] == 0 ? 0.0 : (s / segs[i]).clamp(0.0, 1.0);
-        final x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
-        // Screen-space direction: x - y grows to the right.
-        final dx = ((b.x - a.x) - (b.y - a.y)) * (forward ? 1 : -1);
-        return (x, y, dx > 0);
-      }
-      s -= segs[i];
-    }
-    return null;
   }
 }
 

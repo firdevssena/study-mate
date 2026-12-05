@@ -101,30 +101,6 @@ class SceneDecoration {
   bool get isGround => rect != null;
 }
 
-/// A small character walking back and forth along [path].
-class SceneWalker {
-  const SceneWalker({
-    required this.path,
-    this.emoji = '🚶',
-    this.sprite,
-    this.speed = 0.5,
-  });
-
-  factory SceneWalker.fromJson(Map<String, Object?> j) => SceneWalker(
-    path: [for (final p in j['path']! as List) TilePos.fromJson(p)],
-    emoji: (j['emoji'] as String?) ?? '🚶',
-    sprite: j['sprite'] as String?,
-    speed: ((j['speed'] as num?) ?? 0.5).toDouble(),
-  );
-
-  final List<TilePos> path;
-  final String emoji;
-  final String? sprite;
-
-  /// Tiles per second.
-  final double speed;
-}
-
 /// How a theme's world is laid out and drawn. Sprites are file names
 /// (without `.png`) inside [assetDir]; missing ones fall back to emoji.
 class SceneSpec {
@@ -139,7 +115,9 @@ class SceneSpec {
     this.groundColor = '#8BC86A',
     this.edgeColor = '#6FAE52',
     this.decorations = const [],
-    this.walkers = const [],
+    this.regions = const [],
+    this.paths = const [],
+    this.perches = const [],
   });
 
   factory SceneSpec.fromJson(Map<String, Object?> j) {
@@ -160,10 +138,12 @@ class SceneSpec {
         for (final d in (j['decorations'] as List?) ?? const [])
           SceneDecoration.fromJson(Map<String, Object?>.from(d as Map)),
       ],
-      walkers: [
-        for (final w in (j['walkers'] as List?) ?? const [])
-          SceneWalker.fromJson(Map<String, Object?>.from(w as Map)),
+      regions: [
+        for (final r in (j['regions'] as List?) ?? const [])
+          FreeRegion.fromJson(Map<String, Object?>.from(r as Map)),
       ],
+      paths: [for (final p in (j['paths'] as List?) ?? const []) _pts(p)],
+      perches: _perches(j['perches']),
     );
   }
 
@@ -177,7 +157,14 @@ class SceneSpec {
   final String groundColor;
   final String edgeColor;
   final List<SceneDecoration> decorations;
-  final List<SceneWalker> walkers;
+
+  /// Ambient life, in tile coordinates: habitats (ellipses), walking lines
+  /// and spots where birds land.
+  final List<FreeRegion> regions;
+  final List<List<Pt>> paths;
+  final List<Perch> perches;
+
+  FreeRegion? region(String? id) => _regionIn(regions, id);
 
   /// Full asset path for a sprite name, or null without an asset folder.
   String? assetPath(String? sprite) =>
@@ -253,6 +240,7 @@ class StudyTheme {
     this.freeScene,
     this.ambientSound,
     this.hidden = false,
+    this.ambient = const [],
   });
 
   factory StudyTheme.fromJson(Map<String, Object?> j) {
@@ -280,6 +268,10 @@ class StudyTheme {
           : null,
       ambientSound: j['ambientSound'] as String?,
       hidden: (j['hidden'] as bool?) ?? false,
+      ambient: [
+        for (final a in (j['ambient'] as List?) ?? const [])
+          AmbientSpec.fromJson(Map<String, Object?>.from(a as Map)),
+      ],
     );
   }
 
@@ -303,6 +295,10 @@ class StudyTheme {
 
   /// Retired: kept so old progress still resolves, never offered in the UI.
   final bool hidden;
+
+  /// Ambient animals and people, front of the list first: when the scene
+  /// is busy the ones at the end are left out first.
+  final List<AmbientSpec> ambient;
 
   Level? levelById(String id) {
     for (final l in levels) {
@@ -365,6 +361,134 @@ List<Pt> _pts(Object? j) => [
 
 double _d(Object? v, [double fallback = 0]) =>
     (v as num?)?.toDouble() ?? fallback;
+
+/// A landing spot: ground position plus how high above it (scene units).
+typedef Perch = ({double x, double y, double lift});
+
+List<Perch> _perches(Object? j) => [
+  for (final p in (j as List?) ?? const [])
+    (x: _d((p as List)[0]), y: _d(p[1]), lift: p.length > 2 ? _d(p[2]) : 0.0),
+];
+
+FreeRegion? _regionIn(List<FreeRegion> regions, String? id) {
+  for (final r in regions) {
+    if (r.id == id) return r;
+  }
+  return null;
+}
+
+/// Ambient life of a world (ducks, birds, a dog, villagers…): always there,
+/// never a level — no coins, minutes or stats, untouched by wilting. Kept
+/// in its own region or path; positions use the scene's own coordinates
+/// (normalised for free scenes, tiles for grids).
+///
+/// Motions: `roam` (wanders a region), `path` (walks a line, stopping now
+/// and then), `line` (swims in a row on a pond), `shore` (crawls along a
+/// pond's edge), `sky` (flies between perches), `flutter` (butterflies),
+/// `spot` (stays put: a cat on a fence).
+class AmbientSpec {
+  const AmbientSpec({
+    required this.id,
+    required this.kind,
+    required this.motion,
+    this.emojis = const ['🐦'],
+    this.sprites = const [],
+    this.count = 1,
+    this.region,
+    this.path = 0,
+    this.x = 0,
+    this.y = 0,
+    this.lift = 0,
+    this.speed = 0.02,
+    this.size = 0.03,
+    this.small = 1,
+    this.seed = 1,
+    this.night = 'sleep',
+    this.react = 'jump',
+    this.requires,
+    this.sound,
+  });
+
+  factory AmbientSpec.fromJson(Map<String, Object?> j) {
+    List<String> list(Object? v) => switch (v) {
+      final String s => [s],
+      final List<Object?> l => l.cast<String>(),
+      _ => const [],
+    };
+    final kind = j['kind']! as String;
+    return AmbientSpec(
+      id: (j['id'] as String?) ?? kind,
+      kind: kind,
+      motion: j['motion']! as String,
+      emojis: [...list(j['emoji']), if (j['emoji'] == null) '🐦'],
+      sprites: list(j['sprite']),
+      count: (j['count'] as int?) ?? 1,
+      region: j['region'] as String?,
+      path: (j['path'] as int?) ?? 0,
+      x: _d(j['x']),
+      y: _d(j['y']),
+      lift: _d(j['lift']),
+      speed: _d(j['speed'], 0.02),
+      size: _d(j['size'], 0.03),
+      small: _d(j['small'], 1),
+      seed: (j['seed'] as int?) ?? 1,
+      night: (j['night'] as String?) ?? 'sleep',
+      react: (j['react'] as String?) ?? 'jump',
+      requires: j['requires'] as String?,
+      sound: j['sound'] as String?,
+    );
+  }
+
+  final String id;
+
+  /// What it is (`duck`, `dog`, …): picks its little animations.
+  final String kind;
+  final String motion;
+
+  /// Placeholder per member (the last one repeats): a hen, then chicks.
+  final List<String> emojis;
+
+  /// Sprite names per member, inside `<assetDir>/ambient/`.
+  final List<String> sprites;
+  final int count;
+  final String? region;
+
+  /// Index into the scene's paths.
+  final int path;
+
+  /// Its spot (`spot`), or home at night (`home`).
+  final double x, y;
+
+  /// Height above the ground at its spot (a cat on a fence), scene units.
+  final double lift;
+
+  /// Scene coordinates per second.
+  final double speed;
+
+  /// Width: a fraction of the scene width (free scenes) or of a tile.
+  final double size;
+
+  /// Size of every member after the first (chicks behind a hen).
+  final double small;
+  final int seed;
+
+  /// At night or on break: `sleep`, `hide`, `perch`, `home`.
+  final String night;
+
+  /// Reaction to a tap: `quack`, `fan`, `wag`, `meow`, `cluck`, `wave`,
+  /// `ring`, `flap`, `jump`.
+  final String react;
+
+  /// A level that must be built first (the baker needs the bakery).
+  final String? requires;
+
+  /// Optional tap sound (played only with ambient sound on).
+  final String? sound;
+
+  String emojiOf(int i) => emojis[i < emojis.length ? i : emojis.length - 1];
+  String? spriteOf(int i) =>
+      sprites.isEmpty ? null : sprites[i < sprites.length ? i : sprites.length - 1];
+}
 
 /// An elliptical orbit in normalised scene coordinates.
 class Orbit {
@@ -526,6 +650,7 @@ class FreeSceneSpec {
     this.paths = const [],
     this.bridges = const [],
     this.lanterns = const [],
+    this.perches = const [],
   });
 
   factory FreeSceneSpec.fromJson(Map<String, Object?> j) {
@@ -548,6 +673,7 @@ class FreeSceneSpec {
       paths: [for (final p in (j['paths'] as List?) ?? const []) _pts(p)],
       bridges: _pts(j['bridges']),
       lanterns: _pts(j['lanterns']),
+      perches: _perches(j['perches']),
     );
   }
 
@@ -571,12 +697,10 @@ class FreeSceneSpec {
   final List<Pt> bridges;
   final List<Pt> lanterns;
 
-  FreeRegion? region(String? id) {
-    for (final r in regions) {
-      if (r.id == id) return r;
-    }
-    return null;
-  }
+  /// Where ambient birds land (tree tops, the bridge, lanterns).
+  final List<Perch> perches;
+
+  FreeRegion? region(String? id) => _regionIn(regions, id);
 
   String? assetPath(String? sprite) =>
       sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';

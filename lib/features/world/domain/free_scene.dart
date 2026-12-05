@@ -56,8 +56,8 @@ class FreeSceneRules {
   static const ambientMoving = {
     SceneType.space: 4,
     SceneType.underwater: bubbleCount,
-    // Three birds, drifting clouds, fireflies.
-    SceneType.park: 5,
+    // Drifting clouds and fireflies (birds are ambient life now).
+    SceneType.park: 2,
   };
 
   static const _travelling = {'pass', 'dash', 'school', 'cruise', 'crawl', 'sidestep'};

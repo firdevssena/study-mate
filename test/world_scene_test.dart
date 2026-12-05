@@ -40,7 +40,7 @@ void main() {
         expect(t.y, inInclusiveRange(0, spec.gridH - 1));
       }
       expect(spec.decorations.where((d) => d.isGround), isNotEmpty);
-      expect(spec.walkers, isNotEmpty);
+      expect(town.ambient.where((a) => a.kind == 'villager'), isNotEmpty);
       expect(spec.assetPath('house'), 'assets/worlds/town/house.png');
     });
 

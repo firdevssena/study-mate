@@ -14,6 +14,47 @@ import '../../settings/application/settings_controller.dart';
 /// audio mixes with the user's own music instead of stopping it. Nothing
 /// happens until the setting is turned on, or when the theme has no sound
 /// file bundled yet.
+/// Mixes with the user's own music instead of stopping it.
+Future<void> _configureSession() async {
+  if (_sessionReady) return;
+  final session = await AudioSession.instance;
+  await session.configure(const AudioSessionConfiguration(
+    avAudioSessionCategory: AVAudioSessionCategory.ambient,
+    avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.mixWithOthers,
+    androidAudioAttributes: AndroidAudioAttributes(
+      contentType: AndroidAudioContentType.music,
+      usage: AndroidAudioUsage.game,
+    ),
+    androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
+    androidWillPauseWhenDucked: false,
+  ));
+  _sessionReady = true;
+}
+
+var _sessionReady = false;
+Set<String>? _bundled;
+AudioPlayer? _sfx;
+
+Future<bool> _isBundled(String asset) async {
+  _bundled ??= (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
+  return _bundled!.contains(asset);
+}
+
+/// A short sound when an ambient creature is tapped (a quack, a meow).
+/// Callers check the ambient sound setting; a missing file is silent.
+Future<void> playAmbientSfx(String asset) async {
+  try {
+    if (!await _isBundled(asset)) return;
+    await _configureSession();
+    final p = _sfx ??= AudioPlayer();
+    await p.setAsset(asset);
+    await p.setVolume(0.6);
+    unawaited(p.play());
+  } catch (_) {
+    // Sound is a nicety.
+  }
+}
+
 class AmbientSoundHost extends ConsumerStatefulWidget {
   const AmbientSoundHost({super.key, required this.child});
   final Widget child;
@@ -27,7 +68,6 @@ class _AmbientSoundHostState extends ConsumerState<AmbientSoundHost>
   AudioPlayer? _player;
   String? _wanted;
   var _resumed = true;
-  var _sessionReady = false;
 
   @override
   void initState() {
@@ -54,22 +94,8 @@ class _AmbientSoundHostState extends ConsumerState<AmbientSoundHost>
     await _player?.stop();
     if (asset == null) return;
     try {
-      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets();
-      if (!bundled.contains(asset) || _wanted != asset) return;
-      if (!_sessionReady) {
-        final session = await AudioSession.instance;
-        await session.configure(const AudioSessionConfiguration(
-          avAudioSessionCategory: AVAudioSessionCategory.ambient,
-          avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.mixWithOthers,
-          androidAudioAttributes: AndroidAudioAttributes(
-            contentType: AndroidAudioContentType.music,
-            usage: AndroidAudioUsage.game,
-          ),
-          androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
-          androidWillPauseWhenDucked: false,
-        ));
-        _sessionReady = true;
-      }
+      if (!await _isBundled(asset) || _wanted != asset) return;
+      await _configureSession();
       final p = _player ??= AudioPlayer();
       await p.setAsset(asset);
       await p.setLoopMode(LoopMode.one);

@@ -20,7 +20,9 @@ Yeni klasörü `pubspec.yaml` içindeki `flutter > assets` listesine eklemeyi un
 | `plot_locked.png` | Kilitli arsa tabelası |
 | `ground_grass.png`, `path.png`, `water.png` | Zemin karoları |
 | `tree.png`, `pine.png`, `fence.png`, `flowers.png`, `dock.png`, `rock.png` | Süsler |
-| `villager.png`, `villager_2.png` | Yürüyen köylüler (sola bakan) |
+| `kennel.png` | Köpek kulübesi |
+
+Ortam canlıları `assets/worlds/town/ambient/` altında: `villager`, `villager_2`, `villager_3`, `dog`, `cat`, `hen`, `chick`, `duck`, `bird`, `baker`, `child_bike` (sola bakan, alttan ortalı). Yürürken istenirse `<ad>_walk.png`: yan yana 4 kare.
 
 ## Uzay İstasyonu (`assets/worlds/space_station/`)
 Serbest sahne (ızgara yok), tuval 1000 × 1100 birim. Görseller **ortalanarak** çizilir, genişlik `place.size` ile belirlenir.
@@ -50,6 +52,8 @@ Park sahnesi, tuval 1600 × 1100. Hayvanlar 3/4 yandan, **sola bakar**.
 |---|---|
 | `rabbit.png`, `penguin.png`, `flamingo.png`, `zebra.png`, `giraffe.png`, `elephant.png`, `lion.png`, `panda.png` | Yetişkin hayvanlar |
 | `<hayvan>_wilted.png` | Uyuyan hâl (yoksa gri tonlu çizilir) |
+
+Ortam canlıları (seviye değil) `assets/worlds/zoo/ambient/` altında: `duck`, `peacock`, `squirrel`, `bird`, `butterfly`, `turtle`, `keeper`. İsteğe bağlı `<ad>_walk.png` (4 kare). Dokunma sesleri `assets/audio/ambient/` altında, yalnızca Ortam sesi açıkken çalar.
 
 ## Meyve Bahçesi (`assets/worlds/fruit_garden/`)
 Bahçe sahnesi, tuval 2800 × 1100 (soldan sağa ılıman, Akdeniz, tropik). Ağaçlar şimdilik kodla çiziliyor; mevsim ve olgunluk hâlleri de kodda.

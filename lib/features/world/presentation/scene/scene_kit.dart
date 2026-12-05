@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/ambient.dart';
+
 /// A just-finished session: the built level pops in with coins and confetti.
 class SceneCelebration {
   SceneCelebration({required this.levelId, required this.coins});
@@ -29,6 +31,7 @@ class SceneFrame {
     this.southern = false,
     this.revealing = const {},
     Animation<double>? reveal,
+    this.view,
   })  : now = now ?? DateTime.now(),
         reveal = reveal ?? const AlwaysStoppedAnimation(1);
 
@@ -56,6 +59,19 @@ class SceneFrame {
   /// Orchard zones whose fog is lifting right now, and how far (0→1).
   final Set<String> revealing;
   final Animation<double> reveal;
+
+  /// The part of the scene on screen right now (scene units); null when
+  /// everything is visible (previews). Off-screen life is not drawn.
+  final Rect? Function()? view;
+
+  /// Night or break: ambient life sleeps or goes home.
+  bool get night => AmbientRules.isNight(evening: evening.value, now: now);
+
+  /// Is [p] (with [margin] around it) on screen?
+  bool onScreen(Offset p, [double margin = 80]) {
+    final v = view?.call();
+    return v == null || v.inflate(margin).contains(p);
+  }
 
   Listenable get repaint => Listenable.merge([clock, celebrate, evening, lastTap, reveal]);
 

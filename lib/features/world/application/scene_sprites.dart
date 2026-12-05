@@ -21,7 +21,8 @@ Set<String> spriteNamesFor(StudyTheme theme) {
     for (final l in theme.levels)
       if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted'],
     for (final d in iso?.decorations ?? const <SceneDecoration>[]) ?d.sprite,
-    for (final w in iso?.walkers ?? const <SceneWalker>[]) ?w.sprite,
+    for (final a in theme.ambient)
+      for (final n in a.sprites) ...['ambient/$n', 'ambient/${n}_walk'],
     for (final d in free?.decorations ?? const <FreeDecoration>[]) ?d.sprite,
   };
 }

@@ -1,0 +1,1 @@
+Ortam hayvanlari ve insanlar (seviye degil): villager, villager_2, villager_3, dog, cat, hen, chick, duck, bird, baker, child_bike (.png, sola bakan, alttan ortali). Yuruyus icin istege bagli <ad>_walk.png: yan yana 4 kare. Bkz. ../../README.md

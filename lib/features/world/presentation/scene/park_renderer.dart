@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../catalog/domain/catalog.dart';
+import '../../domain/ambient.dart';
 import '../../domain/free_scene.dart';
 import '../../domain/motion.dart';
 import '../../domain/world_scene.dart';
@@ -11,10 +12,12 @@ import 'free_renderer.dart';
 import 'scene_kit.dart';
 import 'scene_renderer.dart';
 
-/// An open-range zoo at sunset: soft hills, drifting clouds and birds;
+/// An open-range zoo at sunset: soft hills and drifting clouds;
 /// habitats split by a stream, rocks and plants (no fences); visitor paths
 /// with wooden bridges. Animals roam their habitat (see domain/park.dart)
-/// and each has a small act of its own. Night brings fireflies and lanterns.
+/// and each has a small act of its own. Ambient life (ducks, a peacock,
+/// squirrels, birds, butterflies, a turtle, the keeper) lives around them
+/// (see domain/ambient.dart). Night brings fireflies and lanterns.
 class ParkRenderer extends FreeRenderer {
   ParkRenderer({
     required super.scene,
@@ -48,6 +51,12 @@ class ParkRenderer extends FreeRenderer {
 
   Offset p(Pt q) => Offset(q.$1 * w, q.$2 * h);
 
+  @override
+  Offset ambientGround(AmbientPose a) => Offset(a.x * w, a.y * h);
+
+  @override
+  double ambientWidth(AmbientPose a) => a.spec.size * a.scale * w;
+
   // ------------------------------------------------------------- background
 
   void _paintBackground(Canvas canvas, SceneFrame f) {
@@ -68,24 +77,6 @@ class ParkRenderer extends FreeRenderer {
       final x = ((x0 + Motion.drift(t, 0.004 + s * 0.004)) % 1.2 - 0.1) * w;
       _cloud(canvas, Offset(x, h * (0.05 + y0 * 0.12)), 60 + s * 60, i);
     }
-    if (f.animate) {
-      for (var i = 0; i < 3; i++) {
-        final x = ((t * (0.012 + i * 0.003) + i * 0.31) % 1.3 - 0.15) * w;
-        final y = h * (0.08 + i * 0.03) + math.sin(t * 0.8 + i) * 8;
-        final flap = math.sin(t * 7 + i * 2) * 6;
-        final bird = Path()
-          ..moveTo(x - 12, y - flap)
-          ..quadraticBezierTo(x - 5, y - 3, x, y)
-          ..quadraticBezierTo(x + 5, y - 3, x + 12, y - flap);
-        canvas.drawPath(
-            bird,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2.5
-              ..color = const Color(0xFF4A3B5C));
-      }
-    }
-
     canvas.drawPicture(_ground[scene.theme.id] ??= _recordGround());
 
     // Glints on the water.
@@ -334,12 +325,23 @@ class ParkRenderer extends FreeRenderer {
       emoji.paintCentered(canvas, d.emoji ?? '•', d.x * w, d.y * h, d.size * w);
     }
 
-    for (final a in actors) {
-      final plot = plotOf(a);
-      canvas.save();
-      popAround(canvas, f, plot.level.id, pos(a));
-      _animal(canvas, a, plot, t, f);
-      canvas.restore();
+    // Animals and ambient life together, back to front; birds in flight
+    // pass over everything.
+    final drawn = <(double, void Function())>[
+      for (final a in actors)
+        (a.y + a.size * 0.3, () {
+          final plot = plotOf(a);
+          canvas.save();
+          popAround(canvas, f, plot.level.id, pos(a));
+          _animal(canvas, a, plot, t, f);
+          canvas.restore();
+        }),
+      for (final a in ambientPoses(f))
+        if (a.visible)
+          (a.act == AmbientAct.fly ? double.infinity : a.y, () => paintAmbient(canvas, a, f)),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    for (final d in drawn) {
+      d.$2();
     }
 
     // Night: fireflies and lantern light.

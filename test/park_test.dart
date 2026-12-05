@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_mate/features/catalog/domain/catalog.dart';
+import 'package:study_mate/features/world/domain/ambient.dart';
 import 'package:study_mate/features/world/domain/free_scene.dart';
 import 'package:study_mate/features/world/domain/park.dart';
 import 'package:study_mate/features/world/domain/world_scene.dart';
@@ -168,7 +169,7 @@ void main() {
     });
 
     test('within the moving-object budget when every herd is full', () {
-      expect(FreeSceneRules.movingObjectCount(full(9)),
+      expect(AmbientRules.movingObjectCount(full(9)),
           lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
     });
   });

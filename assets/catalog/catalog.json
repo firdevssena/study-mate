@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "themes": [
     {
       "id": "fruit_garden",
@@ -1519,41 +1519,237 @@
             "y": 8,
             "emoji": "🪨",
             "sprite": "rock"
-          }
-        ],
-        "walkers": [
-          {
-            "emoji": "🚶",
-            "sprite": "villager",
-            "speed": 0.6,
-            "path": [
-              [
-                0,
-                4
-              ],
-              [
-                8,
-                4
-              ]
-            ]
           },
           {
-            "emoji": "🚶‍♀️",
-            "sprite": "villager_2",
-            "speed": 0.45,
-            "path": [
-              [
-                4,
-                8
-              ],
-              [
-                4,
-                0
-              ]
-            ]
+            "type": "kennel",
+            "x": 2,
+            "y": 5,
+            "emoji": "🛖",
+            "sprite": "kennel"
           }
+        ],
+        "regions": [
+          {
+            "id": "yard",
+            "type": "yard",
+            "x": 5.8,
+            "y": 1.0,
+            "rx": 0.7,
+            "ry": 0.55
+          },
+          {
+            "id": "pond",
+            "type": "pond",
+            "x": 1.5,
+            "y": 6.5,
+            "rx": 0.72,
+            "ry": 0.72
+          },
+          {
+            "id": "bakery_front",
+            "type": "street",
+            "x": 5.55,
+            "y": 3.62,
+            "rx": 0.3,
+            "ry": 0.16
+          }
+        ],
+        "paths": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        ],
+        "perches": [
+          [
+            5,
+            2,
+            22
+          ],
+          [
+            7,
+            2,
+            22
+          ],
+          [
+            8,
+            2,
+            22
+          ],
+          [
+            3,
+            6,
+            0
+          ],
+          [
+            6,
+            6,
+            0
+          ]
         ]
-      }
+      },
+      "ambient": [
+        {
+          "id": "villager_a",
+          "kind": "villager",
+          "motion": "path",
+          "emoji": [
+            "🚶",
+            "🚶‍♀️"
+          ],
+          "sprite": [
+            "villager",
+            "villager_2"
+          ],
+          "count": 2,
+          "path": 0,
+          "speed": 0.45,
+          "size": 0.2,
+          "seed": 1,
+          "night": "hide",
+          "react": "wave"
+        },
+        {
+          "id": "villager_b",
+          "kind": "villager",
+          "motion": "path",
+          "emoji": [
+            "🧍‍♂️"
+          ],
+          "sprite": [
+            "villager_3"
+          ],
+          "count": 1,
+          "path": 1,
+          "speed": 0.38,
+          "size": 0.2,
+          "seed": 6,
+          "night": "hide",
+          "react": "wave"
+        },
+        {
+          "kind": "dog",
+          "motion": "path",
+          "emoji": "🐕",
+          "sprite": "dog",
+          "count": 1,
+          "path": 1,
+          "speed": 0.55,
+          "size": 0.2,
+          "seed": 3,
+          "x": 2.15,
+          "y": 5.3,
+          "night": "home",
+          "react": "wag",
+          "sound": "assets/audio/ambient/dog.mp3"
+        },
+        {
+          "kind": "cat",
+          "motion": "spot",
+          "emoji": "🐈",
+          "sprite": "cat",
+          "count": 1,
+          "x": 6,
+          "y": 2,
+          "lift": 20,
+          "size": 0.17,
+          "seed": 2,
+          "night": "sleep",
+          "react": "meow",
+          "sound": "assets/audio/ambient/cat.mp3"
+        },
+        {
+          "kind": "hen",
+          "motion": "roam",
+          "emoji": [
+            "🐔",
+            "🐤"
+          ],
+          "sprite": [
+            "hen",
+            "chick"
+          ],
+          "count": 4,
+          "region": "yard",
+          "speed": 0.18,
+          "size": 0.18,
+          "small": 0.55,
+          "seed": 8,
+          "night": "sleep",
+          "react": "cluck",
+          "sound": "assets/audio/ambient/hen.mp3"
+        },
+        {
+          "kind": "duck",
+          "motion": "line",
+          "emoji": "🦆",
+          "sprite": "duck",
+          "count": 3,
+          "region": "pond",
+          "speed": 0.12,
+          "size": 0.17,
+          "seed": 5,
+          "night": "sleep",
+          "react": "quack",
+          "sound": "assets/audio/ambient/duck.mp3"
+        },
+        {
+          "kind": "bird",
+          "motion": "sky",
+          "emoji": "🐦",
+          "sprite": "bird",
+          "count": 3,
+          "speed": 0.5,
+          "size": 0.12,
+          "seed": 1,
+          "night": "perch",
+          "react": "flap",
+          "sound": "assets/audio/ambient/bird.mp3"
+        },
+        {
+          "kind": "baker",
+          "motion": "roam",
+          "emoji": "🧑‍🍳",
+          "sprite": "baker",
+          "count": 1,
+          "region": "bakery_front",
+          "speed": 0.08,
+          "size": 0.2,
+          "seed": 4,
+          "night": "hide",
+          "react": "wave",
+          "requires": "town.bakery"
+        },
+        {
+          "kind": "child",
+          "motion": "path",
+          "emoji": "🚴",
+          "sprite": "child_bike",
+          "count": 1,
+          "path": 0,
+          "speed": 0.9,
+          "size": 0.22,
+          "seed": 12,
+          "night": "hide",
+          "react": "ring"
+        }
+      ]
     },
     {
       "id": "zoo",
@@ -1814,6 +2010,43 @@
             "size": 0.03,
             "emoji": "🌸"
           }
+        ],
+        "perches": [
+          [
+            0.13,
+            0.335,
+            82
+          ],
+          [
+            0.265,
+            0.328,
+            82
+          ],
+          [
+            0.21,
+            0.31,
+            86
+          ],
+          [
+            0.31,
+            0.525,
+            14
+          ],
+          [
+            0.4,
+            0.55,
+            46
+          ],
+          [
+            0.86,
+            0.5,
+            46
+          ],
+          [
+            0.66,
+            0.49,
+            46
+          ]
         ]
       },
       "levels": [
@@ -2006,6 +2239,100 @@
             "y": 0.498,
             "special": "bamboo"
           }
+        }
+      ],
+      "ambient": [
+        {
+          "kind": "duck",
+          "motion": "line",
+          "emoji": "🦆",
+          "sprite": "duck",
+          "count": 4,
+          "region": "pond",
+          "speed": 0.012,
+          "size": 0.022,
+          "seed": 3,
+          "night": "sleep",
+          "react": "quack",
+          "sound": "assets/audio/ambient/duck.mp3"
+        },
+        {
+          "kind": "peacock",
+          "motion": "path",
+          "emoji": "🦚",
+          "sprite": "peacock",
+          "count": 1,
+          "path": 0,
+          "speed": 0.008,
+          "size": 0.04,
+          "seed": 5,
+          "night": "sleep",
+          "react": "fan",
+          "sound": "assets/audio/ambient/peacock.mp3"
+        },
+        {
+          "kind": "squirrel",
+          "motion": "roam",
+          "emoji": "🐿️",
+          "sprite": "squirrel",
+          "count": 2,
+          "region": "trees",
+          "speed": 0.02,
+          "size": 0.02,
+          "seed": 7,
+          "night": "hide",
+          "react": "jump"
+        },
+        {
+          "kind": "bird",
+          "motion": "sky",
+          "emoji": "🐦",
+          "sprite": "bird",
+          "count": 4,
+          "speed": 0.05,
+          "size": 0.016,
+          "seed": 2,
+          "night": "perch",
+          "react": "flap",
+          "sound": "assets/audio/ambient/bird.mp3"
+        },
+        {
+          "kind": "butterfly",
+          "motion": "flutter",
+          "emoji": "🦋",
+          "sprite": "butterfly",
+          "count": 3,
+          "region": "meadow",
+          "size": 0.016,
+          "seed": 11,
+          "night": "hide",
+          "react": "flap"
+        },
+        {
+          "kind": "turtle",
+          "motion": "shore",
+          "emoji": "🐢",
+          "sprite": "turtle",
+          "count": 1,
+          "region": "pond",
+          "speed": 0.002,
+          "size": 0.022,
+          "seed": 4,
+          "night": "sleep",
+          "react": "jump"
+        },
+        {
+          "kind": "keeper",
+          "motion": "path",
+          "emoji": "🧑‍🌾",
+          "sprite": "keeper",
+          "count": 1,
+          "path": 1,
+          "speed": 0.01,
+          "size": 0.032,
+          "seed": 9,
+          "night": "hide",
+          "react": "wave"
         }
       ]
     },

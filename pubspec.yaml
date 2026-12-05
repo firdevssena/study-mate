@@ -72,13 +72,16 @@ flutter:
   assets:
     - assets/catalog/
     - assets/worlds/town/
+    - assets/worlds/town/ambient/
     - assets/worlds/space_station/
     - assets/worlds/aquarium/
     - assets/worlds/zoo/
+    - assets/worlds/zoo/ambient/
     - assets/worlds/fruit_garden/
     - assets/worlds/countries/
     - assets/audio/
     - assets/audio/cities/
+    - assets/audio/ambient/
   shaders:
     - shaders/water_edge.frag
 

@@ -10,6 +10,7 @@ import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../../core/providers.dart';
 import '../../catalog/domain/catalog.dart' show SceneType;
+import '../application/ambient_sound.dart';
 import '../application/scene_sprites.dart';
 import '../domain/orchard.dart';
 import '../domain/viewport.dart';
@@ -158,6 +159,19 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     }
   }
 
+  /// An ambient creature was tapped: it reacts (and makes its sound with
+  /// ambient sound on). No sheet, no stats: it is not a level.
+  void _react(String id) {
+    HapticFeedback.lightImpact();
+    _lastTap.value = (levelId: 'ambient:$id', at: _clock.value, pos: null);
+    final specId = id.split('#').first;
+    for (final a in widget.scene.theme.ambient) {
+      if (a.id == specId && a.sound != null && ref.read(settingsProvider).ambientSound) {
+        unawaited(playAmbientSfx(a.sound!));
+      }
+    }
+  }
+
   void _tap(PlotView p, {Offset? pos, DateTime? plantedAt}) {
     HapticFeedback.selectionClick();
     _lastTap.value = (levelId: p.level.id, at: _clock.value, pos: pos);
@@ -178,6 +192,14 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   }
 
   ViewportFit? _fitResult;
+  Size? _viewport;
+
+  /// The part of the world on screen, in scene units.
+  Rect? _visibleRect() {
+    final v = _viewport;
+    if (v == null) return null;
+    return MatrixUtils.inverseTransformRect(_transform.value, Offset.zero & v);
+  }
 
   /// Fits the world once per viewport size and theme (rotation, new world);
   /// afterwards the user's own zoom and pan are kept.
@@ -290,6 +312,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
           WidgetsBinding.instance.platformDispatcher.locale.countryCode),
       revealing: _revealing,
       reveal: _reveal,
+      view: widget.interactive ? _visibleRect : null,
     );
     _checkReveal(scene);
     final size = renderer.size;
@@ -316,6 +339,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       world = GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapUp: (d) {
+          final creature = renderer.ambientAt(d.localPosition, frame);
+          if (creature != null) return _react(creature);
           final p = renderer.hitTest(d.localPosition, frame);
           if (p != null) {
             _tap(p, pos: d.localPosition, plantedAt: renderer.itemDateAt(d.localPosition, frame));
@@ -336,6 +361,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     return LayoutBuilder(
       builder: (context, box) {
         final viewport = box.biggest;
+        _viewport = viewport;
         Widget body;
         if (widget.interactive) {
           final fit = _fit(viewport, size, renderer);

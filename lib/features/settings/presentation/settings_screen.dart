@@ -44,6 +44,8 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.tabSettings)),
       body: ListView(
+        // Room for the translucent tab bar drawn over the body.
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
         children: [
           _Header(l.settingsTimer),
           stepper(l.focusMinutes, l.minutesShort(t.focusMinutes),
@@ -85,6 +87,12 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l.ambientSoundBody),
             value: s.ambientSound,
             onChanged: c.setAmbientSound,
+          ),
+          SwitchListTile(
+            title: Text(l.realSeasons),
+            subtitle: Text(l.realSeasonsBody),
+            value: s.realSeasons,
+            onChanged: c.setRealSeasons,
           ),
           _Header(l.settingsLanguage),
           for (final (code, label) in [

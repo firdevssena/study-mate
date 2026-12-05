@@ -78,8 +78,8 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                               ? active.progress(DateTime.now())
                               : null),
                       evening: phase == Phase.focus ? 0 : 1,
-                      onPlotTap: (p) => showBuildingSheet(context,
-                          plot: p, themeId: s.theme.id),
+                      onPlotTap: (p, plantedAt) => showBuildingSheet(context,
+                          plot: p, themeId: s.theme.id, plantedAt: plantedAt),
                     ),
             ),
           ),

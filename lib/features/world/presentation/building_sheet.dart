@@ -13,18 +13,22 @@ Future<void> showBuildingSheet(
   BuildContext context, {
   required PlotView plot,
   required String themeId,
+  DateTime? plantedAt,
 }) =>
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       showDragHandle: true,
-      builder: (_) => _BuildingSheet(plot: plot, themeId: themeId),
+      builder: (_) => _BuildingSheet(plot: plot, themeId: themeId, plantedAt: plantedAt),
     );
 
 class _BuildingSheet extends ConsumerWidget {
-  const _BuildingSheet({required this.plot, required this.themeId});
+  const _BuildingSheet({required this.plot, required this.themeId, this.plantedAt});
   final PlotView plot;
   final String themeId;
+
+  /// The tapped tree's planting date (orchard).
+  final DateTime? plantedAt;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -118,8 +122,11 @@ class _BuildingSheet extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
             ],
-            if (opened != null && unlocked)
+            if (plantedAt case final date?)
+              _Line(Icons.park_outlined, l.plantedOn(DateFormat.yMMMd(context.lang).format(date)))
+            else if (opened != null && unlocked)
               _Line(Icons.event, l.openedOn(DateFormat.yMMMd(context.lang).format(opened))),
+            if (plantedAt != null) _Line(Icons.forest_outlined, l.treesOf(plot.stars)),
             if (minutes > 0) _Line(Icons.timer_outlined, l.minutesOnBuilding(minutes)),
             _Line(Icons.public, l.themeMinutes(snap.themeMinutes)),
             const SizedBox(height: 16),

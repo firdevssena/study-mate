@@ -355,7 +355,7 @@ class Catalog {
 
 /// How a theme's world is staged. New types get their own renderer; the
 /// rest of the app only sees levels and their states.
-enum SceneType { isoGrid, space, underwater, park }
+enum SceneType { isoGrid, space, underwater, park, orchard }
 
 typedef Pt = (double, double);
 
@@ -418,6 +418,7 @@ class Placement {
     this.region,
     this.herd = 1,
     this.special,
+    this.grid = const (5, 2, 0.03, 0.08),
   });
 
   factory Placement.fromJson(Map<String, Object?> j) {
@@ -440,6 +441,10 @@ class Placement {
       region: j['region'] as String?,
       herd: (j['herd'] as int?) ?? 1,
       special: j['special'] as String?,
+      grid: switch (j['grid']) {
+        [final c, final r, final dx, final dy] => ((c as num).toInt(), (r as num).toInt(), _d(dx), _d(dy)),
+        _ => const (5, 2, 0.03, 0.08),
+      },
     );
   }
 
@@ -453,6 +458,9 @@ class Placement {
 
   /// Park: its own little act (`spray`, `leaves`, `dive`, `oneLeg`, …).
   final String? special;
+
+  /// Orchard: planting grid from (x, y): (columns, rows, dx, dy).
+  final (int, int, double, double) grid;
 
   /// Home position: where it rests, is built, or waits locked.
   final double x, y;

@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "themes": [
     {
       "id": "fruit_garden",
@@ -24,7 +24,21 @@
           },
           "requiredMinutes": 0,
           "coinPrice": 0,
-          "adUnlockable": false
+          "adUnlockable": false,
+          "sprite": "apple",
+          "place": {
+            "motion": "orchard",
+            "region": "temperate",
+            "x": 0.05,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              5,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.orange",
@@ -36,7 +50,21 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "orange",
+          "place": {
+            "motion": "orchard",
+            "region": "mediterranean",
+            "x": 0.49,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              6,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.cherry",
@@ -48,7 +76,21 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "cherry",
+          "place": {
+            "motion": "orchard",
+            "region": "temperate",
+            "x": 0.22,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              5,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.pear",
@@ -60,7 +102,21 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "pear",
+          "place": {
+            "motion": "orchard",
+            "region": "temperate",
+            "x": 0.05,
+            "y": 0.6,
+            "size": 0.03,
+            "grid": [
+              5,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.peach",
@@ -72,7 +128,21 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "peach",
+          "place": {
+            "motion": "orchard",
+            "region": "temperate",
+            "x": 0.22,
+            "y": 0.6,
+            "size": 0.03,
+            "grid": [
+              5,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.lemon",
@@ -84,7 +154,21 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "lemon",
+          "place": {
+            "motion": "orchard",
+            "region": "mediterranean",
+            "x": 0.49,
+            "y": 0.6,
+            "size": 0.03,
+            "grid": [
+              6,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.mango",
@@ -96,7 +180,21 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "mango",
+          "place": {
+            "motion": "orchard",
+            "region": "tropical",
+            "x": 0.74,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              6,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         },
         {
           "id": "fruit_garden.coconut",
@@ -108,9 +206,189 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": true,
+          "sprite": "coconut",
+          "place": {
+            "motion": "orchard",
+            "region": "tropical",
+            "x": 0.74,
+            "y": 0.6,
+            "size": 0.03,
+            "grid": [
+              6,
+              2,
+              0.024,
+              0.085
+            ]
+          }
         }
-      ]
+      ],
+      "sceneType": "orchard",
+      "ambientSound": "assets/audio/orchard.mp3",
+      "scene": {
+        "size": {
+          "w": 2800,
+          "h": 1100
+        },
+        "assetDir": "assets/worlds/fruit_garden",
+        "seed": 17,
+        "colors": {
+          "sky": "#9FD3F2",
+          "grass": "#8CC86A",
+          "grassDark": "#74B055",
+          "terrace": "#E4C383",
+          "sand": "#F3E2B3",
+          "sea": "#3FB7D6"
+        },
+        "regions": [
+          {
+            "id": "temperate",
+            "type": "temperate",
+            "x": 0.23,
+            "y": 0.5,
+            "rx": 0.23,
+            "ry": 0.5
+          },
+          {
+            "id": "mediterranean",
+            "type": "mediterranean",
+            "x": 0.59,
+            "y": 0.5,
+            "rx": 0.13,
+            "ry": 0.5
+          },
+          {
+            "id": "tropical",
+            "type": "tropical",
+            "x": 0.86,
+            "y": 0.5,
+            "rx": 0.14,
+            "ry": 0.5
+          }
+        ],
+        "paths": [
+          [
+            [
+              0.0,
+              0.53
+            ],
+            [
+              0.15,
+              0.52
+            ],
+            [
+              0.3,
+              0.54
+            ],
+            [
+              0.45,
+              0.52
+            ],
+            [
+              0.6,
+              0.54
+            ],
+            [
+              0.75,
+              0.53
+            ],
+            [
+              1.0,
+              0.55
+            ]
+          ]
+        ],
+        "lanterns": [
+          [
+            0.12,
+            0.5
+          ],
+          [
+            0.3,
+            0.5
+          ],
+          [
+            0.47,
+            0.5
+          ],
+          [
+            0.66,
+            0.51
+          ],
+          [
+            0.83,
+            0.51
+          ]
+        ],
+        "decorations": [
+          {
+            "type": "windmill",
+            "x": 0.035,
+            "y": 0.37,
+            "size": 0.05
+          },
+          {
+            "type": "barn",
+            "x": 0.4,
+            "y": 0.37,
+            "size": 0.06
+          },
+          {
+            "type": "hive",
+            "x": 0.37,
+            "y": 0.66,
+            "size": 0.016
+          },
+          {
+            "type": "hive",
+            "x": 0.395,
+            "y": 0.68,
+            "size": 0.016
+          },
+          {
+            "type": "well",
+            "x": 0.43,
+            "y": 0.62,
+            "size": 0.025
+          },
+          {
+            "type": "fence",
+            "x": 0.2,
+            "y": 0.37,
+            "size": 0.12
+          },
+          {
+            "type": "pot",
+            "x": 0.69,
+            "y": 0.38,
+            "size": 0.015
+          },
+          {
+            "type": "pot",
+            "x": 0.47,
+            "y": 0.68,
+            "size": 0.015
+          },
+          {
+            "type": "hammock",
+            "x": 0.94,
+            "y": 0.47,
+            "size": 0.06
+          },
+          {
+            "type": "palm",
+            "x": 0.92,
+            "y": 0.39,
+            "size": 0.05
+          },
+          {
+            "type": "palm",
+            "x": 0.98,
+            "y": 0.41,
+            "size": 0.05
+          }
+        ]
+      }
     },
     {
       "id": "countries",

@@ -13,6 +13,7 @@ class AppSettings {
     required this.selectedThemeId,
     this.reduceMotion = false,
     this.ambientSound = false,
+    this.realSeasons = true,
   });
 
   final TimerConfig timer;
@@ -30,6 +31,10 @@ class AppSettings {
 
   /// Looping world ambience (space hum, water). Off by default.
   final bool ambientSound;
+
+  /// The orchard follows the calendar's season (blossom, fruit, autumn
+  /// leaves, snow).
+  final bool realSeasons;
 }
 
 class SettingsController extends Notifier<AppSettings> {
@@ -41,7 +46,8 @@ class SettingsController extends Notifier<AppSettings> {
       _locale = 'ui.locale',
       _theme = 'game.themeId',
       _reduceMotion = 'ui.reduceMotion',
-      _ambient = 'ui.ambientSound';
+      _ambient = 'ui.ambientSound',
+      _seasons = 'ui.realSeasons';
 
   @override
   AppSettings build() {
@@ -61,6 +67,7 @@ class SettingsController extends Notifier<AppSettings> {
       selectedThemeId: p.getString(_theme),
       reduceMotion: p.getBool(_reduceMotion) ?? false,
       ambientSound: p.getBool(_ambient) ?? false,
+      realSeasons: p.getBool(_seasons) ?? true,
     );
   }
 
@@ -91,6 +98,11 @@ class SettingsController extends Notifier<AppSettings> {
 
   Future<void> setAmbientSound(bool v) async {
     await ref.read(sharedPreferencesProvider).setBool(_ambient, v);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setRealSeasons(bool v) async {
+    await ref.read(sharedPreferencesProvider).setBool(_seasons, v);
     ref.invalidateSelf();
   }
 

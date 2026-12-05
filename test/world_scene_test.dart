@@ -52,7 +52,7 @@ void main() {
     });
 
     test('themes without a scene get an automatic layout', () {
-      final garden = catalog.themeById('fruit_garden')!;
+      final garden = catalog.themeById('countries')!;
       expect(garden.scene, isNull);
       final scene = WorldSceneRules.build(
         theme: garden,

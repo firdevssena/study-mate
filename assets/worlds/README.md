@@ -43,7 +43,18 @@ Serbest sahne, tuval 1000 × 1100 birim. Canlılar **sola bakar** (yandan görü
 | `<canlı>_wilted.png` | Solgun, saklanan hâl |
 | `plot_locked.png` | Kilitli istiridye |
 
+## Hayvanat Bahçesi (`assets/worlds/zoo/`)
+Park sahnesi, tuval 1600 × 1100. Hayvanlar 3/4 yandan, **sola bakar**.
+
+| Dosya | Ne |
+|---|---|
+| `rabbit.png`, `penguin.png`, `flamingo.png`, `zebra.png`, `giraffe.png`, `elephant.png`, `lion.png`, `panda.png` | Yetişkin hayvanlar |
+| `<hayvan>_wilted.png` | Uyuyan hâl (yoksa gri tonlu çizilir) |
+
+## Meyve Bahçesi (`assets/worlds/fruit_garden/`)
+Bahçe sahnesi, tuval 2800 × 1100 (soldan sağa ılıman, Akdeniz, tropik). Ağaçlar şimdilik kodla çiziliyor; mevsim ve olgunluk hâlleri de kodda.
+
 ## Ortam sesleri (`assets/audio/`)
-`space_hum.mp3`, `underwater.mp3`: kesintisiz döngü olacak şekilde kesilmiş, CC0. Dosya yoksa uygulama sessiz çalışır. Ayarlar > "Ortam sesi" ile açılır (varsayılan kapalı).
+`space_hum.mp3`, `underwater.mp3`, `park.mp3`, `orchard.mp3`: kesintisiz döngü olacak şekilde kesilmiş, CC0. Dosya yoksa uygulama sessiz çalışır. Ayarlar > "Ortam sesi" ile açılır (varsayılan kapalı).
 
 Lisans kuralları için bkz. `docs/ASSETS.md`. Her kaynak `assets/LICENSES.md` dosyasına yazılır.

@@ -757,6 +757,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shrink panel'**
   String get panelCollapse;
+
+  /// No description provided for @realSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Real seasons'**
+  String get realSeasons;
+
+  /// No description provided for @realSeasonsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The orchard follows the season on the calendar'**
+  String get realSeasonsBody;
+
+  /// No description provided for @plantedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted: {date}'**
+  String plantedOn(String date);
+
+  /// No description provided for @treesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trees of this fruit'**
+  String treesOf(int count);
+
+  /// No description provided for @zoneOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'A new area opened!'**
+  String get zoneOpened;
 }
 
 class _AppLocalizationsDelegate

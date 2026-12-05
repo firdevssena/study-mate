@@ -251,10 +251,11 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         evening: phase == Phase.focus ? 0 : 1,
                         obscured: obscured,
                         celebration: _celebration,
-                        onPlotTap: (p) => showBuildingSheet(
+                        onPlotTap: (p, plantedAt) => showBuildingSheet(
                           context,
                           plot: p,
                           themeId: scene.theme.id,
+                          plantedAt: plantedAt,
                         ),
                       ),
               ),

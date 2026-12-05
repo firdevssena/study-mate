@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../catalog/domain/catalog.dart';
 import '../../domain/world_scene.dart';
 import 'iso_renderer.dart';
+import 'orchard_renderer.dart';
 import 'park_renderer.dart';
 import 'scene_kit.dart';
 import 'space_renderer.dart';
@@ -32,6 +33,8 @@ abstract class SceneRenderer {
           IsoRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.space =>
           SpaceRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
+        SceneType.orchard =>
+          OrchardRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.park =>
           ParkRenderer(scene: scene, sprites: sprites, emoji: emoji, labels: labels),
         SceneType.underwater =>
@@ -70,6 +73,9 @@ abstract class SceneRenderer {
 
   /// The level at [p] (scene units), front-most first.
   PlotView? hitTest(Offset p, SceneFrame f);
+
+  /// The planting date of the item at [p], when items have one (trees).
+  DateTime? itemDateAt(Offset p, SceneFrame f) => null;
 
   /// A stable rectangle per level for screen readers.
   Rect homeRect(PlotView p);

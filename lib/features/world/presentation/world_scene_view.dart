@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart' show HapticFeedback, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
+import '../../../core/providers.dart';
 import '../../catalog/domain/catalog.dart' show SceneType;
 import '../application/scene_sprites.dart';
+import '../domain/orchard.dart';
 import '../domain/viewport.dart';
 import '../domain/world_scene.dart';
 import 'scene/scene_kit.dart';
@@ -26,6 +30,9 @@ WorldScene sceneFromSnapshot(
   items: s.placedItems,
   selectedLevelId: s.selectedLevel.id,
   constructionFraction: constructionFraction,
+  history: [
+    for (final p in s.plants) (levelId: p.levelId, wilted: p.wilted, at: p.createdAt),
+  ],
 );
 
 /// The world of one theme, whatever its kind (grid town, space,
@@ -55,7 +62,8 @@ class WorldSceneView extends ConsumerStatefulWidget {
   /// Pinch-zoom / pan and tappable items. Off for small previews.
   final bool interactive;
   final bool animate;
-  final void Function(PlotView plot)? onPlotTap;
+  /// [plantedAt]: date of the tapped item when it has one (a tree).
+  final void Function(PlotView plot, DateTime? plantedAt)? onPlotTap;
   final SceneCelebration? celebration;
 
   /// Parts of the viewport covered by floating panels; the first view
@@ -80,6 +88,10 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     duration: const Duration(milliseconds: 1500),
   );
   late final _evening = AnimationController(vsync: this, value: widget.evening);
+  late final _reveal = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 2500), value: 1);
+  Set<String> _revealing = const {};
+  String? _revealChecked;
   var _offset = 0.0;
   var _motionAllowed = true;
   Size? _fittedFor;
@@ -123,10 +135,33 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     }
   }
 
-  void _tap(PlotView p) {
+  /// Orchard: lift the fog once over zones that opened since last time.
+  /// The first visit only records what is open (no fog show on day one).
+  void _checkReveal(WorldScene scene) {
+    if (scene.type != SceneType.orchard || !widget.interactive) return;
+    final open = OrchardRules.openZones(scene);
+    final key = (open.toList()..sort()).join(',');
+    if (_revealChecked == key) return;
+    _revealChecked = key;
+    final prefs = ref.read(sharedPreferencesProvider);
+    const prefKey = 'orchard.seenZones';
+    final seen = prefs.getStringList(prefKey);
+    unawaited(prefs.setStringList(prefKey, open.toList()));
+    if (seen == null) return;
+    final fresh = open.difference(seen.toSet());
+    if (fresh.isEmpty) return;
+    _revealing = fresh;
+    if (_motionAllowed) {
+      _reveal.forward(from: 0);
+    } else {
+      _reveal.value = 1;
+    }
+  }
+
+  void _tap(PlotView p, {Offset? pos, DateTime? plantedAt}) {
     HapticFeedback.selectionClick();
-    _lastTap.value = (levelId: p.level.id, at: _clock.value);
-    widget.onPlotTap?.call(p);
+    _lastTap.value = (levelId: p.level.id, at: _clock.value, pos: pos);
+    widget.onPlotTap?.call(p, plantedAt);
   }
 
   @override
@@ -134,6 +169,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     _ticker.dispose();
     _celebrate.dispose();
     _evening.dispose();
+    _reveal.dispose();
     _clock.dispose();
     _lastTap.dispose();
     _transform.dispose();
@@ -247,7 +283,13 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       lastTap: _lastTap,
       animate: _moving,
       celebration: widget.celebration,
+      realSeasons: ref.watch(settingsProvider.select((s) => s.realSeasons)),
+      southern: OrchardRules.isSouthern(
+          WidgetsBinding.instance.platformDispatcher.locale.countryCode),
+      revealing: _revealing,
+      reveal: _reveal,
     );
+    _checkReveal(scene);
     final size = renderer.size;
 
     Widget world = SizedBox(
@@ -273,7 +315,9 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
         behavior: HitTestBehavior.opaque,
         onTapUp: (d) {
           final p = renderer.hitTest(d.localPosition, frame);
-          if (p != null) _tap(p);
+          if (p != null) {
+            _tap(p, pos: d.localPosition, plantedAt: renderer.itemDateAt(d.localPosition, frame));
+          }
         },
         child: world,
       );

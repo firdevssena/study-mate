@@ -11,8 +11,9 @@ class SceneCelebration {
   final int coins;
 }
 
-/// A tap on an actor (the puffer fish inflates).
-typedef SceneTap = ({String levelId, double at});
+/// A tap on an item (the puffer fish inflates, a tree shakes): which level,
+/// when (scene clock) and where (scene units).
+typedef SceneTap = ({String levelId, double at, Offset? pos});
 
 /// Everything that changes between frames, shared by all renderers.
 class SceneFrame {
@@ -23,7 +24,13 @@ class SceneFrame {
     required this.lastTap,
     required this.animate,
     this.celebration,
-  });
+    DateTime? now,
+    this.realSeasons = true,
+    this.southern = false,
+    this.revealing = const {},
+    Animation<double>? reveal,
+  })  : now = now ?? DateTime.now(),
+        reveal = reveal ?? const AlwaysStoppedAnimation(1);
 
   /// Seconds since the scene started moving.
   final ValueListenable<double> clock;
@@ -39,7 +46,18 @@ class SceneFrame {
   final bool animate;
   final SceneCelebration? celebration;
 
-  Listenable get repaint => Listenable.merge([clock, celebrate, evening, lastTap]);
+  /// Wall-clock time (time of day, tree ages, real season).
+  final DateTime now;
+  final bool realSeasons;
+
+  /// Device region is south of the equator (seasons flip).
+  final bool southern;
+
+  /// Orchard zones whose fog is lifting right now, and how far (0→1).
+  final Set<String> revealing;
+  final Animation<double> reveal;
+
+  Listenable get repaint => Listenable.merge([clock, celebrate, evening, lastTap, reveal]);
 
   double get t => clock.value;
 

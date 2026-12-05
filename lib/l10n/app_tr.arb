@@ -109,5 +109,10 @@
   "ambientSoundBody": "Uzayda alçak bir uğultu, su altında kabarcık ve su sesi",
   "themeRetired": "\"{name}\" dünyası kaldırıldı. Seni {next} dünyasına taşıdık; coin ve dakikaların yerinde.",
   "panelExpand": "Paneli büyüt",
-  "panelCollapse": "Paneli küçült"
+  "panelCollapse": "Paneli küçült",
+  "realSeasons": "Gerçek mevsim",
+  "realSeasonsBody": "Meyve bahçesi takvimdeki mevsime göre değişir",
+  "plantedOn": "Dikildi: {date}",
+  "treesOf": "Bu meyveden {count} ağaç",
+  "zoneOpened": "Yeni bölge açıldı!"
 }

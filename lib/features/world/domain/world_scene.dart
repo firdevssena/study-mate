@@ -76,7 +76,15 @@ class PlotView {
 }
 
 class WorldScene {
-  const WorldScene({required this.theme, required this.spec, required this.plots});
+  const WorldScene({
+    required this.theme,
+    required this.spec,
+    required this.plots,
+    this.history = const [],
+  });
+
+  /// Every grown item with its date (orchard trees need age and order).
+  final List<({String levelId, bool wilted, DateTime at})> history;
 
   final StudyTheme theme;
 
@@ -214,6 +222,7 @@ class WorldSceneRules {
     required String selectedLevelId,
     double? constructionFraction,
     ProgressRules rules = const ProgressRules(),
+    List<({String levelId, bool wilted, DateTime at})> history = const [],
   }) {
     final byLevel = <String, List<PlacedItem>>{};
     for (final i in items) {
@@ -247,6 +256,6 @@ class WorldSceneRules {
         stage: stage,
       ));
     }
-    return WorldScene(theme: theme, spec: specFor(theme), plots: plots);
+    return WorldScene(theme: theme, spec: specFor(theme), plots: plots, history: history);
   }
 }

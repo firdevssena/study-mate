@@ -65,7 +65,7 @@ shaders/water_edge.frag       su altı kenar dalgası ve ışık deseni
 | Kural | Değer |
 |---|---|
 | Varsayılan süreler | 25 / 5 / 15 dk, her 4 odakta bir uzun mola |
-| Ödül | Tamamlanan her odak dakikası = 1 coin + 1 fidan |
+| Ödül | Odak dakikası başına 1 coin; tamamlanan her odak seansı 1 fidan (dünyada bir öğe: bina, canlı, ağaç…) |
 | Duraklatma | Seans başına 2 kez. 5 dk'dan uzun mola = vazgeçme |
 | Vazgeçme cezası | İlk 10 sn'de vazgeçmek serbest. Sonrasında en yeni fidan solar ve bir sonraki tamamlanan seansla geri canlanır |
 | Level kilidi | Temada yeterli dakika **veya** coin ile açılır (reklam 6. aşamada) |

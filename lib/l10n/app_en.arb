@@ -271,5 +271,24 @@
     }
   },
   "panelExpand": "Expand panel",
-  "panelCollapse": "Shrink panel"
+  "panelCollapse": "Shrink panel",
+  "realSeasons": "Real seasons",
+  "realSeasonsBody": "The orchard follows the season on the calendar",
+  "plantedOn": "Planted: {date}",
+  "treesOf": "{count} trees of this fruit",
+  "zoneOpened": "A new area opened!",
+  "@plantedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@treesOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

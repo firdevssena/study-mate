@@ -395,4 +395,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get panelCollapse => 'Shrink panel';
+
+  @override
+  String get realSeasons => 'Real seasons';
+
+  @override
+  String get realSeasonsBody =>
+      'The orchard follows the season on the calendar';
+
+  @override
+  String plantedOn(String date) {
+    return 'Planted: $date';
+  }
+
+  @override
+  String treesOf(int count) {
+    return '$count trees of this fruit';
+  }
+
+  @override
+  String get zoneOpened => 'A new area opened!';
 }

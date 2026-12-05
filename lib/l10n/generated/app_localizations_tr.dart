@@ -389,4 +389,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get panelCollapse => 'Paneli küçült';
+
+  @override
+  String get realSeasons => 'Gerçek mevsim';
+
+  @override
+  String get realSeasonsBody => 'Meyve bahçesi takvimdeki mevsime göre değişir';
+
+  @override
+  String plantedOn(String date) {
+    return 'Dikildi: $date';
+  }
+
+  @override
+  String treesOf(int count) {
+    return 'Bu meyveden $count ağaç';
+  }
+
+  @override
+  String get zoneOpened => 'Yeni bölge açıldı!';
 }

@@ -74,9 +74,11 @@ flutter:
     - assets/avatars/
     - assets/branding/
     - assets/cafe/
-    - assets/cafe/people/
+    - assets/wardrobe/
+    - assets/wardrobe/portrait/
+    - assets/wardrobe/cafe/
+    - assets/wardrobe/cabin/
     - assets/cabin/
-    - assets/cabin/people/
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/

@@ -1,0 +1,979 @@
+{
+ "aspect": 1.14286,
+ "order": [
+  3,
+  4,
+  5,
+  0,
+  1,
+  2
+ ],
+ "seats": [
+  {
+   "head": [
+    0.3697,
+    0.5016
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/0_base.png",
+     "rect": [
+      0.38083,
+      0.52381,
+      0.00833,
+      0.12381
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/0_skin.png",
+     "rect": [
+      0.34917,
+      0.50667,
+      0.06667,
+      0.05714
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/0_top.png",
+     "rect": [
+      0.34167,
+      0.54667,
+      0.07,
+      0.06571
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/0_legs.png",
+     "rect": [
+      0.3675,
+      0.58857,
+      0.03333,
+      0.06762
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/0_hair_short.png",
+     "rect": [
+      0.3425,
+      0.49905,
+      0.04833,
+      0.0581
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/0_hair_long.png",
+     "rect": [
+      0.34,
+      0.49905,
+      0.05083,
+      0.08286
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/0_hair_bun.png",
+     "rect": [
+      0.3425,
+      0.4981,
+      0.04833,
+      0.05905
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/0_hair_curly.png",
+     "rect": [
+      0.33583,
+      0.49619,
+      0.05583,
+      0.06286
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/0_hair_bob.png",
+     "rect": [
+      0.34,
+      0.49905,
+      0.0525,
+      0.07048
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/0_hair_ponytail.png",
+     "rect": [
+      0.34,
+      0.49905,
+      0.05083,
+      0.08
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/0_head_cap.png",
+     "rect": [
+      0.345,
+      0.49429,
+      0.0575,
+      0.04
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/0_head_beanie.png",
+     "rect": [
+      0.34083,
+      0.49429,
+      0.055,
+      0.05048
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/0_head_headphones.png",
+     "rect": [
+      0.34583,
+      0.49619,
+      0.045,
+      0.05333
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/0_head_bow.png",
+     "rect": [
+      0.3675,
+      0.50762,
+      0.01833,
+      0.01619
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/0_face_glasses.png",
+     "rect": [
+      0.38583,
+      0.51905,
+      0.00667,
+      0.01429
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/0_face_sunglasses.png",
+     "rect": [
+      0.38583,
+      0.51905,
+      0.00667,
+      0.01429
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/0_face_beard.png",
+     "rect": [
+      0.3825,
+      0.53714,
+      0.00917,
+      0.01333
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4321,
+    0.5394
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/1_base.png",
+     "rect": [
+      0.44333,
+      0.56095,
+      0.00833,
+      0.12476
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/1_skin.png",
+     "rect": [
+      0.41167,
+      0.54476,
+      0.06667,
+      0.05714
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/1_top.png",
+     "rect": [
+      0.40417,
+      0.58381,
+      0.07,
+      0.06571
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/1_legs.png",
+     "rect": [
+      0.43,
+      0.62571,
+      0.03333,
+      0.06857
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/1_hair_short.png",
+     "rect": [
+      0.405,
+      0.53714,
+      0.04833,
+      0.05714
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/1_hair_long.png",
+     "rect": [
+      0.40167,
+      0.53714,
+      0.05167,
+      0.08286
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/1_hair_bun.png",
+     "rect": [
+      0.405,
+      0.53619,
+      0.04833,
+      0.0581
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/1_hair_curly.png",
+     "rect": [
+      0.39833,
+      0.53429,
+      0.05583,
+      0.0619
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/1_hair_bob.png",
+     "rect": [
+      0.4025,
+      0.53714,
+      0.0525,
+      0.07048
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/1_hair_ponytail.png",
+     "rect": [
+      0.40167,
+      0.53714,
+      0.05167,
+      0.07905
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/1_head_cap.png",
+     "rect": [
+      0.4075,
+      0.53143,
+      0.0575,
+      0.04
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/1_head_beanie.png",
+     "rect": [
+      0.40333,
+      0.53238,
+      0.055,
+      0.05048
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/1_head_headphones.png",
+     "rect": [
+      0.40833,
+      0.53333,
+      0.04417,
+      0.05429
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/1_head_bow.png",
+     "rect": [
+      0.43,
+      0.54476,
+      0.0175,
+      0.01714
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/1_face_glasses.png",
+     "rect": [
+      0.44833,
+      0.55619,
+      0.00667,
+      0.01524
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/1_face_sunglasses.png",
+     "rect": [
+      0.44833,
+      0.55619,
+      0.00667,
+      0.01524
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/1_face_beard.png",
+     "rect": [
+      0.445,
+      0.57429,
+      0.00833,
+      0.01429
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4945,
+    0.5772
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/2_base.png",
+     "rect": [
+      0.50583,
+      0.59905,
+      0.03167,
+      0.13238
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/2_skin.png",
+     "rect": [
+      0.47417,
+      0.58286,
+      0.06667,
+      0.05619
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/2_top.png",
+     "rect": [
+      0.46667,
+      0.6219,
+      0.07,
+      0.06571
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/2_legs.png",
+     "rect": [
+      0.4925,
+      0.66381,
+      0.03667,
+      0.06762
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/2_hair_short.png",
+     "rect": [
+      0.4675,
+      0.57429,
+      0.0475,
+      0.0581
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/2_hair_long.png",
+     "rect": [
+      0.46417,
+      0.57429,
+      0.05083,
+      0.08381
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/2_hair_bun.png",
+     "rect": [
+      0.4675,
+      0.57333,
+      0.0475,
+      0.05905
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/2_hair_curly.png",
+     "rect": [
+      0.46083,
+      0.57238,
+      0.05583,
+      0.0619
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/2_hair_bob.png",
+     "rect": [
+      0.465,
+      0.57429,
+      0.0525,
+      0.07048
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/2_hair_ponytail.png",
+     "rect": [
+      0.46417,
+      0.57429,
+      0.05083,
+      0.08
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/2_head_cap.png",
+     "rect": [
+      0.47,
+      0.56952,
+      0.0575,
+      0.04
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/2_head_beanie.png",
+     "rect": [
+      0.46583,
+      0.56952,
+      0.05417,
+      0.05048
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/2_head_headphones.png",
+     "rect": [
+      0.47083,
+      0.57143,
+      0.04417,
+      0.05429
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/2_head_bow.png",
+     "rect": [
+      0.4925,
+      0.58286,
+      0.0175,
+      0.01619
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/2_face_glasses.png",
+     "rect": [
+      0.51083,
+      0.59429,
+      0.00667,
+      0.01429
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/2_face_sunglasses.png",
+     "rect": [
+      0.51083,
+      0.59429,
+      0.00667,
+      0.01429
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/2_face_beard.png",
+     "rect": [
+      0.5075,
+      0.61238,
+      0.00833,
+      0.01333
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4917,
+    0.4277
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/3_base.png",
+     "rect": [
+      0.47167,
+      0.45714,
+      0.01583,
+      0.0181
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/3_skin.png",
+     "rect": [
+      0.44583,
+      0.43429,
+      0.06667,
+      0.09333
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/3_top.png",
+     "rect": [
+      0.455,
+      0.47333,
+      0.065,
+      0.0581
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/3_legs.png",
+     "rect": [
+      0.49833,
+      0.52762,
+      0.01417,
+      0.01143
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/3_hair_short.png",
+     "rect": [
+      0.47083,
+      0.42571,
+      0.04833,
+      0.0419
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/3_hair_long.png",
+     "rect": [
+      0.47083,
+      0.42571,
+      0.05083,
+      0.07143
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/3_hair_bun.png",
+     "rect": [
+      0.47083,
+      0.41238,
+      0.04833,
+      0.05524
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/3_hair_curly.png",
+     "rect": [
+      0.47,
+      0.4181,
+      0.055,
+      0.04952
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/3_hair_bob.png",
+     "rect": [
+      0.46917,
+      0.42571,
+      0.05167,
+      0.06095
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/3_hair_ponytail.png",
+     "rect": [
+      0.47083,
+      0.42571,
+      0.05083,
+      0.04952
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/3_head_cap.png",
+     "rect": [
+      0.45917,
+      0.4219,
+      0.05667,
+      0.04095
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/3_head_beanie.png",
+     "rect": [
+      0.46583,
+      0.4181,
+      0.05417,
+      0.04571
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/3_head_headphones.png",
+     "rect": [
+      0.47083,
+      0.42,
+      0.04417,
+      0.05429
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/3_head_bow.png",
+     "rect": [
+      0.4925,
+      0.43143,
+      0.0175,
+      0.01714
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/3_face_glasses.png",
+     "rect": [
+      0.46833,
+      0.45238,
+      0.02083,
+      0.02286
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/3_face_sunglasses.png",
+     "rect": [
+      0.46833,
+      0.45238,
+      0.02083,
+      0.02286
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/3_face_beard.png",
+     "rect": [
+      0.47,
+      0.46381,
+      0.02667,
+      0.02286
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.5541,
+    0.4655
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/4_base.png",
+     "rect": [
+      0.53417,
+      0.49429,
+      0.01583,
+      0.0181
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/4_skin.png",
+     "rect": [
+      0.50833,
+      0.47333,
+      0.06583,
+      0.09143
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/4_top.png",
+     "rect": [
+      0.51167,
+      0.51048,
+      0.07083,
+      0.05905
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/4_legs.png",
+     "rect": [
+      0.56083,
+      0.56571,
+      0.01167,
+      0.00952
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/4_hair_short.png",
+     "rect": [
+      0.5475,
+      0.46476,
+      0.03417,
+      0.04095
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/4_hair_long.png",
+     "rect": [
+      0.535,
+      0.46476,
+      0.04917,
+      0.07048
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/4_hair_bun.png",
+     "rect": [
+      0.5475,
+      0.45048,
+      0.03417,
+      0.05524
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/4_hair_curly.png",
+     "rect": [
+      0.5475,
+      0.45619,
+      0.04,
+      0.04952
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/4_hair_bob.png",
+     "rect": [
+      0.53167,
+      0.46476,
+      0.05167,
+      0.06
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/4_hair_ponytail.png",
+     "rect": [
+      0.5475,
+      0.46476,
+      0.03667,
+      0.04762
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/4_head_cap.png",
+     "rect": [
+      0.52167,
+      0.46286,
+      0.05667,
+      0.03714
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/4_head_beanie.png",
+     "rect": [
+      0.54167,
+      0.45524,
+      0.04083,
+      0.04667
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/4_head_headphones.png",
+     "rect": [
+      0.5575,
+      0.46857,
+      0.02,
+      0.04381
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/4_head_bow.png",
+     "rect": [
+      0.55583,
+      0.47048,
+      0.01667,
+      0.01524
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/4_face_glasses.png",
+     "rect": [
+      0.53083,
+      0.49048,
+      0.02083,
+      0.0219
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/4_face_sunglasses.png",
+     "rect": [
+      0.53083,
+      0.49048,
+      0.02083,
+      0.0219
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/4_face_beard.png",
+     "rect": [
+      0.5325,
+      0.50095,
+      0.02667,
+      0.02381
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.6165,
+    0.5033
+   ],
+   "layers": {
+    "base": {
+     "asset": "assets/wardrobe/cafe/5_base.png",
+     "rect": [
+      0.57417,
+      0.53238,
+      0.04083,
+      0.15333
+     ]
+    },
+    "skin": {
+     "asset": "assets/wardrobe/cafe/5_skin.png",
+     "rect": [
+      0.57,
+      0.50952,
+      0.06667,
+      0.09333
+     ]
+    },
+    "top": {
+     "asset": "assets/wardrobe/cafe/5_top.png",
+     "rect": [
+      0.57917,
+      0.54857,
+      0.06583,
+      0.05905
+     ]
+    },
+    "legs": {
+     "asset": "assets/wardrobe/cafe/5_legs.png",
+     "rect": [
+      0.59583,
+      0.60286,
+      0.04083,
+      0.07333
+     ]
+    },
+    "hair_short": {
+     "asset": "assets/wardrobe/cafe/5_hair_short.png",
+     "rect": [
+      0.59583,
+      0.50095,
+      0.0475,
+      0.04286
+     ]
+    },
+    "hair_long": {
+     "asset": "assets/wardrobe/cafe/5_hair_long.png",
+     "rect": [
+      0.59583,
+      0.50095,
+      0.05083,
+      0.07238
+     ]
+    },
+    "hair_bun": {
+     "asset": "assets/wardrobe/cafe/5_hair_bun.png",
+     "rect": [
+      0.59583,
+      0.48857,
+      0.0475,
+      0.05524
+     ]
+    },
+    "hair_curly": {
+     "asset": "assets/wardrobe/cafe/5_hair_curly.png",
+     "rect": [
+      0.59417,
+      0.49429,
+      0.05583,
+      0.04952
+     ]
+    },
+    "hair_bob": {
+     "asset": "assets/wardrobe/cafe/5_hair_bob.png",
+     "rect": [
+      0.59417,
+      0.50095,
+      0.05167,
+      0.0619
+     ]
+    },
+    "hair_ponytail": {
+     "asset": "assets/wardrobe/cafe/5_hair_ponytail.png",
+     "rect": [
+      0.59583,
+      0.50095,
+      0.05083,
+      0.04952
+     ]
+    },
+    "head_cap": {
+     "asset": "assets/wardrobe/cafe/5_head_cap.png",
+     "rect": [
+      0.58333,
+      0.4981,
+      0.0575,
+      0.04
+     ]
+    },
+    "head_beanie": {
+     "asset": "assets/wardrobe/cafe/5_head_beanie.png",
+     "rect": [
+      0.59083,
+      0.49333,
+      0.05417,
+      0.04571
+     ]
+    },
+    "head_headphones": {
+     "asset": "assets/wardrobe/cafe/5_head_headphones.png",
+     "rect": [
+      0.59583,
+      0.49619,
+      0.04417,
+      0.05333
+     ]
+    },
+    "head_bow": {
+     "asset": "assets/wardrobe/cafe/5_head_bow.png",
+     "rect": [
+      0.6175,
+      0.50762,
+      0.0175,
+      0.01619
+     ]
+    },
+    "face_glasses": {
+     "asset": "assets/wardrobe/cafe/5_face_glasses.png",
+     "rect": [
+      0.59333,
+      0.52857,
+      0.02083,
+      0.0219
+     ]
+    },
+    "face_sunglasses": {
+     "asset": "assets/wardrobe/cafe/5_face_sunglasses.png",
+     "rect": [
+      0.59333,
+      0.52857,
+      0.02083,
+      0.0219
+     ]
+    },
+    "face_beard": {
+     "asset": "assets/wardrobe/cafe/5_face_beard.png",
+     "rect": [
+      0.595,
+      0.53905,
+      0.02583,
+      0.02381
+     ]
+    }
+   }
+  }
+ ]
+}

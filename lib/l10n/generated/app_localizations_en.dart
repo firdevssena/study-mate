@@ -1061,4 +1061,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteAmber => 'Amber';
+
+  @override
+  String get myCharacter => 'My character';
+
+  @override
+  String get editCharacter => 'Edit your character';
+
+  @override
+  String get editCharacterBody =>
+      'Pick your hair, clothes and accessories; this is how you look in the café and on the plane.';
+
+  @override
+  String get characterRandom => 'Surprise me';
+
+  @override
+  String get tabSkin => 'Skin';
+
+  @override
+  String get tabHair => 'Hair';
+
+  @override
+  String get tabClothes => 'Clothes';
+
+  @override
+  String get tabAccessories => 'Accessories';
+
+  @override
+  String get skinTone => 'Skin tone';
+
+  @override
+  String get hairStyle => 'Hairstyle';
+
+  @override
+  String get hairColor => 'Hair colour';
+
+  @override
+  String get topColor => 'Top';
+
+  @override
+  String get legsColor => 'Trousers';
+
+  @override
+  String get headItem => 'On your head';
+
+  @override
+  String get faceItem => 'On your face';
+
+  @override
+  String get accessoryColor => 'Accessory colour';
+
+  @override
+  String get optionNone => 'None';
+
+  @override
+  String get hairShort => 'Short';
+
+  @override
+  String get hairLong => 'Long';
+
+  @override
+  String get hairBun => 'Bun';
+
+  @override
+  String get hairCurly => 'Curly';
+
+  @override
+  String get hairBob => 'Bob';
+
+  @override
+  String get hairPonytail => 'Ponytail';
+
+  @override
+  String get hairNone => 'Bald';
+
+  @override
+  String get itemCap => 'Cap';
+
+  @override
+  String get itemBeanie => 'Beanie';
+
+  @override
+  String get itemHeadphones => 'Headphones';
+
+  @override
+  String get itemBow => 'Bow';
+
+  @override
+  String get itemGlasses => 'Glasses';
+
+  @override
+  String get itemSunglasses => 'Sunglasses';
+
+  @override
+  String get itemBeard => 'Beard';
 }

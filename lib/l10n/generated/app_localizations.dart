@@ -1915,6 +1915,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amber'**
   String get paletteAmber;
+
+  /// No description provided for @myCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'My character'**
+  String get myCharacter;
+
+  /// No description provided for @editCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your character'**
+  String get editCharacter;
+
+  /// No description provided for @editCharacterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your hair, clothes and accessories; this is how you look in the café and on the plane.'**
+  String get editCharacterBody;
+
+  /// No description provided for @characterRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get characterRandom;
+
+  /// No description provided for @tabSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin'**
+  String get tabSkin;
+
+  /// No description provided for @tabHair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get tabHair;
+
+  /// No description provided for @tabClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get tabClothes;
+
+  /// No description provided for @tabAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessories'**
+  String get tabAccessories;
+
+  /// No description provided for @skinTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin tone'**
+  String get skinTone;
+
+  /// No description provided for @hairStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hairstyle'**
+  String get hairStyle;
+
+  /// No description provided for @hairColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair colour'**
+  String get hairColor;
+
+  /// No description provided for @topColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Top'**
+  String get topColor;
+
+  /// No description provided for @legsColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Trousers'**
+  String get legsColor;
+
+  /// No description provided for @headItem.
+  ///
+  /// In en, this message translates to:
+  /// **'On your head'**
+  String get headItem;
+
+  /// No description provided for @faceItem.
+  ///
+  /// In en, this message translates to:
+  /// **'On your face'**
+  String get faceItem;
+
+  /// No description provided for @accessoryColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessory colour'**
+  String get accessoryColor;
+
+  /// No description provided for @optionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get optionNone;
+
+  /// No description provided for @hairShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get hairShort;
+
+  /// No description provided for @hairLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get hairLong;
+
+  /// No description provided for @hairBun.
+  ///
+  /// In en, this message translates to:
+  /// **'Bun'**
+  String get hairBun;
+
+  /// No description provided for @hairCurly.
+  ///
+  /// In en, this message translates to:
+  /// **'Curly'**
+  String get hairCurly;
+
+  /// No description provided for @hairBob.
+  ///
+  /// In en, this message translates to:
+  /// **'Bob'**
+  String get hairBob;
+
+  /// No description provided for @hairPonytail.
+  ///
+  /// In en, this message translates to:
+  /// **'Ponytail'**
+  String get hairPonytail;
+
+  /// No description provided for @hairNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Bald'**
+  String get hairNone;
+
+  /// No description provided for @itemCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Cap'**
+  String get itemCap;
+
+  /// No description provided for @itemBeanie.
+  ///
+  /// In en, this message translates to:
+  /// **'Beanie'**
+  String get itemBeanie;
+
+  /// No description provided for @itemHeadphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Headphones'**
+  String get itemHeadphones;
+
+  /// No description provided for @itemBow.
+  ///
+  /// In en, this message translates to:
+  /// **'Bow'**
+  String get itemBow;
+
+  /// No description provided for @itemGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get itemGlasses;
+
+  /// No description provided for @itemSunglasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunglasses'**
+  String get itemSunglasses;
+
+  /// No description provided for @itemBeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get itemBeard;
 }
 
 class _AppLocalizationsDelegate

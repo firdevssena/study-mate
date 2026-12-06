@@ -9,7 +9,8 @@ Usage (Blender 4.x, background):
 Writes into <repo-root>/assets/cabin/:
   room.png      the cabin, with the window panes left see-through
   windows.png   white where the panes are (the app draws moving sky there)
-  people/<seat>_<avatar>.png and room.json, as for the café
+  people/… and room.json (unused now: people come from
+                tool/make_wardrobe.py)
 """
 
 import json

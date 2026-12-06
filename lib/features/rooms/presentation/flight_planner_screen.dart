@@ -2,13 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../avatar/application/character_controller.dart';
 import '../../../core/l10n_x.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
 import '../data/room_service.dart';
 import '../domain/room.dart';
 import 'route_map.dart';
-import 'together_screen.dart';
 
 /// Pick where the group flies from and to; the duration follows the distance.
 class FlightPlannerScreen extends ConsumerStatefulWidget {
@@ -27,7 +27,7 @@ class _FlightPlannerScreenState extends ConsumerState<FlightPlannerScreen> {
         .read(roomServiceProvider)
         .createFlight(
           nickname: context.l10n.you,
-          avatar: myAvatar,
+          avatar: ref.read(myAvatarProvider),
           fromId: _from,
           toId: _to,
         );
@@ -185,11 +185,10 @@ class _MinutesPill extends StatelessWidget {
       ),
       child: Text(
         context.l10n.minutesShort(minutes),
-        style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF2E2A24),
-            ),
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: const Color(0xFF2E2A24),
+        ),
       ),
     );
   }

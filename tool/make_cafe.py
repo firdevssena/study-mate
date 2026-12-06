@@ -6,7 +6,8 @@ Usage (Blender 4.x, background):
 
 Writes into <repo-root>/assets/cafe/:
   room.png            the room with empty chairs
-  people/<seat>_<avatar>.png
+  people/<seat>_<avatar>.png  (unused now: the app draws people from
+                      tool/make_wardrobe.py layers)
                       one seated person, already cut where the table and
                       chairs hide them (rendered with the room as holdout)
   room.json           image size, seat head points and sprite offsets,

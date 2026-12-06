@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../avatar/application/character_controller.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/widgets/polish.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../rooms/presentation/room_screen.dart' show Avatar;
-import '../../rooms/presentation/together_screen.dart' show myAvatar;
 import '../application/social_controller.dart';
 import '../domain/social.dart';
 
@@ -65,7 +65,11 @@ Future<void> joinFriendRoom(
 ) async {
   final room = await ref
       .read(socialProvider.notifier)
-      .joinFriend(f, nickname: context.l10n.you, avatar: myAvatar);
+      .joinFriend(
+        f,
+        nickname: context.l10n.you,
+        avatar: ref.read(myAvatarProvider),
+      );
   if (room != null && context.mounted) context.push('/room/${room.code}');
 }
 

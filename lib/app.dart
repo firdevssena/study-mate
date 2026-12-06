@@ -8,6 +8,7 @@ import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
 import 'core/widgets/floating_nav_bar.dart';
 import 'core/widgets/polish.dart';
+import 'features/avatar/presentation/character_screen.dart';
 import 'features/social/presentation/social_events_host.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
 import 'features/rooms/presentation/flight_planner_screen.dart';
@@ -64,6 +65,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => RoomScreen(code: state.pathParameters['code']!),
       ),
       GoRoute(path: '/passport', builder: (_, _) => const PassportScreen()),
+      GoRoute(path: '/character', builder: (_, _) => const CharacterScreen()),
       GoRoute(
         path: '/themes',
         builder: (_, _) => const ThemePickerScreen(isOnboarding: false),

@@ -1,7 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../avatar/application/character_controller.dart';
+import '../../avatar/presentation/character_view.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../timer/domain/pomodoro.dart';
@@ -103,6 +106,8 @@ class SettingsScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+          _Header(l.myCharacter),
+          const _CharacterTile(),
           _Header(l.settingsAppearance),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -297,6 +302,28 @@ class _PalettePicker extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _CharacterTile extends ConsumerWidget {
+  const _CharacterTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final c = ref.watch(characterProvider);
+    return ListTile(
+      leading: ClipOval(
+        child: ColoredBox(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          child: CharacterPortrait(c, size: 48, headshot: true),
+        ),
+      ),
+      title: Text(l.editCharacter),
+      subtitle: Text(l.editCharacterBody),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push('/character'),
     );
   }
 }

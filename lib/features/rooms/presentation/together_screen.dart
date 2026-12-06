@@ -2,11 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../avatar/application/character_controller.dart';
+import '../../avatar/presentation/character_view.dart';
 import '../../../core/l10n_x.dart';
 import '../../social/presentation/social_widgets.dart';
 import '../data/room_service.dart';
-
-const myAvatar = 'char:female_adventurer';
 
 /// The "Together" tab: open a café table, plan a group flight, or join a
 /// friend with their invite code.
@@ -38,7 +38,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
         .read(roomServiceProvider)
         .createCafe(
           nickname: l.you,
-          avatar: myAvatar,
+          avatar: ref.read(myAvatarProvider),
           title: title.trim().isEmpty ? l.myTable : title.trim(),
         );
     if (mounted) context.push('/room/${room.code}');
@@ -48,7 +48,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final l = context.l10n;
     final room = await ref
         .read(roomServiceProvider)
-        .join(_code.text, nickname: l.you, avatar: myAvatar);
+        .join(_code.text, nickname: l.you, avatar: ref.read(myAvatarProvider));
     if (!mounted) return;
     if (room == null) {
       setState(() => _error = l.codeNotFound);
@@ -84,6 +84,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                     ),
                   ),
                 ),
+                const _MeButton(),
+                const SizedBox(width: 8),
                 const ActivityBell(),
               ],
             ),
@@ -294,6 +296,37 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
           child: Text(l.roomCreate),
         ),
       ],
+    );
+  }
+}
+
+/// My character's face; opens the dress-up screen.
+class _MeButton extends ConsumerWidget {
+  const _MeButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = ref.watch(characterProvider);
+    return Tooltip(
+      message: context.l10n.myCharacter,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: () => context.push('/character'),
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+            border: Border.all(
+              color: Theme.of(context).colorScheme.primary,
+              width: 2,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: CharacterPortrait(c, size: 44, headshot: true),
+        ),
+      ),
     );
   }
 }

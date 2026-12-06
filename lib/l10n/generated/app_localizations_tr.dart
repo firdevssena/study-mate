@@ -1053,4 +1053,98 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paletteAmber => 'Kehribar';
+
+  @override
+  String get myCharacter => 'Karakterim';
+
+  @override
+  String get editCharacter => 'Karakterini düzenle';
+
+  @override
+  String get editCharacterBody =>
+      'Saçını, kıyafetini ve aksesuarlarını seç; kafede ve uçakta böyle görüneceksin.';
+
+  @override
+  String get characterRandom => 'Rastgele';
+
+  @override
+  String get tabSkin => 'Ten';
+
+  @override
+  String get tabHair => 'Saç';
+
+  @override
+  String get tabClothes => 'Kıyafet';
+
+  @override
+  String get tabAccessories => 'Aksesuar';
+
+  @override
+  String get skinTone => 'Ten rengi';
+
+  @override
+  String get hairStyle => 'Saç modeli';
+
+  @override
+  String get hairColor => 'Saç rengi';
+
+  @override
+  String get topColor => 'Üst';
+
+  @override
+  String get legsColor => 'Alt';
+
+  @override
+  String get headItem => 'Başa';
+
+  @override
+  String get faceItem => 'Yüze';
+
+  @override
+  String get accessoryColor => 'Aksesuar rengi';
+
+  @override
+  String get optionNone => 'Yok';
+
+  @override
+  String get hairShort => 'Kısa';
+
+  @override
+  String get hairLong => 'Uzun';
+
+  @override
+  String get hairBun => 'Topuz';
+
+  @override
+  String get hairCurly => 'Kıvırcık';
+
+  @override
+  String get hairBob => 'Küt';
+
+  @override
+  String get hairPonytail => 'At kuyruğu';
+
+  @override
+  String get hairNone => 'Saçsız';
+
+  @override
+  String get itemCap => 'Şapka';
+
+  @override
+  String get itemBeanie => 'Bere';
+
+  @override
+  String get itemHeadphones => 'Kulaklık';
+
+  @override
+  String get itemBow => 'Toka';
+
+  @override
+  String get itemGlasses => 'Gözlük';
+
+  @override
+  String get itemSunglasses => 'Güneş gözlüğü';
+
+  @override
+  String get itemBeard => 'Sakal';
 }

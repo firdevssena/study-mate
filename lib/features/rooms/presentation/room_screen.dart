@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -15,6 +14,8 @@ import '../data/flight_log.dart';
 import '../data/room_service.dart';
 import '../domain/room.dart';
 import 'room_ambience.dart';
+import '../../avatar/domain/character.dart';
+import '../../avatar/presentation/character_view.dart';
 import 'route_map.dart';
 import 'window_sky.dart';
 
@@ -354,75 +355,6 @@ class _ClockView extends StatelessWidget {
   }
 }
 
-/// Where the café's seats are on the rendered room (assets/cafe/room.json,
-/// written by tool/make_cafe.py and tool/pack_cafe.py).
-class CafeLayout {
-  CafeLayout(this.dir, this.aspect, this.seats, this.order);
-
-  /// `cafe` or `cabin`: the folder under assets/.
-  final String dir;
-  final double aspect;
-  final List<CafeSeat> seats;
-
-  /// Seat indices back to front, the order their layers are stacked in.
-  final List<int> order;
-
-  static final _loading = <String, Future<CafeLayout>>{};
-  static Future<CafeLayout> load([String dir = 'cafe']) =>
-      _loading[dir] ??= () async {
-        final j = jsonDecode(
-          await rootBundle.loadString('assets/$dir/room.json'),
-        ) as Map<String, Object?>;
-        final seats = [
-          for (final s in (j['seats']! as List).cast<Map<String, Object?>>())
-            CafeSeat(
-              head: _offset(s['head']! as List),
-              near: s['near']! as bool,
-              sprites: {
-                for (final e in (s['sprites']! as Map<String, Object?>).entries)
-                  e.key: (
-                    asset: (e.value! as Map)['asset']! as String,
-                    rect: _rect((e.value! as Map)['rect']! as List),
-                  ),
-              },
-            ),
-        ];
-        final order = (j['order'] as List?)?.cast<num>().map((n) => n.toInt());
-        return CafeLayout(
-          dir,
-          (j['aspect']! as num).toDouble(),
-          seats,
-          order?.toList() ??
-              [
-                for (var i = 0; i < seats.length; i++)
-                  if (!seats[i].near) i,
-                for (var i = 0; i < seats.length; i++)
-                  if (seats[i].near) i,
-              ],
-        );
-      }();
-
-  static Offset _offset(List v) =>
-      Offset((v[0] as num).toDouble(), (v[1] as num).toDouble());
-  static Rect _rect(List v) => Rect.fromLTWH(
-    (v[0] as num).toDouble(),
-    (v[1] as num).toDouble(),
-    (v[2] as num).toDouble(),
-    (v[3] as num).toDouble(),
-  );
-}
-
-class CafeSeat {
-  CafeSeat({required this.head, required this.near, required this.sprites});
-
-  /// Top of the head, as a fraction of the room image.
-  final Offset head;
-
-  /// Near side of the table (back to the viewer); drawn last.
-  final bool near;
-  final Map<String, ({String asset, Rect rect})> sprites;
-}
-
 /// The café: a cut-away room around one long table, members seated at it.
 class _CafeRoom extends StatelessWidget {
   const _CafeRoom({
@@ -438,9 +370,7 @@ class _CafeRoom extends StatelessWidget {
   /// Flight progress (0–1): tints the sky outside the cabin windows.
   final double progress;
 
-  static const _fallbackLook = 'female_person';
-
-  static Offset _tableCentre(CafeLayout l) {
+  static Offset _tableCentre(WardrobeLayout l) {
     var sum = Offset.zero;
     for (final s in l.seats) {
       sum += s.head;
@@ -449,8 +379,8 @@ class _CafeRoom extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<CafeLayout>(
-    future: CafeLayout.load(dir),
+  Widget build(BuildContext context) => FutureBuilder<WardrobeLayout>(
+    future: WardrobeLayout.load(dir),
     builder: (context, snap) {
       final layout = snap.data;
       if (layout == null) {
@@ -473,18 +403,9 @@ class _CafeRoom extends StatelessWidget {
                 final m = room.members.where((m) => m.seat == i).firstOrNull;
                 if (m == null) continue;
                 final seat = layout.seats[i];
-                final id = m.avatar.startsWith('char:')
-                    ? m.avatar.substring(5)
-                    : _fallbackLook;
-                final sprite = seat.sprites[id] ?? seat.sprites[_fallbackLook]!;
-                final r = sprite.rect;
                 final left = m.status == MemberStatus.left;
                 people.add(
-                  Positioned(
-                    left: r.left * w,
-                    top: r.top * h,
-                    width: r.width * w,
-                    height: r.height * h,
+                  Positioned.fill(
                     child: AnimatedOpacity(
                       duration: const Duration(milliseconds: 400),
                       opacity: left ? 0.25 : 1,
@@ -492,7 +413,12 @@ class _CafeRoom extends StatelessWidget {
                         // Studying: a slow nod over the books; break: still.
                         active: focusing && !left,
                         seed: i,
-                        child: Image.asset(sprite.asset, fit: BoxFit.fill),
+                        child: Stack(
+                          children: seat.build(
+                            Character.fromAvatar(m.avatar),
+                            Size(w, h),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -1045,8 +971,8 @@ class _Reactions extends StatelessWidget {
   );
 }
 
-/// A member's picture: `char:<id>` is a drawn character
-/// (`assets/avatars/<id>.png`); anything else is shown as an emoji.
+/// A member's face: their dress-up character (`cust:` codes and the old
+/// `char:` ids); anything else is shown as an emoji.
 class Avatar extends StatelessWidget {
   const Avatar(this.value, {super.key, required this.size});
   final String value;
@@ -1054,15 +980,11 @@ class Avatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (value.startsWith('char:')) {
-      return Image.asset(
-        'assets/avatars/${value.substring(5)}.png',
-        width: size,
-        height: size,
-        fit: BoxFit.cover,
-        alignment: Alignment.topCenter,
-        errorBuilder: (_, _, _) =>
-            Text('🙂', style: TextStyle(fontSize: size * 0.55)),
+    if (value.startsWith('char:') || value.startsWith(Character.prefix)) {
+      return CharacterPortrait(
+        Character.fromAvatar(value),
+        size: size,
+        headshot: true,
       );
     }
     return Text(value, style: TextStyle(fontSize: size * 0.55));

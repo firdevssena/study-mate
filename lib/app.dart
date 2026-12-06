@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,10 +7,12 @@ import 'package:material_ui/material_ui.dart';
 import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
 import 'core/widgets/floating_nav_bar.dart';
+import 'core/widgets/polish.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
 import 'features/rooms/presentation/flight_planner_screen.dart';
 import 'features/rooms/presentation/room_screen.dart';
 import 'features/rooms/presentation/together_screen.dart';
+import 'features/onboarding/presentation/intro_screen.dart';
 import 'features/onboarding/presentation/theme_picker_screen.dart';
 import 'features/settings/application/settings_controller.dart';
 import 'features/settings/presentation/settings_screen.dart';
@@ -26,14 +29,23 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/focus',
     redirect: (context, state) {
       final hasTheme = ref.read(settingsProvider).selectedThemeId != null;
-      final onOnboarding = state.matchedLocation == '/onboarding';
+      final onOnboarding = state.matchedLocation.startsWith('/onboarding');
       if (!hasTheme && !onOnboarding) return '/onboarding';
       return null;
     },
     routes: [
       GoRoute(
         path: '/onboarding',
-        builder: (_, _) => const ThemePickerScreen(isOnboarding: true),
+        builder: (_, _) => const IntroScreen(),
+        routes: [
+          GoRoute(
+            path: 'world',
+            pageBuilder: (_, state) => fadeThroughPage(
+              state,
+              const ThemePickerScreen(isOnboarding: true),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: '/city/:id',
@@ -42,7 +54,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           stamp: state.uri.queryParameters['stamp'] == '1',
         ),
       ),
-      GoRoute(path: '/flight-plan', builder: (_, _) => const FlightPlannerScreen()),
+      GoRoute(
+        path: '/flight-plan',
+        builder: (_, _) => const FlightPlannerScreen(),
+      ),
       GoRoute(
         path: '/room/:code',
         builder: (_, state) => RoomScreen(code: state.pathParameters['code']!),
@@ -55,22 +70,37 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _HomeShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/focus', builder: (_, _) => const FocusScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/together', builder: (_, _) => const TogetherScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-                path: '/settings', builder: (_, _) => const SettingsScreen()),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/focus', builder: (_, _) => const FocusScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/together',
+                builder: (_, _) => const TogetherScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (_, _) => const SettingsScreen(),
+              ),
+            ],
+          ),
         ],
       ),
     ],
@@ -116,16 +146,41 @@ class _HomeShell extends StatelessWidget {
     return Scaffold(
       // Worlds run behind a translucent tab bar.
       extendBody: true,
-      body: RetiredThemeGuard(child: AmbientSoundHost(child: shell)),
+      body: RetiredThemeGuard(
+        child: AmbientSoundHost(
+          child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+        ),
+      ),
       bottomNavigationBar: FloatingNavBar(
         selectedIndex: shell.currentIndex,
-        onSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onSelected: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
         items: [
-          FloatingNavItem(icon: Icons.timer_outlined, selectedIcon: Icons.timer, label: l.tabFocus),
-          FloatingNavItem(icon: Icons.park_outlined, selectedIcon: Icons.park, label: l.tabWorld),
-          FloatingNavItem(icon: Icons.groups_outlined, selectedIcon: Icons.groups, label: l.tabTogether),
-          FloatingNavItem(icon: Icons.insights_outlined, selectedIcon: Icons.insights, label: l.tabStats),
-          FloatingNavItem(icon: Icons.settings_outlined, selectedIcon: Icons.settings, label: l.tabSettings),
+          FloatingNavItem(
+            icon: Icons.timer_outlined,
+            selectedIcon: Icons.timer,
+            label: l.tabFocus,
+          ),
+          FloatingNavItem(
+            icon: Icons.park_outlined,
+            selectedIcon: Icons.park,
+            label: l.tabWorld,
+          ),
+          FloatingNavItem(
+            icon: Icons.groups_outlined,
+            selectedIcon: Icons.groups,
+            label: l.tabTogether,
+          ),
+          FloatingNavItem(
+            icon: Icons.insights_outlined,
+            selectedIcon: Icons.insights,
+            label: l.tabStats,
+          ),
+          FloatingNavItem(
+            icon: Icons.settings_outlined,
+            selectedIcon: Icons.settings,
+            label: l.tabSettings,
+          ),
         ],
       ),
     );

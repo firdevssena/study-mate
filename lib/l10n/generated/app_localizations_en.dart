@@ -862,4 +862,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsHourValue(int hour, int minutes) {
     return '$hour:00 · $minutes min';
   }
+
+  @override
+  String get introSkip => 'Skip';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introStart => 'Let\'s begin';
+
+  @override
+  String get intro1Title => 'Focus, and your world grows';
+
+  @override
+  String get intro1Body =>
+      'Every focus session adds something to your world: a tree, an animal, a building, a city.';
+
+  @override
+  String get intro2Title => 'A gentle nudge';
+
+  @override
+  String get intro2Body =>
+      'Give up halfway and only your newest plant wilts. Finish your next session and it comes back to life.';
+
+  @override
+  String get intro3Title => 'Study together';
+
+  @override
+  String get intro3Body =>
+      'Focus with friends at one café table or on one flight, on one shared timer.';
 }

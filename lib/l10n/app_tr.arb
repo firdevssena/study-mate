@@ -247,5 +247,14 @@
   "statsKeepGoing": "Bugün bir seans daha serini korur!",
   "statsStreakToday": "Bugün çalıştın, seri devam ediyor",
   "statsDayValue": "{day}: {minutes} dk",
-  "statsHourValue": "{hour}:00 · {minutes} dk"
+  "statsHourValue": "{hour}:00 · {minutes} dk",
+  "introSkip": "Atla",
+  "introNext": "İleri",
+  "introStart": "Hadi başlayalım",
+  "intro1Title": "Odaklan, dünyan büyüsün",
+  "intro1Body": "Her odak seansı dünyana yeni bir şey ekler: bir ağaç, bir hayvan, bir bina, bir şehir.",
+  "intro2Title": "Nazik bir hatırlatma",
+  "intro2Body": "Seansı yarıda bırakırsan yalnızca en yeni bitkin solar. Bir sonraki seansı bitirdiğinde yeniden canlanır.",
+  "intro3Title": "Birlikte çalış",
+  "intro3Body": "Arkadaşlarınla kafede aynı masada ya da aynı uçakta, aynı sayaçla odaklanın."
 }

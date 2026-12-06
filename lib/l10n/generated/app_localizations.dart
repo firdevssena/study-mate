@@ -1585,6 +1585,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hour}:00 · {minutes} min'**
   String statsHourValue(int hour, int minutes);
+
+  /// No description provided for @introSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get introSkip;
+
+  /// No description provided for @introNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// No description provided for @introStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s begin'**
+  String get introStart;
+
+  /// No description provided for @intro1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus, and your world grows'**
+  String get intro1Title;
+
+  /// No description provided for @intro1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every focus session adds something to your world: a tree, an animal, a building, a city.'**
+  String get intro1Body;
+
+  /// No description provided for @intro2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge'**
+  String get intro2Title;
+
+  /// No description provided for @intro2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up halfway and only your newest plant wilts. Finish your next session and it comes back to life.'**
+  String get intro2Body;
+
+  /// No description provided for @intro3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Study together'**
+  String get intro3Title;
+
+  /// No description provided for @intro3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus with friends at one café table or on one flight, on one shared timer.'**
+  String get intro3Body;
 }
 
 class _AppLocalizationsDelegate

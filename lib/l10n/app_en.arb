@@ -531,5 +531,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "introSkip": "Skip",
+  "introNext": "Next",
+  "introStart": "Let's begin",
+  "intro1Title": "Focus, and your world grows",
+  "intro1Body": "Every focus session adds something to your world: a tree, an animal, a building, a city.",
+  "intro2Title": "A gentle nudge",
+  "intro2Body": "Give up halfway and only your newest plant wilts. Finish your next session and it comes back to life.",
+  "intro3Title": "Study together",
+  "intro3Body": "Focus with friends at one café table or on one flight, on one shared timer."
 }

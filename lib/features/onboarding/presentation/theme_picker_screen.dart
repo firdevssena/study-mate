@@ -39,8 +39,10 @@ class _ThemePickerScreenState extends ConsumerState<ThemePickerScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.chooseThemeTitle,
-                          style: Theme.of(context).textTheme.headlineMedium),
+                      Text(
+                        l.chooseThemeTitle,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
                       const SizedBox(height: 8),
                       Text(l.chooseThemeBody),
                     ],
@@ -66,11 +68,16 @@ class _ThemePickerScreenState extends ConsumerState<ThemePickerScreen> {
                           child: ListTile(
                             minVerticalPadding: 16,
                             selected: picked == t.id,
-                            leading: Text(t.emoji,
-                                style: const TextStyle(fontSize: 36)),
-                            title: Text(t.name.of(context.lang),
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w600)),
+                            leading: Text(
+                              t.emoji,
+                              style: const TextStyle(fontSize: 36),
+                            ),
+                            title: Text(
+                              t.name.of(context.lang),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                             subtitle: Text(t.description.of(context.lang)),
                             trailing: picked == t.id
                                 ? const Icon(Icons.check_circle)

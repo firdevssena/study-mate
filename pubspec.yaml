@@ -72,6 +72,7 @@ flutter:
   assets:
     - assets/catalog/
     - assets/avatars/
+    - assets/branding/
     - assets/cafe/
     - assets/cafe/people/
     - assets/worlds/town/

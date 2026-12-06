@@ -854,4 +854,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String statsHourValue(int hour, int minutes) {
     return '$hour:00 · $minutes dk';
   }
+
+  @override
+  String get introSkip => 'Atla';
+
+  @override
+  String get introNext => 'İleri';
+
+  @override
+  String get introStart => 'Hadi başlayalım';
+
+  @override
+  String get intro1Title => 'Odaklan, dünyan büyüsün';
+
+  @override
+  String get intro1Body =>
+      'Her odak seansı dünyana yeni bir şey ekler: bir ağaç, bir hayvan, bir bina, bir şehir.';
+
+  @override
+  String get intro2Title => 'Nazik bir hatırlatma';
+
+  @override
+  String get intro2Body =>
+      'Seansı yarıda bırakırsan yalnızca en yeni bitkin solar. Bir sonraki seansı bitirdiğinde yeniden canlanır.';
+
+  @override
+  String get intro3Title => 'Birlikte çalış';
+
+  @override
+  String get intro3Body =>
+      'Arkadaşlarınla kafede aynı masada ya da aynı uçakta, aynı sayaçla odaklanın.';
 }

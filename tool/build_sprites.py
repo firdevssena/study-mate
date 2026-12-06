@@ -129,6 +129,8 @@ SPRITES = [
     *[(f'countries/landmark_{c}.png', 200, {'in': f'custom/landmark_{c}.glb'})
       for c in ['istanbul', 'paris', 'rome', 'tokyo', 'cairo', 'new_york', 'rio', 'sydney']],
     ('countries/plane.png', 160, {'in': 'custom/plane.glb', 'view': 'top', 'turn': 135}),
+    # Big tree for the app icon and splash (tool/make_icon.py).
+    ('../branding/tree.png', 720, {'in': NATURE + 'tree_oak.glb'}),
     ('fruit_garden/sign.png', 120, {'in': NATURE + 'sign.glb'}),
     ('fruit_garden/sprout.png', 90, {'in': NATURE + 'crops_leafsStageA.glb'}),
     ('fruit_garden/bucket.png', 80, {'in': 'custom/bucket.glb'}),

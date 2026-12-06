@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:go_router/go_router.dart'
+    show CustomTransitionPage, GoRouterState;
 import 'package:material_ui/material_ui.dart';
 
 /// True when the system asks for less motion.
@@ -100,12 +102,7 @@ class _CoinPainter extends CustomPainter {
 
 /// Counts up from 0 to [value] once, with an ease-out.
 class CountUp extends StatelessWidget {
-  const CountUp({
-    super.key,
-    required this.value,
-    this.style,
-    this.format,
-  });
+  const CountUp({super.key, required this.value, this.style, this.format});
   final int value;
   final TextStyle? style;
   final String Function(int)? format;
@@ -250,4 +247,75 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ConfettiPainter old) => old.t != t;
+}
+
+/// A page that fades and rises gently into place (Material "fade through").
+Page<void> fadeThroughPage(GoRouterState state, Widget child) =>
+    CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 420),
+      transitionsBuilder: (context, animation, secondary, child) {
+        final a = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: a,
+          child: SlideTransition(
+            position: Tween(
+              begin: const Offset(0, 0.04),
+              end: Offset.zero,
+            ).animate(a),
+            child: child,
+          ),
+        );
+      },
+    );
+
+/// Fades and settles its child each time [switchKey] changes, without
+/// rebuilding it: for the tab shell, whose child must keep its state.
+class FadeOnChange extends StatefulWidget {
+  const FadeOnChange({super.key, required this.switchKey, required this.child});
+  final Object switchKey;
+  final Widget child;
+
+  @override
+  State<FadeOnChange> createState() => _FadeOnChangeState();
+}
+
+class _FadeOnChangeState extends State<FadeOnChange>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+    value: 1,
+  );
+
+  @override
+  void didUpdateWidget(FadeOnChange old) {
+    super.didUpdateWidget(old);
+    if (old.switchKey != widget.switchKey && !reduceMotion(context)) {
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (context, child) {
+      final t = Curves.easeOutCubic.transform(_c.value);
+      return Opacity(
+        opacity: 0.35 + 0.65 * t,
+        child: Transform.scale(scale: 0.985 + 0.015 * t, child: child),
+      );
+    },
+    child: widget.child,
+  );
 }

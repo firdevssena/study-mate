@@ -55,6 +55,13 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       await tester.pump();
 
+      // Intro pages: skip straight to choosing a world.
+      await tester.tap(find.text(lang == 'tr' ? 'Atla' : 'Skip'));
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+
       // Onboarding: pick the first theme.
       expect(find.text(lang == 'tr' ? 'Dünyanı seç' : 'Choose your world'), findsOneWidget);
       await tester.tap(find.text(lang == 'tr' ? 'Meyve Bahçesi' : 'Fruit Garden'));

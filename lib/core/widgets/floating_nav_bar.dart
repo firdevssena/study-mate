@@ -1,0 +1,166 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:material_ui/material_ui.dart';
+
+class FloatingNavItem {
+  const FloatingNavItem({required this.icon, required this.selectedIcon, required this.label});
+  final IconData icon, selectedIcon;
+  final String label;
+}
+
+/// A floating, frosted-glass tab bar. The worlds stay visible around and
+/// behind it; a soft pill slides to the selected tab.
+class FloatingNavBar extends StatelessWidget {
+  const FloatingNavBar({
+    super.key,
+    required this.items,
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final List<FloatingNavItem> items;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  static const height = 68.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final duration = reduceMotion ? Duration.zero : const Duration(milliseconds: 320);
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 0, 16, bottom > 0 ? bottom : 12),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(32),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: dark ? 0.45 : 0.14),
+              blurRadius: 24,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(32),
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            child: Container(
+              height: height,
+              decoration: BoxDecoration(
+                color: cs.surface.withValues(alpha: dark ? 0.72 : 0.78),
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(
+                  color: dark ? Colors.white.withValues(alpha: 0.08) : Colors.white.withValues(alpha: 0.7),
+                ),
+              ),
+              padding: const EdgeInsets.all(6),
+              child: LayoutBuilder(builder: (context, box) {
+                final slot = box.maxWidth / items.length;
+                return Stack(
+                  children: [
+                    // The sliding highlight.
+                    AnimatedPositioned(
+                      duration: duration,
+                      curve: Curves.easeOutBack,
+                      left: slot * selectedIndex + 4,
+                      top: 0,
+                      bottom: 0,
+                      width: slot - 8,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: cs.primary.withValues(alpha: dark ? 0.22 : 0.14),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        for (final (i, item) in items.indexed)
+                          Expanded(
+                            child: _Tab(
+                              item: item,
+                              selected: i == selectedIndex,
+                              duration: duration,
+                              index: i,
+                              count: items.length,
+                              onTap: () {
+                                if (i != selectedIndex) HapticFeedback.selectionClick();
+                                onSelected(i);
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tab extends StatelessWidget {
+  const _Tab({
+    required this.item,
+    required this.selected,
+    required this.duration,
+    required this.index,
+    required this.count,
+    required this.onTap,
+  });
+
+  final FloatingNavItem item;
+  final bool selected;
+  final Duration duration;
+  final int index, count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final color = selected ? cs.primary : cs.onSurface.withValues(alpha: 0.62);
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: item.label,
+      // "Tab 2 of 4" for screen readers.
+      hint: MaterialLocalizations.of(context).tabLabel(tabIndex: index + 1, tabCount: count),
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedScale(
+              duration: duration,
+              curve: Curves.easeOutBack,
+              scale: selected ? 1.12 : 1,
+              child: Icon(selected ? item.selectedIcon : item.icon, color: color, size: 24),
+            ),
+            const SizedBox(height: 3),
+            AnimatedDefaultTextStyle(
+              duration: duration,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.1,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: color,
+              ),
+              child: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

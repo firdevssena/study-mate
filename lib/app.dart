@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
+import 'core/widgets/floating_nav_bar.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
 import 'features/onboarding/presentation/theme_picker_screen.dart';
 import 'features/settings/application/settings_controller.dart';
@@ -105,28 +106,14 @@ class _HomeShell extends StatelessWidget {
       // Worlds run behind a translucent tab bar.
       extendBody: true,
       body: RetiredThemeGuard(child: AmbientSoundHost(child: shell)),
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.86),
+      bottomNavigationBar: FloatingNavBar(
         selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-              icon: const Icon(Icons.timer_outlined),
-              selectedIcon: const Icon(Icons.timer),
-              label: l.tabFocus),
-          NavigationDestination(
-              icon: const Icon(Icons.park_outlined),
-              selectedIcon: const Icon(Icons.park),
-              label: l.tabWorld),
-          NavigationDestination(
-              icon: const Icon(Icons.insights_outlined),
-              selectedIcon: const Icon(Icons.insights),
-              label: l.tabStats),
-          NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: l.tabSettings),
+        onSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        items: [
+          FloatingNavItem(icon: Icons.timer_outlined, selectedIcon: Icons.timer, label: l.tabFocus),
+          FloatingNavItem(icon: Icons.park_outlined, selectedIcon: Icons.park, label: l.tabWorld),
+          FloatingNavItem(icon: Icons.insights_outlined, selectedIcon: Icons.insights, label: l.tabStats),
+          FloatingNavItem(icon: Icons.settings_outlined, selectedIcon: Icons.settings, label: l.tabSettings),
         ],
       ),
     );

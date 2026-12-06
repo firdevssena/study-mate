@@ -73,6 +73,7 @@ flutter:
     - assets/catalog/
     - assets/avatars/
     - assets/cafe/
+    - assets/cafe/people/
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/

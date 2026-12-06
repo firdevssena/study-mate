@@ -1,0 +1,331 @@
+{
+ "width": 1200,
+ "height": 1050,
+ "seats": [
+  {
+   "head": [
+    0.3697,
+    0.5016
+   ],
+   "near": true,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/0_female_adventurer.png",
+     "rect": [
+      0.34,
+      0.49905,
+      0.07583,
+      0.15714
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/0_female_person.png",
+     "rect": [
+      0.34167,
+      0.49905,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/0_male_adventurer.png",
+     "rect": [
+      0.34167,
+      0.49905,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/0_male_person.png",
+     "rect": [
+      0.34167,
+      0.49905,
+      0.07417,
+      0.15714
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/0_robot.png",
+     "rect": [
+      0.34167,
+      0.49429,
+      0.07417,
+      0.1619
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4321,
+    0.5394
+   ],
+   "near": true,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/1_female_adventurer.png",
+     "rect": [
+      0.40167,
+      0.53714,
+      0.07667,
+      0.15714
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/1_female_person.png",
+     "rect": [
+      0.40417,
+      0.53714,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/1_male_adventurer.png",
+     "rect": [
+      0.40417,
+      0.53714,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/1_male_person.png",
+     "rect": [
+      0.40417,
+      0.53714,
+      0.07417,
+      0.15714
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/1_robot.png",
+     "rect": [
+      0.40417,
+      0.53238,
+      0.07417,
+      0.1619
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4945,
+    0.5772
+   ],
+   "near": true,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/2_female_adventurer.png",
+     "rect": [
+      0.46417,
+      0.57429,
+      0.07667,
+      0.15714
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/2_female_person.png",
+     "rect": [
+      0.46667,
+      0.57429,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/2_male_adventurer.png",
+     "rect": [
+      0.46667,
+      0.57429,
+      0.07417,
+      0.15714
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/2_male_person.png",
+     "rect": [
+      0.46667,
+      0.57429,
+      0.07417,
+      0.15714
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/2_robot.png",
+     "rect": [
+      0.46667,
+      0.57048,
+      0.07417,
+      0.16095
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.4917,
+    0.4277
+   ],
+   "near": false,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/3_female_adventurer.png",
+     "rect": [
+      0.44583,
+      0.42571,
+      0.07583,
+      0.11333
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/3_female_person.png",
+     "rect": [
+      0.44583,
+      0.41429,
+      0.07417,
+      0.12476
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/3_male_adventurer.png",
+     "rect": [
+      0.44583,
+      0.42571,
+      0.07417,
+      0.11333
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/3_male_person.png",
+     "rect": [
+      0.44583,
+      0.42571,
+      0.07417,
+      0.11333
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/3_robot.png",
+     "rect": [
+      0.44583,
+      0.42095,
+      0.07417,
+      0.1181
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.5541,
+    0.4655
+   ],
+   "near": false,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/4_female_adventurer.png",
+     "rect": [
+      0.50833,
+      0.46476,
+      0.07583,
+      0.11048
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/4_female_person.png",
+     "rect": [
+      0.50833,
+      0.45238,
+      0.07417,
+      0.12286
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/4_male_adventurer.png",
+     "rect": [
+      0.50833,
+      0.46476,
+      0.07417,
+      0.11048
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/4_male_person.png",
+     "rect": [
+      0.50833,
+      0.46476,
+      0.07417,
+      0.11048
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/4_robot.png",
+     "rect": [
+      0.50833,
+      0.47333,
+      0.07417,
+      0.1019
+     ]
+    }
+   }
+  },
+  {
+   "head": [
+    0.6165,
+    0.5033
+   ],
+   "near": false,
+   "sprites": {
+    "female_adventurer": {
+     "asset": "assets/cafe/people/5_female_adventurer.png",
+     "rect": [
+      0.57,
+      0.50095,
+      0.07667,
+      0.18476
+     ]
+    },
+    "female_person": {
+     "asset": "assets/cafe/people/5_female_person.png",
+     "rect": [
+      0.57,
+      0.49048,
+      0.075,
+      0.19524
+     ]
+    },
+    "male_adventurer": {
+     "asset": "assets/cafe/people/5_male_adventurer.png",
+     "rect": [
+      0.57,
+      0.50095,
+      0.075,
+      0.18476
+     ]
+    },
+    "male_person": {
+     "asset": "assets/cafe/people/5_male_person.png",
+     "rect": [
+      0.57,
+      0.50095,
+      0.075,
+      0.18476
+     ]
+    },
+    "robot": {
+     "asset": "assets/cafe/people/5_robot.png",
+     "rect": [
+      0.57,
+      0.49619,
+      0.075,
+      0.18952
+     ]
+    }
+   }
+  }
+ ],
+ "aspect": 1.14286
+}

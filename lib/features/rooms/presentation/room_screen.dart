@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -208,7 +209,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                         map:
                             ref.watch(tourMapProvider).value ?? const TourMap(),
                       )
-                    : _CafeTable(room: room, focusing: focusing),
+                    : _CafeRoom(room: room, focusing: focusing),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -344,7 +345,370 @@ class _ClockView extends StatelessWidget {
   }
 }
 
-/// Seats around a round café table, with lamps and cups.
+/// Where the café's seats are on the rendered room (assets/cafe/room.json,
+/// written by tool/make_cafe.py and tool/pack_cafe.py).
+class CafeLayout {
+  CafeLayout(this.aspect, this.seats);
+  final double aspect;
+  final List<CafeSeat> seats;
+
+  static Future<CafeLayout>? _loading;
+  static Future<CafeLayout> load() => _loading ??= () async {
+    final j = jsonDecode(
+      await rootBundle.loadString('assets/cafe/room.json'),
+    ) as Map<String, Object?>;
+    return CafeLayout((j['aspect']! as num).toDouble(), [
+      for (final s in (j['seats']! as List).cast<Map<String, Object?>>())
+        CafeSeat(
+          head: _offset(s['head']! as List),
+          near: s['near']! as bool,
+          sprites: {
+            for (final e in (s['sprites']! as Map<String, Object?>).entries)
+              e.key: (
+                asset: (e.value! as Map)['asset']! as String,
+                rect: _rect((e.value! as Map)['rect']! as List),
+              ),
+          },
+        ),
+    ]);
+  }();
+
+  static Offset _offset(List v) =>
+      Offset((v[0] as num).toDouble(), (v[1] as num).toDouble());
+  static Rect _rect(List v) => Rect.fromLTWH(
+    (v[0] as num).toDouble(),
+    (v[1] as num).toDouble(),
+    (v[2] as num).toDouble(),
+    (v[3] as num).toDouble(),
+  );
+}
+
+class CafeSeat {
+  CafeSeat({required this.head, required this.near, required this.sprites});
+
+  /// Top of the head, as a fraction of the room image.
+  final Offset head;
+
+  /// Near side of the table (back to the viewer); drawn last.
+  final bool near;
+  final Map<String, ({String asset, Rect rect})> sprites;
+}
+
+/// The café: a cut-away room around one long table, members seated at it.
+class _CafeRoom extends StatelessWidget {
+  const _CafeRoom({required this.room, required this.focusing});
+  final Room room;
+  final bool focusing;
+
+  static const _fallbackLook = 'female_person';
+
+  static Offset _tableCentre(CafeLayout l) {
+    var sum = Offset.zero;
+    for (final s in l.seats) {
+      sum += s.head;
+    }
+    return sum / l.seats.length.toDouble() + const Offset(0, 0.06);
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<CafeLayout>(
+    future: CafeLayout.load(),
+    builder: (context, snap) {
+      final layout = snap.data;
+      if (layout == null) return _CafeTable(room: room, focusing: focusing);
+      final order = [
+        for (var i = 0; i < layout.seats.length; i++)
+          if (!layout.seats[i].near) i,
+        for (var i = 0; i < layout.seats.length; i++)
+          if (layout.seats[i].near) i,
+      ];
+      return _ZoomedCafe(
+        focus: _tableCentre(layout),
+        aspect: layout.aspect,
+        child: AspectRatio(
+          aspectRatio: layout.aspect,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth, h = box.maxHeight;
+              final people = <Widget>[], tags = <Widget>[];
+              for (final i in order) {
+                final m = room.members.where((m) => m.seat == i).firstOrNull;
+                if (m == null) continue;
+                final seat = layout.seats[i];
+                final id = m.avatar.startsWith('char:')
+                    ? m.avatar.substring(5)
+                    : _fallbackLook;
+                final sprite = seat.sprites[id] ?? seat.sprites[_fallbackLook]!;
+                final r = sprite.rect;
+                final left = m.status == MemberStatus.left;
+                people.add(
+                  Positioned(
+                    left: r.left * w,
+                    top: r.top * h,
+                    width: r.width * w,
+                    height: r.height * h,
+                    child: AnimatedOpacity(
+                      duration: const Duration(milliseconds: 400),
+                      opacity: left ? 0.25 : 1,
+                      child: _Breathing(
+                        // Studying: a slow nod over the books; break: still.
+                        active: focusing && !left,
+                        seed: i,
+                        child: Image.asset(sprite.asset, fit: BoxFit.fill),
+                      ),
+                    ),
+                  ),
+                );
+                tags.add(
+                  Positioned(
+                    left: seat.head.dx * w - 60,
+                    top: seat.head.dy * h - 34,
+                    width: 120,
+                    child: _NameTag(member: m, focusing: focusing),
+                  ),
+                );
+              }
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      'assets/cafe/room.png',
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  ...people,
+                  ...tags,
+                ],
+              );
+            },
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// The room fills the width, starts zoomed in on the table, and can be
+/// pinched in and out or panned around.
+class _ZoomedCafe extends StatefulWidget {
+  const _ZoomedCafe({
+    required this.focus,
+    required this.aspect,
+    required this.child,
+  });
+  final Offset focus;
+  final double aspect;
+  final Widget child;
+
+  @override
+  State<_ZoomedCafe> createState() => _ZoomedCafeState();
+}
+
+class _ZoomedCafeState extends State<_ZoomedCafe> {
+  final _t = TransformationController();
+  Size? _for;
+
+  static const _startZoom = 1.8;
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final w = box.maxWidth, h = w / widget.aspect;
+      final view = box.biggest;
+      if (_for != view) {
+        _for = view;
+        const s = _startZoom;
+        final dx = (view.width / 2 - widget.focus.dx * w * s).clamp(
+          view.width - w * s,
+          0.0,
+        );
+        final dy = (view.height / 2 - widget.focus.dy * h * s).clamp(
+          math.min(0.0, view.height - h * s),
+          0.0,
+        );
+        _t.value = Matrix4.identity()
+          ..translateByDouble(dx.toDouble(), dy.toDouble(), 0, 1)
+          ..scaleByDouble(s, s, 1, 1);
+      }
+      return ClipRect(
+        child: InteractiveViewer(
+          transformationController: _t,
+          constrained: false,
+          minScale: 1,
+          maxScale: 4,
+          boundaryMargin: EdgeInsets.symmetric(
+            vertical: math.max(0, (view.height - h) / 2),
+          ),
+          child: SizedBox(width: w, height: h, child: widget.child),
+        ),
+      );
+    },
+  );
+}
+
+/// A gentle up-and-down, so seated people look alive while they study.
+class _Breathing extends StatefulWidget {
+  const _Breathing({
+    required this.active,
+    required this.seed,
+    required this.child,
+  });
+  final bool active;
+  final int seed;
+  final Widget child;
+
+  @override
+  State<_Breathing> createState() => _BreathingState();
+}
+
+class _BreathingState extends State<_Breathing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: 2600 + widget.seed * 230),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_Breathing old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    final reduce = WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations;
+    if (widget.active && !reduce) {
+      if (!_c.isAnimating) _c.repeat(reverse: true);
+    } else {
+      _c.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (context, child) => Transform.translate(
+      offset: Offset(0, Curves.easeInOut.transform(_c.value) * 1.5),
+      child: child,
+    ),
+    child: widget.child,
+  );
+}
+
+/// Name, status dot and the latest reaction, floating over a seated member.
+class _NameTag extends StatelessWidget {
+  const _NameTag({required this.member, required this.focusing});
+  final RoomMember member;
+  final bool focusing;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = member;
+    final left = m.status == MemberStatus.left;
+    final dot = left
+        ? Colors.grey
+        : (focusing ? const Color(0xFF4A7559) : const Color(0xFFB8613A));
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+          child: m.reaction == null
+              ? const SizedBox(height: 0)
+              : Container(
+                  key: ValueKey(m.reaction),
+                  margin: const EdgeInsets.only(bottom: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    m.reaction!,
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          decoration: BoxDecoration(
+            color: (m.isMe ? const Color(0xFF4A7559) : Colors.white).withValues(
+              alpha: left ? 0.6 : 0.92,
+            ),
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.1),
+                blurRadius: 3,
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  color: m.isMe ? Colors.white : dot,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  left
+                      ? '${m.nickname} · ${context.l10n.memberLeft}'
+                      : m.nickname,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: m.isMe ? Colors.white : const Color(0xFF2E2A24),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Seats around a round café table (shown while the room art loads).
 class _CafeTable extends StatelessWidget {
   const _CafeTable({required this.room, required this.focusing});
   final Room room;

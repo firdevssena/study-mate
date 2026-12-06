@@ -7,6 +7,9 @@ import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
 import 'core/widgets/floating_nav_bar.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
+import 'features/rooms/presentation/flight_planner_screen.dart';
+import 'features/rooms/presentation/room_screen.dart';
+import 'features/rooms/presentation/together_screen.dart';
 import 'features/onboarding/presentation/theme_picker_screen.dart';
 import 'features/settings/application/settings_controller.dart';
 import 'features/settings/presentation/settings_screen.dart';
@@ -39,6 +42,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           stamp: state.uri.queryParameters['stamp'] == '1',
         ),
       ),
+      GoRoute(path: '/flight-plan', builder: (_, _) => const FlightPlannerScreen()),
+      GoRoute(
+        path: '/room/:code',
+        builder: (_, state) => RoomScreen(code: state.pathParameters['code']!),
+      ),
       GoRoute(path: '/passport', builder: (_, _) => const PassportScreen()),
       GoRoute(
         path: '/themes',
@@ -52,6 +60,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: '/together', builder: (_, _) => const TogetherScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
@@ -112,6 +123,7 @@ class _HomeShell extends StatelessWidget {
         items: [
           FloatingNavItem(icon: Icons.timer_outlined, selectedIcon: Icons.timer, label: l.tabFocus),
           FloatingNavItem(icon: Icons.park_outlined, selectedIcon: Icons.park, label: l.tabWorld),
+          FloatingNavItem(icon: Icons.groups_outlined, selectedIcon: Icons.groups, label: l.tabTogether),
           FloatingNavItem(icon: Icons.insights_outlined, selectedIcon: Icons.insights, label: l.tabStats),
           FloatingNavItem(icon: Icons.settings_outlined, selectedIcon: Icons.settings, label: l.tabSettings),
         ],

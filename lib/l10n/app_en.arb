@@ -418,5 +418,70 @@
   "stampGoldFlyer": "Gold Flyer",
   "stampGoldFlyerHow": "Take 25 flights.",
   "stampWorldTour": "World Tour Complete",
-  "stampWorldTourHow": "Visit every city on the tour."
+  "stampWorldTourHow": "Visit every city on the tour.",
+  "tabTogether": "Together",
+  "togetherTitle": "Study together",
+  "togetherSubtitle": "Focus at the same time as your friends. Rooms open only with an invite code.",
+  "cafeCardTitle": "Study at the café",
+  "cafeCardBody": "Open a table and invite friends: 4 rounds of 25 min focus + 5 min break.",
+  "flightCardTitle": "Fly together",
+  "flightCardBody": "Pick the route; time comes from distance: 100 km = 1 min of focus.",
+  "joinWithCode": "Join with an invite code",
+  "codeHint": "e.g. K7P2QM",
+  "join": "Join",
+  "codeNotFound": "No open room with that code, or it is full.",
+  "demoNote": "Preview: the others are sample friends for now. Real rooms arrive with accounts.",
+  "myTable": "My table",
+  "inviteCode": "Invite code",
+  "codeCopied": "Code copied",
+  "startTogether": "Everyone's ready, start",
+  "waitingHost": "Waiting for the host to start…",
+  "roomFocus": "Focus",
+  "roomBreak": "Break",
+  "roomLayover": "Layover",
+  "roomLeave": "Leave",
+  "roomLeaveTitle": "Leave the room?",
+  "roomLeaveBody": "The others keep going; only your newest plant wilts.",
+  "flightLeaveTitle": "Parachute out?",
+  "flightLeaveBody": "The plane flies on; only your newest plant wilts.",
+  "stay": "Stay",
+  "roomDoneTitle": "You did it together!",
+  "roomDoneBody": "{minutes} min of focus, {coins} coins earned.",
+  "@roomDoneBody": {
+    "placeholders": {
+      "minutes": {},
+      "coins": {}
+    }
+  },
+  "landedIn": "Landed in {city}! 🛬",
+  "@landedIn": {
+    "placeholders": {
+      "city": {}
+    }
+  },
+  "seatsLeft": "{count} seats left",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "planFrom": "From",
+  "planTo": "To",
+  "planSummary": "{km} km · {minutes} min focus",
+  "@planSummary": {
+    "placeholders": {
+      "km": {},
+      "minutes": {}
+    }
+  },
+  "planLegs": "{count} legs, 10-min layovers between",
+  "@planLegs": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "createFlight": "Create the flight",
+  "openTable": "Open a table",
+  "memberLeft": "left",
+  "you": "You"
 }

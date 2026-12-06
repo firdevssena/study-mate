@@ -1261,6 +1261,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visit every city on the tour.'**
   String get stampWorldTourHow;
+
+  /// No description provided for @tabTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Together'**
+  String get tabTogether;
+
+  /// No description provided for @togetherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study together'**
+  String get togetherTitle;
+
+  /// No description provided for @togetherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus at the same time as your friends. Rooms open only with an invite code.'**
+  String get togetherSubtitle;
+
+  /// No description provided for @cafeCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study at the café'**
+  String get cafeCardTitle;
+
+  /// No description provided for @cafeCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a table and invite friends: 4 rounds of 25 min focus + 5 min break.'**
+  String get cafeCardBody;
+
+  /// No description provided for @flightCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly together'**
+  String get flightCardTitle;
+
+  /// No description provided for @flightCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the route; time comes from distance: 100 km = 1 min of focus.'**
+  String get flightCardBody;
+
+  /// No description provided for @joinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with an invite code'**
+  String get joinWithCode;
+
+  /// No description provided for @codeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. K7P2QM'**
+  String get codeHint;
+
+  /// No description provided for @join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get join;
+
+  /// No description provided for @codeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No open room with that code, or it is full.'**
+  String get codeNotFound;
+
+  /// No description provided for @demoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: the others are sample friends for now. Real rooms arrive with accounts.'**
+  String get demoNote;
+
+  /// No description provided for @myTable.
+  ///
+  /// In en, this message translates to:
+  /// **'My table'**
+  String get myTable;
+
+  /// No description provided for @inviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get inviteCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeCopied;
+
+  /// No description provided for @startTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone\'s ready, start'**
+  String get startTogether;
+
+  /// No description provided for @waitingHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the host to start…'**
+  String get waitingHost;
+
+  /// No description provided for @roomFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get roomFocus;
+
+  /// No description provided for @roomBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get roomBreak;
+
+  /// No description provided for @roomLayover.
+  ///
+  /// In en, this message translates to:
+  /// **'Layover'**
+  String get roomLayover;
+
+  /// No description provided for @roomLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get roomLeave;
+
+  /// No description provided for @roomLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the room?'**
+  String get roomLeaveTitle;
+
+  /// No description provided for @roomLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The others keep going; only your newest plant wilts.'**
+  String get roomLeaveBody;
+
+  /// No description provided for @flightLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parachute out?'**
+  String get flightLeaveTitle;
+
+  /// No description provided for @flightLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plane flies on; only your newest plant wilts.'**
+  String get flightLeaveBody;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @roomDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it together!'**
+  String get roomDoneTitle;
+
+  /// No description provided for @roomDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min of focus, {coins} coins earned.'**
+  String roomDoneBody(Object minutes, Object coins);
+
+  /// No description provided for @landedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Landed in {city}! 🛬'**
+  String landedIn(Object city);
+
+  /// No description provided for @seatsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} seats left'**
+  String seatsLeft(Object count);
+
+  /// No description provided for @planFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get planFrom;
+
+  /// No description provided for @planTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get planTo;
+
+  /// No description provided for @planSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km · {minutes} min focus'**
+  String planSummary(Object km, Object minutes);
+
+  /// No description provided for @planLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} legs, 10-min layovers between'**
+  String planLegs(Object count);
+
+  /// No description provided for @createFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the flight'**
+  String get createFlight;
+
+  /// No description provided for @openTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a table'**
+  String get openTable;
+
+  /// No description provided for @memberLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get memberLeft;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
 }
 
 class _AppLocalizationsDelegate

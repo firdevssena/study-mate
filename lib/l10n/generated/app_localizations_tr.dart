@@ -666,4 +666,134 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampWorldTourHow => 'Turdaki bütün şehirleri ziyaret et.';
+
+  @override
+  String get tabTogether => 'Birlikte';
+
+  @override
+  String get togetherTitle => 'Birlikte çalış';
+
+  @override
+  String get togetherSubtitle =>
+      'Arkadaşlarınla aynı anda odaklan. Odalara sadece davet koduyla girilir.';
+
+  @override
+  String get cafeCardTitle => 'Kafede çalış';
+
+  @override
+  String get cafeCardBody =>
+      'Bir masa aç, arkadaşlarını davet et: 4 tur, 25 dk odak + 5 dk mola.';
+
+  @override
+  String get flightCardTitle => 'Birlikte uç';
+
+  @override
+  String get flightCardBody =>
+      'Rotayı sen seç; süre mesafeden gelir: 100 km = 1 dk odak.';
+
+  @override
+  String get joinWithCode => 'Davet koduyla katıl';
+
+  @override
+  String get codeHint => 'Örn. K7P2QM';
+
+  @override
+  String get join => 'Katıl';
+
+  @override
+  String get codeNotFound => 'Bu kodla açık bir oda yok ya da oda dolu.';
+
+  @override
+  String get demoNote =>
+      'Önizleme: diğer kişiler şimdilik örnek arkadaşlar. Gerçek odalar hesap sistemiyle gelecek.';
+
+  @override
+  String get myTable => 'Benim masam';
+
+  @override
+  String get inviteCode => 'Davet kodu';
+
+  @override
+  String get codeCopied => 'Kod kopyalandı';
+
+  @override
+  String get startTogether => 'Herkes hazır, başlat';
+
+  @override
+  String get waitingHost => 'Ev sahibinin başlatması bekleniyor…';
+
+  @override
+  String get roomFocus => 'Odak';
+
+  @override
+  String get roomBreak => 'Mola';
+
+  @override
+  String get roomLayover => 'Aktarma molası';
+
+  @override
+  String get roomLeave => 'Ayrıl';
+
+  @override
+  String get roomLeaveTitle => 'Odadan ayrılıyor musun?';
+
+  @override
+  String get roomLeaveBody =>
+      'Diğerleri devam eder; sadece senin en yeni bitkin solar.';
+
+  @override
+  String get flightLeaveTitle => 'Paraşütle atlıyor musun?';
+
+  @override
+  String get flightLeaveBody =>
+      'Uçak yoluna devam eder; sadece senin en yeni bitkin solar.';
+
+  @override
+  String get stay => 'Kal';
+
+  @override
+  String get roomDoneTitle => 'Birlikte başardınız!';
+
+  @override
+  String roomDoneBody(Object minutes, Object coins) {
+    return '$minutes dk odak, $coins jeton kazandın.';
+  }
+
+  @override
+  String landedIn(Object city) {
+    return '$city şehrine indiniz! 🛬';
+  }
+
+  @override
+  String seatsLeft(Object count) {
+    return '$count boş koltuk';
+  }
+
+  @override
+  String get planFrom => 'Nereden';
+
+  @override
+  String get planTo => 'Nereye';
+
+  @override
+  String planSummary(Object km, Object minutes) {
+    return '$km km · $minutes dk odak';
+  }
+
+  @override
+  String planLegs(Object count) {
+    return '$count bacak, aralarda 10 dk aktarma';
+  }
+
+  @override
+  String get createFlight => 'Uçuşu oluştur';
+
+  @override
+  String get openTable => 'Masa aç';
+
+  @override
+  String get memberLeft => 'ayrıldı';
+
+  @override
+  String get you => 'Sen';
 }

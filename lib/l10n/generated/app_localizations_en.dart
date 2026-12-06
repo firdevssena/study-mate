@@ -674,4 +674,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampWorldTourHow => 'Visit every city on the tour.';
+
+  @override
+  String get tabTogether => 'Together';
+
+  @override
+  String get togetherTitle => 'Study together';
+
+  @override
+  String get togetherSubtitle =>
+      'Focus at the same time as your friends. Rooms open only with an invite code.';
+
+  @override
+  String get cafeCardTitle => 'Study at the café';
+
+  @override
+  String get cafeCardBody =>
+      'Open a table and invite friends: 4 rounds of 25 min focus + 5 min break.';
+
+  @override
+  String get flightCardTitle => 'Fly together';
+
+  @override
+  String get flightCardBody =>
+      'Pick the route; time comes from distance: 100 km = 1 min of focus.';
+
+  @override
+  String get joinWithCode => 'Join with an invite code';
+
+  @override
+  String get codeHint => 'e.g. K7P2QM';
+
+  @override
+  String get join => 'Join';
+
+  @override
+  String get codeNotFound => 'No open room with that code, or it is full.';
+
+  @override
+  String get demoNote =>
+      'Preview: the others are sample friends for now. Real rooms arrive with accounts.';
+
+  @override
+  String get myTable => 'My table';
+
+  @override
+  String get inviteCode => 'Invite code';
+
+  @override
+  String get codeCopied => 'Code copied';
+
+  @override
+  String get startTogether => 'Everyone\'s ready, start';
+
+  @override
+  String get waitingHost => 'Waiting for the host to start…';
+
+  @override
+  String get roomFocus => 'Focus';
+
+  @override
+  String get roomBreak => 'Break';
+
+  @override
+  String get roomLayover => 'Layover';
+
+  @override
+  String get roomLeave => 'Leave';
+
+  @override
+  String get roomLeaveTitle => 'Leave the room?';
+
+  @override
+  String get roomLeaveBody =>
+      'The others keep going; only your newest plant wilts.';
+
+  @override
+  String get flightLeaveTitle => 'Parachute out?';
+
+  @override
+  String get flightLeaveBody =>
+      'The plane flies on; only your newest plant wilts.';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get roomDoneTitle => 'You did it together!';
+
+  @override
+  String roomDoneBody(Object minutes, Object coins) {
+    return '$minutes min of focus, $coins coins earned.';
+  }
+
+  @override
+  String landedIn(Object city) {
+    return 'Landed in $city! 🛬';
+  }
+
+  @override
+  String seatsLeft(Object count) {
+    return '$count seats left';
+  }
+
+  @override
+  String get planFrom => 'From';
+
+  @override
+  String get planTo => 'To';
+
+  @override
+  String planSummary(Object km, Object minutes) {
+    return '$km km · $minutes min focus';
+  }
+
+  @override
+  String planLegs(Object count) {
+    return '$count legs, 10-min layovers between';
+  }
+
+  @override
+  String get createFlight => 'Create the flight';
+
+  @override
+  String get openTable => 'Open a table';
+
+  @override
+  String get memberLeft => 'left';
+
+  @override
+  String get you => 'You';
 }

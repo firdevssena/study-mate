@@ -215,16 +215,7 @@ def do_cafe():
 
 def do_cabin():
     s, cam = fresh()
-    cabin.windows.clear()
-    cabin.cabin_lights(s)
-    cabin.hull()
-    cabin.interior()
-    cloths = [mat('seatBlue', '45618A'), mat('seatBlue2', '4C6993')]
-    for k, x in enumerate(cabin.COLS):
-        cabin.seat(x, cabin.EMPTY_ROW, cloths[k % 2])
-    for i, (x, y) in enumerate(cabin.SEATS):
-        cabin.seat(x, y, cloths[i % 2])
-        cabin.tray_things(x, y, i)
+    cabin.build(s)
     scenery = meshes(s)
     for p in cabin.windows:
         p.is_holdout = True
@@ -256,8 +247,9 @@ def do_portrait():
 def main():
     os.makedirs(os.path.join(OUT, 'raw'), exist_ok=True)
     meta = {'portrait': do_portrait()}
-    if 'portrait-only' not in sys.argv:
+    if 'portrait-only' not in sys.argv and 'cabin-only' not in sys.argv:
         meta['cafe'] = do_cafe()
+    if 'portrait-only' not in sys.argv:
         meta['cabin'] = do_cabin()
     with open(os.path.join(OUT, 'raw', 'meta.json'), 'w') as fh:
         json.dump(meta, fh, indent=1)

@@ -199,6 +199,36 @@ class RoomRules {
     return done.floor();
   }
 
+  /// Which cabin announcement belongs to this moment of a flight, if any:
+  /// `takeoff` in the first 20 s, `cruise` a minute in, `layover<i>` as a
+  /// break starts and `landing` three minutes before the end. Each comes
+  /// with a short window, so joining late does not replay old ones; the
+  /// caller plays each key once.
+  static String? announcement(
+    List<Segment> plan,
+    DateTime? startedAt,
+    DateTime now,
+  ) {
+    if (startedAt == null) return null;
+    final c = clock(plan, startedAt, now);
+    if (c.finished) return null;
+    final elapsed = now.difference(startedAt).inSeconds;
+    final total = totalMinutesOf(plan) * 60;
+    final left = total - elapsed;
+    const window = 20;
+    if (elapsed < window) return 'takeoff';
+    if (left <= 180 && left > 180 - window && total > 300) return 'landing';
+    if (elapsed >= 60 && elapsed < 60 + window && total > 300) {
+      return 'cruise';
+    }
+    final seg = c.segment;
+    if (seg != null && !seg.focus) {
+      final into = seg.minutes * 60 - c.remaining.inSeconds;
+      if (into < window) return 'layover${c.index}';
+    }
+    return null;
+  }
+
   /// Invite codes: 6 characters, no look-alikes (0/O, 1/I/L).
   static const codeAlphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 

@@ -93,6 +93,7 @@ flutter:
     - assets/audio/cities/
     - assets/audio/ambient/
     - assets/audio/rooms/
+    - assets/audio/rooms/announce/
   shaders:
     - shaders/water_edge.frag
 

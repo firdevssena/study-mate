@@ -205,6 +205,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
             top: false,
             child: Column(
               children: [
+                if (flight) CabinAnnouncer(room: room),
                 _CodeChip(code: room.code, seatsLeft: room.seatsLeft),
                 const SizedBox(height: 8),
                 _ClockView(room: room, clock: clock, flight: flight),

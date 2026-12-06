@@ -142,3 +142,50 @@ class _RoomAmbienceState extends ConsumerState<RoomAmbience>
     return widget.child;
   }
 }
+
+/// Plays the cabin announcements (chime and voice) at take-off, cruise,
+/// each layover and before landing, when the room sound is on.
+class CabinAnnouncer extends ConsumerStatefulWidget {
+  const CabinAnnouncer({super.key, required this.room});
+  final Room room;
+
+  @override
+  ConsumerState<CabinAnnouncer> createState() => _CabinAnnouncerState();
+}
+
+class _CabinAnnouncerState extends ConsumerState<CabinAnnouncer> {
+  final _played = <String>{};
+  AudioPlayer? _player;
+
+  @override
+  void dispose() {
+    unawaited(_player?.dispose());
+    super.dispose();
+  }
+
+  Future<void> _play(String key, String lang) async {
+    final moment = key.startsWith('layover') ? 'layover' : key;
+    try {
+      await configureAmbientSession();
+      final p = _player ??= AudioPlayer();
+      await p.setAsset(
+        'assets/audio/rooms/announce/${lang == 'tr' ? 'tr' : 'en'}_$moment.m4a',
+      );
+      await p.setVolume(1);
+      unawaited(p.play());
+    } catch (_) {
+      // Missing audio is fine; the flight goes on.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = widget.room;
+    final key = RoomRules.announcement(r.plan, r.startedAt, DateTime.now());
+    if (key != null && _played.add(key) && ref.watch(roomSoundProvider)) {
+      final lang = context.lang;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _play(key, lang));
+    }
+    return const SizedBox.shrink();
+  }
+}

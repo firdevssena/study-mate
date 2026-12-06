@@ -10,9 +10,10 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | Akvaryum canlıları (`crab.png` hariç), mercan, deniz kabuğu; hayvanat bahçesi ve kasaba ortam kuşları/hayvanları (ördek, tavuk, civciv, tavus kuşu, sincap, kelebek, kaplumbağa); uzay `module.png`, `drone`, `ufo`, `space_whale` | Kendi modelimiz (`tool/make_creatures.py`) | Bizim |
 | `assets/worlds/countries/landmark_*.png`, `plane.png`; `assets/worlds/fruit_garden/{bucket,basket}.png` | Kendi modelimiz (`tool/make_props.py`) | Bizim |
 | `assets/cafe/room.png`, `assets/cafe/people/*` (kafe odası ve oturan karakterler) | Kendi modelimiz (`tool/make_cafe.py`, `tool/pack_cafe.py`); kahve makinesi, bitkiler, tabureler ve kitaplık Kenney — Furniture Kit (CC0) | Bizim + CC0 1.0 |
-| `assets/cabin/*` (uçak kabini, pencere maskesi ve oturan karakterler) | Kendi modelimiz (`tool/make_cabin.py`, `tool/pack_cafe.py cabin`) | Bizim |
+| `assets/cabin/*` (business class kabin ve pencere maskesi) | Kendi modelimiz (`tool/make_cabin.py`) | Bizim |
 | `assets/wardrobe/*` (giydirilebilir karakter katmanları: ten, saç, kıyafet, aksesuar) | Kendi modelimiz (`tool/make_wardrobe.py`, `tool/pack_wardrobe.py`) | Bizim |
 | `assets/audio/rooms/*` (kabin ve kafe ortam sesleri) | Kendi üretimimiz (`tool/make_ambience.py`; sentezlenmiş gürültü, macOS `say` sesleri) | Bizim |
+| `assets/audio/rooms/announce/*` (kabin anonsları, kurgusal havayolu) | Kendi üretimimiz (`tool/make_announcements.py`; sentezlenmiş gong, macOS `say` sesleri) | Bizim |
 | `assets/branding/*`, uygulama ikonu ve açılış logosu | Kendi tasarımımız: yapraklı kronometre (`tool/make_icon.py`) | Bizim |
 | `assets/worlds/fruit_garden/{sign,sprout}.png` | Kenney — Nature Kit (kenney.nl) | CC0 1.0 |
 | `assets/worlds/aquarium/crab.png`, `town/ambient/{cat,dog,bird}.png` | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |

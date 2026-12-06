@@ -93,4 +93,18 @@ void main() {
     final back = Landing.fromJson(a.toJson());
     expect((back.toId, back.at, back.km), (a.toId, a.at, a.km));
   });
+
+  test('cabin announcements fall on their moments', () {
+    final plan = RoomRules.flightPlan(90); // 45 + 10 + 45
+    final t0 = DateTime(2026, 1, 1, 9);
+    String? at(int s) =>
+        RoomRules.announcement(plan, t0, t0.add(Duration(seconds: s)));
+    expect(RoomRules.announcement(plan, null, t0), isNull);
+    expect(at(5), 'takeoff');
+    expect(at(30), isNull);
+    expect(at(65), 'cruise');
+    expect(at(45 * 60 + 5), 'layover1');
+    expect(at(30 * 60), isNull);
+    expect(at(100 * 60 - 175), 'landing');
+  });
 }

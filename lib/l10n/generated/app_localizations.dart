@@ -1879,6 +1879,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} studying'**
   String seatsSummary(int count);
+
+  /// No description provided for @colorTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour theme'**
+  String get colorTheme;
+
+  /// No description provided for @paletteSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get paletteSage;
+
+  /// No description provided for @paletteLavender.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get paletteLavender;
+
+  /// No description provided for @paletteOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get paletteOcean;
+
+  /// No description provided for @paletteRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get paletteRose;
+
+  /// No description provided for @paletteAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get paletteAmber;
 }
 
 class _AppLocalizationsDelegate

@@ -681,5 +681,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "colorTheme": "Colour theme",
+  "paletteSage": "Sage",
+  "paletteLavender": "Lavender",
+  "paletteOcean": "Ocean",
+  "paletteRose": "Rose",
+  "paletteAmber": "Amber"
 }

@@ -186,7 +186,10 @@ class _MinutesPill extends StatelessWidget {
       child: Text(
         context.l10n.minutesShort(minutes),
         style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(fontWeight: FontWeight.w700),
+            ?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF2E2A24),
+            ),
       ),
     );
   }

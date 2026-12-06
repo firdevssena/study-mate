@@ -1035,4 +1035,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String seatsSummary(int count) {
     return '$count kişi çalışıyor';
   }
+
+  @override
+  String get colorTheme => 'Renk teması';
+
+  @override
+  String get paletteSage => 'Adaçayı';
+
+  @override
+  String get paletteLavender => 'Lavanta';
+
+  @override
+  String get paletteOcean => 'Okyanus';
+
+  @override
+  String get paletteRose => 'Gül';
+
+  @override
+  String get paletteAmber => 'Kehribar';
 }

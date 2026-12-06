@@ -81,10 +81,14 @@ class _StreakHero extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF5E8C6C), AppColors.sage, Color(0xFF3B604A)],
+          colors: [
+            Color.lerp(AppColors.sage, Colors.white, 0.15)!,
+            AppColors.sage,
+            Color.lerp(AppColors.sage, Colors.black, 0.2)!,
+          ],
         ),
         boxShadow: [
           BoxShadow(

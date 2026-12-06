@@ -1043,4 +1043,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String seatsSummary(int count) {
     return '$count studying';
   }
+
+  @override
+  String get colorTheme => 'Colour theme';
+
+  @override
+  String get paletteSage => 'Sage';
+
+  @override
+  String get paletteLavender => 'Lavender';
+
+  @override
+  String get paletteOcean => 'Ocean';
+
+  @override
+  String get paletteRose => 'Rose';
+
+  @override
+  String get paletteAmber => 'Amber';
 }

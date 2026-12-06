@@ -296,5 +296,11 @@
   "hoursAgo": "{hours} sa önce",
   "roomSoundOn": "Ortam sesini aç",
   "roomSoundOff": "Ortam sesini kapat",
-  "seatsSummary": "{count} kişi çalışıyor"
+  "seatsSummary": "{count} kişi çalışıyor",
+  "colorTheme": "Renk teması",
+  "paletteSage": "Adaçayı",
+  "paletteLavender": "Lavanta",
+  "paletteOcean": "Okyanus",
+  "paletteRose": "Gül",
+  "paletteAmber": "Kehribar"
 }

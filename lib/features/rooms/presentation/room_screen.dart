@@ -186,7 +186,9 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       child: RoomAmbience(
         kind: room.kind,
         child: Scaffold(
-          backgroundColor: flight
+          backgroundColor: Theme.of(context).brightness == Brightness.dark
+              ? Theme.of(context).colorScheme.surface
+              : flight
               ? const Color(0xFFEAF2F6)
               : const Color(0xFFF5EBDD),
           appBar: AppBar(

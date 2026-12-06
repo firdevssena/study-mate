@@ -76,7 +76,7 @@ Future<void> showSessionResultSheet(
                       children: [
                         Expanded(
                           child: _RewardTile(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.timer_outlined,
                               color: AppColors.sage,
                               size: 26,

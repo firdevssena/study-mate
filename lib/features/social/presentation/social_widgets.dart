@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/widgets/polish.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -12,7 +13,7 @@ import '../application/social_controller.dart';
 import '../domain/social.dart';
 
 const _ink = Color(0xFF2E2A24);
-const _sage = Color(0xFF7FA77A);
+Color get _sage => AppColors.sage;
 
 /// What an event says, e.g. "Ela poked you 👉".
 String eventText(AppLocalizations l, SocialEvent e, String name) =>
@@ -325,7 +326,7 @@ class _FriendTile extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
       decoration: BoxDecoration(
         color: f.presence == Presence.inRoom
-            ? const Color(0xFFFFF4DF)
+            ? t.colorScheme.primary.withValues(alpha: 0.14)
             : t.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(18),
       ),

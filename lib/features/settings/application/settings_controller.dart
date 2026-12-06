@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
+import '../../../core/app_theme.dart';
 import '../../../core/providers.dart';
 import '../../timer/domain/pomodoro.dart';
 
@@ -14,7 +15,11 @@ class AppSettings {
     this.reduceMotion = false,
     this.ambientSound = false,
     this.realSeasons = true,
+    this.palette = AppPalette.sage,
   });
+
+  /// The accent colour theme.
+  final AppPalette palette;
 
   final TimerConfig timer;
   final ThemeMode themeMode;
@@ -47,7 +52,8 @@ class SettingsController extends Notifier<AppSettings> {
       _theme = 'game.themeId',
       _reduceMotion = 'ui.reduceMotion',
       _ambient = 'ui.ambientSound',
-      _seasons = 'ui.realSeasons';
+      _seasons = 'ui.realSeasons',
+      _palette = 'ui.palette';
 
   @override
   AppSettings build() {
@@ -61,13 +67,16 @@ class SettingsController extends Notifier<AppSettings> {
         longBreakMinutes: p.getInt(_long),
         longBreakEvery: p.getInt(_every),
       ),
-      themeMode: ThemeMode.values.asNameMap()[p.getString(_mode)] ??
-          ThemeMode.system,
+      themeMode:
+          ThemeMode.values.asNameMap()[p.getString(_mode)] ?? ThemeMode.system,
       locale: localeCode == null ? null : Locale(localeCode),
       selectedThemeId: p.getString(_theme),
       reduceMotion: p.getBool(_reduceMotion) ?? false,
       ambientSound: p.getBool(_ambient) ?? false,
       realSeasons: p.getBool(_seasons) ?? true,
+      palette:
+          AppPalette.values.asNameMap()[p.getString(_palette)] ??
+          AppPalette.sage,
     );
   }
 
@@ -85,9 +94,16 @@ class SettingsController extends Notifier<AppSettings> {
     ref.invalidateSelf();
   }
 
+  Future<void> setPalette(AppPalette v) async {
+    await ref.read(sharedPreferencesProvider).setString(_palette, v.name);
+    ref.invalidateSelf();
+  }
+
   Future<void> setLocale(Locale? l) async {
     final p = ref.read(sharedPreferencesProvider);
-    l == null ? await p.remove(_locale) : await p.setString(_locale, l.languageCode);
+    l == null
+        ? await p.remove(_locale)
+        : await p.setString(_locale, l.languageCode);
     ref.invalidateSelf();
   }
 
@@ -112,5 +128,6 @@ class SettingsController extends Notifier<AppSettings> {
   }
 }
 
-final settingsProvider =
-    NotifierProvider<SettingsController, AppSettings>(SettingsController.new);
+final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
+  SettingsController.new,
+);

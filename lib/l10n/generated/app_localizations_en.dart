@@ -804,4 +804,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get you => 'You';
+
+  @override
+  String get passportGroupStamps => 'Group flight stamps';
+
+  @override
+  String get passportGroupHint =>
+      'Every city you land in with friends stamps your passport.';
+
+  @override
+  String newCityStamp(Object city) {
+    return '$city was stamped in your passport!';
+  }
 }

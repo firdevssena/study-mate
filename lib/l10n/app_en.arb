@@ -483,5 +483,13 @@
   "createFlight": "Create the flight",
   "openTable": "Open a table",
   "memberLeft": "left",
-  "you": "You"
+  "you": "You",
+  "passportGroupStamps": "Group flight stamps",
+  "passportGroupHint": "Every city you land in with friends stamps your passport.",
+  "newCityStamp": "{city} was stamped in your passport!",
+  "@newCityStamp": {
+    "placeholders": {
+      "city": {}
+    }
+  }
 }

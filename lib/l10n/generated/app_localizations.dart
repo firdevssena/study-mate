@@ -1489,6 +1489,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get you;
+
+  /// No description provided for @passportGroupStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Group flight stamps'**
+  String get passportGroupStamps;
+
+  /// No description provided for @passportGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every city you land in with friends stamps your passport.'**
+  String get passportGroupHint;
+
+  /// No description provided for @newCityStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} was stamped in your passport!'**
+  String newCityStamp(Object city);
 }
 
 class _AppLocalizationsDelegate

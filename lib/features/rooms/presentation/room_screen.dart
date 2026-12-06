@@ -10,6 +10,7 @@ import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
+import '../data/flight_log.dart';
 import '../data/room_service.dart';
 import '../domain/room.dart';
 import 'route_map.dart';
@@ -58,9 +59,22 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
           endedAt: DateTime.now(),
           plannedSeconds: minutes * 60,
         );
+    var firstStamp = false;
+    if (room.kind == RoomKind.flight) {
+      final log = ref.read(flightLogProvider.notifier);
+      firstStamp = !ref.read(flightLogProvider).any((x) => x.toId == room.toId);
+      await log.add(
+        Landing(
+          fromId: room.fromId!,
+          toId: room.toId!,
+          at: DateTime.now(),
+          km: RoomRules.distance(room.from!, room.to!),
+        ),
+      );
+    }
     await _service.leave(room.code);
     if (!mounted) return;
-    await showDialog<void>(
+    final toPassport = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
@@ -68,13 +82,29 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
               ? l.landedIn(room.to!.name(ctx.lang))
               : l.roomDoneTitle,
         ),
-        content: Text(l.roomDoneBody(reward.minutes, reward.coins)),
+        content: Text(
+          [
+            l.roomDoneBody(reward.minutes, reward.coins),
+            if (firstStamp)
+              '${room.to!.emoji} ${l.newCityStamp(room.to!.name(ctx.lang))}',
+          ].join('\n\n'),
+        ),
         actions: [
+          if (room.kind == RoomKind.flight)
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l.passport),
+            ),
           FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(l.ok)),
         ],
       ),
     );
-    if (mounted) context.pop();
+    if (!mounted) return;
+    if (toPassport ?? false) {
+      context.pushReplacement('/passport');
+    } else {
+      context.pop();
+    }
   }
 
   Future<void> _leave(Room room) async {

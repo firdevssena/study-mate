@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:study_mate/features/rooms/data/flight_log.dart';
 import 'package:study_mate/features/rooms/data/room_service.dart';
 import 'package:study_mate/features/rooms/domain/room.dart';
 
@@ -81,5 +82,15 @@ void main() {
       expect(r!.members.where((m) => m.isMe), hasLength(1));
       await s.leave(r.code);
     });
+  });
+
+  test('first landing per city makes the stamp; json round-trips', () {
+    final a = Landing(fromId: 'istanbul', toId: 'paris', at: DateTime(2026, 1, 1), km: 2250);
+    final b = Landing(fromId: 'rome', toId: 'paris', at: DateTime(2026, 2, 1), km: 1100);
+    final c = Landing(fromId: 'paris', toId: 'tokyo', at: DateTime(2026, 3, 1), km: 9700);
+    final first = FlightLog.firstLandings([a, b, c]);
+    expect(first, {'paris': DateTime(2026, 1, 1), 'tokyo': DateTime(2026, 3, 1)});
+    final back = Landing.fromJson(a.toJson());
+    expect((back.toId, back.at, back.km), (a.toId, a.at, a.km));
   });
 }

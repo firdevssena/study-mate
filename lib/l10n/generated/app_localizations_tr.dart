@@ -796,4 +796,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get you => 'Sen';
+
+  @override
+  String get passportGroupStamps => 'Birlikte uçuş damgaları';
+
+  @override
+  String get passportGroupHint =>
+      'Arkadaşlarınla birlikte uçup indiğin her şehir bir damga basar.';
+
+  @override
+  String newCityStamp(Object city) {
+    return 'Pasaportuna $city damgası basıldı!';
+  }
 }

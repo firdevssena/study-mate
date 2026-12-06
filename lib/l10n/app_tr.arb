@@ -231,5 +231,8 @@
   "createFlight": "Uçuşu oluştur",
   "openTable": "Masa aç",
   "memberLeft": "ayrıldı",
-  "you": "Sen"
+  "you": "Sen",
+  "passportGroupStamps": "Birlikte uçuş damgaları",
+  "passportGroupHint": "Arkadaşlarınla birlikte uçup indiğin her şehir bir damga basar.",
+  "newCityStamp": "Pasaportuna {city} damgası basıldı!"
 }

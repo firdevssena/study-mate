@@ -1,6 +1,5 @@
-"""App icon and splash logo: a little tree inside a cream timer ring on a
-sage background (the app's own art; the tree is from Kenney's CC0 Nature Kit,
-rendered by tool/build_sprites.py into assets/branding/tree.png).
+"""App icon and splash logo: a cream stopwatch whose crown is a growing
+leaf and whose minute hand is a leaf too, on a sage background (our own art).
 
 Usage: python3 tool/make_icon.py
 
@@ -25,39 +24,72 @@ SAGE_TOP, SAGE_BOTTOM = (104, 150, 116), (59, 96, 74)
 CREAM = (251, 246, 236)
 
 
-def ring_layer(size, with_track=True):
-    """The timer ring: a faint full track and a 3/4 cream arc with a knob."""
-    k = 4  # supersample for smooth edges
+LEAF, LEAF_DARK, GOLD = (126, 186, 108), (74, 134, 84), (242, 185, 59)
+INK = (46, 74, 58)
+
+
+def _leaf(d, cx, cy, length, width, angle, fill, rib=None, k=1):
+    """A pointed leaf from (cx, cy) along [angle] degrees (0 = up)."""
+    a = math.radians(angle)
+    ux, uy = math.sin(a), -math.cos(a)        # along the leaf
+    vx, vy = -uy, ux                           # across
+    pts = []
+    for t in range(0, 41):
+        f = t / 40
+        w = math.sin(math.pi * f) ** 0.8 * width / 2
+        pts.append((cx + ux * length * f + vx * w, cy + uy * length * f + vy * w))
+    for t in range(40, -1, -1):
+        f = t / 40
+        w = math.sin(math.pi * f) ** 0.8 * width / 2
+        pts.append((cx + ux * length * f - vx * w, cy + uy * length * f - vy * w))
+    d.polygon(pts, fill=fill)
+    if rib:
+        d.line([(cx, cy), (cx + ux * length * 0.82, cy + uy * length * 0.82)], fill=rib, width=round(6 * k))
+        for f, side in ((0.35, 1), (0.5, -1), (0.62, 1)):
+            bx, by = cx + ux * length * f, cy + uy * length * f
+            ex = bx + (ux * 0.5 + vx * side) * width * 0.32
+            ey = by + (uy * 0.5 + vy * side) * width * 0.32
+            d.line([(bx, by), (ex, ey)], fill=rib, width=round(4 * k))
+
+
+def emblem(size):
+    """A stopwatch whose crown is a growing leaf: time that grows."""
+    k = 4
     big = size * k
     im = Image.new('RGBA', (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    pad, w = big * 0.13, big * 0.062
-    box = [pad, pad, big - pad, big - pad]
-    if with_track:
-        d.ellipse(box, outline=CREAM + (70,), width=round(w))
-    d.arc(box, start=-90, end=180, fill=CREAM + (255,), width=round(w))
-    r = (big - 2 * pad) / 2 - w / 2
-    c = big / 2
-    for a in (-90, 180):  # round caps
-        x, y = c + r * math.cos(math.radians(a)), c + r * math.sin(math.radians(a))
-        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=CREAM + (255,))
-    # The knob at the end of the arc.
-    x, y = c + r * math.cos(math.radians(180)), c + r * math.sin(math.radians(180))
-    d.ellipse([x - w * 0.95, y - w * 0.95, x + w * 0.95, y + w * 0.95], fill=(242, 185, 59, 255))
+    c = (big / 2, big * 0.585)
+    r = big * 0.285
+    # Stem and two leaves on top, like a stopwatch crown.
+    stem_top = c[1] - r - big * 0.075
+    d.rounded_rectangle([c[0] - big * 0.022, stem_top, c[0] + big * 0.022, c[1] - r + big * 0.01],
+                        radius=big * 0.012, fill=CREAM + (255,))
+    _leaf(d, c[0], stem_top + big * 0.01, big * 0.18, big * 0.105, 38, LEAF + (255,), LEAF_DARK + (255,), k)
+    _leaf(d, c[0], stem_top + big * 0.02, big * 0.13, big * 0.075, -42, LEAF_DARK + (255,), None, k)
+    # Side button.
+    a = math.radians(-45)
+    bx, by = c[0] + math.sin(a) * (r + big * 0.008), c[1] - math.cos(a) * (r + big * 0.008)
+    d.ellipse([bx - big * 0.03, by - big * 0.03, bx + big * 0.03, by + big * 0.03], fill=CREAM + (255,))
+    # The case and the face.
+    d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=CREAM + (255,))
+    fr = r * 0.84
+    d.ellipse([c[0] - fr, c[1] - fr, c[0] + fr, c[1] + fr], fill=(255, 252, 245, 255))
+    # Progress: a green sweep for the time already grown (a quarter left).
+    pr = r * 0.92
+    d.arc([c[0] - pr, c[1] - pr, c[0] + pr, c[1] + pr], start=-90, end=180, fill=LEAF + (255,), width=round(r * 0.1))
+    # Ticks at the hours.
+    for h in range(12):
+        a = math.radians(h * 30)
+        long = h % 3 == 0
+        r0, r1 = fr * (0.72 if long else 0.78), fr * 0.88
+        d.line([(c[0] + math.sin(a) * r0, c[1] - math.cos(a) * r0),
+                (c[0] + math.sin(a) * r1, c[1] - math.cos(a) * r1)],
+               fill=INK + (255 if long else 150,), width=round((9 if long else 6) * k))
+    # Hands: the minute hand is itself a slim leaf.
+    _leaf(d, c[0], c[1], fr * 0.7, fr * 0.16, 52, INK + (255,), None, k)
+    _leaf(d, c[0], c[1], fr * 0.45, fr * 0.14, -60, INK + (255,), None, k)
+    d.ellipse([c[0] - big * 0.022, c[1] - big * 0.022, c[0] + big * 0.022, c[1] + big * 0.022], fill=GOLD + (255,))
     return im.resize((size, size), Image.LANCZOS)
-
-
-def tree_layer(size):
-    tree = Image.open(os.path.join(ROOT, 'assets/branding/tree.png')).convert('RGBA')
-    h = round(size * 0.5)
-    tree = tree.resize((round(tree.width * h / tree.height), h), Image.LANCZOS)
-    im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    # Soft shadow under the trunk.
-    sh = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).ellipse([size * 0.36, size * 0.69, size * 0.64, size * 0.75], fill=(30, 50, 38, 90))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(size * 0.012)))
-    im.alpha_composite(tree, ((size - tree.width) // 2, round(size * 0.235)))
-    return im
 
 
 def icon():
@@ -71,8 +103,11 @@ def icon():
     glow = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(glow).ellipse([-S * 0.2, -S * 0.3, S * 0.7, S * 0.5], fill=(255, 255, 255, 40))
     bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(S * 0.08)))
-    bg.alpha_composite(ring_layer(S))
-    bg.alpha_composite(tree_layer(S))
+    shadow = emblem(S).getchannel('A').point(lambda a: a * 0.35)
+    sh = Image.new('RGBA', (S, S), (20, 40, 28, 0))
+    sh.putalpha(shadow)
+    bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(S * 0.02)), (0, round(S * 0.02)))
+    bg.alpha_composite(emblem(S))
     return bg
 
 
@@ -82,8 +117,7 @@ def logo(size=600):
     disc = Image.new('RGBA', (size * 4, size * 4), (0, 0, 0, 0))
     ImageDraw.Draw(disc).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=SAGE_BOTTOM + (255,))
     im.alpha_composite(disc.resize((size, size), Image.LANCZOS))
-    im.alpha_composite(ring_layer(size))
-    im.alpha_composite(tree_layer(size))
+    im.alpha_composite(emblem(size))
     return im
 
 

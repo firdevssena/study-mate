@@ -51,4 +51,25 @@ void main() {
     expect(s.longestStreak, 3);
     expect(s.currentStreak, 1);
   });
+
+  test('12-week calendar, hours of the day, best day and average', () {
+    final now = DateTime(2026, 12, 3, 20); // a Thursday
+    final s = StudyStats.compute([
+      CompletedFocus(endedAt: DateTime(2026, 12, 3, 9, 30), minutes: 25),
+      CompletedFocus(endedAt: DateTime(2026, 12, 3, 9, 59), minutes: 25),
+      CompletedFocus(endedAt: DateTime(2026, 12, 1, 21), minutes: 30),
+      CompletedFocus(endedAt: DateTime(2026, 9, 1, 8), minutes: 99), // too old for the grid
+    ], now);
+    expect(s.heatmap.length, StudyStats.heatmapWeeks * 7);
+    expect(s.heatmapStart!.weekday, DateTime.monday);
+    // This week: Mon 30 Nov … Sun 6 Dec; Tue = 30, Thu = 50, Fri–Sun in the future.
+    final week = s.heatmap.sublist(s.heatmap.length - 7);
+    expect(week, [0, 30, 0, 50, -1, -1, -1]);
+    expect(s.heatmap.where((v) => v == 99), isEmpty);
+    expect(s.byHour[9], 50);
+    expect(s.byHour[21], 30);
+    expect(s.bestDayMinutes, 99);
+    expect(s.activeDays, 3);
+    expect(s.averagePerActiveDay, ((50 + 30 + 99) / 3).round());
+  });
 }

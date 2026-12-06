@@ -816,4 +816,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String newCityStamp(Object city) {
     return '$city was stamped in your passport!';
   }
+
+  @override
+  String get statsCalendar => 'Last 12 weeks';
+
+  @override
+  String get statsHours => 'What time of day?';
+
+  @override
+  String get statsBestDay => 'Best day';
+
+  @override
+  String get statsAverage => 'Daily average';
+
+  @override
+  String get statsLess => 'Less';
+
+  @override
+  String get statsMore => 'More';
+
+  @override
+  String get statsEmptyTitle => 'No stats yet';
+
+  @override
+  String get statsEmptyBody =>
+      'Finish your first focus session and your streak, charts and calendar will show up here.';
+
+  @override
+  String statsStreakHint(int count) {
+    return 'Longest streak: $count days';
+  }
+
+  @override
+  String get statsKeepGoing => 'One session today keeps your streak alive!';
+
+  @override
+  String get statsStreakToday => 'You studied today, the streak goes on';
+
+  @override
+  String statsDayValue(String day, int minutes) {
+    return '$day: $minutes min';
+  }
+
+  @override
+  String statsHourValue(int hour, int minutes) {
+    return '$hour:00 · $minutes min';
+  }
 }

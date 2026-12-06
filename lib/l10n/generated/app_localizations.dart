@@ -1507,6 +1507,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{city} was stamped in your passport!'**
   String newCityStamp(Object city);
+
+  /// No description provided for @statsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 weeks'**
+  String get statsCalendar;
+
+  /// No description provided for @statsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'What time of day?'**
+  String get statsHours;
+
+  /// No description provided for @statsBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get statsBestDay;
+
+  /// No description provided for @statsAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average'**
+  String get statsAverage;
+
+  /// No description provided for @statsLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get statsLess;
+
+  /// No description provided for @statsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get statsMore;
+
+  /// No description provided for @statsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stats yet'**
+  String get statsEmptyTitle;
+
+  /// No description provided for @statsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first focus session and your streak, charts and calendar will show up here.'**
+  String get statsEmptyBody;
+
+  /// No description provided for @statsStreakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak: {count} days'**
+  String statsStreakHint(int count);
+
+  /// No description provided for @statsKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'One session today keeps your streak alive!'**
+  String get statsKeepGoing;
+
+  /// No description provided for @statsStreakToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You studied today, the streak goes on'**
+  String get statsStreakToday;
+
+  /// No description provided for @statsDayValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {minutes} min'**
+  String statsDayValue(String day, int minutes);
+
+  /// No description provided for @statsHourValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:00 · {minutes} min'**
+  String statsHourValue(int hour, int minutes);
 }
 
 class _AppLocalizationsDelegate

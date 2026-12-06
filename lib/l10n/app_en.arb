@@ -491,5 +491,45 @@
     "placeholders": {
       "city": {}
     }
+  },
+  "statsCalendar": "Last 12 weeks",
+  "statsHours": "What time of day?",
+  "statsBestDay": "Best day",
+  "statsAverage": "Daily average",
+  "statsLess": "Less",
+  "statsMore": "More",
+  "statsEmptyTitle": "No stats yet",
+  "statsEmptyBody": "Finish your first focus session and your streak, charts and calendar will show up here.",
+  "statsStreakHint": "Longest streak: {count} days",
+  "@statsStreakHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsKeepGoing": "One session today keeps your streak alive!",
+  "statsStreakToday": "You studied today, the streak goes on",
+  "statsDayValue": "{day}: {minutes} min",
+  "@statsDayValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "statsHourValue": "{hour}:00 · {minutes} min",
+  "@statsHourValue": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

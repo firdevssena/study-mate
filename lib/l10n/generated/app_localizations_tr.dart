@@ -808,4 +808,50 @@ class AppLocalizationsTr extends AppLocalizations {
   String newCityStamp(Object city) {
     return 'Pasaportuna $city damgası basıldı!';
   }
+
+  @override
+  String get statsCalendar => 'Son 12 hafta';
+
+  @override
+  String get statsHours => 'Günün hangi saatinde?';
+
+  @override
+  String get statsBestDay => 'En iyi gün';
+
+  @override
+  String get statsAverage => 'Günlük ortalama';
+
+  @override
+  String get statsLess => 'Az';
+
+  @override
+  String get statsMore => 'Çok';
+
+  @override
+  String get statsEmptyTitle => 'Henüz istatistik yok';
+
+  @override
+  String get statsEmptyBody =>
+      'İlk odak seansını bitirdiğinde serin, grafiklerin ve takvimin burada belirecek.';
+
+  @override
+  String statsStreakHint(int count) {
+    return 'En uzun serin: $count gün';
+  }
+
+  @override
+  String get statsKeepGoing => 'Bugün bir seans daha serini korur!';
+
+  @override
+  String get statsStreakToday => 'Bugün çalıştın, seri devam ediyor';
+
+  @override
+  String statsDayValue(String day, int minutes) {
+    return '$day: $minutes dk';
+  }
+
+  @override
+  String statsHourValue(int hour, int minutes) {
+    return '$hour:00 · $minutes dk';
+  }
 }

@@ -88,7 +88,6 @@ SPRITES = [
     ('zoo/ambient/bird.png', 120, {'in': PETS + 'animal-parrot.glb', 'view': 'side'}),
 
     # Space station: a glass dome module and a stacked rocket.
-    ('space_station/module.png', 300, {'in': SPACE + 'hangar_roundGlass.glb'}),
     ('space_station/rocket.png', 220, {'stack': True, 'parts': [
         p(SPACE + 'rocket_finsA.glb'), p(SPACE + 'rocket_fuelA.glb'), p(SPACE + 'rocket_topA.glb')]}),
     # Café room props (seen from the front, a little above).
@@ -98,11 +97,45 @@ SPRITES = [
     ('../cafe/coffee.png', 140, {'in': FURN + 'kitchenCoffeeMachine.glb', 'view': 'front'}),
     ('space_station/ambient/astronaut.png', 140, {'in': SPACE + 'astronautA.glb'}),
     ('space_station/ambient/satellite.png', 160, {'in': SPACE + 'satelliteDish_detailed.glb'}),
+    # Our own creatures (tool/make_creatures.py) and kit pieces for the
+    # worlds that still drew emoji.
+    *[(f'zoo/ambient/{n}.png', w, {'in': f'custom/{n}.glb', 'view': 'side'})
+      for n, w in [('duck', 130), ('peacock', 170), ('squirrel', 120), ('turtle', 130)]],
+    ('zoo/ambient/butterfly.png', 90, {'in': 'custom/butterfly.glb', 'view': 'front'}),
+    ('zoo/tree.png', 200, {'in': NATURE + 'tree_oak.glb'}),
+    ('zoo/pine.png', 180, {'in': NATURE + 'tree_pineTallA_detailed.glb'}),
+    ('zoo/flowers.png', 140, {'parts': flowers(0, 0)}),
+    *[(f'town/ambient/{n}.png', w, {'in': f'custom/{n}.glb', 'view': 'side'})
+      for n, w in [('duck', 130), ('hen', 130), ('chick', 90)]],
+    ('town/ambient/cat.png', 140, {'in': PETS + 'animal-cat.glb', 'view': 'side'}),
+    ('town/ambient/dog.png', 150, {'in': PETS + 'animal-dog.glb', 'view': 'side'}),
+    ('town/ambient/bird.png', 120, {'in': PETS + 'animal-parrot.glb', 'view': 'side'}),
+    *[(f'aquarium/{n}.png', 240, {'in': f'custom/{src}.glb', 'view': 'side'})
+      for n, src in [('goldfish', 'goldfish'), ('tropical', 'tropical'), ('blowfish', 'blowfish'),
+                     ('shrimp', 'shrimp'), ('octopus', 'octopus'), ('turtle', 'sea_turtle'), ('dolphin', 'dolphin')]],
+    ('aquarium/crab.png', 240, {'in': PETS + 'animal-crab.glb', 'view': 'side'}),
+    *[(f'aquarium/ambient/{n}.png', w, {'in': f'custom/{n}.glb', 'view': 'side'})
+      for n, w in [('school_fish', 90), ('clownfish', 130), ('jellyfish', 150), ('seahorse', 120),
+                   ('ray', 200), ('starfish', 110), ('urchin', 110)]],
+    ('aquarium/coral.png', 180, {'in': 'custom/coral.glb', 'view': 'side'}),
+    ('aquarium/shell.png', 120, {'in': 'custom/shell.glb'}),
+    ('space_station/module.png', 300, {'in': 'custom/module.glb'}),
+    ('space_station/ambient/drone.png', 130, {'in': 'custom/drone.glb'}),
+    ('space_station/ambient/ufo.png', 180, {'in': 'custom/ufo.glb'}),
+    ('space_station/ambient/space_whale.png', 260, {'in': 'custom/space_whale.glb', 'view': 'side'}),
+    ('space_station/ambient/asteroid_1.png', 120, {'in': SPACE + 'meteor_detailed.glb', 'mono': ('3B3633', 'B3A89C')}),
+    ('space_station/ambient/asteroid_2.png', 110, {'in': SPACE + 'meteor.glb', 'mono': ('3B3633', 'B3A89C')}),
+    ('space_station/ambient/asteroid_3.png', 130, {'in': SPACE + 'rock_largeA.glb', 'mono': ('3B3633', 'B3A89C')}),
 ]
 
 
-def trim(src, dst, width):
+def trim(src, dst, width, mono=None):
     im = Image.open(src).convert('RGBA')
+    if mono:  # recolour to a dark-to-light ramp, keeping the shading
+        from PIL import ImageOps
+        alpha = im.getchannel('A')
+        im = ImageOps.colorize(im.convert('L'), '#' + mono[0], '#' + mono[1]).convert('RGBA')
+        im.putalpha(alpha)
     box = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
     if box:
         im = im.crop(box)
@@ -130,8 +163,8 @@ def main(kenney, only=''):
         json.dump(jobs, f)
     subprocess.run([BLENDER, '-b', '-P', os.path.join(ROOT, 'tool/render_kenney.py'), '--', jf],
                    check=True, stdout=subprocess.DEVNULL)
-    for i, (out, width, _) in enumerate(todo):
-        trim(os.path.join(tmp, f'{i}.png'), os.path.join(ROOT, 'assets/worlds', out), width)
+    for i, (out, width, job) in enumerate(todo):
+        trim(os.path.join(tmp, f'{i}.png'), os.path.join(ROOT, 'assets/worlds', out), width, job.get('mono'))
         print('wrote', out)
 
 

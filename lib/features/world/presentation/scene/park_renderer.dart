@@ -318,7 +318,13 @@ class ParkRenderer extends FreeRenderer {
 
     // Foreground plants first, they sit on the lowest band.
     for (final d in spec.decorations) {
-      emoji.paintCentered(canvas, d.emoji ?? '•', d.x * w, d.y * h, d.size * w);
+      final img = d.sprite == null ? null : sprites[d.sprite];
+      if (img != null) {
+        // Sits on the point the emoji was centred on, a touch lower.
+        drawSprite(canvas, img, d.x * w, d.y * h + d.size * w * 0.45, d.size * w);
+      } else {
+        emoji.paintCentered(canvas, d.emoji ?? '•', d.x * w, d.y * h, d.size * w);
+      }
     }
 
     // Animals and ambient life together, back to front; birds in flight

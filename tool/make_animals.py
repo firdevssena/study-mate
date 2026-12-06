@@ -170,4 +170,5 @@ def main():
         print('made', name)
 
 
-main()
+if __name__ == '__main__' and 'make_animals' in ' '.join(sys.argv):
+    main()

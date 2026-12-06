@@ -7,6 +7,11 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/worlds/town/*` (evler, ağaçlar, çit, kaya, çiçek, tabela, park, kule, stadyum) | Kenney — City Kit (Suburban), Nature Kit, Mini Forest (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/*` (hayvanlar) | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/zebra.png`, `flamingo.png`, `giraffe.png`, `ambient/mouse.png` | Kendi modelimiz, Cube Pets tarzında (`tool/make_animals.py`) | Bizim |
+| Akvaryum canlıları (`crab.png` hariç), mercan, deniz kabuğu; hayvanat bahçesi ve kasaba ortam kuşları/hayvanları (ördek, tavuk, civciv, tavus kuşu, sincap, kelebek, kaplumbağa); uzay `module.png`, `drone`, `ufo`, `space_whale` | Kendi modelimiz (`tool/make_creatures.py`) | Bizim |
+| `assets/worlds/aquarium/crab.png`, `town/ambient/{cat,dog,bird}.png` | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
+| `assets/worlds/space_station/ambient/asteroid_*.png` | Kenney — Space Kit (kenney.nl) | CC0 1.0 |
+| `assets/worlds/zoo/{tree,pine,flowers}.png` | Kenney — Nature Kit (kenney.nl) | CC0 1.0 |
+| `town/ambient/{villager,villager_2,villager_3,baker,child_bike}*.png`, `zoo/ambient/keeper*.png` | Kenney — Toon Characters 1 (kenney.nl), `tool/build_people.py` | CC0 1.0 |
 | `assets/worlds/space_station/*` (roket, astronot, uydu anteni) | Kenney — Space Kit (kenney.nl) | CC0 1.0 |
 | `assets/cafe/*` (kitaplık, saksı, lamba, kahve makinesi) | Kenney — Furniture Kit (kenney.nl) | CC0 1.0 |
 | `assets/avatars/*` (karakterler) | Kenney — Toon Characters 1 (kenney.nl) | CC0 1.0 |

@@ -863,14 +863,16 @@
             "x": 0.3,
             "y": 0.66,
             "size": 0.09,
-            "emoji": "🪸"
+            "emoji": "🪸",
+            "sprite": "coral"
           },
           {
             "type": "coral",
             "x": 0.62,
             "y": 0.68,
             "size": 0.08,
-            "emoji": "🪸"
+            "emoji": "🪸",
+            "sprite": "coral"
           },
           {
             "type": "seaweed",
@@ -901,7 +903,8 @@
             "x": 0.52,
             "y": 0.75,
             "size": 0.04,
-            "emoji": "🐚"
+            "emoji": "🐚",
+            "sprite": "shell"
           },
           {
             "type": "anemone",
@@ -2307,56 +2310,64 @@
             "x": 0.06,
             "y": 0.4,
             "size": 0.05,
-            "emoji": "🌳"
+            "emoji": "🌳",
+            "sprite": "tree"
           },
           {
             "type": "bush",
             "x": 0.36,
             "y": 0.3,
             "size": 0.045,
-            "emoji": "🌳"
+            "emoji": "🌳",
+            "sprite": "tree"
           },
           {
             "type": "bush",
             "x": 0.8,
             "y": 0.62,
             "size": 0.045,
-            "emoji": "🌳"
+            "emoji": "🌳",
+            "sprite": "tree"
           },
           {
             "type": "bush",
             "x": 0.95,
             "y": 0.3,
             "size": 0.05,
-            "emoji": "🌲"
+            "emoji": "🌲",
+            "sprite": "pine"
           },
           {
             "type": "flowers",
             "x": 0.1,
             "y": 0.72,
             "size": 0.03,
-            "emoji": "🌼"
+            "emoji": "🌼",
+            "sprite": "flowers"
           },
           {
             "type": "flowers",
             "x": 0.5,
             "y": 0.71,
             "size": 0.03,
-            "emoji": "🌷"
+            "emoji": "🌷",
+            "sprite": "flowers"
           },
           {
             "type": "flowers",
             "x": 0.75,
             "y": 0.7,
             "size": 0.03,
-            "emoji": "🌻"
+            "emoji": "🌻",
+            "sprite": "flowers"
           },
           {
             "type": "flowers",
             "x": 0.92,
             "y": 0.68,
             "size": 0.03,
-            "emoji": "🌸"
+            "emoji": "🌸",
+            "sprite": "flowers"
           }
         ],
         "perches": [

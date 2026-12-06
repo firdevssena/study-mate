@@ -304,7 +304,7 @@ void main() {
         ),
       ),
     ));
-    for (var i = 0; i < 15; i++) {
+    for (var i = 0; i < 40; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

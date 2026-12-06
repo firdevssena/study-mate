@@ -931,6 +931,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flying to: {name}'**
   String flyingTo(String name);
+
+  /// No description provided for @mapPacific.
+  ///
+  /// In en, this message translates to:
+  /// **'Pacific Ocean'**
+  String get mapPacific;
+
+  /// No description provided for @mapAtlantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Atlantic Ocean'**
+  String get mapAtlantic;
+
+  /// No description provided for @mapIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian Ocean'**
+  String get mapIndian;
+
+  /// No description provided for @mapArctic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Ocean'**
+  String get mapArctic;
+
+  /// No description provided for @mapSouthern.
+  ///
+  /// In en, this message translates to:
+  /// **'Southern Ocean'**
+  String get mapSouthern;
+
+  /// No description provided for @mapNorthAmerica.
+  ///
+  /// In en, this message translates to:
+  /// **'North America'**
+  String get mapNorthAmerica;
+
+  /// No description provided for @mapSouthAmerica.
+  ///
+  /// In en, this message translates to:
+  /// **'South America'**
+  String get mapSouthAmerica;
+
+  /// No description provided for @mapEurope.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get mapEurope;
+
+  /// No description provided for @mapAfrica.
+  ///
+  /// In en, this message translates to:
+  /// **'Africa'**
+  String get mapAfrica;
+
+  /// No description provided for @mapAsia.
+  ///
+  /// In en, this message translates to:
+  /// **'Asia'**
+  String get mapAsia;
+
+  /// No description provided for @mapOceania.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania'**
+  String get mapOceania;
+
+  /// No description provided for @mapAntarctica.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica'**
+  String get mapAntarctica;
+
+  /// No description provided for @passportCityStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'City stamps'**
+  String get passportCityStamps;
+
+  /// No description provided for @passportSpecialStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Special stamps'**
+  String get passportSpecialStamps;
+
+  /// No description provided for @passportSpecialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned by how you travel. Tap one to see how.'**
+  String get passportSpecialHint;
+
+  /// No description provided for @stampLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not earned yet'**
+  String get stampLocked;
+
+  /// No description provided for @stampEarnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned on {date}'**
+  String stampEarnedOn(String date);
+
+  /// No description provided for @newSpecialStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'New special stamp: {name}'**
+  String newSpecialStamp(String name);
+
+  /// No description provided for @statFlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights'**
+  String get statFlights;
+
+  /// No description provided for @statDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get statDistance;
+
+  /// No description provided for @statCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities'**
+  String get statCities;
+
+  /// No description provided for @statContinents.
+  ///
+  /// In en, this message translates to:
+  /// **'Continents'**
+  String get statContinents;
+
+  /// No description provided for @kmShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kmShort(String km);
+
+  /// No description provided for @stampFirstFlight.
+  ///
+  /// In en, this message translates to:
+  /// **'First Flight'**
+  String get stampFirstFlight;
+
+  /// No description provided for @stampFirstFlightHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly to a new city for the first time.'**
+  String get stampFirstFlightHow;
+
+  /// No description provided for @stampEurope.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get stampEurope;
+
+  /// No description provided for @stampEuropeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in a European city.'**
+  String get stampEuropeHow;
+
+  /// No description provided for @stampAsia.
+  ///
+  /// In en, this message translates to:
+  /// **'Asia'**
+  String get stampAsia;
+
+  /// No description provided for @stampAsiaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in an Asian city.'**
+  String get stampAsiaHow;
+
+  /// No description provided for @stampAfrica.
+  ///
+  /// In en, this message translates to:
+  /// **'Africa'**
+  String get stampAfrica;
+
+  /// No description provided for @stampAfricaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in an African city.'**
+  String get stampAfricaHow;
+
+  /// No description provided for @stampNorthAmerica.
+  ///
+  /// In en, this message translates to:
+  /// **'North America'**
+  String get stampNorthAmerica;
+
+  /// No description provided for @stampNorthAmericaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in a North American city.'**
+  String get stampNorthAmericaHow;
+
+  /// No description provided for @stampSouthAmerica.
+  ///
+  /// In en, this message translates to:
+  /// **'South America'**
+  String get stampSouthAmerica;
+
+  /// No description provided for @stampSouthAmericaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in a South American city.'**
+  String get stampSouthAmericaHow;
+
+  /// No description provided for @stampOceania.
+  ///
+  /// In en, this message translates to:
+  /// **'Oceania'**
+  String get stampOceania;
+
+  /// No description provided for @stampOceaniaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in a city in Oceania.'**
+  String get stampOceaniaHow;
+
+  /// No description provided for @stampEquator.
+  ///
+  /// In en, this message translates to:
+  /// **'Equator Crossing'**
+  String get stampEquator;
+
+  /// No description provided for @stampEquatorHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly from one hemisphere to the other.'**
+  String get stampEquatorHow;
+
+  /// No description provided for @stampLongHaul.
+  ///
+  /// In en, this message translates to:
+  /// **'Long Haul'**
+  String get stampLongHaul;
+
+  /// No description provided for @stampLongHaulHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a single flight of 8,000 km or more.'**
+  String get stampLongHaulHow;
+
+  /// No description provided for @stampNightLanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Landing'**
+  String get stampNightLanding;
+
+  /// No description provided for @stampNightLandingHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Land in a city when it is night there.'**
+  String get stampNightLandingHow;
+
+  /// No description provided for @stampHomecoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Homecoming'**
+  String get stampHomecoming;
+
+  /// No description provided for @stampHomecomingHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly back to Istanbul after a trip.'**
+  String get stampHomecomingHow;
+
+  /// No description provided for @stampExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer'**
+  String get stampExplorer;
+
+  /// No description provided for @stampExplorerHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly 10,000 km in total.'**
+  String get stampExplorerHow;
+
+  /// No description provided for @stampAroundTheWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Around the World'**
+  String get stampAroundTheWorld;
+
+  /// No description provided for @stampAroundTheWorldHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly 40,075 km in total, once around the equator.'**
+  String get stampAroundTheWorldHow;
+
+  /// No description provided for @stampFrequentFlyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent Flyer'**
+  String get stampFrequentFlyer;
+
+  /// No description provided for @stampFrequentFlyerHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 10 flights.'**
+  String get stampFrequentFlyerHow;
+
+  /// No description provided for @stampGoldFlyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold Flyer'**
+  String get stampGoldFlyer;
+
+  /// No description provided for @stampGoldFlyerHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 25 flights.'**
+  String get stampGoldFlyerHow;
+
+  /// No description provided for @stampWorldTour.
+  ///
+  /// In en, this message translates to:
+  /// **'World Tour Complete'**
+  String get stampWorldTour;
+
+  /// No description provided for @stampWorldTourHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit every city on the tour.'**
+  String get stampWorldTourHow;
 }
 
 class _AppLocalizationsDelegate

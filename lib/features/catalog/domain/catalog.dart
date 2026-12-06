@@ -585,6 +585,9 @@ class Placement {
     this.special,
     this.grid = const (5, 2, 0.03, 0.08),
     this.tz,
+    this.lat,
+    this.lon,
+    this.continent,
   });
 
   factory Placement.fromJson(Map<String, Object?> j) {
@@ -612,6 +615,9 @@ class Placement {
         _ => const (5, 2, 0.03, 0.08),
       },
       tz: j['tz'] as String?,
+      lat: (j['lat'] as num?)?.toDouble(),
+      lon: (j['lon'] as num?)?.toDouble(),
+      continent: j['continent'] as String?,
     );
   }
 
@@ -631,6 +637,13 @@ class Placement {
 
   /// World Tour: the city's IANA time zone (its light follows local time).
   final String? tz;
+
+  /// World Tour: real coordinates (degrees), used for flight distances.
+  final double? lat, lon;
+
+  /// World Tour: `europe`, `asia`, `africa`, `northAmerica`, `southAmerica`
+  /// or `oceania` (continent stamps).
+  final String? continent;
 
   /// Home position: where it rests, is built, or waits locked.
   final double x, y;

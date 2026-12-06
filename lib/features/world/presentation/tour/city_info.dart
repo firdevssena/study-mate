@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
@@ -106,35 +108,80 @@ class StampPainter extends CustomPainter {
       }
     }
 
+    // Everything in one layer, so the worn-ink pass can bite into it.
+    canvas.saveLayer(Offset.zero & size, Paint());
     canvas.drawPath(outline(1), stroke);
     canvas.drawPath(outline(shape == StampShape.double ? 0.82 : 0.88), stroke..strokeWidth = 1.5);
 
     final iconTp = TextPainter(
-      text: TextSpan(text: icon, style: TextStyle(fontSize: r * 0.62, color: col)),
+      text: TextSpan(text: icon, style: TextStyle(fontSize: r * 0.56, color: col)),
       textDirection: TextDirection.ltr,
     )..layout();
-    canvas.saveLayer(null, Paint()..color = Colors.black.withValues(alpha: faded ? 0.25 : 1));
-    iconTp.paint(canvas, c - Offset(iconTp.width / 2, iconTp.height * 0.72));
+    canvas.saveLayer(null, Paint()..color = Colors.black.withValues(alpha: faded ? 0.25 : 0.92));
+    iconTp.paint(canvas, c - Offset(iconTp.width / 2, iconTp.height * (_round ? 0.55 : 0.72)));
     canvas.restore();
     iconTp.dispose();
 
-    final nameTp = TextPainter(
-      text: TextSpan(
-          text: name.toUpperCase(),
-          style: TextStyle(fontSize: r * 0.17, fontWeight: FontWeight.w800, letterSpacing: 1.5, color: col)),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: r * 1.6);
-    // Ovals are flatter: keep the words inside the rim.
+    final nameStyle = TextStyle(fontSize: r * 0.16, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: col);
     final k = shape == StampShape.oval ? 0.62 : 1.0;
-    nameTp.paint(canvas, c + Offset(-nameTp.width / 2, r * 0.3 * k));
-    nameTp.dispose();
+    if (_round) {
+      // Real rubber stamps write around the rim.
+      _arcText(canvas, name.toUpperCase(), c, r * 0.72, nameStyle);
+    } else {
+      final nameTp = TextPainter(
+        text: TextSpan(text: name.toUpperCase(), style: nameStyle),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: r * 1.6);
+      nameTp.paint(canvas, c + Offset(-nameTp.width / 2, r * 0.3 * k));
+      nameTp.dispose();
+    }
     if (date case final d?) {
       final dateTp = TextPainter(
-        text: TextSpan(text: d, style: TextStyle(fontSize: r * 0.13, color: col)),
+        text: TextSpan(text: d, style: TextStyle(fontSize: r * 0.13, fontWeight: FontWeight.w600, color: col)),
         textDirection: TextDirection.ltr,
       )..layout();
-      dateTp.paint(canvas, c + Offset(-dateTp.width / 2, r * 0.55 * k));
+      dateTp.paint(canvas, c + Offset(-dateTp.width / 2, (_round ? r * 0.38 : r * 0.55 * k)));
       dateTp.dispose();
+    }
+
+    // Worn ink: tiny gaps where the stamp didn't press evenly.
+    if (!faded) {
+      final rnd = math.Random(name.hashCode ^ shape.index);
+      final bite = Paint()..blendMode = BlendMode.dstOut;
+      for (var i = 0; i < 70; i++) {
+        final o = c + Offset.fromDirection(rnd.nextDouble() * math.pi * 2, rnd.nextDouble() * r);
+        canvas.drawCircle(o, 0.6 + rnd.nextDouble() * 1.6,
+            bite..color = Colors.black.withValues(alpha: 0.35 + rnd.nextDouble() * 0.5));
+      }
+    }
+    canvas.restore();
+  }
+
+  bool get _round => switch (shape) {
+        StampShape.circle || StampShape.double || StampShape.scalloped || StampShape.octagon => true,
+        _ => false,
+      };
+
+  /// Writes [text] along the top of a circle, centred on 12 o'clock.
+  static void _arcText(Canvas canvas, String text, Offset c, double radius, TextStyle style) {
+    final glyphs = [
+      for (final ch in text.characters)
+        TextPainter(text: TextSpan(text: ch, style: style), textDirection: TextDirection.ltr)..layout(),
+    ];
+    final total = glyphs.fold<double>(0, (a, g) => a + g.width);
+    // Never wrap past ~200°; shrink spacing if the name is long.
+    final sweep = math.min(total / radius, math.pi * 1.1);
+    final scale = total == 0 ? 1.0 : sweep / (total / radius);
+    var angle = -math.pi / 2 - sweep / 2;
+    for (final g in glyphs) {
+      final a = angle + g.width * scale / radius / 2;
+      canvas.save();
+      canvas.translate(c.dx + radius * math.cos(a), c.dy + radius * math.sin(a));
+      canvas.rotate(a + math.pi / 2);
+      g.paint(canvas, Offset(-g.width / 2, -g.height / 2));
+      canvas.restore();
+      angle += g.width * scale / radius;
+      g.dispose();
     }
   }
 

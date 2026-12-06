@@ -418,11 +418,12 @@
           "place": {
             "motion": "pin",
             "x": 0.5805,
-            "y": 0.2556,
+            "y": 0.3518,
             "size": 0.03,
             "tz": "Europe/Istanbul",
             "lat": 41.01,
-            "lon": 28.98
+            "lon": 28.98,
+            "continent": "europe"
           }
         },
         {
@@ -440,11 +441,12 @@
           "place": {
             "motion": "pin",
             "x": 0.5065,
-            "y": 0.1965,
+            "y": 0.3038,
             "size": 0.03,
             "tz": "Europe/Paris",
             "lat": 48.86,
-            "lon": 2.35
+            "lon": 2.35,
+            "continent": "europe"
           }
         },
         {
@@ -462,11 +464,12 @@
           "place": {
             "motion": "pin",
             "x": 0.5347,
-            "y": 0.2489,
+            "y": 0.3465,
             "size": 0.03,
             "tz": "Europe/Rome",
             "lat": 41.9,
-            "lon": 12.5
+            "lon": 12.5,
+            "continent": "europe"
           }
         },
         {
@@ -484,11 +487,12 @@
           "place": {
             "motion": "pin",
             "x": 0.8881,
-            "y": 0.2956,
+            "y": 0.3824,
             "size": 0.03,
             "tz": "Asia/Tokyo",
             "lat": 35.68,
-            "lon": 139.7
+            "lon": 139.7,
+            "continent": "asia"
           }
         },
         {
@@ -506,11 +510,12 @@
           "place": {
             "motion": "pin",
             "x": 0.5868,
-            "y": 0.338,
+            "y": 0.4134,
             "size": 0.03,
             "tz": "Africa/Cairo",
             "lat": 30.04,
-            "lon": 31.24
+            "lon": 31.24,
+            "continent": "africa"
           }
         },
         {
@@ -528,11 +533,12 @@
           "place": {
             "motion": "pin",
             "x": 0.2944,
-            "y": 0.2578,
+            "y": 0.3535,
             "size": 0.03,
             "tz": "America/New_York",
             "lat": 40.71,
-            "lon": -74.0
+            "lon": -74.0,
+            "continent": "northAmerica"
           }
         },
         {
@@ -550,11 +556,12 @@
           "place": {
             "motion": "pin",
             "x": 0.38,
-            "y": 0.7361,
+            "y": 0.6814,
             "size": 0.03,
             "tz": "America/Sao_Paulo",
             "lat": -22.9,
-            "lon": -43.2
+            "lon": -43.2,
+            "continent": "southAmerica"
           }
         },
         {
@@ -572,11 +579,12 @@
           "place": {
             "motion": "pin",
             "x": 0.92,
-            "y": 0.8186,
+            "y": 0.7402,
             "size": 0.03,
             "tz": "Australia/Sydney",
             "lat": -33.87,
-            "lon": 151.2
+            "lon": 151.2,
+            "continent": "oceania"
           }
         }
       ],

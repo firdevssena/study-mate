@@ -6,13 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../catalog/domain/catalog.dart';
 import '../../domain/motion.dart';
 import '../../domain/tour.dart';
+import '../../domain/tour_map.dart';
 import '../../domain/world_scene.dart';
 import 'free_renderer.dart';
 import 'scene_kit.dart';
 import 'scene_renderer.dart';
 
-/// World Tour map: a warm, old-paper world map with soft continents, a
-/// compass rose and a dashed flight route. Visited cities glow with their
+/// World Tour map: real geography (Natural Earth), biomes, relief, rivers,
+/// borders, ocean names, a live day/night shadow and a dashed flight route. Visited cities glow with their
 /// landmark; locked ones are faint. During a focus session a little plane
 /// flies the current leg, its progress tied to the timer.
 class TourRenderer extends FreeRenderer {
@@ -23,48 +24,20 @@ class TourRenderer extends FreeRenderer {
     required super.labels,
   });
 
-  static final _land = <int, ui.Picture>{};
+  /// Cached map pictures, by language (labels are drawn into them).
+  static final _land = <String, ui.Picture>{};
 
-  /// Simplified coastlines (lon, lat), hand-drawn on purpose.
-  static const _continents = <List<(double, double)>>[
-    // North America
-    [(-168, 66), (-140, 70), (-95, 72), (-75, 62), (-60, 52), (-66, 44), (-75, 35), (-81, 25), (-90, 29),
-     (-97, 26), (-105, 20), (-92, 16), (-83, 9), (-79, 8), (-88, 15), (-105, 22), (-115, 30), (-124, 40),
-     (-125, 48), (-135, 58), (-152, 58), (-165, 60)],
-    // Greenland
-    [(-55, 80), (-25, 81), (-20, 70), (-42, 60), (-55, 66)],
-    // South America
-    [(-80, 10), (-62, 10), (-50, 0), (-35, -6), (-40, -22), (-48, -28), (-58, -38), (-66, -55), (-72, -50),
-     (-74, -40), (-71, -18), (-81, -5)],
-    // Europe
-    [(-10, 36), (-9, 44), (-2, 48), (-5, 58), (5, 62), (10, 70), (30, 71), (40, 66), (45, 55), (40, 45),
-     (28, 41), (26, 38), (20, 40), (15, 38), (12, 44), (5, 43), (-2, 37)],
-    // Great Britain
-    [(-6, 50), (2, 51), (0, 53), (-3, 58), (-6, 56)],
-    // Africa
-    [(-17, 21), (-10, 35), (10, 37), (32, 31), (43, 12), (51, 12), (40, -5), (35, -25), (20, -35), (12, -18),
-     (9, 4), (-8, 4), (-17, 14)],
-    // Asia
-    [(28, 41), (40, 45), (45, 55), (40, 66), (60, 70), (100, 77), (140, 72), (179, 68), (170, 60), (140, 50),
-     (130, 42), (122, 30), (110, 20), (105, 10), (100, 13), (95, 16), (90, 22), (80, 13), (77, 8), (72, 20),
-     (60, 25), (57, 25), (50, 30), (56, 17), (44, 12), (35, 30), (36, 36)],
-    // Japan
-    [(130, 31), (136, 35), (141, 38), (142, 45), (140, 41), (135, 33)],
-    // Australia
-    [(113, -22), (122, -17), (130, -12), (137, -12), (142, -11), (146, -18), (153, -25), (150, -37), (140, -38),
-     (131, -31), (115, -34)],
-    // New Zealand
-    [(172, -35), (178, -38), (174, -41), (168, -46), (167, -44)],
-  ];
+  /// Day/night shadow, redrawn every 10 minutes.
+  static (int, ui.Picture)? _night;
 
-  Offset geo(double lon, double lat) => Offset((lon + 180) / 360 * w, (75 - lat) / 133 * h);
+  Offset geo(double lon, double lat) => pt(TourRules.project(lon, lat));
   Offset pt(Pt q) => Offset(q.$1 * w, q.$2 * h);
   Color c(String n, int f) => color(n, Color(f));
 
   PlotView? get _selected => scene.plots.where((p) => p.isSelected).firstOrNull;
 
   @override
-  List<Color> get backdrop => [c('ocean', 0xFF8FD3D8), c('oceanDeep', 0xFF5FB4C2)];
+  List<Color> get backdrop => [c('oceanDeep', 0xFF3F7EA6), c('oceanDeep', 0xFF3F7EA6)];
 
   @override
   double get initialZoom => 1.1;
@@ -73,7 +46,7 @@ class TourRenderer extends FreeRenderer {
   @override
   (double, double) get focus {
     final p = _selected?.level.place;
-    return p == null ? (0.55, 0.35) : (p.x, p.y);
+    return p == null ? (0.55, 0.4) : (p.x, p.y);
   }
 
   @override
@@ -85,73 +58,252 @@ class TourRenderer extends FreeRenderer {
       FnPainter((cv, s) => _paintTour(cv, f), key: paintKey, repaint: f.repaint);
 
   void _paintMap(Canvas canvas, SceneFrame f) {
-    canvas.drawPicture(_land[spec.seed] ??= _recordLand());
+    final map = TourMap.current ?? const TourMap();
+    final lang = labels['map:lang'] ?? 'en';
+    canvas.drawPicture(_land['$lang/${identityHashCode(map)}'] ??= _recordLand(map));
+    canvas.drawPicture(_nightPicture(DateTime.now().toUtc()));
+
+    // A few soft clouds drifting over the oceans.
     final t = f.animate ? f.t : 0.0;
-    for (final (i, (x0, y0, s)) in Motion.scatter(spec.seed + 4, 6).indexed) {
+    for (final (i, (x0, y0, s)) in Motion.scatter(spec.seed + 4, 5).indexed) {
       final x = ((x0 + Motion.drift(t, 0.002 + s * 0.002)) % 1.1 - 0.05) * w;
-      final o = Offset(x, h * (0.05 + y0 * 0.7));
+      final o = Offset(x, h * (0.08 + y0 * 0.6));
       for (final (dx, dy, k) in [(-0.6, 0.1, 0.5), (0.0, -0.1, 0.7), (0.6, 0.1, 0.5)]) {
-        canvas.drawCircle(o + Offset(dx * 50, dy * 50), 30 * k + i % 3 * 4,
-            Paint()..color = Colors.white.withValues(alpha: 0.55));
+        canvas.drawCircle(o + Offset(dx * 46, dy * 46), 26 * k + i % 3 * 4,
+            Paint()..color = Colors.white.withValues(alpha: 0.32));
       }
     }
   }
 
-  ui.Picture _recordLand() {
+  Path _poly(List<(double, double)> s, {bool close = true}) {
+    final p = Path();
+    for (final (i, (x, y)) in s.indexed) {
+      i == 0 ? p.moveTo(x * w, y * h) : p.lineTo(x * w, y * h);
+    }
+    if (close) p.close();
+    return p;
+  }
+
+  Path _all(List<List<(double, double)>> shapes, {bool close = true}) {
+    final p = Path()..fillType = PathFillType.nonZero;
+    for (final s in shapes) {
+      p.addPath(_poly(s, close: close), Offset.zero);
+    }
+    return p;
+  }
+
+  /// Land colour by latitude: ice, tundra, taiga, temperate, dry subtropics,
+  /// green tropics, and back again in the south.
+  Shader _biomes() {
+    final stops = <(double, Color)>[
+      (84, const Color(0xFFE8EDE6)),
+      (68, const Color(0xFFC6CFAE)),
+      (58, const Color(0xFF86A673)),
+      (45, const Color(0xFF9DBB7C)),
+      (32, const Color(0xFFC3BE86)),
+      (20, const Color(0xFFBDB47E)),
+      (8, const Color(0xFF6E9F57)),
+      (-8, const Color(0xFF6E9F57)),
+      (-22, const Color(0xFFB5B07C)),
+      (-36, const Color(0xFF98B278)),
+      (-52, const Color(0xFFADBB98)),
+      (-64, const Color(0xFFE3E9E6)),
+    ];
+    final top = geo(0, 84).dy, bottom = geo(0, -64).dy;
+    return ui.Gradient.linear(Offset(0, top), Offset(0, bottom), [for (final s in stops) s.$2],
+        [for (final s in stops) ((geo(0, s.$1).dy - top) / (bottom - top)).clamp(0.0, 1.0)]);
+  }
+
+  ui.Picture _recordLand(TourMap map) {
     final rec = ui.PictureRecorder();
     final canvas = Canvas(rec);
     final rect = Offset.zero & size;
-    canvas.drawRect(rect,
-        Paint()..shader = ui.Gradient.radial(rect.center, w * 0.6, [c('ocean', 0xFF8FD3D8), c('oceanDeep', 0xFF5FB4C2)]));
-    // Paper grain and little waves.
-    for (final (x, y, s) in Motion.scatter(spec.seed + 1, 90)) {
-      final o = Offset(x * w, y * h);
-      final wave = Path()
-        ..moveTo(o.dx - 12, o.dy)
-        ..quadraticBezierTo(o.dx - 6, o.dy - 5, o.dx, o.dy)
-        ..quadraticBezierTo(o.dx + 6, o.dy - 5, o.dx + 12, o.dy);
-      canvas.drawPath(wave, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = Colors.white.withValues(alpha: 0.25 + 0.2 * s));
-    }
-    // Faint graticule.
+
+    // Ocean: deep in the middle of the basins, lighter towards the edges.
+    canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter,
+              [c('oceanDeep', 0xFF3F7EA6), c('ocean', 0xFF4F93BA), c('oceanDeep', 0xFF3F7EA6)], [0, 0.5, 1]));
+
+    final land = _all(map.land);
+    // Continental shelf: shallow, turquoise water hugging the coasts.
+    canvas.drawPath(
+        land,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 26
+          ..strokeJoin = StrokeJoin.round
+          ..color = c('shelf', 0xFF7FC3D3).withValues(alpha: 0.55)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10));
+    canvas.drawPath(
+        land,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 8
+          ..strokeJoin = StrokeJoin.round
+          ..color = c('shelf', 0xFF9AD3DE).withValues(alpha: 0.7)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3));
+
+    // Graticule, with the equator and the tropics a little stronger.
     final grid = Paint()
-      ..color = c('paper', 0xFFF6EBD2).withValues(alpha: 0.25)
-      ..strokeWidth = 1.5;
+      ..color = Colors.white.withValues(alpha: 0.12)
+      ..strokeWidth = 1.2;
     for (var lon = -150; lon <= 150; lon += 30) {
-      canvas.drawLine(geo(lon.toDouble(), 75), geo(lon.toDouble(), -58), grid);
+      canvas.drawLine(geo(lon.toDouble(), 84), geo(lon.toDouble(), -72), grid);
     }
-    for (var lat = -45; lat <= 60; lat += 15) {
+    for (final lat in [-60, -30, 30, 60]) {
       canvas.drawLine(geo(-180, lat.toDouble()), geo(180, lat.toDouble()), grid);
     }
-    for (final poly in _continents) {
-      final path = Path();
-      for (final (i, (lon, lat)) in poly.indexed) {
-        final o = geo(lon, lat);
-        i == 0 ? path.moveTo(o.dx, o.dy) : path.lineTo(o.dx, o.dy);
+    final special = Paint()
+      ..color = Colors.white.withValues(alpha: 0.28)
+      ..strokeWidth = 1.6;
+    for (final lat in [0.0, 23.44, -23.44]) {
+      final y = geo(0, lat).dy;
+      for (double x = 0; x < w; x += 18) {
+        canvas.drawLine(Offset(x, y), Offset(x + 9, y), special..strokeWidth = lat == 0 ? 2.2 : 1.4);
       }
-      path.close();
-      canvas.drawPath(path.shift(const Offset(4, 6)), Paint()..color = Colors.black.withValues(alpha: 0.08));
-      canvas.drawPath(path, Paint()..color = c('land', 0xFFF2D6A2));
-      canvas.drawPath(path, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeJoin = StrokeJoin.round
-        ..color = c('landEdge', 0xFFC9A46B));
     }
-    // Compass rose (kept in the upper band, away from the timer panel).
-    final cr = Offset(w * 0.1, h * 0.55);
+
+    // Land, its biomes and relief, clipped to the coastline.
+    canvas.drawPath(land.shift(const Offset(3, 4)), Paint()..color = Colors.black.withValues(alpha: 0.12));
+    canvas.drawPath(land, Paint()..shader = _biomes());
+    canvas.save();
+    canvas.clipPath(land);
+    canvas.drawPath(
+        _all(map.deserts),
+        Paint()
+          ..color = c('desert', 0xFFE4CC97).withValues(alpha: 0.9)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9));
+    final peaks = _all(map.mountains);
+    canvas.drawPath(
+        peaks.shift(const Offset(4, 5)),
+        Paint()
+          ..color = const Color(0xFF3C3324).withValues(alpha: 0.22)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    canvas.drawPath(
+        peaks,
+        Paint()
+          ..color = c('mountain', 0xFF9A8665).withValues(alpha: 0.55)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
+    canvas.drawPath(
+        peaks.shift(const Offset(-2, -3)),
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.18)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
+    canvas.drawPath(_all(map.glaciers), Paint()..color = const Color(0xFFF4F8FA));
+    canvas.restore();
+
+    // Rivers, lakes, borders, coastline.
+    canvas.drawPath(
+        _all(map.rivers, close: false),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.3
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..color = c('river', 0xFF5B9CC4).withValues(alpha: 0.75));
+    final lakes = _all(map.lakes);
+    canvas.drawPath(lakes, Paint()..color = c('ocean', 0xFF4F93BA));
+    canvas.drawPath(
+        _all(map.borders, close: false),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..strokeJoin = StrokeJoin.round
+          ..color = c('border', 0xFF6B5A43).withValues(alpha: 0.38));
+    canvas.drawPath(
+        land,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeJoin = StrokeJoin.round
+          ..color = c('coast', 0xFF4E6B4A).withValues(alpha: 0.75));
+
+    // Ocean and continent names.
+    for (final (key, lon, lat, ocean) in TourMap.labels) {
+      final text = labels['map:$key'];
+      if (text == null) continue;
+      final tp = TextPainter(
+        text: TextSpan(
+          text: ocean ? text : text.toUpperCase(),
+          style: TextStyle(
+            fontSize: ocean ? 24 : 20,
+            fontStyle: ocean ? FontStyle.italic : FontStyle.normal,
+            fontWeight: ocean ? FontWeight.w500 : FontWeight.w800,
+            letterSpacing: ocean ? 6 : 8,
+            color: ocean ? Colors.white.withValues(alpha: 0.6) : const Color(0xFF3D4A30).withValues(alpha: 0.42),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final o = geo(lon, lat);
+      tp.paint(canvas, o - Offset(tp.width / 2, tp.height / 2));
+      tp.dispose();
+    }
+
+    // Compass rose in the South Pacific.
+    final cr = geo(-128, -38);
+    canvas.drawCircle(cr, 52, Paint()..color = Colors.white.withValues(alpha: 0.12));
+    canvas.drawCircle(cr, 52, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = Colors.white.withValues(alpha: 0.45));
     for (var i = 0; i < 8; i++) {
-      final a = i * math.pi / 4;
-      final len = i.isEven ? 70.0 : 40.0;
+      final a = i * math.pi / 4 - math.pi / 2;
+      final len = i.isEven ? 66.0 : 38.0;
       final tip = cr + Offset(math.cos(a), math.sin(a)) * len;
-      final side = Offset(math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)) * 10;
-      canvas.drawPath(Path()..addPolygon([cr + side, tip, cr - side], true),
-          Paint()..color = i == 6 ? c('route', 0xFFB5523B) : const Color(0xFF8A6D45));
+      final side = Offset(math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)) * 9;
+      canvas.drawPath(Path()..addPolygon([cr + side, tip, cr], true),
+          Paint()..color = i == 0 ? c('route', 0xFFB5523B) : const Color(0xFFF6EBD2));
+      canvas.drawPath(Path()..addPolygon([cr - side, tip, cr], true),
+          Paint()..color = i == 0 ? const Color(0xFF8C3A28) : const Color(0xFFCDBB95));
     }
-    canvas.drawCircle(cr, 12, Paint()..color = c('paper', 0xFFF6EBD2));
+    final n = TextPainter(
+      text: const TextSpan(
+          text: 'N', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color(0xFFF6EBD2))),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    n.paint(canvas, cr + Offset(-n.width / 2, -66 - n.height - 4));
+    n.dispose();
+
+    // Old-atlas warmth: a faint paper tint and darker edges.
+    canvas.drawRect(rect, Paint()..color = c('paper', 0xFFF6EBD2).withValues(alpha: 0.08));
+    canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = ui.Gradient.radial(rect.center, w * 0.62,
+              [const Color(0x00000000), const Color(0x00000000), const Color(0x33152238)], [0, 0.7, 1]));
     return rec.endRecording();
+  }
+
+  /// The night side of the Earth right now, with a soft twilight edge.
+  ui.Picture _nightPicture(DateTime utc) {
+    final bucket = utc.millisecondsSinceEpoch ~/ 600000;
+    final cached = _night;
+    if (cached != null && cached.$1 == bucket && labels['map:night'] != 'off') return cached.$2;
+    final rec = ui.PictureRecorder();
+    final canvas = Canvas(rec);
+    if (labels['map:night'] != 'off') {
+      final (sunLon, decl) = TourRules.subsolar(utc);
+      final edge = decl >= 0 ? h + 40 : -40.0;
+      final path = Path()..moveTo(0, edge);
+      for (var lon = -180.0; lon <= 180; lon += 2) {
+        final o = geo(lon, TourRules.terminatorLat(lon, sunLon, decl));
+        path.lineTo(o.dx, o.dy);
+      }
+      path
+        ..lineTo(w, edge)
+        ..close();
+      canvas.drawPath(
+          path,
+          Paint()
+            ..color = const Color(0xFF0B1733).withValues(alpha: 0.26)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22));
+    }
+    final pic = rec.endRecording();
+    _night = (bucket, pic);
+    return pic;
   }
 
   void _paintTour(Canvas canvas, SceneFrame f) {

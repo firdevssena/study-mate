@@ -8,6 +8,7 @@ Tümü ücretsiz ve ticari kullanıma açık olmalı (CC0, MIT, OFL). CC-BY-SA, 
 | Kenney.nl | CC0 | Ağaçlar, deniz canlıları, binalar, uzay, hayvanlar, arayüz parçaları |
 | OpenGameArt.org (yalnızca CC0 filtresi) | CC0 | Eksik kalan öğeler, arka planlar |
 | Phosphor Icons | MIT | Arayüz ikonları |
+| Natural Earth (naturalearthdata.com) | Kamu malı | Dünya Turu haritası: kıyılar, sınırlar, nehirler, göller, çöller, dağlar (`tool/build_world_map.py` ile `assets/worlds/countries/map.json` üretilir) |
 | Kendi çizimimiz (SVG / Rive) | Bizim | Karakter ve katmanları, mekân sahneleri |
 
 ## Liste

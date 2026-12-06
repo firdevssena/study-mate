@@ -16,11 +16,15 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../../core/l10n_x.dart';
 import '../../../catalog/data/catalog_repository.dart';
 import '../../../catalog/domain/catalog.dart';
+import '../../../progress/application/progress_service.dart';
 import '../../../settings/application/settings_controller.dart';
 import '../../domain/motion.dart';
 import '../../domain/tour.dart';
 import '../scene/scene_kit.dart' show evenStops;
+import '../../domain/passport.dart';
+import '../world_scene_view.dart';
 import 'city_info.dart';
+import 'special_stamps.dart';
 
 /// A city of the World Tour: you sit at a café table by the window, the
 /// city's landmarks and street life behind, its light following the real
@@ -107,6 +111,20 @@ class _CityScreenState extends ConsumerState<CityScreen> with TickerProviderStat
       } catch (_) {}
     }
     final light = TourRules.lightAt(now.toUtc(), offset);
+    // Special stamps this landing earned (shown under the city stamp).
+    var newSpecial = const <SpecialStamp>[];
+    if (widget.stamp) {
+      final snap = ref.watch(worldSnapshotProvider('countries')).value;
+      if (snap != null) {
+        final scene = sceneFromSnapshot(snap);
+        final history = [for (final h in scene.history) (levelId: h.levelId, at: h.at)];
+        if (history.isNotEmpty) {
+          final latest = history.map((h) => h.at).reduce((a, b) => a.isAfter(b) ? a : b);
+          newSpecial = PassportRules.earnedAt(
+              PassportRules.earned(scene.theme, history, utcOffsetAt: SpecialStampInfo.offsetAt), latest);
+        }
+      }
+    }
     final name = level.name.of(context.lang);
     final pad = MediaQuery.paddingOf(context);
 
@@ -147,6 +165,46 @@ class _CityScreenState extends ConsumerState<CityScreen> with TickerProviderStat
               ],
             ),
           ),
+          if (newSpecial.isNotEmpty)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: pad.bottom + 24,
+              child: AnimatedBuilder(
+                animation: _stamp,
+                builder: (_, child) => Opacity(
+                  opacity: ((_stamp.value - 0.45) / 0.2).clamp(0.0, 1.0),
+                  child: child,
+                ),
+                child: Material(
+                  color: const Color(0xFF243B5A),
+                  borderRadius: BorderRadius.circular(18),
+                  elevation: 4,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () => context.push('/passport'),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final s in newSpecial)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              child: Text(
+                                '${PassportRules.emoji(s)}  ${l.newSpecialStamp(SpecialStampInfo.name(l, s))}',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: Color(0xFFE2C275), fontSize: 16, fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           if (widget.stamp)
             Positioned.fill(
               child: IgnorePointer(

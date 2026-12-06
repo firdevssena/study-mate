@@ -22,6 +22,8 @@
 6. Gelir: AdMob ödüllü reklam, RevenueCat ile coin paketleri ve reklamsız paket, ATT ve UMP onayı
 7. Yayın hazırlığı: ikonlar, mağaza metinleri, gizlilik politikası (KVKK/GDPR), hesap silme, veri güvenliği formu, TestFlight / kapalı test
 
+Ek özellik fikirleri ve önerilen öncelik sırası: [IDEAS.md](IDEAS.md)
+
 ## Bilinen sınırlamalar (MVP)
 - Android'de bitiş bildirimi "inexact" planlanıyor, birkaç saniye gecikebilir (kesin alarm izni Play politikası gereği alınmadı). Uygulama içi süre her zaman kesin.
 - Cihaz saatini ileri almak yerelde hile yapmayı mümkün kılıyor. Bu, 3. aşamadaki sunucu doğrulamasıyla kapanacak (sıralamaya yalnızca doğrulanmış seanslar girecek).

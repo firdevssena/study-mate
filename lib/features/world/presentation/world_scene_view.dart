@@ -12,6 +12,7 @@ import '../../../core/providers.dart';
 import '../../catalog/domain/catalog.dart' show SceneType;
 import '../application/ambient_sound.dart';
 import '../application/scene_sprites.dart';
+import '../application/tour_map_provider.dart';
 import '../domain/orchard.dart';
 import '../domain/viewport.dart';
 import '../domain/world_scene.dart';
@@ -287,7 +288,9 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     // Show the world only once its images are decoded, so nothing pops in
     // or flickers while panning.
     final sprites = ref.watch(sceneSpritesProvider(scene.theme.id));
-    if (!sprites.hasValue && !sprites.hasError) {
+    final isTour = scene.theme.sceneType == SceneType.worldTour;
+    final tourMap = isTour ? ref.watch(tourMapProvider) : null;
+    if ((!sprites.hasValue && !sprites.hasError) || (tourMap != null && tourMap.isLoading)) {
       return const ColoredBox(
         color: Color(0xFF1B2433),
         child: SizedBox.expand(),
@@ -304,6 +307,21 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
                 '🔒 ${l.minutesShort(p.level.requiredMinutes)} · ${p.level.coinPrice}🪙',
         // Localised names, for renderers that write them on the scene.
         for (final p in scene.plots) 'name:${p.level.id}': p.level.name.of(context.lang),
+        if (isTour) ...{
+          'map:lang': context.lang,
+          'map:pacific': l.mapPacific,
+          'map:atlantic': l.mapAtlantic,
+          'map:indian': l.mapIndian,
+          'map:arctic': l.mapArctic,
+          'map:southern': l.mapSouthern,
+          'map:northAmerica': l.mapNorthAmerica,
+          'map:southAmerica': l.mapSouthAmerica,
+          'map:europe': l.mapEurope,
+          'map:africa': l.mapAfrica,
+          'map:asia': l.mapAsia,
+          'map:oceania': l.mapOceania,
+          'map:antarctica': l.mapAntarctica,
+        },
       },
     );
     final frame = SceneFrame(

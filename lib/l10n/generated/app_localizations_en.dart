@@ -501,4 +501,177 @@ class AppLocalizationsEn extends AppLocalizations {
   String flyingTo(String name) {
     return 'Flying to: $name';
   }
+
+  @override
+  String get mapPacific => 'Pacific Ocean';
+
+  @override
+  String get mapAtlantic => 'Atlantic Ocean';
+
+  @override
+  String get mapIndian => 'Indian Ocean';
+
+  @override
+  String get mapArctic => 'Arctic Ocean';
+
+  @override
+  String get mapSouthern => 'Southern Ocean';
+
+  @override
+  String get mapNorthAmerica => 'North America';
+
+  @override
+  String get mapSouthAmerica => 'South America';
+
+  @override
+  String get mapEurope => 'Europe';
+
+  @override
+  String get mapAfrica => 'Africa';
+
+  @override
+  String get mapAsia => 'Asia';
+
+  @override
+  String get mapOceania => 'Oceania';
+
+  @override
+  String get mapAntarctica => 'Antarctica';
+
+  @override
+  String get passportCityStamps => 'City stamps';
+
+  @override
+  String get passportSpecialStamps => 'Special stamps';
+
+  @override
+  String get passportSpecialHint =>
+      'Earned by how you travel. Tap one to see how.';
+
+  @override
+  String get stampLocked => 'Not earned yet';
+
+  @override
+  String stampEarnedOn(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String newSpecialStamp(String name) {
+    return 'New special stamp: $name';
+  }
+
+  @override
+  String get statFlights => 'Flights';
+
+  @override
+  String get statDistance => 'Distance';
+
+  @override
+  String get statCities => 'Cities';
+
+  @override
+  String get statContinents => 'Continents';
+
+  @override
+  String kmShort(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get stampFirstFlight => 'First Flight';
+
+  @override
+  String get stampFirstFlightHow => 'Fly to a new city for the first time.';
+
+  @override
+  String get stampEurope => 'Europe';
+
+  @override
+  String get stampEuropeHow => 'Study in a European city.';
+
+  @override
+  String get stampAsia => 'Asia';
+
+  @override
+  String get stampAsiaHow => 'Study in an Asian city.';
+
+  @override
+  String get stampAfrica => 'Africa';
+
+  @override
+  String get stampAfricaHow => 'Study in an African city.';
+
+  @override
+  String get stampNorthAmerica => 'North America';
+
+  @override
+  String get stampNorthAmericaHow => 'Study in a North American city.';
+
+  @override
+  String get stampSouthAmerica => 'South America';
+
+  @override
+  String get stampSouthAmericaHow => 'Study in a South American city.';
+
+  @override
+  String get stampOceania => 'Oceania';
+
+  @override
+  String get stampOceaniaHow => 'Study in a city in Oceania.';
+
+  @override
+  String get stampEquator => 'Equator Crossing';
+
+  @override
+  String get stampEquatorHow => 'Fly from one hemisphere to the other.';
+
+  @override
+  String get stampLongHaul => 'Long Haul';
+
+  @override
+  String get stampLongHaulHow => 'Make a single flight of 8,000 km or more.';
+
+  @override
+  String get stampNightLanding => 'Night Landing';
+
+  @override
+  String get stampNightLandingHow => 'Land in a city when it is night there.';
+
+  @override
+  String get stampHomecoming => 'Homecoming';
+
+  @override
+  String get stampHomecomingHow => 'Fly back to Istanbul after a trip.';
+
+  @override
+  String get stampExplorer => 'Explorer';
+
+  @override
+  String get stampExplorerHow => 'Fly 10,000 km in total.';
+
+  @override
+  String get stampAroundTheWorld => 'Around the World';
+
+  @override
+  String get stampAroundTheWorldHow =>
+      'Fly 40,075 km in total, once around the equator.';
+
+  @override
+  String get stampFrequentFlyer => 'Frequent Flyer';
+
+  @override
+  String get stampFrequentFlyerHow => 'Take 10 flights.';
+
+  @override
+  String get stampGoldFlyer => 'Gold Flyer';
+
+  @override
+  String get stampGoldFlyerHow => 'Take 25 flights.';
+
+  @override
+  String get stampWorldTour => 'World Tour Complete';
+
+  @override
+  String get stampWorldTourHow => 'Visit every city on the tour.';
 }

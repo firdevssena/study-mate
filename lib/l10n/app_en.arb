@@ -342,5 +342,81 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mapPacific": "Pacific Ocean",
+  "mapAtlantic": "Atlantic Ocean",
+  "mapIndian": "Indian Ocean",
+  "mapArctic": "Arctic Ocean",
+  "mapSouthern": "Southern Ocean",
+  "mapNorthAmerica": "North America",
+  "mapSouthAmerica": "South America",
+  "mapEurope": "Europe",
+  "mapAfrica": "Africa",
+  "mapAsia": "Asia",
+  "mapOceania": "Oceania",
+  "mapAntarctica": "Antarctica",
+  "passportCityStamps": "City stamps",
+  "passportSpecialStamps": "Special stamps",
+  "passportSpecialHint": "Earned by how you travel. Tap one to see how.",
+  "stampLocked": "Not earned yet",
+  "stampEarnedOn": "Earned on {date}",
+  "@stampEarnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "newSpecialStamp": "New special stamp: {name}",
+  "@newSpecialStamp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statFlights": "Flights",
+  "statDistance": "Distance",
+  "statCities": "Cities",
+  "statContinents": "Continents",
+  "kmShort": "{km} km",
+  "@kmShort": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "stampFirstFlight": "First Flight",
+  "stampFirstFlightHow": "Fly to a new city for the first time.",
+  "stampEurope": "Europe",
+  "stampEuropeHow": "Study in a European city.",
+  "stampAsia": "Asia",
+  "stampAsiaHow": "Study in an Asian city.",
+  "stampAfrica": "Africa",
+  "stampAfricaHow": "Study in an African city.",
+  "stampNorthAmerica": "North America",
+  "stampNorthAmericaHow": "Study in a North American city.",
+  "stampSouthAmerica": "South America",
+  "stampSouthAmericaHow": "Study in a South American city.",
+  "stampOceania": "Oceania",
+  "stampOceaniaHow": "Study in a city in Oceania.",
+  "stampEquator": "Equator Crossing",
+  "stampEquatorHow": "Fly from one hemisphere to the other.",
+  "stampLongHaul": "Long Haul",
+  "stampLongHaulHow": "Make a single flight of 8,000 km or more.",
+  "stampNightLanding": "Night Landing",
+  "stampNightLandingHow": "Land in a city when it is night there.",
+  "stampHomecoming": "Homecoming",
+  "stampHomecomingHow": "Fly back to Istanbul after a trip.",
+  "stampExplorer": "Explorer",
+  "stampExplorerHow": "Fly 10,000 km in total.",
+  "stampAroundTheWorld": "Around the World",
+  "stampAroundTheWorldHow": "Fly 40,075 km in total, once around the equator.",
+  "stampFrequentFlyer": "Frequent Flyer",
+  "stampFrequentFlyerHow": "Take 10 flights.",
+  "stampGoldFlyer": "Gold Flyer",
+  "stampGoldFlyerHow": "Take 25 flights.",
+  "stampWorldTour": "World Tour Complete",
+  "stampWorldTourHow": "Visit every city on the tour."
 }

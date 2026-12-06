@@ -491,4 +491,179 @@ class AppLocalizationsTr extends AppLocalizations {
   String flyingTo(String name) {
     return 'Uçuyor: $name';
   }
+
+  @override
+  String get mapPacific => 'Pasifik Okyanusu';
+
+  @override
+  String get mapAtlantic => 'Atlas Okyanusu';
+
+  @override
+  String get mapIndian => 'Hint Okyanusu';
+
+  @override
+  String get mapArctic => 'Arktik Okyanusu';
+
+  @override
+  String get mapSouthern => 'Güney Okyanusu';
+
+  @override
+  String get mapNorthAmerica => 'Kuzey Amerika';
+
+  @override
+  String get mapSouthAmerica => 'Güney Amerika';
+
+  @override
+  String get mapEurope => 'Avrupa';
+
+  @override
+  String get mapAfrica => 'Afrika';
+
+  @override
+  String get mapAsia => 'Asya';
+
+  @override
+  String get mapOceania => 'Okyanusya';
+
+  @override
+  String get mapAntarctica => 'Antarktika';
+
+  @override
+  String get passportCityStamps => 'Şehir damgaları';
+
+  @override
+  String get passportSpecialStamps => 'Özel damgalar';
+
+  @override
+  String get passportSpecialHint =>
+      'Seyahat şeklinle kazanılır. Nasıl kazanıldığını görmek için dokun.';
+
+  @override
+  String get stampLocked => 'Henüz kazanılmadı';
+
+  @override
+  String stampEarnedOn(String date) {
+    return '$date tarihinde kazanıldı';
+  }
+
+  @override
+  String newSpecialStamp(String name) {
+    return 'Yeni özel damga: $name';
+  }
+
+  @override
+  String get statFlights => 'Uçuş';
+
+  @override
+  String get statDistance => 'Mesafe';
+
+  @override
+  String get statCities => 'Şehir';
+
+  @override
+  String get statContinents => 'Kıta';
+
+  @override
+  String kmShort(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get stampFirstFlight => 'İlk Uçuş';
+
+  @override
+  String get stampFirstFlightHow => 'İlk kez yeni bir şehre uç.';
+
+  @override
+  String get stampEurope => 'Avrupa';
+
+  @override
+  String get stampEuropeHow => 'Bir Avrupa şehrinde çalış.';
+
+  @override
+  String get stampAsia => 'Asya';
+
+  @override
+  String get stampAsiaHow => 'Bir Asya şehrinde çalış.';
+
+  @override
+  String get stampAfrica => 'Afrika';
+
+  @override
+  String get stampAfricaHow => 'Bir Afrika şehrinde çalış.';
+
+  @override
+  String get stampNorthAmerica => 'Kuzey Amerika';
+
+  @override
+  String get stampNorthAmericaHow => 'Bir Kuzey Amerika şehrinde çalış.';
+
+  @override
+  String get stampSouthAmerica => 'Güney Amerika';
+
+  @override
+  String get stampSouthAmericaHow => 'Bir Güney Amerika şehrinde çalış.';
+
+  @override
+  String get stampOceania => 'Okyanusya';
+
+  @override
+  String get stampOceaniaHow => 'Okyanusya\'da bir şehirde çalış.';
+
+  @override
+  String get stampEquator => 'Ekvator Geçişi';
+
+  @override
+  String get stampEquatorHow => 'Bir yarım küreden diğerine uç.';
+
+  @override
+  String get stampLongHaul => 'Uzun Yol';
+
+  @override
+  String get stampLongHaulHow =>
+      'Tek seferde 8.000 km veya daha uzun bir uçuş yap.';
+
+  @override
+  String get stampNightLanding => 'Gece İnişi';
+
+  @override
+  String get stampNightLandingHow => 'Bir şehre orada gece olduğu saatte in.';
+
+  @override
+  String get stampHomecoming => 'Eve Dönüş';
+
+  @override
+  String get stampHomecomingHow =>
+      'Bir yolculuktan sonra İstanbul\'a geri dön.';
+
+  @override
+  String get stampExplorer => 'Kâşif';
+
+  @override
+  String get stampExplorerHow => 'Toplam 10.000 km uç.';
+
+  @override
+  String get stampAroundTheWorld => 'Dünyanın Çevresi';
+
+  @override
+  String get stampAroundTheWorldHow =>
+      'Toplam 40.075 km uç: ekvator boyunca bir tur.';
+
+  @override
+  String get stampFrequentFlyer => 'Sadık Yolcu';
+
+  @override
+  String get stampFrequentFlyerHow => '10 uçuş yap.';
+
+  @override
+  String get stampGoldFlyer => 'Altın Yolcu';
+
+  @override
+  String get stampGoldFlyerHow => '25 uçuş yap.';
+
+  @override
+  String get stampWorldTour => 'Dünya Turu Tamamlandı';
+
+  @override
+  String get stampWorldTourHow => 'Turdaki bütün şehirleri ziyaret et.';
 }

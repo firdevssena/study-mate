@@ -328,7 +328,6 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                   children: [
                     if (progress != null)
                       Flexible(
-                        flex: 6,
                         child: _ThemePill(
                           label:
                               '${progress.theme.emoji} ${progress.theme.name.of(context.lang)}',
@@ -336,8 +335,6 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                           onTap: _openPicker,
                         ),
                       ),
-                    const SizedBox(width: 8),
-                    Flexible(flex: 3, child: _PhaseChip(label: l.phaseName(phase))),
                     if (type == SceneType.worldTour) ...[
                       const SizedBox(width: 8),
                       _PassportChip(label: l.passport),
@@ -564,32 +561,6 @@ class _PassportChip extends StatelessWidget {
       onPressed: () => context.push('/passport'),
     ),
   );
-}
-
-class _PhaseChip extends StatelessWidget {
-  const _PhaseChip({required this.label});
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          cs.primary.withValues(alpha: 0.14),
-          cs.surface.withValues(alpha: 0.92),
-        ),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
 }
 
 /// The timer: a drawn ring with minute ticks, a soft gradient arc and a

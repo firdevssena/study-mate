@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' show ImageFilter;
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -115,7 +117,20 @@ class _BuildingSheet extends ConsumerWidget {
                 ExcludeSemantics(
                   child: Opacity(
                     opacity: unlocked ? 1 : 0.45,
-                    child: Text(level.emoji, style: const TextStyle(fontSize: 52)),
+                    child: unlocked
+                        ? Text(level.emoji, style: const TextStyle(fontSize: 52))
+                        : ImageFiltered(
+                            imageFilter: ImageFilter.blur(sigmaX: 1.2, sigmaY: 1.2),
+                            child: ColorFiltered(
+                              colorFilter: const ColorFilter.matrix([
+                                0.2126, 0.7152, 0.0722, 0, 0, //
+                                0.2126, 0.7152, 0.0722, 0, 0,
+                                0.2126, 0.7152, 0.0722, 0, 0,
+                                0, 0, 0, 1, 0,
+                              ]),
+                              child: Text(level.emoji, style: const TextStyle(fontSize: 52)),
+                            ),
+                          ),
                   ),
                 ),
                 const SizedBox(width: 16),

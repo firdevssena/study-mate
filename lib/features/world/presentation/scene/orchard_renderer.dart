@@ -341,7 +341,12 @@ class OrchardRenderer extends FreeRenderer {
       final o = pt((pl.x, pl.y));
       if (plot.status == PlotStatus.locked) {
         final label = labels[plot.level.id];
-        _prop(canvas, 'sign', '🪧', o.dx, o.dy + 2, 44);
+        final ghost = OrchardTree(
+            levelId: plot.level.id, slot: 0, x: pl.x, y: pl.y, count: 1,
+            plantedAt: f.now, maturity: Maturity.full);
+        paintGhost(canvas, null, () => _fullTree(canvas, plot.level.sprite ?? '',
+            _seasonOf(plot.level.place!.region ?? 'temperate', f), o, treeSize * 0.55, 0,
+            fruit: true, f: f, t: ghost));
         if (label != null) drawPill(canvas, emoji, label, o.dx, o.dy - 64, fontSize: 20);
       } else {
         _prop(canvas, 'sprout', '🌱', o.dx, o.dy + 4, 30);

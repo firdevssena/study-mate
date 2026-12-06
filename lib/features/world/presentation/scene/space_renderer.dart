@@ -213,13 +213,22 @@ class SpaceRenderer extends FreeRenderer {
 
     switch (p.status) {
       case PlotStatus.locked:
+        paintGhost(canvas, Rect.fromCircle(center: c, radius: r * 3), () {
+          final img = sprite(p);
+          if (img != null) {
+            drawSpriteCentered(canvas, img, c.dx, c.dy, r * 2);
+          } else {
+            _drawn(canvas, p, motion, c, r, t, f, still: true);
+          }
+        });
+
       case PlotStatus.empty:
         // Faint silhouette (a ghost of what is to come).
         canvas.saveLayer(
             Rect.fromCircle(center: c, radius: r * 3),
             Paint()
               ..colorFilter = const ColorFilter.mode(Color(0xFF9FA6E0), BlendMode.srcIn)
-              ..color = Colors.black.withValues(alpha: p.status == PlotStatus.locked ? 0.28 : 0.4));
+              ..color = Colors.black.withValues(alpha: 0.4));
         _drawn(canvas, p, motion, c, r, t, f, still: true);
         canvas.restore();
         if (p.isSelected && p.status == PlotStatus.empty) _selectRing(canvas, c, r, t);

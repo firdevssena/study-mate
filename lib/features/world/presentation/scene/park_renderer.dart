@@ -383,7 +383,13 @@ class ParkRenderer extends FreeRenderer {
 
     switch (plot.status) {
       case PlotStatus.locked:
-        emoji.paintCentered(canvas, '🪧', o.dx, o.dy, 44);
+        paintGhost(canvas, Rect.fromCircle(center: o, radius: r * 2), () {
+          if (img != null) {
+            drawSpriteCentered(canvas, img, o.dx, o.dy, r * 2);
+          } else {
+            emoji.paintCentered(canvas, plot.level.emoji, o.dx, o.dy, r * 1.8);
+          }
+        });
         return;
       case PlotStatus.empty:
         emoji.paintCentered(canvas, '🪧', o.dx, o.dy, 40);

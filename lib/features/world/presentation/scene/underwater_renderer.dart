@@ -251,18 +251,12 @@ class UnderwaterRenderer extends FreeRenderer {
 
     for (final a in actors) {
       final p = plotOf(a);
-      if (p.status == PlotStatus.locked) _shellLabel(canvas, a, p);
+      if (p.status == PlotStatus.locked) lockLabel(canvas, a);
       starBadge(canvas, a, p);
     }
     celebration(canvas, f, actors);
   }
 
-  /// The minutes it takes, written on the closed shell itself.
-  void _shellLabel(Canvas canvas, Actor a, PlotView p) {
-    final c = pos(a);
-    drawPill(canvas, emoji, '🔒 ${p.level.requiredMinutes} dk', c.dx, c.dy - radius(a) * 0.3,
-        fontSize: 17, background: const Color(0xCCFFFFFF));
-  }
 
   void _creature(Canvas canvas, Actor a, PlotView p, double t, SceneFrame f) {
     final c = pos(a);
@@ -271,7 +265,7 @@ class UnderwaterRenderer extends FreeRenderer {
 
     switch (p.status) {
       case PlotStatus.locked:
-        _oyster(canvas, c, r, open: false);
+        paintGhost(canvas, Rect.fromCircle(center: c, radius: r * 2.5), () => _body(canvas, p, c, r, t, f));
       case PlotStatus.empty:
         canvas.saveLayer(null, Paint()..color = Colors.black.withValues(alpha: 0.4));
         _egg(canvas, c, r, 0);
@@ -387,32 +381,6 @@ class UnderwaterRenderer extends FreeRenderer {
     }
   }
 
-  void _oyster(Canvas canvas, Offset c, double r, {required bool open}) {
-    final shell = Path()
-      ..moveTo(c.dx - r * 0.8, c.dy)
-      ..quadraticBezierTo(c.dx - r * 0.6, c.dy - r * 0.6, c.dx, c.dy - r * 0.62)
-      ..quadraticBezierTo(c.dx + r * 0.6, c.dy - r * 0.6, c.dx + r * 0.8, c.dy)
-      ..quadraticBezierTo(c.dx, c.dy + r * 0.25, c.dx - r * 0.8, c.dy)
-      ..close();
-    final img = sprites['plot_locked'];
-    if (img != null) {
-      drawSprite(canvas, img, c.dx, c.dy + r * 0.2, r * 1.8);
-      return;
-    }
-    canvas.drawPath(
-        shell,
-        Paint()
-          ..shader = ui.Gradient.linear(c - Offset(0, r * 0.6), c,
-              [const Color(0xFFD8CFE6), const Color(0xFF9C8FB0)]));
-    final ridge = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..color = const Color(0xFF7D7192);
-    for (var i = -2; i <= 2; i++) {
-      canvas.drawLine(c + Offset(i * r * 0.12, -r * 0.05),
-          c + Offset(i * r * 0.22, -r * 0.55), ridge);
-    }
-  }
 
   void _murk(Canvas canvas, Offset c, double r, double t) {
     canvas.drawCircle(

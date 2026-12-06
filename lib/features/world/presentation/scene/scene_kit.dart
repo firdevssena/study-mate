@@ -224,3 +224,24 @@ void paintCelebration(Canvas canvas, SceneFrame f, double cx, double top) {
   tp.paint(canvas, Offset(cx - tp.width / 2, top - 30 - 50 * v));
   tp.dispose();
 }
+
+/// Grey, pale and half see-through: how a locked thing looks.
+const _ghostFilter = ColorFilter.matrix([
+  0.17, 0.57, 0.06, 0, 52, //
+  0.17, 0.57, 0.06, 0, 52,
+  0.17, 0.57, 0.06, 0, 52,
+  0, 0, 0, 0.4, 0,
+]);
+
+/// Draws what [draw] paints as a locked preview: the real thing, faded,
+/// grey and slightly blurred, so you can see what you are working towards.
+void paintGhost(Canvas canvas, Rect? bounds, void Function() draw) {
+  canvas.saveLayer(
+    bounds,
+    Paint()
+      ..colorFilter = _ghostFilter
+      ..imageFilter = ui.ImageFilter.blur(sigmaX: 1.6, sigmaY: 1.6),
+  );
+  draw();
+  canvas.restore();
+}

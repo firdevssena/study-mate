@@ -284,12 +284,7 @@ class IsoRenderer extends SceneRenderer {
 
     switch (p.status) {
       case PlotStatus.locked:
-        final lockImg = sprites['plot_locked'];
-        if (lockImg != null) {
-          _thing(canvas, lockImg, '', cx, base, size * 0.5);
-        } else {
-          _thing(canvas, null, '🪧', cx, base, size * 0.42);
-        }
+        paintGhost(canvas, null, () => _thing(canvas, img(''), p.level.emoji, cx, base, size));
         final label = labels[p.level.id];
         if (label != null) drawPill(canvas, emoji, label, cx, base - size * 0.62);
 

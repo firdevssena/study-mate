@@ -16,7 +16,20 @@ class AppSettings {
     this.ambientSound = false,
     this.realSeasons = true,
     this.palette = AppPalette.sage,
+    this.focusFullscreen = true,
+    this.strictMode = false,
+    this.strictGraceSeconds = 15,
   });
+
+  /// Focus sessions open the full-screen focus mode.
+  final bool focusFullscreen;
+
+  /// Leaving the app during focus (longer than [strictGraceSeconds]) ends
+  /// the session as given up; on Android the app is also pinned.
+  final bool strictMode;
+  final int strictGraceSeconds;
+
+  static const strictGraceChoices = [5, 15, 30];
 
   /// The accent colour theme.
   final AppPalette palette;
@@ -53,7 +66,10 @@ class SettingsController extends Notifier<AppSettings> {
       _reduceMotion = 'ui.reduceMotion',
       _ambient = 'ui.ambientSound',
       _seasons = 'ui.realSeasons',
-      _palette = 'ui.palette';
+      _palette = 'ui.palette',
+      _fullscreen = 'focus.fullscreen',
+      _strict = 'focus.strict',
+      _grace = 'focus.strictGrace';
 
   @override
   AppSettings build() {
@@ -77,7 +93,25 @@ class SettingsController extends Notifier<AppSettings> {
       palette:
           AppPalette.values.asNameMap()[p.getString(_palette)] ??
           AppPalette.sage,
+      focusFullscreen: p.getBool(_fullscreen) ?? true,
+      strictMode: p.getBool(_strict) ?? false,
+      strictGraceSeconds: p.getInt(_grace) ?? 15,
     );
+  }
+
+  Future<void> setFocusFullscreen(bool v) async {
+    await ref.read(sharedPreferencesProvider).setBool(_fullscreen, v);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setStrictMode(bool v) async {
+    await ref.read(sharedPreferencesProvider).setBool(_strict, v);
+    ref.invalidateSelf();
+  }
+
+  Future<void> setStrictGrace(int seconds) async {
+    await ref.read(sharedPreferencesProvider).setInt(_grace, seconds);
+    ref.invalidateSelf();
   }
 
   Future<void> setTimer(TimerConfig c) async {

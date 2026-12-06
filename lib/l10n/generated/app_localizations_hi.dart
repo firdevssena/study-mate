@@ -1150,4 +1150,104 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get itemBeard => 'दाढ़ी';
+
+  @override
+  String get focusSoundTitle => 'फ़ोकस ध्वनि';
+
+  @override
+  String get focusSoundWorld => 'दुनिया की अपनी ध्वनि';
+
+  @override
+  String get soundOff => 'बंद';
+
+  @override
+  String get soundNature => 'प्रकृति और शोर';
+
+  @override
+  String get soundMusic => 'संगीत';
+
+  @override
+  String get soundRain => 'बारिश';
+
+  @override
+  String get soundForest => 'जंगल';
+
+  @override
+  String get soundOcean => 'समुद्र की लहरें';
+
+  @override
+  String get soundFire => 'अलाव';
+
+  @override
+  String get soundUnderwater => 'पानी के नीचे';
+
+  @override
+  String get soundSpace => 'अंतरिक्ष';
+
+  @override
+  String get soundBrown => 'ब्राउन नॉइज़';
+
+  @override
+  String get soundCafe => 'कैफ़े';
+
+  @override
+  String get soundCabin => 'विमान केबिन';
+
+  @override
+  String get soundPiano => 'शांत पियानो';
+
+  @override
+  String get soundLofi => 'लो-फ़ाई बीट्स';
+
+  @override
+  String get soundPad => 'एम्बिएंट';
+
+  @override
+  String get showWorld => 'मेरी दुनिया दिखाएँ';
+
+  @override
+  String get backToFocus => 'फ़ोकस पर लौटें';
+
+  @override
+  String get settingsFocusMode => 'फ़ोकस मोड';
+
+  @override
+  String get focusFullscreen => 'फ़ुल-स्क्रीन फ़ोकस';
+
+  @override
+  String get focusFullscreenBody =>
+      'सत्र टाइमर और बढ़ती चीज़ के साथ फ़ुल स्क्रीन में खुलते हैं';
+
+  @override
+  String get strictMode => 'सख़्त मोड';
+
+  @override
+  String get strictModeBody =>
+      'फ़ोकस के दौरान ऐप छोड़ने से सत्र खत्म हो जाता है';
+
+  @override
+  String get strictGrace => 'ऐप से बाहर की अनुमत अवधि';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds से.';
+  }
+
+  @override
+  String get strictFailedTitle => 'सत्र समाप्त';
+
+  @override
+  String get strictFailedBody =>
+      'सख़्त मोड में आपने ऐप छोड़ा, इसलिए यह सत्र नहीं गिना गया। आपका सबसे नया पौधा थोड़ा मुरझा गया।';
+
+  @override
+  String get strictNotifTitle => 'Study Mate पर लौटिए!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'सख़्त मोड चालू है: $seconds सेकंड में लौटें वरना सत्र खत्म हो जाएगा।';
+  }
+
+  @override
+  String get strictLocked => 'सत्र खत्म होने तक ऐप से बाहर जाना बंद है।';
 }

@@ -149,7 +149,7 @@ void main() {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': 'countries'});
+    SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': 'countries', 'focus.fullscreen': false});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);

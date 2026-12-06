@@ -1147,4 +1147,104 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get itemBeard => 'Sakal';
+
+  @override
+  String get focusSoundTitle => 'Odak sesi';
+
+  @override
+  String get focusSoundWorld => 'Dünyanın kendi sesi';
+
+  @override
+  String get soundOff => 'Kapalı';
+
+  @override
+  String get soundNature => 'Doğa ve gürültü';
+
+  @override
+  String get soundMusic => 'Müzik';
+
+  @override
+  String get soundRain => 'Yağmur';
+
+  @override
+  String get soundForest => 'Orman';
+
+  @override
+  String get soundOcean => 'Okyanus dalgaları';
+
+  @override
+  String get soundFire => 'Şömine';
+
+  @override
+  String get soundUnderwater => 'Su altı';
+
+  @override
+  String get soundSpace => 'Uzay';
+
+  @override
+  String get soundBrown => 'Kahverengi gürültü';
+
+  @override
+  String get soundCafe => 'Kafe';
+
+  @override
+  String get soundCabin => 'Uçak kabini';
+
+  @override
+  String get soundPiano => 'Sakin piyano';
+
+  @override
+  String get soundLofi => 'Lo-fi ritimler';
+
+  @override
+  String get soundPad => 'Ambiyans';
+
+  @override
+  String get showWorld => 'Dünyamı göster';
+
+  @override
+  String get backToFocus => 'Odağa dön';
+
+  @override
+  String get settingsFocusMode => 'Odak modu';
+
+  @override
+  String get focusFullscreen => 'Tam ekran odak';
+
+  @override
+  String get focusFullscreenBody =>
+      'Oturum, sayaç ve büyüyen nesneyle tam ekran açılır';
+
+  @override
+  String get strictMode => 'Katı mod';
+
+  @override
+  String get strictModeBody =>
+      'Odak sırasında uygulamadan çıkarsan oturum bozulur';
+
+  @override
+  String get strictGrace => 'Uygulama dışında izin verilen süre';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds sn';
+  }
+
+  @override
+  String get strictFailedTitle => 'Oturum bozuldu';
+
+  @override
+  String get strictFailedBody =>
+      'Katı moddayken uygulamadan çıktığın için bu oturum sayılmadı. En yeni bitkin biraz soldu.';
+
+  @override
+  String get strictNotifTitle => 'Study Mate\'e geri dön!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Katı mod açık: $seconds saniye içinde dönmezsen oturum bozulur.';
+  }
+
+  @override
+  String get strictLocked => 'Oturum bitene kadar uygulamadan çıkış kapalı.';
 }

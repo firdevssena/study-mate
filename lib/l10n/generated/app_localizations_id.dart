@@ -1162,4 +1162,105 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get itemBeard => 'Janggut';
+
+  @override
+  String get focusSoundTitle => 'Suara fokus';
+
+  @override
+  String get focusSoundWorld => 'Suara dunia';
+
+  @override
+  String get soundOff => 'Mati';
+
+  @override
+  String get soundNature => 'Alam dan derau';
+
+  @override
+  String get soundMusic => 'Musik';
+
+  @override
+  String get soundRain => 'Hujan';
+
+  @override
+  String get soundForest => 'Hutan';
+
+  @override
+  String get soundOcean => 'Ombak laut';
+
+  @override
+  String get soundFire => 'Perapian';
+
+  @override
+  String get soundUnderwater => 'Bawah air';
+
+  @override
+  String get soundSpace => 'Luar angkasa';
+
+  @override
+  String get soundBrown => 'Derau cokelat';
+
+  @override
+  String get soundCafe => 'Kafe';
+
+  @override
+  String get soundCabin => 'Kabin pesawat';
+
+  @override
+  String get soundPiano => 'Piano tenang';
+
+  @override
+  String get soundLofi => 'Ketukan lo-fi';
+
+  @override
+  String get soundPad => 'Ambient';
+
+  @override
+  String get showWorld => 'Lihat duniaku';
+
+  @override
+  String get backToFocus => 'Kembali fokus';
+
+  @override
+  String get settingsFocusMode => 'Mode fokus';
+
+  @override
+  String get focusFullscreen => 'Fokus layar penuh';
+
+  @override
+  String get focusFullscreenBody =>
+      'Sesi terbuka layar penuh dengan timer dan yang sedang tumbuh';
+
+  @override
+  String get strictMode => 'Mode ketat';
+
+  @override
+  String get strictModeBody =>
+      'Keluar dari aplikasi saat fokus akan mengakhiri sesi';
+
+  @override
+  String get strictGrace => 'Waktu yang diizinkan di luar aplikasi';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds dtk';
+  }
+
+  @override
+  String get strictFailedTitle => 'Sesi berakhir';
+
+  @override
+  String get strictFailedBody =>
+      'Kamu keluar dari aplikasi saat mode ketat, jadi sesi ini tidak dihitung. Tanaman terbarumu sedikit layu.';
+
+  @override
+  String get strictNotifTitle => 'Kembali ke Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Mode ketat aktif: kembali dalam $seconds detik atau sesi berakhir.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Keluar dari aplikasi dinonaktifkan sampai sesi berakhir.';
 }

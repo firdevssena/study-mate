@@ -1121,4 +1121,101 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get itemBeard => '胡子';
+
+  @override
+  String get focusSoundTitle => '专注声音';
+
+  @override
+  String get focusSoundWorld => '世界原声';
+
+  @override
+  String get soundOff => '关闭';
+
+  @override
+  String get soundNature => '自然与噪音';
+
+  @override
+  String get soundMusic => '音乐';
+
+  @override
+  String get soundRain => '雨声';
+
+  @override
+  String get soundForest => '森林';
+
+  @override
+  String get soundOcean => '海浪';
+
+  @override
+  String get soundFire => '壁炉';
+
+  @override
+  String get soundUnderwater => '水下';
+
+  @override
+  String get soundSpace => '太空';
+
+  @override
+  String get soundBrown => '褐噪音';
+
+  @override
+  String get soundCafe => '咖啡馆';
+
+  @override
+  String get soundCabin => '机舱';
+
+  @override
+  String get soundPiano => '舒缓钢琴';
+
+  @override
+  String get soundLofi => 'Lo-fi 节拍';
+
+  @override
+  String get soundPad => '氛围音乐';
+
+  @override
+  String get showWorld => '查看我的世界';
+
+  @override
+  String get backToFocus => '返回专注';
+
+  @override
+  String get settingsFocusMode => '专注模式';
+
+  @override
+  String get focusFullscreen => '全屏专注';
+
+  @override
+  String get focusFullscreenBody => '专注时全屏显示计时器和正在成长的东西';
+
+  @override
+  String get strictMode => '严格模式';
+
+  @override
+  String get strictModeBody => '专注期间离开应用会结束本次专注';
+
+  @override
+  String get strictGrace => '允许离开应用的时间';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String get strictFailedTitle => '本次专注已结束';
+
+  @override
+  String get strictFailedBody => '你在严格模式下离开了应用，本次专注不计入。最新的植物有点枯萎了。';
+
+  @override
+  String get strictNotifTitle => '回到 Study Mate！';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return '严格模式已开启：$seconds 秒内不回来，本次专注将结束。';
+  }
+
+  @override
+  String get strictLocked => '专注结束前无法离开应用。';
 }

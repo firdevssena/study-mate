@@ -1162,4 +1162,105 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get itemBeard => 'Barba';
+
+  @override
+  String get focusSoundTitle => 'Suono per il focus';
+
+  @override
+  String get focusSoundWorld => 'Suono del mondo';
+
+  @override
+  String get soundOff => 'Spento';
+
+  @override
+  String get soundNature => 'Natura e rumore';
+
+  @override
+  String get soundMusic => 'Musica';
+
+  @override
+  String get soundRain => 'Pioggia';
+
+  @override
+  String get soundForest => 'Bosco';
+
+  @override
+  String get soundOcean => 'Onde del mare';
+
+  @override
+  String get soundFire => 'Camino';
+
+  @override
+  String get soundUnderwater => 'Sott\'acqua';
+
+  @override
+  String get soundSpace => 'Spazio';
+
+  @override
+  String get soundBrown => 'Rumore marrone';
+
+  @override
+  String get soundCafe => 'Bar';
+
+  @override
+  String get soundCabin => 'Cabina dell\'aereo';
+
+  @override
+  String get soundPiano => 'Piano rilassante';
+
+  @override
+  String get soundLofi => 'Beat lo-fi';
+
+  @override
+  String get soundPad => 'Ambient';
+
+  @override
+  String get showWorld => 'Mostra il mio mondo';
+
+  @override
+  String get backToFocus => 'Torna al focus';
+
+  @override
+  String get settingsFocusMode => 'Modalità focus';
+
+  @override
+  String get focusFullscreen => 'Focus a schermo intero';
+
+  @override
+  String get focusFullscreenBody =>
+      'Le sessioni si aprono a schermo intero con il timer e ciò che stai facendo crescere';
+
+  @override
+  String get strictMode => 'Modalità rigorosa';
+
+  @override
+  String get strictModeBody =>
+      'Uscire dall\'app durante il focus termina la sessione';
+
+  @override
+  String get strictGrace => 'Tempo consentito fuori dall\'app';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get strictFailedTitle => 'Sessione interrotta';
+
+  @override
+  String get strictFailedBody =>
+      'Sei uscito dall\'app in modalità rigorosa, quindi questa sessione non conta. La tua pianta più nuova è un po\' appassita.';
+
+  @override
+  String get strictNotifTitle => 'Torna su Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Modalità rigorosa attiva: torna entro $seconds secondi o la sessione finisce.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Uscire dall\'app è disattivato fino alla fine della sessione.';
 }

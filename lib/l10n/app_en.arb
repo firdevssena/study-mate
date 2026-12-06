@@ -718,5 +718,50 @@
   "itemBow": "Bow",
   "itemGlasses": "Glasses",
   "itemSunglasses": "Sunglasses",
-  "itemBeard": "Beard"
+  "itemBeard": "Beard",
+  "focusSoundTitle": "Focus sound",
+  "focusSoundWorld": "World's own sound",
+  "soundOff": "Off",
+  "soundNature": "Nature and noise",
+  "soundMusic": "Music",
+  "soundRain": "Rain",
+  "soundForest": "Forest",
+  "soundOcean": "Ocean waves",
+  "soundFire": "Fireplace",
+  "soundUnderwater": "Underwater",
+  "soundSpace": "Space",
+  "soundBrown": "Brown noise",
+  "soundCafe": "Café",
+  "soundCabin": "Plane cabin",
+  "soundPiano": "Calm piano",
+  "soundLofi": "Lo-fi beats",
+  "soundPad": "Ambient",
+  "showWorld": "Show my world",
+  "backToFocus": "Back to focus",
+  "settingsFocusMode": "Focus mode",
+  "focusFullscreen": "Full-screen focus",
+  "focusFullscreenBody": "Sessions open full screen with the timer and what you are growing",
+  "strictMode": "Strict mode",
+  "strictModeBody": "Leaving the app during focus ends the session",
+  "strictGrace": "Time allowed outside the app",
+  "strictGraceValue": "{seconds} s",
+  "@strictGraceValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "strictFailedTitle": "Session ended",
+  "strictFailedBody": "You left the app in strict mode, so this session didn't count. Your newest plant wilted a little.",
+  "strictNotifTitle": "Come back to Study Mate!",
+  "strictNotifBody": "Strict mode is on: come back within {seconds} seconds or the session ends.",
+  "@strictNotifBody": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "strictLocked": "Leaving the app is turned off until the session ends."
 }

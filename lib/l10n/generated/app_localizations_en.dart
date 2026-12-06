@@ -1155,4 +1155,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemBeard => 'Beard';
+
+  @override
+  String get focusSoundTitle => 'Focus sound';
+
+  @override
+  String get focusSoundWorld => 'World\'s own sound';
+
+  @override
+  String get soundOff => 'Off';
+
+  @override
+  String get soundNature => 'Nature and noise';
+
+  @override
+  String get soundMusic => 'Music';
+
+  @override
+  String get soundRain => 'Rain';
+
+  @override
+  String get soundForest => 'Forest';
+
+  @override
+  String get soundOcean => 'Ocean waves';
+
+  @override
+  String get soundFire => 'Fireplace';
+
+  @override
+  String get soundUnderwater => 'Underwater';
+
+  @override
+  String get soundSpace => 'Space';
+
+  @override
+  String get soundBrown => 'Brown noise';
+
+  @override
+  String get soundCafe => 'Café';
+
+  @override
+  String get soundCabin => 'Plane cabin';
+
+  @override
+  String get soundPiano => 'Calm piano';
+
+  @override
+  String get soundLofi => 'Lo-fi beats';
+
+  @override
+  String get soundPad => 'Ambient';
+
+  @override
+  String get showWorld => 'Show my world';
+
+  @override
+  String get backToFocus => 'Back to focus';
+
+  @override
+  String get settingsFocusMode => 'Focus mode';
+
+  @override
+  String get focusFullscreen => 'Full-screen focus';
+
+  @override
+  String get focusFullscreenBody =>
+      'Sessions open full screen with the timer and what you are growing';
+
+  @override
+  String get strictMode => 'Strict mode';
+
+  @override
+  String get strictModeBody => 'Leaving the app during focus ends the session';
+
+  @override
+  String get strictGrace => 'Time allowed outside the app';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get strictFailedTitle => 'Session ended';
+
+  @override
+  String get strictFailedBody =>
+      'You left the app in strict mode, so this session didn\'t count. Your newest plant wilted a little.';
+
+  @override
+  String get strictNotifTitle => 'Come back to Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Strict mode is on: come back within $seconds seconds or the session ends.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Leaving the app is turned off until the session ends.';
 }

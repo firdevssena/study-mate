@@ -1160,4 +1160,104 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get itemBeard => 'Barba';
+
+  @override
+  String get focusSoundTitle => 'Som de foco';
+
+  @override
+  String get focusSoundWorld => 'Som do mundo';
+
+  @override
+  String get soundOff => 'Desligado';
+
+  @override
+  String get soundNature => 'Natureza e ruído';
+
+  @override
+  String get soundMusic => 'Música';
+
+  @override
+  String get soundRain => 'Chuva';
+
+  @override
+  String get soundForest => 'Floresta';
+
+  @override
+  String get soundOcean => 'Ondas do mar';
+
+  @override
+  String get soundFire => 'Lareira';
+
+  @override
+  String get soundUnderwater => 'Debaixo d\'água';
+
+  @override
+  String get soundSpace => 'Espaço';
+
+  @override
+  String get soundBrown => 'Ruído marrom';
+
+  @override
+  String get soundCafe => 'Café';
+
+  @override
+  String get soundCabin => 'Cabine do avião';
+
+  @override
+  String get soundPiano => 'Piano calmo';
+
+  @override
+  String get soundLofi => 'Batidas lo-fi';
+
+  @override
+  String get soundPad => 'Ambiente';
+
+  @override
+  String get showWorld => 'Ver meu mundo';
+
+  @override
+  String get backToFocus => 'Voltar ao foco';
+
+  @override
+  String get settingsFocusMode => 'Modo foco';
+
+  @override
+  String get focusFullscreen => 'Foco em tela cheia';
+
+  @override
+  String get focusFullscreenBody =>
+      'As sessões abrem em tela cheia com o cronômetro e o que você está cultivando';
+
+  @override
+  String get strictMode => 'Modo rigoroso';
+
+  @override
+  String get strictModeBody => 'Sair do app durante o foco encerra a sessão';
+
+  @override
+  String get strictGrace => 'Tempo permitido fora do app';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get strictFailedTitle => 'Sessão encerrada';
+
+  @override
+  String get strictFailedBody =>
+      'Você saiu do app no modo rigoroso, então esta sessão não contou. Sua planta mais nova murchou um pouco.';
+
+  @override
+  String get strictNotifTitle => 'Volte para o Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Modo rigoroso ativo: volte em $seconds segundos ou a sessão termina.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Sair do app está desativado até a sessão terminar.';
 }

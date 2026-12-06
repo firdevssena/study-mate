@@ -1168,4 +1168,105 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemBeard => 'Bart';
+
+  @override
+  String get focusSoundTitle => 'Fokus-Klang';
+
+  @override
+  String get focusSoundWorld => 'Klang der Welt';
+
+  @override
+  String get soundOff => 'Aus';
+
+  @override
+  String get soundNature => 'Natur und Rauschen';
+
+  @override
+  String get soundMusic => 'Musik';
+
+  @override
+  String get soundRain => 'Regen';
+
+  @override
+  String get soundForest => 'Wald';
+
+  @override
+  String get soundOcean => 'Meereswellen';
+
+  @override
+  String get soundFire => 'Kaminfeuer';
+
+  @override
+  String get soundUnderwater => 'Unter Wasser';
+
+  @override
+  String get soundSpace => 'Weltraum';
+
+  @override
+  String get soundBrown => 'Braunes Rauschen';
+
+  @override
+  String get soundCafe => 'Café';
+
+  @override
+  String get soundCabin => 'Flugzeugkabine';
+
+  @override
+  String get soundPiano => 'Ruhiges Klavier';
+
+  @override
+  String get soundLofi => 'Lo-Fi-Beats';
+
+  @override
+  String get soundPad => 'Ambient';
+
+  @override
+  String get showWorld => 'Meine Welt zeigen';
+
+  @override
+  String get backToFocus => 'Zurück zum Fokus';
+
+  @override
+  String get settingsFocusMode => 'Fokusmodus';
+
+  @override
+  String get focusFullscreen => 'Vollbild-Fokus';
+
+  @override
+  String get focusFullscreenBody =>
+      'Sitzungen öffnen im Vollbild mit Timer und dem, was gerade wächst';
+
+  @override
+  String get strictMode => 'Strenger Modus';
+
+  @override
+  String get strictModeBody =>
+      'Wer die App während des Fokus verlässt, beendet die Sitzung';
+
+  @override
+  String get strictGrace => 'Erlaubte Zeit außerhalb der App';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get strictFailedTitle => 'Sitzung beendet';
+
+  @override
+  String get strictFailedBody =>
+      'Du hast die App im strengen Modus verlassen, daher zählt diese Sitzung nicht. Deine neueste Pflanze ist etwas gewelkt.';
+
+  @override
+  String get strictNotifTitle => 'Komm zurück zu Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Strenger Modus: Komm innerhalb von $seconds Sekunden zurück, sonst endet die Sitzung.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Das Verlassen der App ist bis zum Ende der Sitzung gesperrt.';
 }

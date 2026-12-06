@@ -1121,4 +1121,102 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get itemBeard => '수염';
+
+  @override
+  String get focusSoundTitle => '집중 사운드';
+
+  @override
+  String get focusSoundWorld => '월드 소리';
+
+  @override
+  String get soundOff => '끄기';
+
+  @override
+  String get soundNature => '자연과 노이즈';
+
+  @override
+  String get soundMusic => '음악';
+
+  @override
+  String get soundRain => '비';
+
+  @override
+  String get soundForest => '숲';
+
+  @override
+  String get soundOcean => '파도 소리';
+
+  @override
+  String get soundFire => '벽난로';
+
+  @override
+  String get soundUnderwater => '물속';
+
+  @override
+  String get soundSpace => '우주';
+
+  @override
+  String get soundBrown => '브라운 노이즈';
+
+  @override
+  String get soundCafe => '카페';
+
+  @override
+  String get soundCabin => '기내';
+
+  @override
+  String get soundPiano => '잔잔한 피아노';
+
+  @override
+  String get soundLofi => '로파이 비트';
+
+  @override
+  String get soundPad => '앰비언트';
+
+  @override
+  String get showWorld => '내 월드 보기';
+
+  @override
+  String get backToFocus => '집중으로 돌아가기';
+
+  @override
+  String get settingsFocusMode => '집중 모드';
+
+  @override
+  String get focusFullscreen => '전체 화면 집중';
+
+  @override
+  String get focusFullscreenBody => '타이머와 키우는 대상을 전체 화면으로 보여줘요';
+
+  @override
+  String get strictMode => '엄격 모드';
+
+  @override
+  String get strictModeBody => '집중 중 앱을 나가면 세션이 끝나요';
+
+  @override
+  String get strictGrace => '앱 밖에서 허용되는 시간';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String get strictFailedTitle => '세션 종료';
+
+  @override
+  String get strictFailedBody =>
+      '엄격 모드에서 앱을 나가서 이번 세션은 인정되지 않아요. 최신 식물이 조금 시들었어요.';
+
+  @override
+  String get strictNotifTitle => 'Study Mate로 돌아와요!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return '엄격 모드: $seconds초 안에 돌아오지 않으면 세션이 끝나요.';
+  }
+
+  @override
+  String get strictLocked => '세션이 끝날 때까지 앱을 나갈 수 없어요.';
 }

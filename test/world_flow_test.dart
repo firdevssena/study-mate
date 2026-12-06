@@ -39,7 +39,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(
-        {'ui.locale': 'tr', 'game.themeId': 'town'});
+        {'ui.locale': 'tr', 'game.themeId': 'town', 'focus.fullscreen': false});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -153,7 +153,7 @@ void main() {
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final semantics = tester.ensureSemantics();
-      SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': themeId});
+      SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': themeId, 'focus.fullscreen': false});
       final prefs = await SharedPreferences.getInstance();
       final db = AppDatabase(NativeDatabase.memory());
       addTearDown(db.close);

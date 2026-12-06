@@ -23,7 +23,8 @@ class BreakCompleted extends SessionEvent {
   const BreakCompleted();
 }
 
-enum AbandonReason { cancelled, pauseTooLong }
+/// Why a session ended early; [leftApp] = strict mode, the app was left.
+enum AbandonReason { cancelled, pauseTooLong, leftApp }
 
 class SessionAbandoned extends SessionEvent {
   const SessionAbandoned({required this.reason, required this.wilted});
@@ -164,6 +165,13 @@ class TimerController extends Notifier<TimerState> {
     if (a == null) return;
     await _abandon(a, AbandonReason.cancelled,
         penalize: a.cancelIsPenalized(_now(), _config));
+  }
+
+  /// Strict mode: the app was left during focus. Always counts as given up.
+  Future<void> abandonLeftApp() async {
+    final a = state.active;
+    if (a == null || a.phase != Phase.focus || _finishing) return;
+    await _abandon(a, AbandonReason.leftApp, penalize: true);
   }
 
   /// Call periodically and when the app returns to the foreground.

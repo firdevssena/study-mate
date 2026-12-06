@@ -16,15 +16,18 @@ Future<void> showSessionResultSheet(
     BreakCompleted() => ('☀️', l.breakDoneTitle, l.startFocus),
     SessionAbandoned(:final reason, :final wilted) => (
       wilted ? '🥀' : '🌱',
-      reason == AbandonReason.pauseTooLong
-          ? l.pauseTooLongTitle
-          : (wilted ? l.wiltedTitle : l.notWiltedTitle),
+      switch (reason) {
+        AbandonReason.pauseTooLong => l.pauseTooLongTitle,
+        AbandonReason.leftApp => l.strictFailedTitle,
+        _ => wilted ? l.wiltedTitle : l.notWiltedTitle,
+      },
       l.startFocus,
     ),
   };
   final message = switch (event) {
     FocusCompleted() => l.randomDoneMessage(),
     BreakCompleted() => l.breakDoneBody,
+    SessionAbandoned(reason: AbandonReason.leftApp) => l.strictFailedBody,
     SessionAbandoned() => l.randomWiltMessage(),
   };
   final win = event is FocusCompleted;

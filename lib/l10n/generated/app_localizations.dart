@@ -2125,6 +2125,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Beard'**
   String get itemBeard;
+
+  /// No description provided for @focusSoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sound'**
+  String get focusSoundTitle;
+
+  /// No description provided for @focusSoundWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World\'s own sound'**
+  String get focusSoundWorld;
+
+  /// No description provided for @soundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get soundOff;
+
+  /// No description provided for @soundNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature and noise'**
+  String get soundNature;
+
+  /// No description provided for @soundMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get soundMusic;
+
+  /// No description provided for @soundRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get soundRain;
+
+  /// No description provided for @soundForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get soundForest;
+
+  /// No description provided for @soundOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean waves'**
+  String get soundOcean;
+
+  /// No description provided for @soundFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fireplace'**
+  String get soundFire;
+
+  /// No description provided for @soundUnderwater.
+  ///
+  /// In en, this message translates to:
+  /// **'Underwater'**
+  String get soundUnderwater;
+
+  /// No description provided for @soundSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get soundSpace;
+
+  /// No description provided for @soundBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get soundBrown;
+
+  /// No description provided for @soundCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Café'**
+  String get soundCafe;
+
+  /// No description provided for @soundCabin.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane cabin'**
+  String get soundCabin;
+
+  /// No description provided for @soundPiano.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm piano'**
+  String get soundPiano;
+
+  /// No description provided for @soundLofi.
+  ///
+  /// In en, this message translates to:
+  /// **'Lo-fi beats'**
+  String get soundLofi;
+
+  /// No description provided for @soundPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambient'**
+  String get soundPad;
+
+  /// No description provided for @showWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my world'**
+  String get showWorld;
+
+  /// No description provided for @backToFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to focus'**
+  String get backToFocus;
+
+  /// No description provided for @settingsFocusMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus mode'**
+  String get settingsFocusMode;
+
+  /// No description provided for @focusFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen focus'**
+  String get focusFullscreen;
+
+  /// No description provided for @focusFullscreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions open full screen with the timer and what you are growing'**
+  String get focusFullscreenBody;
+
+  /// No description provided for @strictMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode'**
+  String get strictMode;
+
+  /// No description provided for @strictModeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving the app during focus ends the session'**
+  String get strictModeBody;
+
+  /// No description provided for @strictGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Time allowed outside the app'**
+  String get strictGrace;
+
+  /// No description provided for @strictGraceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String strictGraceValue(int seconds);
+
+  /// No description provided for @strictFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended'**
+  String get strictFailedTitle;
+
+  /// No description provided for @strictFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the app in strict mode, so this session didn\'t count. Your newest plant wilted a little.'**
+  String get strictFailedBody;
+
+  /// No description provided for @strictNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to Study Mate!'**
+  String get strictNotifTitle;
+
+  /// No description provided for @strictNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict mode is on: come back within {seconds} seconds or the session ends.'**
+  String strictNotifBody(int seconds);
+
+  /// No description provided for @strictLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving the app is turned off until the session ends.'**
+  String get strictLocked;
 }
 
 class _AppLocalizationsDelegate

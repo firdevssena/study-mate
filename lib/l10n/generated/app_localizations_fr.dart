@@ -1165,4 +1165,105 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get itemBeard => 'Barbe';
+
+  @override
+  String get focusSoundTitle => 'Son de concentration';
+
+  @override
+  String get focusSoundWorld => 'Son du monde';
+
+  @override
+  String get soundOff => 'Désactivé';
+
+  @override
+  String get soundNature => 'Nature et bruit';
+
+  @override
+  String get soundMusic => 'Musique';
+
+  @override
+  String get soundRain => 'Pluie';
+
+  @override
+  String get soundForest => 'Forêt';
+
+  @override
+  String get soundOcean => 'Vagues';
+
+  @override
+  String get soundFire => 'Feu de cheminée';
+
+  @override
+  String get soundUnderwater => 'Sous l\'eau';
+
+  @override
+  String get soundSpace => 'Espace';
+
+  @override
+  String get soundBrown => 'Bruit brun';
+
+  @override
+  String get soundCafe => 'Café';
+
+  @override
+  String get soundCabin => 'Cabine d\'avion';
+
+  @override
+  String get soundPiano => 'Piano calme';
+
+  @override
+  String get soundLofi => 'Beats lo-fi';
+
+  @override
+  String get soundPad => 'Ambiance';
+
+  @override
+  String get showWorld => 'Voir mon monde';
+
+  @override
+  String get backToFocus => 'Retour à la concentration';
+
+  @override
+  String get settingsFocusMode => 'Mode concentration';
+
+  @override
+  String get focusFullscreen => 'Concentration plein écran';
+
+  @override
+  String get focusFullscreenBody =>
+      'Les sessions s\'ouvrent en plein écran avec le minuteur et ce que tu fais pousser';
+
+  @override
+  String get strictMode => 'Mode strict';
+
+  @override
+  String get strictModeBody =>
+      'Quitter l\'app pendant la concentration met fin à la session';
+
+  @override
+  String get strictGrace => 'Temps autorisé hors de l\'app';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get strictFailedTitle => 'Session interrompue';
+
+  @override
+  String get strictFailedBody =>
+      'Tu as quitté l\'app en mode strict, cette session ne compte donc pas. Ta plante la plus récente a un peu fané.';
+
+  @override
+  String get strictNotifTitle => 'Reviens sur Study Mate !';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Mode strict actif : reviens dans $seconds secondes ou la session s\'arrête.';
+  }
+
+  @override
+  String get strictLocked =>
+      'Quitter l\'app est désactivé jusqu\'à la fin de la session.';
 }

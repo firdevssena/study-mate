@@ -1121,4 +1121,102 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get itemBeard => 'ひげ';
+
+  @override
+  String get focusSoundTitle => '集中サウンド';
+
+  @override
+  String get focusSoundWorld => 'ワールドの音';
+
+  @override
+  String get soundOff => 'オフ';
+
+  @override
+  String get soundNature => '自然とノイズ';
+
+  @override
+  String get soundMusic => '音楽';
+
+  @override
+  String get soundRain => '雨';
+
+  @override
+  String get soundForest => '森';
+
+  @override
+  String get soundOcean => '波の音';
+
+  @override
+  String get soundFire => '暖炉';
+
+  @override
+  String get soundUnderwater => '水中';
+
+  @override
+  String get soundSpace => '宇宙';
+
+  @override
+  String get soundBrown => 'ブラウンノイズ';
+
+  @override
+  String get soundCafe => 'カフェ';
+
+  @override
+  String get soundCabin => '機内';
+
+  @override
+  String get soundPiano => '静かなピアノ';
+
+  @override
+  String get soundLofi => 'ローファイビート';
+
+  @override
+  String get soundPad => 'アンビエント';
+
+  @override
+  String get showWorld => 'ワールドを見る';
+
+  @override
+  String get backToFocus => '集中に戻る';
+
+  @override
+  String get settingsFocusMode => '集中モード';
+
+  @override
+  String get focusFullscreen => '全画面で集中';
+
+  @override
+  String get focusFullscreenBody => 'タイマーと育てているものを全画面で表示します';
+
+  @override
+  String get strictMode => 'ストリクトモード';
+
+  @override
+  String get strictModeBody => '集中中にアプリを離れるとセッションが終了します';
+
+  @override
+  String get strictGrace => 'アプリ外で許される時間';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String get strictFailedTitle => 'セッション終了';
+
+  @override
+  String get strictFailedBody =>
+      'ストリクトモード中にアプリを離れたため、このセッションは数えられません。最新の植物が少ししおれました。';
+
+  @override
+  String get strictNotifTitle => 'Study Mateに戻ろう！';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'ストリクトモード中：$seconds秒以内に戻らないとセッションが終了します。';
+  }
+
+  @override
+  String get strictLocked => 'セッションが終わるまでアプリを離れられません。';
 }

@@ -8,6 +8,7 @@ import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
 import 'core/widgets/floating_nav_bar.dart';
 import 'core/widgets/polish.dart';
+import 'features/timer/application/strict_mode.dart';
 import 'features/avatar/presentation/character_screen.dart';
 import 'features/social/presentation/social_events_host.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
@@ -152,8 +153,10 @@ class _HomeShell extends StatelessWidget {
       extendBody: true,
       body: RetiredThemeGuard(
         child: SocialEventsHost(
-          child: AmbientSoundHost(
-            child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+          child: StrictModeGuard(
+            child: AmbientSoundHost(
+              child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+            ),
           ),
         ),
       ),

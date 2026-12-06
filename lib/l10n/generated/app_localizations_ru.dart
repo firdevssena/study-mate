@@ -1158,4 +1158,104 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get itemBeard => 'Борода';
+
+  @override
+  String get focusSoundTitle => 'Звук для фокуса';
+
+  @override
+  String get focusSoundWorld => 'Звук мира';
+
+  @override
+  String get soundOff => 'Выкл.';
+
+  @override
+  String get soundNature => 'Природа и шум';
+
+  @override
+  String get soundMusic => 'Музыка';
+
+  @override
+  String get soundRain => 'Дождь';
+
+  @override
+  String get soundForest => 'Лес';
+
+  @override
+  String get soundOcean => 'Морские волны';
+
+  @override
+  String get soundFire => 'Камин';
+
+  @override
+  String get soundUnderwater => 'Под водой';
+
+  @override
+  String get soundSpace => 'Космос';
+
+  @override
+  String get soundBrown => 'Коричневый шум';
+
+  @override
+  String get soundCafe => 'Кафе';
+
+  @override
+  String get soundCabin => 'Салон самолёта';
+
+  @override
+  String get soundPiano => 'Спокойное фортепиано';
+
+  @override
+  String get soundLofi => 'Lo-fi биты';
+
+  @override
+  String get soundPad => 'Эмбиент';
+
+  @override
+  String get showWorld => 'Показать мой мир';
+
+  @override
+  String get backToFocus => 'Вернуться к фокусу';
+
+  @override
+  String get settingsFocusMode => 'Режим фокуса';
+
+  @override
+  String get focusFullscreen => 'Фокус на весь экран';
+
+  @override
+  String get focusFullscreenBody =>
+      'Сессии открываются на весь экран с таймером и тем, что растёт';
+
+  @override
+  String get strictMode => 'Строгий режим';
+
+  @override
+  String get strictModeBody =>
+      'Выход из приложения во время фокуса завершает сессию';
+
+  @override
+  String get strictGrace => 'Допустимое время вне приложения';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds с';
+  }
+
+  @override
+  String get strictFailedTitle => 'Сессия прервана';
+
+  @override
+  String get strictFailedBody =>
+      'Ты вышел из приложения в строгом режиме, поэтому сессия не засчитана. Новое растение немного завяло.';
+
+  @override
+  String get strictNotifTitle => 'Вернись в Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'Строгий режим: вернись в течение $seconds секунд, иначе сессия прервётся.';
+  }
+
+  @override
+  String get strictLocked => 'Выход из приложения отключён до конца сессии.';
 }

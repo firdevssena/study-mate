@@ -20,6 +20,7 @@ import '../../world/presentation/building_sheet.dart';
 import '../../world/presentation/themed_panel.dart';
 import '../../world/presentation/world_picker_sheet.dart';
 import '../../world/presentation/world_scene_view.dart';
+import 'focus_mode_screen.dart';
 import 'session_result_sheet.dart';
 
 class FocusScreen extends ConsumerStatefulWidget {
@@ -34,6 +35,29 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
   Timer? _ticker;
   SceneCelebration? _celebration;
   var _collapsed = false;
+
+  /// The focus session full-screen mode was last opened for, and whether it
+  /// is showing now. Closing it keeps the session going in the world view.
+  String? _modeFor;
+  var _modeOpen = false;
+
+  void _openMode(ActiveSession a) {
+    _modeFor = a.id;
+    setState(() => _modeOpen = true);
+    void pause() => ref.read(timerControllerProvider.notifier).pause();
+    void resume() => ref.read(timerControllerProvider.notifier).resume();
+    openFocusMode(
+      context,
+      onPause: pause,
+      onResume: resume,
+      onGiveUp: () {
+        final now = ref.read(timerControllerProvider).active;
+        if (now != null) _confirmCancel(now);
+      },
+    ).whenComplete(() {
+      if (mounted) setState(() => _modeOpen = false);
+    });
+  }
 
   @override
   void initState() {
@@ -177,6 +201,22 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
             constructionFraction: building ? fraction : null,
           );
 
+    // A focus session that just began (or was running when the app opened)
+    // goes full screen once; the world view stays one tap away.
+    final fullscreen = ref.watch(settingsProvider).focusFullscreen;
+    if (fullscreen &&
+        active != null &&
+        active.phase == Phase.focus &&
+        _modeFor != active.id &&
+        !_modeOpen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final a = ref.read(timerControllerProvider).active;
+        if (mounted && a != null && a.id == active.id && !_modeOpen) _openMode(a);
+      });
+    }
+    final canReturn =
+        active != null && active.phase == Phase.focus && !_modeOpen;
+
     final type = progress?.theme.sceneType ?? SceneType.isoGrid;
     void pause() => ref.read(timerControllerProvider.notifier).pause();
     void resume() => ref.read(timerControllerProvider.notifier).resume();
@@ -299,6 +339,20 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                     if (type == SceneType.worldTour) ...[
                       const SizedBox(width: 8),
                       _PassportChip(label: l.passport),
+                    ],
+                    if (canReturn) ...[
+                      const SizedBox(width: 8),
+                      Material(
+                        color: Theme.of(context).colorScheme.primary,
+                        shape: const StadiumBorder(),
+                        elevation: 2,
+                        child: IconButton(
+                          tooltip: l.backToFocus,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                          icon: const Icon(Icons.fullscreen_rounded),
+                          onPressed: () => _openMode(active),
+                        ),
+                      ),
                     ],
                   ],
                 ),

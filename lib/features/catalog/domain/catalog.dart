@@ -182,6 +182,7 @@ class Level {
     required this.adUnlockable,
     this.tile,
     this.sprite,
+    this.focusSprite,
     this.effects = const [],
     this.place,
   });
@@ -196,6 +197,7 @@ class Level {
     adUnlockable: (j['adUnlockable'] as bool?) ?? false,
     tile: j['tile'] == null ? null : TilePos.fromJson(j['tile']),
     sprite: j['sprite'] as String?,
+    focusSprite: j['focusSprite'] as String?,
     effects: [...?(j['effects'] as List?)?.cast<String>()],
     place: j['place'] == null
         ? null
@@ -210,6 +212,10 @@ class Level {
 
   /// Sprite base name; stages use `<sprite>_foundation`, `_half`, `_wilted`.
   final String? sprite;
+
+  /// A large picture for the full-screen focus mode (the grown tree of a
+  /// fruit, say), when [sprite] is not the whole thing.
+  final String? focusSprite;
 
   /// Looping effects when built: `smoke`, `fountain`, `flag`.
   final List<String> effects;

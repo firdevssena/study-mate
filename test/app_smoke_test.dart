@@ -38,7 +38,7 @@ void main() {
       tester.view.physicalSize = const Size(360 * 3, 640 * 3); // small phone
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'ui.locale': lang});
+      SharedPreferences.setMockInitialValues({'ui.locale': lang, 'focus.fullscreen': false});
       final prefs = await SharedPreferences.getInstance();
       final db = AppDatabase(NativeDatabase.memory());
       addTearDown(db.close);

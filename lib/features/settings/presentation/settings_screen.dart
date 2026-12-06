@@ -106,6 +106,37 @@ class SettingsScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+          _Header(l.settingsFocusMode),
+          SwitchListTile(
+            secondary: const Icon(Icons.fullscreen_rounded),
+            title: Text(l.focusFullscreen),
+            subtitle: Text(l.focusFullscreenBody),
+            value: s.focusFullscreen,
+            onChanged: c.setFocusFullscreen,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.lock_clock_rounded),
+            title: Text(l.strictMode),
+            subtitle: Text(l.strictModeBody),
+            value: s.strictMode,
+            onChanged: c.setStrictMode,
+          ),
+          if (s.strictMode)
+            ListTile(
+              contentPadding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+              title: Text(l.strictGrace),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: SegmentedButton<int>(
+                  segments: [
+                    for (final g in AppSettings.strictGraceChoices)
+                      ButtonSegment(value: g, label: Text(l.strictGraceValue(g))),
+                  ],
+                  selected: {s.strictGraceSeconds},
+                  onSelectionChanged: (v) => c.setStrictGrace(v.first),
+                ),
+              ),
+            ),
           _Header(l.myCharacter),
           const _CharacterTile(),
           _Header(l.settingsAppearance),

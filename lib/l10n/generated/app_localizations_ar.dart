@@ -1145,4 +1145,103 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get itemBeard => 'لحية';
+
+  @override
+  String get focusSoundTitle => 'صوت التركيز';
+
+  @override
+  String get focusSoundWorld => 'صوت العالم';
+
+  @override
+  String get soundOff => 'إيقاف';
+
+  @override
+  String get soundNature => 'الطبيعة والضوضاء';
+
+  @override
+  String get soundMusic => 'موسيقى';
+
+  @override
+  String get soundRain => 'مطر';
+
+  @override
+  String get soundForest => 'غابة';
+
+  @override
+  String get soundOcean => 'أمواج البحر';
+
+  @override
+  String get soundFire => 'مدفأة';
+
+  @override
+  String get soundUnderwater => 'تحت الماء';
+
+  @override
+  String get soundSpace => 'الفضاء';
+
+  @override
+  String get soundBrown => 'ضوضاء بنية';
+
+  @override
+  String get soundCafe => 'مقهى';
+
+  @override
+  String get soundCabin => 'مقصورة الطائرة';
+
+  @override
+  String get soundPiano => 'بيانو هادئ';
+
+  @override
+  String get soundLofi => 'إيقاعات لو-فاي';
+
+  @override
+  String get soundPad => 'موسيقى محيطية';
+
+  @override
+  String get showWorld => 'اعرض عالمي';
+
+  @override
+  String get backToFocus => 'العودة إلى التركيز';
+
+  @override
+  String get settingsFocusMode => 'وضع التركيز';
+
+  @override
+  String get focusFullscreen => 'تركيز بملء الشاشة';
+
+  @override
+  String get focusFullscreenBody =>
+      'تُفتح الجلسات بملء الشاشة مع المؤقت وما تُنمّيه';
+
+  @override
+  String get strictMode => 'الوضع الصارم';
+
+  @override
+  String get strictModeBody => 'مغادرة التطبيق أثناء التركيز تُنهي الجلسة';
+
+  @override
+  String get strictGrace => 'الوقت المسموح خارج التطبيق';
+
+  @override
+  String strictGraceValue(int seconds) {
+    return '$seconds ث';
+  }
+
+  @override
+  String get strictFailedTitle => 'انتهت الجلسة';
+
+  @override
+  String get strictFailedBody =>
+      'غادرت التطبيق في الوضع الصارم، لذلك لم تُحتسب هذه الجلسة. ذبلت أحدث نبتة لديك قليلًا.';
+
+  @override
+  String get strictNotifTitle => 'عُد إلى Study Mate!';
+
+  @override
+  String strictNotifBody(int seconds) {
+    return 'الوضع الصارم مفعّل: عُد خلال $seconds ثانية وإلا ستنتهي الجلسة.';
+  }
+
+  @override
+  String get strictLocked => 'مغادرة التطبيق معطّلة حتى تنتهي الجلسة.';
 }

@@ -96,18 +96,18 @@ class TourRenderer extends FreeRenderer {
   /// green tropics, and back again in the south.
   Shader _biomes() {
     final stops = <(double, Color)>[
-      (84, const Color(0xFFE8EDE6)),
-      (68, const Color(0xFFC6CFAE)),
-      (58, const Color(0xFF86A673)),
-      (45, const Color(0xFF9DBB7C)),
-      (32, const Color(0xFFC3BE86)),
-      (20, const Color(0xFFBDB47E)),
-      (8, const Color(0xFF6E9F57)),
-      (-8, const Color(0xFF6E9F57)),
-      (-22, const Color(0xFFB5B07C)),
-      (-36, const Color(0xFF98B278)),
-      (-52, const Color(0xFFADBB98)),
-      (-64, const Color(0xFFE3E9E6)),
+      (84, const Color(0xFFF4F7F6)),
+      (70, const Color(0xFFC9D9A8)),
+      (58, const Color(0xFF6FAE5E)),
+      (45, const Color(0xFF8CC465)),
+      (34, const Color(0xFFD9C97A)),
+      (22, const Color(0xFFE8CF86)),
+      (10, const Color(0xFF5FAE4E)),
+      (-8, const Color(0xFF4FA145)),
+      (-22, const Color(0xFFD6C27A)),
+      (-36, const Color(0xFF8DC06A)),
+      (-52, const Color(0xFFA9C79A)),
+      (-64, const Color(0xFFF1F5F4)),
     ];
     final top = geo(0, 84).dy, bottom = geo(0, -64).dy;
     return ui.Gradient.linear(Offset(0, top), Offset(0, bottom), [for (final s in stops) s.$2],
@@ -125,6 +125,28 @@ class TourRenderer extends FreeRenderer {
         Paint()
           ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter,
               [c('oceanDeep', 0xFF3F7EA6), c('ocean', 0xFF4F93BA), c('oceanDeep', 0xFF3F7EA6)], [0, 0.5, 1]));
+
+    // Sunlit open water: a soft bright patch, then little wave marks.
+    canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = ui.Gradient.radial(Offset(w * 0.35, h * 0.3), w * 0.7,
+              [Colors.white.withValues(alpha: 0.14), Colors.white.withValues(alpha: 0)]));
+    final wave = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..color = Colors.white.withValues(alpha: 0.28);
+    for (final (x0, y0, k) in Motion.scatter(spec.seed + 11, 140)) {
+      final o = Offset(x0 * w, y0 * h);
+      final s = 7 + k * 6;
+      canvas.drawPath(
+          Path()
+            ..moveTo(o.dx - s, o.dy)
+            ..quadraticBezierTo(o.dx - s / 2, o.dy - s * 0.6, o.dx, o.dy)
+            ..quadraticBezierTo(o.dx + s / 2, o.dy - s * 0.6, o.dx + s, o.dy),
+          wave);
+    }
 
     final land = _all(map.land);
     // Continental shelf: shallow, turquoise water hugging the coasts.
@@ -166,10 +188,25 @@ class TourRenderer extends FreeRenderer {
     }
 
     // Land, its biomes and relief, clipped to the coastline.
-    canvas.drawPath(land.shift(const Offset(3, 4)), Paint()..color = Colors.black.withValues(alpha: 0.12));
+    canvas.drawPath(land.shift(const Offset(3, 5)), Paint()..color = Colors.black.withValues(alpha: 0.18));
     canvas.drawPath(land, Paint()..shader = _biomes());
     canvas.save();
     canvas.clipPath(land);
+    // Raised coasts: light from the top left, shade along the far edges.
+    canvas.drawPath(
+        land.shift(const Offset(-5, -6)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 10
+          ..color = Colors.black.withValues(alpha: 0.10)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    canvas.drawPath(
+        land.shift(const Offset(4, 5)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 8
+          ..color = Colors.white.withValues(alpha: 0.22)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
     canvas.drawPath(
         _all(map.deserts),
         Paint()
@@ -184,12 +221,12 @@ class TourRenderer extends FreeRenderer {
     canvas.drawPath(
         peaks,
         Paint()
-          ..color = c('mountain', 0xFF9A8665).withValues(alpha: 0.55)
+          ..color = c('mountain', 0xFF8C7352).withValues(alpha: 0.7)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
     canvas.drawPath(
         peaks.shift(const Offset(-2, -3)),
         Paint()
-          ..color = Colors.white.withValues(alpha: 0.18)
+          ..color = Colors.white.withValues(alpha: 0.3)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
     canvas.drawPath(_all(map.glaciers), Paint()..color = const Color(0xFFF4F8FA));
     canvas.restore();
@@ -268,12 +305,12 @@ class TourRenderer extends FreeRenderer {
     n.dispose();
 
     // Old-atlas warmth: a faint paper tint and darker edges.
-    canvas.drawRect(rect, Paint()..color = c('paper', 0xFFF6EBD2).withValues(alpha: 0.08));
+    canvas.drawRect(rect, Paint()..color = c('paper', 0xFFF6EBD2).withValues(alpha: 0.03));
     canvas.drawRect(
         rect,
         Paint()
           ..shader = ui.Gradient.radial(rect.center, w * 0.62,
-              [const Color(0x00000000), const Color(0x00000000), const Color(0x33152238)], [0, 0.7, 1]));
+              [const Color(0x00000000), const Color(0x00000000), const Color(0x22152238)], [0, 0.75, 1]));
     return rec.endRecording();
   }
 
@@ -298,7 +335,7 @@ class TourRenderer extends FreeRenderer {
       canvas.drawPath(
           path,
           Paint()
-            ..color = const Color(0xFF0B1733).withValues(alpha: 0.26)
+            ..color = const Color(0xFF0B1733).withValues(alpha: 0.14)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22));
     }
     final pic = rec.endRecording();

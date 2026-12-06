@@ -598,8 +598,8 @@
         "assetDir": "assets/worlds/countries",
         "seed": 5,
         "colors": {
-          "ocean": "#8FD3D8",
-          "oceanDeep": "#5FB4C2",
+          "ocean": "#3FA3CF",
+          "oceanDeep": "#1F6C9C",
           "land": "#F2D6A2",
           "landEdge": "#C9A46B",
           "paper": "#F6EBD2",

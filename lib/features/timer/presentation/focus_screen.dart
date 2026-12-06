@@ -4,12 +4,15 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/app_theme.dart';
+import '../../../core/widgets/polish.dart';
 import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/timer_controller.dart';
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../catalog/domain/catalog.dart' show SceneType;
@@ -114,14 +117,18 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
           coins: reward.coins,
         ),
       );
-      final tour = ref.read(progressProvider).value?.theme.sceneType == SceneType.worldTour;
+      final tour =
+          ref.read(progressProvider).value?.theme.sceneType ==
+          SceneType.worldTour;
       Future<void>.delayed(const Duration(milliseconds: 1300), () {
         if (!mounted) return;
         if (tour) {
           // The plane lands: a stamp, then the new city opens.
           context.push('/city/${reward.builtLevelId}?stamp=1');
           Future<void>.delayed(const Duration(milliseconds: 2300), () {
-            if (mounted) showSessionResultSheet(context, event, onStartNext: _start);
+            if (mounted) {
+              showSessionResultSheet(context, event, onStartNext: _start);
+            }
           });
           return;
         }
@@ -222,6 +229,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                 remainingSeconds: remaining,
                 fraction: fraction,
                 size: ring,
+                caption: l.phaseName(phase).toUpperCase(),
+                running: active != null && !active.isPaused,
+                isBreak: phase != Phase.focus,
               ),
               if (active?.isPaused ?? false)
                 Text(
@@ -486,15 +496,15 @@ class _PassportChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
-        shape: const StadiumBorder(),
-        elevation: 2,
-        child: IconButton(
-          tooltip: label,
-          icon: const Icon(Icons.menu_book),
-          onPressed: () => context.push('/passport'),
-        ),
-      );
+    color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+    shape: const StadiumBorder(),
+    elevation: 2,
+    child: IconButton(
+      tooltip: label,
+      icon: const Icon(Icons.menu_book),
+      onPressed: () => context.push('/passport'),
+    ),
+  );
 }
 
 class _PhaseChip extends StatelessWidget {
@@ -521,52 +531,208 @@ class _PhaseChip extends StatelessWidget {
   }
 }
 
-class _TimerRing extends StatelessWidget {
+/// The timer: a drawn ring with minute ticks, a soft gradient arc and a
+/// glowing tip that breathes while time runs; big tabular digits inside.
+class _TimerRing extends StatefulWidget {
   const _TimerRing({
     required this.remainingSeconds,
     required this.fraction,
     required this.size,
+    required this.caption,
+    required this.running,
+    required this.isBreak,
   });
   final int remainingSeconds;
   final double fraction;
   final double size;
+  final String caption;
+  final bool running, isBreak;
+
+  @override
+  State<_TimerRing> createState() => _TimerRingState();
+}
+
+class _TimerRingState extends State<_TimerRing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_TimerRing old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    if (widget.running && !reduceMotion(context)) {
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+    } else {
+      _pulse.stop();
+      _pulse.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final m = remainingSeconds ~/ 60, s = remainingSeconds % 60;
+    final m = widget.remainingSeconds ~/ 60, s = widget.remainingSeconds % 60;
+    final accent = widget.isBreak ? AppColors.terracotta : cs.primary;
+    final textTheme = Theme.of(context).textTheme;
     return Semantics(
       label: context.l10n.semanticTimer(m, s),
       liveRegion: false,
       child: SizedBox.square(
-        dimension: size,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            CircularProgressIndicator(
-              value: fraction,
-              strokeWidth: 12,
-              strokeCap: StrokeCap.round,
-              backgroundColor: cs.primary.withValues(alpha: 0.15),
+        dimension: widget.size,
+        child: AnimatedBuilder(
+          animation: _pulse,
+          builder: (context, child) => CustomPaint(
+            painter: _RingPainter(
+              fraction: widget.fraction,
+              accent: accent,
+              track: cs.onSurface.withValues(alpha: 0.08),
+              tick: cs.onSurface.withValues(alpha: 0.22),
+              glow: Curves.easeInOut.transform(_pulse.value),
             ),
-            Center(
-              child: ExcludeSemantics(
+            child: child,
+          ),
+          child: Center(
+            child: ExcludeSemantics(
+              child: Padding(
+                padding: EdgeInsets.all(widget.size * 0.18),
                 child: FittedBox(
-                  child: Text(
-                    '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
-                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
+                        style: textTheme.displayMedium?.copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -1,
+                          height: 1,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        child: Text(
+                          widget.caption,
+                          key: ValueKey(widget.caption),
+                          style: textTheme.labelLarge?.copyWith(
+                            color: accent,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({
+    required this.fraction,
+    required this.accent,
+    required this.track,
+    required this.tick,
+    required this.glow,
+  });
+  final double fraction, glow;
+  final Color accent, track, tick;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final stroke = size.width * 0.065;
+    final r = size.width / 2 - stroke * 0.9;
+
+    // Minute ticks just outside the ring; every fifth is longer.
+    for (var i = 0; i < 60; i++) {
+      final a = -math.pi / 2 + i * math.pi / 30;
+      final long = i % 5 == 0;
+      final r0 = r + stroke * 0.75,
+          r1 = r0 + (long ? stroke * 0.42 : stroke * 0.22);
+      final dir = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(
+        c + dir * r0,
+        c + dir * r1,
+        Paint()
+          ..color = tick.withValues(alpha: tick.a * (long ? 1 : 0.6))
+          ..strokeWidth = long ? 2 : 1.2
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+
+    // Soft inner disc so the digits sit on something.
+    canvas.drawCircle(
+      c,
+      r - stroke * 0.5,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            accent.withValues(alpha: 0.07),
+            accent.withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(c, r, ring..color = track);
+
+    final f = fraction.clamp(0.0, 1.0);
+    if (f <= 0) return;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    final sweep = 2 * math.pi * f;
+    ring.shader = SweepGradient(
+      startAngle: 0,
+      endAngle: math.max(sweep, 0.01),
+      colors: [Color.lerp(accent, Colors.white, 0.45)!, accent],
+      transform: const GradientRotation(-math.pi / 2),
+    ).createShader(rect);
+    canvas.drawArc(rect, -math.pi / 2, sweep, false, ring);
+
+    // The tip: a bright dot with a breathing halo.
+    final a = -math.pi / 2 + sweep;
+    final tip = c + Offset(math.cos(a), math.sin(a)) * r;
+    canvas.drawCircle(
+      tip,
+      stroke * (0.9 + 0.5 * glow),
+      Paint()..color = accent.withValues(alpha: 0.18 + 0.12 * glow),
+    );
+    canvas.drawCircle(tip, stroke * 0.42, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter o) =>
+      o.fraction != fraction ||
+      o.glow != glow ||
+      o.accent != accent ||
+      o.track != track;
 }
 
 class _Controls extends StatelessWidget {
@@ -588,12 +754,34 @@ class _Controls extends StatelessWidget {
     final l = context.l10n;
     final a = active;
     if (a == null) {
-      return SizedBox(
-        width: double.infinity,
-        child: FilledButton.icon(
-          onPressed: onStart,
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(l.start),
+      return PressableScale(
+        child: SizedBox(
+          width: double.infinity,
+          height: 56,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.sage.withValues(alpha: 0.35),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: FilledButton.icon(
+              onPressed: onStart,
+              style: FilledButton.styleFrom(
+                shape: const StadiumBorder(),
+                textStyle: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              icon: const Icon(Icons.play_arrow_rounded, size: 28),
+              label: Text(l.start),
+            ),
+          ),
         ),
       );
     }
@@ -602,6 +790,10 @@ class _Controls extends StatelessWidget {
       children: [
         Expanded(
           child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              shape: const StadiumBorder(),
+            ),
             onPressed: onCancel,
             child: Text(isBreak ? l.skipBreak : l.giveUp),
           ),
@@ -609,10 +801,28 @@ class _Controls extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: a.isPaused
-              ? FilledButton(onPressed: onResume, child: Text(l.resume))
-              : FilledButton(
-                  onPressed: a.canPause(config) ? onPause : null,
-                  child: Text(l.pause),
+              ? PressableScale(
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                      shape: const StadiumBorder(),
+                    ),
+                    onPressed: onResume,
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: Text(l.resume),
+                  ),
+                )
+              : PressableScale(
+                  enabled: a.canPause(config),
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                      shape: const StadiumBorder(),
+                    ),
+                    onPressed: a.canPause(config) ? onPause : null,
+                    icon: const Icon(Icons.pause_rounded),
+                    label: Text(l.pause),
+                  ),
                 ),
         ),
       ],

@@ -16,6 +16,7 @@ import '../../settings/application/settings_controller.dart';
 /// file bundled yet.
 /// Mixes with the user's own music instead of stopping it.
 Future<void> configureAmbientSession() async {
+  await refreshAudioAssets();
   if (_sessionReady) return;
   final session = await AudioSession.instance;
   await session.configure(const AudioSessionConfiguration(
@@ -31,6 +32,18 @@ Future<void> configureAmbientSession() async {
   _sessionReady = true;
 }
 
+/// just_audio keeps its own copy of each sound and never replaces it, so an
+/// app update with a new recording under the same name would play the old
+/// one. Drops those copies once per launch; await it before any `setAsset`.
+Future<void> refreshAudioAssets() => _assetsFresh ??= () async {
+      try {
+        await AudioPlayer.clearAssetCache();
+      } catch (_) {
+        // No copies yet (first launch).
+      }
+    }();
+
+Future<void>? _assetsFresh;
 var _sessionReady = false;
 Set<String>? _bundled;
 AudioPlayer? _sfx;

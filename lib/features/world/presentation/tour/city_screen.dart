@@ -18,6 +18,7 @@ import '../../../catalog/data/catalog_repository.dart';
 import '../../../catalog/domain/catalog.dart';
 import '../../../progress/application/progress_service.dart';
 import '../../../settings/application/settings_controller.dart';
+import '../../application/ambient_sound.dart';
 import '../../domain/tour.dart';
 import '../../domain/passport.dart';
 import '../world_scene_view.dart';
@@ -82,6 +83,7 @@ class _CityScreenState extends ConsumerState<CityScreen>
               AVAudioSessionCategoryOptions.mixWithOthers,
         ),
       );
+      await refreshAudioAssets();
       final p = _player = AudioPlayer();
       await p.setAsset(asset);
       await p.setLoopMode(LoopMode.one);

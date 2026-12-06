@@ -63,7 +63,7 @@ void main() {
       ],
       child: const StudyMateApp(),
     ));
-    await settle();
+    await settle(15);
 
     expect(find.text('🏡 Kasaba Kur'), findsOneWidget);
     expect(find.bySemanticsLabel('Kasaba Kur: 0 / 8 kazanıldı'), findsOneWidget);

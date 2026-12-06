@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../data/room_service.dart';
 
-const myAvatar = '🐨';
+const myAvatar = 'char:female_adventurer';
 
 /// The "Together" tab: open a café table, plan a group flight, or join a
 /// friend with their invite code.

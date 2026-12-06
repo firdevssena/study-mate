@@ -71,6 +71,8 @@ flutter:
   generate: true
   assets:
     - assets/catalog/
+    - assets/avatars/
+    - assets/cafe/
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/

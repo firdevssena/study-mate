@@ -45,11 +45,11 @@ class LocalRoomService implements RoomService {
   final _timers = <String, List<Timer>>{};
 
   static const _friends = [
-    ('f1', 'Ela', '🦊'),
-    ('f2', 'Deniz', '🐼'),
-    ('f3', 'Kaan', '🐯'),
-    ('f4', 'Mira', '🐰'),
-    ('f5', 'Arda', '🐻'),
+    ('f1', 'Ela', 'char:female_person'),
+    ('f2', 'Deniz', 'char:male_adventurer'),
+    ('f3', 'Kaan', 'char:male_person'),
+    ('f4', 'Mira', 'char:robot'),
+    ('f5', 'Arda', 'char:male_adventurer'),
   ];
   static const _reactions = ['👏', '🔥', '💪', '☕', '✨', '🌱'];
 

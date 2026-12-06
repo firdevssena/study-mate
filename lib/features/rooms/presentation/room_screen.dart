@@ -374,15 +374,26 @@ class _CafeTable extends StatelessWidget {
               ),
             ),
           ),
-          const Positioned(
-            left: 16,
-            top: 4,
-            child: Text('🪴', style: TextStyle(fontSize: 30)),
+          // Café corner: shelves, a lamp, plants and the coffee machine.
+          Positioned(
+            left: 8,
+            top: 0,
+            child: Image.asset('assets/cafe/bookcase.png', height: size * 0.3),
           ),
-          const Positioned(
-            right: 16,
-            top: 4,
-            child: Text('📚', style: TextStyle(fontSize: 28)),
+          Positioned(
+            left: 8 + size * 0.17,
+            top: size * 0.12,
+            child: Image.asset('assets/cafe/plant.png', height: size * 0.17),
+          ),
+          Positioned(
+            right: 12,
+            top: 0,
+            child: Image.asset('assets/cafe/lamp.png', height: size * 0.32),
+          ),
+          Positioned(
+            right: 12 + size * 0.1,
+            top: size * 0.17,
+            child: Image.asset('assets/cafe/coffee.png', height: size * 0.12),
           ),
           Positioned(
             left: c.dx - tableR,
@@ -493,7 +504,8 @@ class _Seat extends StatelessWidget {
                   ],
                 ),
                 alignment: Alignment.center,
-                child: Text(m.avatar, style: TextStyle(fontSize: d * 0.55)),
+                clipBehavior: Clip.antiAlias,
+                child: Avatar(m.avatar, size: d),
               ),
               Positioned(
                 right: 0,
@@ -616,4 +628,28 @@ class _Reactions extends StatelessWidget {
         ),
     ],
   );
+}
+
+/// A member's picture: `char:<id>` is a drawn character
+/// (`assets/avatars/<id>.png`); anything else is shown as an emoji.
+class Avatar extends StatelessWidget {
+  const Avatar(this.value, {super.key, required this.size});
+  final String value;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    if (value.startsWith('char:')) {
+      return Image.asset(
+        'assets/avatars/${value.substring(5)}.png',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        alignment: Alignment.topCenter,
+        errorBuilder: (_, _, _) =>
+            Text('🙂', style: TextStyle(fontSize: size * 0.55)),
+      );
+    }
+    return Text(value, style: TextStyle(fontSize: size * 0.55));
+  }
 }

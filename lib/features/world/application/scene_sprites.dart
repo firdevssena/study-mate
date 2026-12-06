@@ -25,6 +25,10 @@ Set<String> spriteNamesFor(StudyTheme theme) {
       for (final n in a.sprites)
         for (final suffix in ['', '_walk', '_swim', '_wave']) 'ambient/$n$suffix',
     for (final d in free?.decorations ?? const <FreeDecoration>[]) ?d.sprite,
+    // Orchard props and World Tour landmarks (drawn instead of emoji).
+    if (theme.sceneType == SceneType.orchard) ...['sign', 'sprout', 'bucket', 'basket'],
+    if (theme.sceneType == SceneType.worldTour)
+      for (final l in theme.levels) 'landmark_${l.id.split('.').last}',
   };
 }
 

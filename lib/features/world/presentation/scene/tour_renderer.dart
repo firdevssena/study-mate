@@ -349,7 +349,12 @@ class TourRenderer extends FreeRenderer {
         final glow = 0.6 + 0.4 * math.sin(t * 2 + pl.x * 10);
         canvas.drawCircle(o, 34, Paint()
           ..shader = ui.Gradient.radial(o, 34, [const Color(0xFFFFE08A).withValues(alpha: 0.8 * glow), const Color(0x00FFE08A)]));
-        emoji.paintCentered(canvas, p.level.emoji, o.dx, o.dy - 46, 40);
+        final mark = sprites['landmark_${p.level.id.split('.').last}'];
+        if (mark != null) {
+          drawSprite(canvas, mark, o.dx, o.dy - 18, 64);
+        } else {
+          emoji.paintCentered(canvas, p.level.emoji, o.dx, o.dy - 46, 40);
+        }
       }
       _pin(canvas, o, faded: p.status == PlotStatus.locked, color: visited ? c('route', 0xFFB5523B) : const Color(0xFF7D8A96));
       if (p.isSelected && p.status != PlotStatus.locked) {

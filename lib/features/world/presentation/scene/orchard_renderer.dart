@@ -341,10 +341,10 @@ class OrchardRenderer extends FreeRenderer {
       final o = pt((pl.x, pl.y));
       if (plot.status == PlotStatus.locked) {
         final label = labels[plot.level.id];
-        emoji.paintCentered(canvas, '🪧', o.dx, o.dy - 20, 44);
+        _prop(canvas, 'sign', '🪧', o.dx, o.dy + 2, 44);
         if (label != null) drawPill(canvas, emoji, label, o.dx, o.dy - 64, fontSize: 20);
       } else {
-        emoji.paintCentered(canvas, '🌱', o.dx, o.dy - 10, 30);
+        _prop(canvas, 'sprout', '🌱', o.dx, o.dy + 4, 30);
         if (plot.isSelected) {
           canvas.drawOval(Rect.fromCenter(center: o, width: 70, height: 26),
               Paint()
@@ -544,7 +544,7 @@ class OrchardRenderer extends FreeRenderer {
         ..strokeWidth = 3;
       canvas.drawLine(base - Offset(0, r * 1.1), base - Offset(r * 0.5, r * 1.6), branch);
       canvas.drawLine(base - Offset(0, r * 1.2), base - Offset(-r * 0.5, r * 1.7), branch);
-      emoji.paintCentered(canvas, '🪣', base.dx + r * 0.9, base.dy - 10, 26);
+      _prop(canvas, 'bucket', '🪣', base.dx + r * 0.9, base.dy + 2, 26);
       return;
     }
 
@@ -561,7 +561,7 @@ class OrchardRenderer extends FreeRenderer {
     // Just harvested: a basket of fruit at the foot of the tree.
     final when = _harvested[_key(t)];
     if (when != null && f.now.difference(when) < const Duration(seconds: 4)) {
-      emoji.paintCentered(canvas, '🧺', base.dx + r * 1.1, base.dy - 8, 30);
+      _prop(canvas, 'basket', '🧺', base.dx + r * 1.1, base.dy + 6, 32);
     }
     if (sparkle) {
       for (var i = 0; i < 6; i++) {
@@ -681,6 +681,16 @@ class OrchardRenderer extends FreeRenderer {
             ..strokeWidth = math.max(4, s * 0.08)
             ..strokeCap = StrokeCap.round
             ..color = const Color(0xFF388E3C));
+    }
+  }
+
+  /// A rendered prop standing on [bottom], or the emoji when it is missing.
+  void _prop(Canvas canvas, String sprite, String fallback, double cx, double bottom, double size) {
+    final img = sprites[sprite];
+    if (img != null) {
+      drawSprite(canvas, img, cx, bottom, size);
+    } else {
+      emoji.paintCentered(canvas, fallback, cx, bottom - size * 0.5, size);
     }
   }
 }

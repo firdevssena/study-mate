@@ -29,6 +29,7 @@ VIEWS = {
     'iso': (30.0, 45.0),
     'side': (14.0, 60.0),
     'front': (22.0, 20.0),
+    'top': (89.0, 0.0),  # straight down, for the map plane
 }
 
 

@@ -13,7 +13,7 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/cabin/*` (business class kabin ve pencere maskesi) | Kendi modelimiz (`tool/make_cabin.py`) | Bizim |
 | `assets/wardrobe/*` (giydirilebilir karakter katmanları: ten, saç, kıyafet, aksesuar) | Kendi modelimiz (`tool/make_wardrobe.py`, `tool/pack_wardrobe.py`) | Bizim |
 | `assets/audio/rooms/*` (kabin ve kafe ortam sesleri) | Kendi üretimimiz (`tool/make_ambience.py`; sentezlenmiş gürültü, macOS `say` sesleri) | Bizim |
-| `assets/audio/rooms/announce/*` (kabin anonsları, kurgusal havayolu) | Kendi üretimimiz (`tool/make_announcements.py`; sentezlenmiş gong, macOS `say` sesleri) | Bizim |
+| `assets/audio/rooms/announce/*` (kabin anonsları, kurgusal havayolu) | Kendi üretimimiz (`tool/make_announcements.py`; sentezlenmiş gong, Google Çeviri metin-okuma sesi) | Bizim |
 | `assets/branding/*`, uygulama ikonu ve açılış logosu | Kendi tasarımımız: yapraklı kronometre (`tool/make_icon.py`) | Bizim |
 | `assets/worlds/fruit_garden/{sign,sprout}.png` | Kenney — Nature Kit (kenney.nl) | CC0 1.0 |
 | `assets/worlds/aquarium/crab.png`, `town/ambient/{cat,dog,bird}.png` | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |

@@ -1,5 +1,5 @@
 """Cabin announcements for group flights: a two-tone chime, then a voice
-through a little PA speaker. Made from macOS voices, so no licence to track.
+through a little PA speaker. Voices from Google Translate text-to-speech.
 
     python3 tool/make_announcements.py
 
@@ -41,6 +41,28 @@ TEXT = {
 
 
 def say(text, voice):
+    """Google's neural voice, sentence by sentence (its limit is ~200 chars)."""
+    import re
+    import urllib.parse
+    import urllib.request
+    lang = 'tr' if voice == 'Yelda' else 'en-GB'
+    out = []
+    with tempfile.TemporaryDirectory() as d:
+        for i, s in enumerate(re.split(r'(?<=[.!?])\s+', text.strip())):
+            url = ('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
+                   + lang + '&q=' + urllib.parse.quote(s))
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            mp3, wav = os.path.join(d, f'{i}.mp3'), os.path.join(d, f'{i}.wav')
+            open(mp3, 'wb').write(urllib.request.urlopen(req).read())
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-filter:a', 'atempo=0.94',
+                            '-ar', str(SR), '-ac', '1', wav], check=True)
+            with wave.open(wav) as w:
+                out.append(np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768)
+            out.append(np.zeros(int(0.25 * SR)))
+    return np.concatenate(out)
+
+
+def say_mac(text, voice):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, 'v.wav')
         subprocess.run(['say', '-v', voice, '-r', '165', '-o', p, '--file-format=WAVE',
@@ -60,11 +82,11 @@ def chime():
 
 
 def pa(x):
-    """A small cabin speaker: band-limited, a touch of drive."""
+    """A small cabin speaker: band-limited, a touch of drive (gentler)."""
     f = np.fft.rfftfreq(x.size, 1 / SR)
     g = (f / (f + 350)) / (1 + (f / 3400) ** 4)
     y = np.fft.irfft(np.fft.rfft(x) * g, x.size)
-    y = np.tanh(y * 2.2) / np.tanh(2.2)
+    y = np.tanh(y * 1.4) / np.tanh(1.4)
     return y
 
 

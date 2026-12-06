@@ -11,7 +11,8 @@ class CityInfo {
 
   static String key(String levelId) => levelId.split('.').last;
 
-  static String greeting(AppLocalizations l, String levelId) => switch (key(levelId)) {
+  static String greeting(AppLocalizations l, String levelId) =>
+      switch (key(levelId)) {
         'istanbul' => l.greetingIstanbul,
         'paris' => l.greetingParis,
         'rome' => l.greetingRome,
@@ -23,7 +24,8 @@ class CityInfo {
         _ => '',
       };
 
-  static String fact(AppLocalizations l, String levelId) => switch (key(levelId)) {
+  static String fact(AppLocalizations l, String levelId) =>
+      switch (key(levelId)) {
         'istanbul' => l.factIstanbul,
         'paris' => l.factParis,
         'rome' => l.factRome,
@@ -83,19 +85,30 @@ class StampPainter extends CustomPainter {
         case StampShape.double:
           return Path()..addOval(Rect.fromCircle(center: c, radius: rr));
         case StampShape.oval:
-          return Path()..addOval(Rect.fromCenter(center: c, width: rr * 2, height: rr * 1.5));
+          return Path()..addOval(
+            Rect.fromCenter(center: c, width: rr * 2, height: rr * 1.5),
+          );
         case StampShape.rounded:
-          return Path()
-            ..addRRect(RRect.fromRectAndRadius(Rect.fromCircle(center: c, radius: rr * 0.9), Radius.circular(rr * 0.25)));
+          return Path()..addRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromCircle(center: c, radius: rr * 0.9),
+              Radius.circular(rr * 0.25),
+            ),
+          );
         case StampShape.hexagon:
         case StampShape.octagon:
         case StampShape.diamond:
-          final n = shape == StampShape.hexagon ? 6 : (shape == StampShape.octagon ? 8 : 4);
-          return Path()
-            ..addPolygon([
-              for (var i = 0; i < n; i++)
-                c + Offset.fromDirection(i * 2 * 3.14159265 / n - 3.14159265 / 2, rr),
-            ], true);
+          final n = shape == StampShape.hexagon
+              ? 6
+              : (shape == StampShape.octagon ? 8 : 4);
+          return Path()..addPolygon([
+            for (var i = 0; i < n; i++)
+              c +
+                  Offset.fromDirection(
+                    i * 2 * 3.14159265 / n - 3.14159265 / 2,
+                    rr,
+                  ),
+          ], true);
         case StampShape.scalloped:
           final p = Path();
           for (var i = 0; i <= 36; i++) {
@@ -111,18 +124,35 @@ class StampPainter extends CustomPainter {
     // Everything in one layer, so the worn-ink pass can bite into it.
     canvas.saveLayer(Offset.zero & size, Paint());
     canvas.drawPath(outline(1), stroke);
-    canvas.drawPath(outline(shape == StampShape.double ? 0.82 : 0.88), stroke..strokeWidth = 1.5);
+    canvas.drawPath(
+      outline(shape == StampShape.double ? 0.82 : 0.88),
+      stroke..strokeWidth = 1.5,
+    );
 
     final iconTp = TextPainter(
-      text: TextSpan(text: icon, style: TextStyle(fontSize: r * 0.56, color: col)),
+      text: TextSpan(
+        text: icon,
+        style: TextStyle(fontSize: r * 0.56, color: col),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
-    canvas.saveLayer(null, Paint()..color = Colors.black.withValues(alpha: faded ? 0.25 : 0.92));
-    iconTp.paint(canvas, c - Offset(iconTp.width / 2, iconTp.height * (_round ? 0.55 : 0.72)));
+    canvas.saveLayer(
+      null,
+      Paint()..color = Colors.black.withValues(alpha: faded ? 0.25 : 0.92),
+    );
+    iconTp.paint(
+      canvas,
+      c - Offset(iconTp.width / 2, iconTp.height * (_round ? 0.55 : 0.72)),
+    );
     canvas.restore();
     iconTp.dispose();
 
-    final nameStyle = TextStyle(fontSize: r * 0.16, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: col);
+    final nameStyle = TextStyle(
+      fontSize: r * 0.16,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 1.2,
+      color: col,
+    );
     final k = shape == StampShape.oval ? 0.62 : 1.0;
     if (_round) {
       // Real rubber stamps write around the rim.
@@ -137,10 +167,20 @@ class StampPainter extends CustomPainter {
     }
     if (date case final d?) {
       final dateTp = TextPainter(
-        text: TextSpan(text: d, style: TextStyle(fontSize: r * 0.13, fontWeight: FontWeight.w600, color: col)),
+        text: TextSpan(
+          text: d,
+          style: TextStyle(
+            fontSize: r * 0.13,
+            fontWeight: FontWeight.w600,
+            color: col,
+          ),
+        ),
         textDirection: TextDirection.ltr,
       )..layout();
-      dateTp.paint(canvas, c + Offset(-dateTp.width / 2, (_round ? r * 0.38 : r * 0.55 * k)));
+      dateTp.paint(
+        canvas,
+        c + Offset(-dateTp.width / 2, (_round ? r * 0.38 : r * 0.55 * k)),
+      );
       dateTp.dispose();
     }
 
@@ -149,24 +189,47 @@ class StampPainter extends CustomPainter {
       final rnd = math.Random(name.hashCode ^ shape.index);
       final bite = Paint()..blendMode = BlendMode.dstOut;
       for (var i = 0; i < 70; i++) {
-        final o = c + Offset.fromDirection(rnd.nextDouble() * math.pi * 2, rnd.nextDouble() * r);
-        canvas.drawCircle(o, 0.6 + rnd.nextDouble() * 1.6,
-            bite..color = Colors.black.withValues(alpha: 0.35 + rnd.nextDouble() * 0.5));
+        final o =
+            c +
+            Offset.fromDirection(
+              rnd.nextDouble() * math.pi * 2,
+              rnd.nextDouble() * r,
+            );
+        canvas.drawCircle(
+          o,
+          0.6 + rnd.nextDouble() * 1.6,
+          bite
+            ..color = Colors.black.withValues(
+              alpha: 0.35 + rnd.nextDouble() * 0.5,
+            ),
+        );
       }
     }
     canvas.restore();
   }
 
   bool get _round => switch (shape) {
-        StampShape.circle || StampShape.double || StampShape.scalloped || StampShape.octagon => true,
-        _ => false,
-      };
+    StampShape.circle ||
+    StampShape.double ||
+    StampShape.scalloped ||
+    StampShape.octagon => true,
+    _ => false,
+  };
 
   /// Writes [text] along the top of a circle, centred on 12 o'clock.
-  static void _arcText(Canvas canvas, String text, Offset c, double radius, TextStyle style) {
+  static void _arcText(
+    Canvas canvas,
+    String text,
+    Offset c,
+    double radius,
+    TextStyle style,
+  ) {
     final glyphs = [
       for (final ch in text.characters)
-        TextPainter(text: TextSpan(text: ch, style: style), textDirection: TextDirection.ltr)..layout(),
+        TextPainter(
+          text: TextSpan(text: ch, style: style),
+          textDirection: TextDirection.ltr,
+        )..layout(),
     ];
     final total = glyphs.fold<double>(0, (a, g) => a + g.width);
     // Never wrap past ~200°; shrink spacing if the name is long.
@@ -176,7 +239,10 @@ class StampPainter extends CustomPainter {
     for (final g in glyphs) {
       final a = angle + g.width * scale / radius / 2;
       canvas.save();
-      canvas.translate(c.dx + radius * math.cos(a), c.dy + radius * math.sin(a));
+      canvas.translate(
+        c.dx + radius * math.cos(a),
+        c.dy + radius * math.sin(a),
+      );
       canvas.rotate(a + math.pi / 2);
       g.paint(canvas, Offset(-g.width / 2, -g.height / 2));
       canvas.restore();
@@ -187,5 +253,9 @@ class StampPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(StampPainter old) =>
-      old.shape != shape || old.ink != ink || old.name != name || old.date != date || old.faded != faded;
+      old.shape != shape ||
+      old.ink != ink ||
+      old.name != name ||
+      old.date != date ||
+      old.faded != faded;
 }

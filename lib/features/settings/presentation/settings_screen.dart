@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
 import '../../timer/domain/pomodoro.dart';
 import '../application/settings_controller.dart';
+import '../../progress/application/progress_service.dart';
+import '../../world/domain/world_scene.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -94,6 +97,7 @@ class SettingsScreen extends ConsumerWidget {
             value: s.realSeasons,
             onChanged: c.setRealSeasons,
           ),
+          if (kDebugMode) const _PreviewSwitch(),
           _Header(l.settingsLanguage),
           for (final (code, label) in [
             (null, l.languageSystem),
@@ -128,5 +132,26 @@ class _Header extends StatelessWidget {
                 .textTheme
                 .titleSmall
                 ?.copyWith(color: Theme.of(context).colorScheme.primary)),
+      );
+}
+
+/// Debug-only: shows every level of every world as built.
+class _PreviewSwitch extends ConsumerStatefulWidget {
+  const _PreviewSwitch();
+  @override
+  ConsumerState<_PreviewSwitch> createState() => _PreviewSwitchState();
+}
+
+class _PreviewSwitchState extends ConsumerState<_PreviewSwitch> {
+  @override
+  Widget build(BuildContext context) => SwitchListTile(
+        title: const Text('Önizleme modu (geliştirici)'),
+        subtitle: const Text('Tüm dünyalarda her seviyeyi açık göster'),
+        value: WorldSceneRules.previewAll,
+        onChanged: (v) {
+          setState(() => WorldSceneRules.previewAll = v);
+          ref.invalidate(progressProvider);
+          ref.invalidate(worldSnapshotProvider);
+        },
       );
 }

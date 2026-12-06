@@ -174,6 +174,10 @@ class IsoProjection {
 class WorldSceneRules {
   const WorldSceneRules._();
 
+  /// Developer preview: draw every level as built, without earning it.
+  /// Only switchable in debug builds (Settings → Developer).
+  static bool previewAll = false;
+
   static BuildStage stageFor(double fraction) => fraction < 1 / 3
       ? BuildStage.foundation
       : fraction < 2 / 3
@@ -246,6 +250,8 @@ class WorldSceneRules {
       if (selected && constructionFraction != null && unlocked) {
         status = PlotStatus.construction;
         stage = stageFor(constructionFraction.clamp(0, 1));
+      } else if (previewAll && mine.isEmpty) {
+        status = PlotStatus.built;
       } else if (mine.isNotEmpty) {
         status = mine.last.wilted ? PlotStatus.wilted : PlotStatus.built;
       } else {
@@ -256,7 +262,7 @@ class WorldSceneRules {
         level: level,
         tile: tileFor(theme, level),
         status: status,
-        stars: mine.length,
+        stars: previewAll && mine.isEmpty ? 1 : mine.length,
         isSelected: selected,
         stage: stage,
       ));

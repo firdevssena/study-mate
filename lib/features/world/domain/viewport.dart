@@ -38,7 +38,10 @@ class ViewportRules {
   const ViewportRules._();
 
   /// How far in we allow beyond "cover", at most.
-  static const maxZoomFactor = 3.0;
+  static const maxZoomFactor = 4.0;
+
+  /// How far out a pinch may go below "cover" (the edges then show sky).
+  static const minZoomFactor = 0.7;
 
   /// Scale at which the canvas covers the viewport in both directions.
   static double coverScale(Size2 canvas, Size2 viewport) =>
@@ -49,8 +52,9 @@ class ViewportRules {
   static double maxScale(Size2 canvas, Size2 viewport,
       {double devicePixelRatio = 3, double assetDensity = 3}) {
     final min = coverScale(canvas, viewport);
-    final crisp = assetDensity / devicePixelRatio;
-    return math.max(min, math.min(min * maxZoomFactor, math.max(crisp, min * 1.5)));
+    // Sprites are drawn smoothly when magnified, so a close look is always
+    // allowed: people want to pinch right up to their animals.
+    return min * maxZoomFactor;
   }
 
   /// Keeps the canvas covering the viewport: dx ∈ [vw − cw·s, 0], same for y.

@@ -77,20 +77,12 @@ void main() {
     expect(cy, closeTo(viewport.height / 2, 1e-6));
   });
 
-  test('zoom stops before artwork pixelates, but never below 1.5× cover', () {
+  test('pinch zoom reaches 4× cover, and a little below cover', () {
     const canvas = (width: 1000.0, height: 1100.0);
     const viewport = (width: 402.0, height: 874.0);
     final min = ViewportRules.coverScale(canvas, viewport);
-    // @3x art on a 3x screen allows 1 canvas unit → 1 point; 1.5× cover
-    // (≈1.19) is the floor, so a little zoom is always possible.
-    expect(ViewportRules.maxScale(canvas, viewport), closeTo(min * 1.5, 1e-9));
-    // On a 1x screen the same art stays crisp up to 3 points per unit.
-    expect(ViewportRules.maxScale(canvas, viewport, devicePixelRatio: 1), closeTo(min * 3, 1e-9));
-    expect(ViewportRules.maxScale(canvas, viewport, devicePixelRatio: 1.5),
-        closeTo(2.0, 1e-9), reason: '3 / 1.5 = 2, between 1.5× and 3× cover');
-    // Low-res art: still allow a little zoom.
-    expect(ViewportRules.maxScale(canvas, viewport, assetDensity: 0.5), closeTo(min * 1.5, 1e-9));
-    // Huge art: capped at 3× cover.
-    expect(ViewportRules.maxScale(canvas, viewport, assetDensity: 30), closeTo(min * 3, 1e-9));
+    expect(ViewportRules.maxScale(canvas, viewport), closeTo(min * 4, 1e-9));
+    expect(ViewportRules.maxScale(canvas, viewport, devicePixelRatio: 1), closeTo(min * 4, 1e-9));
+    expect(ViewportRules.minZoomFactor, lessThan(1));
   });
 }

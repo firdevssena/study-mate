@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
+import '../../social/presentation/social_widgets.dart';
 import '../data/room_service.dart';
 
 const myAvatar = 'char:female_adventurer';
@@ -28,9 +29,18 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
 
   Future<void> _openCafe() async {
     final l = context.l10n;
+    final title = await showDialog<String>(
+      context: context,
+      builder: (_) => const _RoomNameDialog(),
+    );
+    if (title == null || !mounted) return;
     final room = await ref
         .read(roomServiceProvider)
-        .createCafe(nickname: l.you, avatar: myAvatar, title: l.myTable);
+        .createCafe(
+          nickname: l.you,
+          avatar: myAvatar,
+          title: title.trim().isEmpty ? l.myTable : title.trim(),
+        );
     if (mounted) context.push('/room/${room.code}');
   }
 
@@ -64,11 +74,18 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
             120 + MediaQuery.paddingOf(context).bottom,
           ),
           children: [
-            Text(
-              l.togetherTitle,
-              style: t.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.togetherTitle,
+                    style: t.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const ActivityBell(),
+              ],
             ),
             const SizedBox(height: 6),
             Text(l.togetherSubtitle, style: t.textTheme.bodyMedium),
@@ -91,6 +108,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
               onTap: () => context.push('/flight-plan'),
             ),
             const SizedBox(height: 24),
+            const FriendsSection(),
+            const SizedBox(height: 20),
             Text(l.joinWithCode, style: t.textTheme.titleMedium),
             const SizedBox(height: 8),
             Row(
@@ -196,6 +215,85 @@ class _ModeCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Name the café room: type anything or tap a suggestion.
+class _RoomNameDialog extends StatefulWidget {
+  const _RoomNameDialog();
+
+  @override
+  State<_RoomNameDialog> createState() => _RoomNameDialogState();
+}
+
+class _RoomNameDialogState extends State<_RoomNameDialog> {
+  final _name = TextEditingController();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final presets = [
+      ('📚', l.roomPresetReading),
+      ('📝', l.roomPresetExam),
+      ('💻', l.roomPresetCode),
+      ('🗣️', l.roomPresetLanguage),
+      ('🤫', l.roomPresetQuiet),
+    ];
+    return AlertDialog(
+      title: Text(l.roomNameTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _name,
+            autofocus: true,
+            maxLength: 32,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              hintText: l.roomNameHint,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (v) => Navigator.pop(context, v),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (e, name) in presets)
+                ChoiceChip(
+                  label: Text('$e $name'),
+                  selected: _name.text == name,
+                  onSelected: (_) => setState(() {
+                    _name.text = name;
+                    _name.selection = TextSelection.collapsed(
+                      offset: name.length,
+                    );
+                  }),
+                ),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _name.text),
+          child: Text(l.roomCreate),
+        ),
+      ],
     );
   }
 }

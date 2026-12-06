@@ -884,4 +884,155 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get intro3Body =>
       'Arkadaşlarınla kafede aynı masada ya da aynı uçakta, aynı sayaçla odaklanın.';
+
+  @override
+  String get roomNameTitle => 'Odana bir isim ver';
+
+  @override
+  String get roomNameHint => 'Örn. Kitap okuma odası';
+
+  @override
+  String get roomPresetReading => 'Kitap okuma odası';
+
+  @override
+  String get roomPresetExam => 'Sınav hazırlığı';
+
+  @override
+  String get roomPresetCode => 'Kod yazma';
+
+  @override
+  String get roomPresetLanguage => 'Dil çalışması';
+
+  @override
+  String get roomPresetQuiet => 'Sessiz çalışma';
+
+  @override
+  String get roomCreate => 'Odayı aç';
+
+  @override
+  String get friendsTitle => 'Arkadaşlar';
+
+  @override
+  String get friendsEmpty =>
+      'Henüz arkadaşın yok. Arkadaş koduyla birini ekle.';
+
+  @override
+  String get addFriend => 'Arkadaş ekle';
+
+  @override
+  String get myFriendCode => 'Senin arkadaş kodun';
+
+  @override
+  String get myFriendCodeBody =>
+      'Bu kodu arkadaşına gönder; o da seni eklesin.';
+
+  @override
+  String get friendCodeHint => 'Arkadaşının kodu';
+
+  @override
+  String friendAdded(String name) {
+    return '$name artık arkadaşın 🎉';
+  }
+
+  @override
+  String get friendNotFound => 'Bu kod geçersiz ya da bu kişi zaten listende.';
+
+  @override
+  String get friendOnline => 'Çevrimiçi';
+
+  @override
+  String get friendOffline => 'Çevrimdışı';
+
+  @override
+  String friendInRoom(String room) {
+    return 'Çalışıyor · $room';
+  }
+
+  @override
+  String get removeFriend => 'Arkadaşlıktan çıkar';
+
+  @override
+  String get poke => 'Dürt';
+
+  @override
+  String get sendCoffee => 'Kahve yolla';
+
+  @override
+  String pokeSent(String name) {
+    return 'Dürtüldü: $name 👉';
+  }
+
+  @override
+  String pokeWait(String name) {
+    return 'Biraz bekle, $name az önce dürtüldü.';
+  }
+
+  @override
+  String coffeeSent(String name) {
+    return 'Kahve yollandı: $name ☕';
+  }
+
+  @override
+  String eventPoke(String name) {
+    return '$name seni dürttü 👉';
+  }
+
+  @override
+  String eventCoffee(String name) {
+    return '$name sana kahve yolladı ☕';
+  }
+
+  @override
+  String eventJoinedRoom(String name, String room) {
+    return '$name “$room” odasına girdi';
+  }
+
+  @override
+  String eventFriendAdded(String name) {
+    return '$name ile arkadaş oldunuz';
+  }
+
+  @override
+  String eventMyPoke(String name) {
+    return '$name kişisini dürttün';
+  }
+
+  @override
+  String eventMyCoffee(String name) {
+    return '$name kişisine kahve yolladın';
+  }
+
+  @override
+  String get activityTitle => 'Etkinlikler';
+
+  @override
+  String get activityEmpty =>
+      'Henüz bir etkinlik yok. Bir arkadaşını dürtmeye ne dersin?';
+
+  @override
+  String get pokeBack => 'Geri dürt';
+
+  @override
+  String get justNow => 'şimdi';
+
+  @override
+  String minutesAgo(int minutes) {
+    return '$minutes dk önce';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return '$hours sa önce';
+  }
+
+  @override
+  String get roomSoundOn => 'Ortam sesini aç';
+
+  @override
+  String get roomSoundOff => 'Ortam sesini kapat';
+
+  @override
+  String seatsSummary(int count) {
+    return '$count kişi çalışıyor';
+  }
 }

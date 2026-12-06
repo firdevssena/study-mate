@@ -540,5 +540,146 @@
   "intro2Title": "A gentle nudge",
   "intro2Body": "Give up halfway and only your newest plant wilts. Finish your next session and it comes back to life.",
   "intro3Title": "Study together",
-  "intro3Body": "Focus with friends at one café table or on one flight, on one shared timer."
+  "intro3Body": "Focus with friends at one café table or on one flight, on one shared timer.",
+  "roomNameTitle": "Name your room",
+  "roomNameHint": "e.g. Reading room",
+  "roomPresetReading": "Reading room",
+  "roomPresetExam": "Exam prep",
+  "roomPresetCode": "Coding",
+  "roomPresetLanguage": "Language practice",
+  "roomPresetQuiet": "Quiet study",
+  "roomCreate": "Open room",
+  "friendsTitle": "Friends",
+  "friendsEmpty": "No friends yet. Add someone with their friend code.",
+  "addFriend": "Add friend",
+  "myFriendCode": "Your friend code",
+  "myFriendCodeBody": "Send this code to a friend so they can add you.",
+  "friendCodeHint": "Your friend's code",
+  "friendAdded": "{name} is now your friend 🎉",
+  "@friendAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendNotFound": "That code is invalid, or this person is already on your list.",
+  "friendOnline": "Online",
+  "friendOffline": "Offline",
+  "friendInRoom": "Studying · {room}",
+  "@friendInRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFriend": "Remove friend",
+  "poke": "Poke",
+  "sendCoffee": "Send a coffee",
+  "pokeSent": "You poked {name} 👉",
+  "@pokeSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pokeWait": "Give it a moment, you just poked {name}.",
+  "@pokeWait": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coffeeSent": "Coffee sent to {name} ☕",
+  "@coffeeSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPoke": "{name} poked you 👉",
+  "@eventPoke": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventCoffee": "{name} sent you a coffee ☕",
+  "@eventCoffee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventJoinedRoom": "{name} entered “{room}”",
+  "@eventJoinedRoom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "eventFriendAdded": "You and {name} are now friends",
+  "@eventFriendAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMyPoke": "You poked {name}",
+  "@eventMyPoke": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMyCoffee": "You sent {name} a coffee",
+  "@eventMyCoffee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "activityTitle": "Activity",
+  "activityEmpty": "Nothing yet. Why not poke a friend?",
+  "pokeBack": "Poke back",
+  "justNow": "just now",
+  "minutesAgo": "{minutes} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{hours} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "roomSoundOn": "Turn ambience on",
+  "roomSoundOff": "Turn ambience off",
+  "seatsSummary": "{count} studying",
+  "@seatsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

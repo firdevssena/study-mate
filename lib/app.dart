@@ -8,6 +8,7 @@ import 'core/app_theme.dart';
 import 'core/l10n_x.dart';
 import 'core/widgets/floating_nav_bar.dart';
 import 'core/widgets/polish.dart';
+import 'features/social/presentation/social_events_host.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
 import 'features/rooms/presentation/flight_planner_screen.dart';
 import 'features/rooms/presentation/room_screen.dart';
@@ -147,8 +148,10 @@ class _HomeShell extends StatelessWidget {
       // Worlds run behind a translucent tab bar.
       extendBody: true,
       body: RetiredThemeGuard(
-        child: AmbientSoundHost(
-          child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+        child: SocialEventsHost(
+          child: AmbientSoundHost(
+            child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+          ),
         ),
       ),
       bottomNavigationBar: FloatingNavBar(

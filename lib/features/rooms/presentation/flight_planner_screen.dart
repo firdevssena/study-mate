@@ -51,9 +51,27 @@ class _FlightPlannerScreenState extends ConsumerState<FlightPlannerScreen> {
                 ListTile(
                   leading: Text(a.emoji, style: const TextStyle(fontSize: 26)),
                   title: Text(a.name(lang)),
-                  trailing: a.id == (from ? _from : _to)
-                      ? const Icon(Icons.check)
-                      : null,
+                  subtitle: Text(
+                    '${RoomRules.distance(a, airportById(from ? _to : _from)!).round()} km',
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _MinutesPill(
+                        RoomRules.flightMinutes(
+                          RoomRules.distance(
+                            a,
+                            airportById(from ? _to : _from)!,
+                          ),
+                        ),
+                      ),
+                      if (a.id == (from ? _from : _to))
+                        const Padding(
+                          padding: EdgeInsets.only(left: 6),
+                          child: Icon(Icons.check),
+                        ),
+                    ],
+                  ),
                   onTap: () => Navigator.pop(ctx, a.id),
                 ),
           ],
@@ -142,6 +160,33 @@ class _FlightPlannerScreenState extends ConsumerState<FlightPlannerScreen> {
             label: Text(l.createFlight),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "45 dk" in a soft pill, coloured from short (green) to long (blue).
+class _MinutesPill extends StatelessWidget {
+  const _MinutesPill(this.minutes);
+  final int minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final k =
+        ((minutes - RoomRules.minFlight) /
+                (RoomRules.maxFlight - RoomRules.minFlight))
+            .clamp(0.0, 1.0);
+    final bg = Color.lerp(const Color(0xFFDCEBD5), const Color(0xFFCFE0EC), k)!;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        context.l10n.minutesShort(minutes),
+        style: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(fontWeight: FontWeight.w700),
       ),
     );
   }

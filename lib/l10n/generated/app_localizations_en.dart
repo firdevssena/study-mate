@@ -892,4 +892,155 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get intro3Body =>
       'Focus with friends at one café table or on one flight, on one shared timer.';
+
+  @override
+  String get roomNameTitle => 'Name your room';
+
+  @override
+  String get roomNameHint => 'e.g. Reading room';
+
+  @override
+  String get roomPresetReading => 'Reading room';
+
+  @override
+  String get roomPresetExam => 'Exam prep';
+
+  @override
+  String get roomPresetCode => 'Coding';
+
+  @override
+  String get roomPresetLanguage => 'Language practice';
+
+  @override
+  String get roomPresetQuiet => 'Quiet study';
+
+  @override
+  String get roomCreate => 'Open room';
+
+  @override
+  String get friendsTitle => 'Friends';
+
+  @override
+  String get friendsEmpty =>
+      'No friends yet. Add someone with their friend code.';
+
+  @override
+  String get addFriend => 'Add friend';
+
+  @override
+  String get myFriendCode => 'Your friend code';
+
+  @override
+  String get myFriendCodeBody =>
+      'Send this code to a friend so they can add you.';
+
+  @override
+  String get friendCodeHint => 'Your friend\'s code';
+
+  @override
+  String friendAdded(String name) {
+    return '$name is now your friend 🎉';
+  }
+
+  @override
+  String get friendNotFound =>
+      'That code is invalid, or this person is already on your list.';
+
+  @override
+  String get friendOnline => 'Online';
+
+  @override
+  String get friendOffline => 'Offline';
+
+  @override
+  String friendInRoom(String room) {
+    return 'Studying · $room';
+  }
+
+  @override
+  String get removeFriend => 'Remove friend';
+
+  @override
+  String get poke => 'Poke';
+
+  @override
+  String get sendCoffee => 'Send a coffee';
+
+  @override
+  String pokeSent(String name) {
+    return 'You poked $name 👉';
+  }
+
+  @override
+  String pokeWait(String name) {
+    return 'Give it a moment, you just poked $name.';
+  }
+
+  @override
+  String coffeeSent(String name) {
+    return 'Coffee sent to $name ☕';
+  }
+
+  @override
+  String eventPoke(String name) {
+    return '$name poked you 👉';
+  }
+
+  @override
+  String eventCoffee(String name) {
+    return '$name sent you a coffee ☕';
+  }
+
+  @override
+  String eventJoinedRoom(String name, String room) {
+    return '$name entered “$room”';
+  }
+
+  @override
+  String eventFriendAdded(String name) {
+    return 'You and $name are now friends';
+  }
+
+  @override
+  String eventMyPoke(String name) {
+    return 'You poked $name';
+  }
+
+  @override
+  String eventMyCoffee(String name) {
+    return 'You sent $name a coffee';
+  }
+
+  @override
+  String get activityTitle => 'Activity';
+
+  @override
+  String get activityEmpty => 'Nothing yet. Why not poke a friend?';
+
+  @override
+  String get pokeBack => 'Poke back';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return '$hours h ago';
+  }
+
+  @override
+  String get roomSoundOn => 'Turn ambience on';
+
+  @override
+  String get roomSoundOff => 'Turn ambience off';
+
+  @override
+  String seatsSummary(int count) {
+    return '$count studying';
+  }
 }

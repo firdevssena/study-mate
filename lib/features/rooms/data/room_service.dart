@@ -190,6 +190,32 @@ class LocalRoomService implements RoomService {
     return r;
   }
 
+  /// A friend's room that is already running, so "join Ela" opens the room
+  /// Ela is in (with her name on it) instead of a random demo table.
+  void seedFriendRoom({
+    required String code,
+    required String title,
+    required (String, String, String) host,
+  }) {
+    if (_rooms.containsKey(code)) return;
+    final others = _friends.where((f) => f.$1 != host.$1).take(2);
+    _put(
+      Room(
+        code: code,
+        kind: RoomKind.cafe,
+        hostId: host.$1,
+        plan: RoomRules.cafePlan(),
+        startedAt: DateTime.now().subtract(const Duration(minutes: 4)),
+        title: title,
+        members: [
+          for (final (i, f) in [host, ...others].indexed)
+            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i),
+        ],
+      ),
+    );
+    _invite(code, 0);
+  }
+
   @override
   Future<Room?> join(
     String code, {

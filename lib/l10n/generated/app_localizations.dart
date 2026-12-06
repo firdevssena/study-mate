@@ -1639,6 +1639,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Focus with friends at one café table or on one flight, on one shared timer.'**
   String get intro3Body;
+
+  /// No description provided for @roomNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your room'**
+  String get roomNameTitle;
+
+  /// No description provided for @roomNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Reading room'**
+  String get roomNameHint;
+
+  /// No description provided for @roomPresetReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading room'**
+  String get roomPresetReading;
+
+  /// No description provided for @roomPresetExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam prep'**
+  String get roomPresetExam;
+
+  /// No description provided for @roomPresetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get roomPresetCode;
+
+  /// No description provided for @roomPresetLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language practice'**
+  String get roomPresetLanguage;
+
+  /// No description provided for @roomPresetQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet study'**
+  String get roomPresetQuiet;
+
+  /// No description provided for @roomCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Open room'**
+  String get roomCreate;
+
+  /// No description provided for @friendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsTitle;
+
+  /// No description provided for @friendsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No friends yet. Add someone with their friend code.'**
+  String get friendsEmpty;
+
+  /// No description provided for @addFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Add friend'**
+  String get addFriend;
+
+  /// No description provided for @myFriendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend code'**
+  String get myFriendCode;
+
+  /// No description provided for @myFriendCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this code to a friend so they can add you.'**
+  String get myFriendCodeBody;
+
+  /// No description provided for @friendCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friend\'s code'**
+  String get friendCodeHint;
+
+  /// No description provided for @friendAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now your friend 🎉'**
+  String friendAdded(String name);
+
+  /// No description provided for @friendNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is invalid, or this person is already on your list.'**
+  String get friendNotFound;
+
+  /// No description provided for @friendOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get friendOnline;
+
+  /// No description provided for @friendOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get friendOffline;
+
+  /// No description provided for @friendInRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying · {room}'**
+  String friendInRoom(String room);
+
+  /// No description provided for @removeFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove friend'**
+  String get removeFriend;
+
+  /// No description provided for @poke.
+  ///
+  /// In en, this message translates to:
+  /// **'Poke'**
+  String get poke;
+
+  /// No description provided for @sendCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a coffee'**
+  String get sendCoffee;
+
+  /// No description provided for @pokeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'You poked {name} 👉'**
+  String pokeSent(String name);
+
+  /// No description provided for @pokeWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a moment, you just poked {name}.'**
+  String pokeWait(String name);
+
+  /// No description provided for @coffeeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee sent to {name} ☕'**
+  String coffeeSent(String name);
+
+  /// No description provided for @eventPoke.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} poked you 👉'**
+  String eventPoke(String name);
+
+  /// No description provided for @eventCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a coffee ☕'**
+  String eventCoffee(String name);
+
+  /// No description provided for @eventJoinedRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} entered “{room}”'**
+  String eventJoinedRoom(String name, String room);
+
+  /// No description provided for @eventFriendAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} are now friends'**
+  String eventFriendAdded(String name);
+
+  /// No description provided for @eventMyPoke.
+  ///
+  /// In en, this message translates to:
+  /// **'You poked {name}'**
+  String eventMyPoke(String name);
+
+  /// No description provided for @eventMyCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent {name} a coffee'**
+  String eventMyCoffee(String name);
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activityTitle;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Why not poke a friend?'**
+  String get activityEmpty;
+
+  /// No description provided for @pokeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Poke back'**
+  String get pokeBack;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String minutesAgo(int minutes);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String hoursAgo(int hours);
+
+  /// No description provided for @roomSoundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn ambience on'**
+  String get roomSoundOn;
+
+  /// No description provided for @roomSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn ambience off'**
+  String get roomSoundOff;
+
+  /// No description provided for @seatsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} studying'**
+  String seatsSummary(int count);
 }
 
 class _AppLocalizationsDelegate

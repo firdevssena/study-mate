@@ -77,6 +77,9 @@ SPRITES = [
     *[(f'zoo/{name}.png', 260, {'in': PETS + f'animal-{pet}.glb', 'view': 'side'})
       for name, pet in [('rabbit', 'bunny'), ('penguin', 'penguin'), ('giraffe', 'giraffe'),
                         ('elephant', 'elephant'), ('lion', 'lion'), ('panda', 'panda')]],
+    # Not in Cube Pets: modelled by tool/make_animals.py into <kenney-dir>/custom/.
+    ('zoo/zebra.png', 260, {'in': 'custom/zebra.glb', 'view': 'side'}),
+    ('zoo/flamingo.png', 200, {'in': 'custom/flamingo.glb', 'view': 'side'}),
     ('zoo/ambient/bird.png', 120, {'in': PETS + 'animal-parrot.glb', 'view': 'side'}),
 
     # Space station: a glass dome module and a stacked rocket.

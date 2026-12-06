@@ -6,6 +6,7 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 |---|---|---|
 | `assets/worlds/town/*` (evler, ağaçlar, çit, kaya, çiçek, tabela, park, kule, stadyum) | Kenney — City Kit (Suburban), Nature Kit, Mini Forest (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/*` (hayvanlar) | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
+| `assets/worlds/zoo/zebra.png`, `flamingo.png` | Kendi modelimiz, Cube Pets tarzında (`tool/make_animals.py`) | Bizim |
 | `assets/worlds/space_station/*` (roket, astronot, uydu anteni) | Kenney — Space Kit (kenney.nl) | CC0 1.0 |
 | `assets/cafe/*` (kitaplık, saksı, lamba, kahve makinesi) | Kenney — Furniture Kit (kenney.nl) | CC0 1.0 |
 | `assets/avatars/*` (karakterler) | Kenney — Toon Characters 1 (kenney.nl) | CC0 1.0 |

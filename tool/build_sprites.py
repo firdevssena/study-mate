@@ -75,8 +75,13 @@ SPRITES = [
 
     # Zoo: cube animals, low 3/4 view facing left.
     *[(f'zoo/{name}.png', 260, {'in': PETS + f'animal-{pet}.glb', 'view': 'side'})
-      for name, pet in [('rabbit', 'bunny'), ('penguin', 'penguin'), ('giraffe', 'giraffe'),
+      for name, pet in [('rabbit', 'bunny'), ('penguin', 'penguin'),
                         ('elephant', 'elephant'), ('lion', 'lion'), ('panda', 'panda')]],
+    ('zoo/giraffe.png', 220, {'in': 'custom/giraffe.glb', 'view': 'side'}),
+    # Wanderers in the park.
+    ('zoo/ambient/cat.png', 140, {'in': PETS + 'animal-cat.glb', 'view': 'side'}),
+    ('zoo/ambient/dog.png', 150, {'in': PETS + 'animal-dog.glb', 'view': 'side'}),
+    ('zoo/ambient/mouse.png', 100, {'in': 'custom/mouse.glb', 'view': 'side'}),
     # Not in Cube Pets: modelled by tool/make_animals.py into <kenney-dir>/custom/.
     ('zoo/zebra.png', 260, {'in': 'custom/zebra.glb', 'view': 'side'}),
     ('zoo/flamingo.png', 200, {'in': 'custom/flamingo.glb', 'view': 'side'}),

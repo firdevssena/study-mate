@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../progress/presentation/account_badge.dart';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -327,6 +328,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                   children: [
                     if (progress != null)
                       Flexible(
+                        flex: 6,
                         child: _ThemePill(
                           label:
                               '${progress.theme.emoji} ${progress.theme.name.of(context.lang)}',
@@ -335,7 +337,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         ),
                       ),
                     const SizedBox(width: 8),
-                    _PhaseChip(label: l.phaseName(phase)),
+                    Flexible(flex: 3, child: _PhaseChip(label: l.phaseName(phase))),
                     if (type == SceneType.worldTour) ...[
                       const SizedBox(width: 8),
                       _PassportChip(label: l.passport),
@@ -354,6 +356,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         ),
                       ),
                     ],
+                    const Spacer(),
+                    const SizedBox(width: 8),
+                    const AccountBadge(),
                   ],
                 ),
               ),
@@ -579,6 +584,8 @@ class _PhaseChip extends StatelessWidget {
       ),
       child: Text(
         label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
       ),
     );

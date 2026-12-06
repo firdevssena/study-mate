@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../progress/presentation/account_badge.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +31,10 @@ class StatsScreen extends ConsumerWidget {
     final stats = ref.watch(statsProvider);
     final today = ref.read(clockProvider)();
     return Scaffold(
-      appBar: AppBar(title: Text(l.tabStats)),
+      appBar: AppBar(
+        title: Text(l.tabStats),
+        actions: const [AccountBadge(), SizedBox(width: 12)],
+      ),
       body: stats.when(
         loading: () => Center(child: Text(l.loading)),
         error: (_, _) => Center(child: Text(l.errorGeneric)),

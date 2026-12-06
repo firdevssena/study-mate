@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../progress/presentation/account_badge.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +11,7 @@ import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../timer/application/timer_controller.dart';
 import '../../timer/domain/pomodoro.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../catalog/domain/catalog.dart' show SceneType;
@@ -53,8 +56,10 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
     final themes = ref.watch(catalogProvider).value?.visibleThemes ?? const [];
     final timer = ref.watch(timerControllerProvider);
     // Follow a world switch made elsewhere (e.g. the focus tab's picker).
-    ref.listen(settingsProvider.select((s) => s.selectedThemeId),
-        (_, _) => setState(() => _viewing = null));
+    ref.listen(
+      settingsProvider.select((s) => s.selectedThemeId),
+      (_, _) => setState(() => _viewing = null),
+    );
     final viewing = _viewing ?? selected;
     if (viewing == null) return const SizedBox.shrink();
 
@@ -76,13 +81,17 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                   ? const SizedBox.shrink()
                   : WorldSceneView(
                       key: ValueKey(s.theme.id),
-                      scene: sceneFromSnapshot(s,
-                          constructionFraction: building
-                              ? active.progress(DateTime.now())
-                              : null),
+                      scene: sceneFromSnapshot(
+                        s,
+                        constructionFraction: building ? active.progress(DateTime.now()) : null,
+                      ),
                       evening: phase == Phase.focus ? 0 : 1,
-                      onPlotTap: (p, plantedAt) => showBuildingSheet(context,
-                          plot: p, themeId: s.theme.id, plantedAt: plantedAt),
+                      onPlotTap: (p, plantedAt) => showBuildingSheet(
+                        context,
+                        plot: p,
+                        themeId: s.theme.id,
+                        plantedAt: plantedAt,
+                      ),
                     ),
             ),
           ),
@@ -90,24 +99,31 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  height: 48,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    children: [
-                      for (final t in themes)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: ChoiceChip(
-                            label: Text('${t.emoji} ${t.name.of(context.lang)}'),
-                            selected: t.id == viewing,
-                            backgroundColor: cs.surface.withValues(alpha: 0.9),
-                            onSelected: (_) => setState(() => _viewing = t.id),
-                          ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 48,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          children: [
+                            for (final t in themes)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: ChoiceChip(
+                                  label: Text('${t.emoji} ${t.name.of(context.lang)}'),
+                                  selected: t.id == viewing,
+                                  backgroundColor: cs.surface.withValues(alpha: 0.9),
+                                  onSelected: (_) => setState(() => _viewing = t.id),
+                                ),
+                              ),
+                          ],
                         ),
-                    ],
-                  ),
+                      ),
+                    ),
+                    const Padding(padding: EdgeInsets.only(right: 12), child: AccountBadge()),
+                  ],
                 ),
                 if (snap.value case final s?)
                   Padding(
@@ -115,7 +131,6 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                     child: Wrap(
                       spacing: 6,
                       children: [
-                        _Stat('🪙 ${l.coins(s.coins)}'),
                         _Stat('⏱️ ${l.themeMinutes(s.themeMinutes)}'),
                         if (s.theme.sceneType == SceneType.worldTour)
                           ActionChip(
@@ -154,13 +169,13 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          child: Text(text, style: Theme.of(context).textTheme.labelLarge),
-        ),
-      );
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      child: Text(text, style: Theme.of(context).textTheme.labelLarge),
+    ),
+  );
 }

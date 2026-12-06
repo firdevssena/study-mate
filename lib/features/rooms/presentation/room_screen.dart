@@ -14,7 +14,9 @@ import '../../world/domain/tour_map.dart';
 import '../data/flight_log.dart';
 import '../data/room_service.dart';
 import '../domain/room.dart';
+import 'room_ambience.dart';
 import 'route_map.dart';
+import 'window_sky.dart';
 
 /// A shared room: a café table or a plane cabin. Everyone follows one clock
 /// derived from the start time.
@@ -181,61 +183,66 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(room);
       },
-      child: Scaffold(
-        backgroundColor: flight
-            ? const Color(0xFFEAF2F6)
-            : const Color(0xFFF5EBDD),
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          title: Text(title, overflow: TextOverflow.ellipsis),
-          leading: IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: () => _leave(room),
+      child: RoomAmbience(
+        kind: room.kind,
+        child: Scaffold(
+          backgroundColor: flight
+              ? const Color(0xFFEAF2F6)
+              : const Color(0xFFF5EBDD),
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            title: Text(title, overflow: TextOverflow.ellipsis),
+            leading: IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => _leave(room),
+            ),
+            actions: const [RoomSoundButton()],
           ),
-        ),
-        body: SafeArea(
-          top: false,
-          child: Column(
-            children: [
-              _CodeChip(code: room.code, seatsLeft: room.seatsLeft),
-              const SizedBox(height: 8),
-              _ClockView(room: room, clock: clock, flight: flight),
-              const SizedBox(height: 8),
-              Expanded(
-                child: flight
-                    ? _Cabin(
-                        room: room,
-                        clock: clock,
-                        map:
-                            ref.watch(tourMapProvider).value ?? const TourMap(),
-                      )
-                    : _CafeRoom(room: room, focusing: focusing),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: room.startedAt == null
-                    ? (room.hostId == myId
-                          ? SizedBox(
-                              width: double.infinity,
-                              child: FilledButton.icon(
-                                onPressed: () => _service.start(room.code),
-                                icon: Icon(
-                                  flight
-                                      ? Icons.flight_takeoff
-                                      : Icons.play_arrow,
+          body: SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                _CodeChip(code: room.code, seatsLeft: room.seatsLeft),
+                const SizedBox(height: 8),
+                _ClockView(room: room, clock: clock, flight: flight),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: flight
+                      ? _Cabin(
+                          room: room,
+                          clock: clock,
+                          map:
+                              ref.watch(tourMapProvider).value ??
+                              const TourMap(),
+                        )
+                      : _CafeRoom(room: room, focusing: focusing),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: room.startedAt == null
+                      ? (room.hostId == myId
+                            ? SizedBox(
+                                width: double.infinity,
+                                child: FilledButton.icon(
+                                  onPressed: () => _service.start(room.code),
+                                  icon: Icon(
+                                    flight
+                                        ? Icons.flight_takeoff
+                                        : Icons.play_arrow,
+                                  ),
+                                  label: Text(l.startTogether),
                                 ),
-                                label: Text(l.startTogether),
-                              ),
-                            )
-                          : Text(l.waitingHost))
-                    : _Reactions(
-                        onReact: (e) {
-                          HapticFeedback.selectionClick();
-                          _service.react(room.code, e);
-                        },
-                      ),
-              ),
-            ],
+                              )
+                            : Text(l.waitingHost))
+                      : _Reactions(
+                          onReact: (e) {
+                            HapticFeedback.selectionClick();
+                            _service.react(room.code, e);
+                          },
+                        ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -348,30 +355,50 @@ class _ClockView extends StatelessWidget {
 /// Where the café's seats are on the rendered room (assets/cafe/room.json,
 /// written by tool/make_cafe.py and tool/pack_cafe.py).
 class CafeLayout {
-  CafeLayout(this.aspect, this.seats);
+  CafeLayout(this.dir, this.aspect, this.seats, this.order);
+
+  /// `cafe` or `cabin`: the folder under assets/.
+  final String dir;
   final double aspect;
   final List<CafeSeat> seats;
 
-  static Future<CafeLayout>? _loading;
-  static Future<CafeLayout> load() => _loading ??= () async {
-    final j = jsonDecode(
-      await rootBundle.loadString('assets/cafe/room.json'),
-    ) as Map<String, Object?>;
-    return CafeLayout((j['aspect']! as num).toDouble(), [
-      for (final s in (j['seats']! as List).cast<Map<String, Object?>>())
-        CafeSeat(
-          head: _offset(s['head']! as List),
-          near: s['near']! as bool,
-          sprites: {
-            for (final e in (s['sprites']! as Map<String, Object?>).entries)
-              e.key: (
-                asset: (e.value! as Map)['asset']! as String,
-                rect: _rect((e.value! as Map)['rect']! as List),
-              ),
-          },
-        ),
-    ]);
-  }();
+  /// Seat indices back to front, the order their layers are stacked in.
+  final List<int> order;
+
+  static final _loading = <String, Future<CafeLayout>>{};
+  static Future<CafeLayout> load([String dir = 'cafe']) =>
+      _loading[dir] ??= () async {
+        final j = jsonDecode(
+          await rootBundle.loadString('assets/$dir/room.json'),
+        ) as Map<String, Object?>;
+        final seats = [
+          for (final s in (j['seats']! as List).cast<Map<String, Object?>>())
+            CafeSeat(
+              head: _offset(s['head']! as List),
+              near: s['near']! as bool,
+              sprites: {
+                for (final e in (s['sprites']! as Map<String, Object?>).entries)
+                  e.key: (
+                    asset: (e.value! as Map)['asset']! as String,
+                    rect: _rect((e.value! as Map)['rect']! as List),
+                  ),
+              },
+            ),
+        ];
+        final order = (j['order'] as List?)?.cast<num>().map((n) => n.toInt());
+        return CafeLayout(
+          dir,
+          (j['aspect']! as num).toDouble(),
+          seats,
+          order?.toList() ??
+              [
+                for (var i = 0; i < seats.length; i++)
+                  if (!seats[i].near) i,
+                for (var i = 0; i < seats.length; i++)
+                  if (seats[i].near) i,
+              ],
+        );
+      }();
 
   static Offset _offset(List v) =>
       Offset((v[0] as num).toDouble(), (v[1] as num).toDouble());
@@ -396,9 +423,18 @@ class CafeSeat {
 
 /// The café: a cut-away room around one long table, members seated at it.
 class _CafeRoom extends StatelessWidget {
-  const _CafeRoom({required this.room, required this.focusing});
+  const _CafeRoom({
+    required this.room,
+    required this.focusing,
+    this.dir = 'cafe',
+    this.progress = 0,
+  });
   final Room room;
   final bool focusing;
+  final String dir;
+
+  /// Flight progress (0–1): tints the sky outside the cabin windows.
+  final double progress;
 
   static const _fallbackLook = 'female_person';
 
@@ -412,17 +448,17 @@ class _CafeRoom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<CafeLayout>(
-    future: CafeLayout.load(),
+    future: CafeLayout.load(dir),
     builder: (context, snap) {
       final layout = snap.data;
-      if (layout == null) return _CafeTable(room: room, focusing: focusing);
-      final order = [
-        for (var i = 0; i < layout.seats.length; i++)
-          if (!layout.seats[i].near) i,
-        for (var i = 0; i < layout.seats.length; i++)
-          if (layout.seats[i].near) i,
-      ];
+      if (layout == null) {
+        return dir == 'cabin'
+            ? _CabinGrid(room: room, focusing: focusing)
+            : _CafeTable(room: room, focusing: focusing);
+      }
+      final order = layout.order;
       return _ZoomedCafe(
+        startZoom: dir == 'cabin' ? 1.3 : 1.8,
         focus: _tableCentre(layout),
         aspect: layout.aspect,
         child: AspectRatio(
@@ -470,9 +506,16 @@ class _CafeRoom extends StatelessWidget {
               }
               return Stack(
                 children: [
+                  if (dir == 'cabin')
+                    Positioned.fill(
+                      child: WindowSky(
+                        mask: 'assets/cabin/windows.png',
+                        progress: progress,
+                      ),
+                    ),
                   Positioned.fill(
                     child: Image.asset(
-                      'assets/cafe/room.png',
+                      'assets/$dir/room.png',
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -492,12 +535,13 @@ class _CafeRoom extends StatelessWidget {
 /// pinched in and out or panned around.
 class _ZoomedCafe extends StatefulWidget {
   const _ZoomedCafe({
+    this.startZoom = 1.8,
     required this.focus,
     required this.aspect,
     required this.child,
   });
   final Offset focus;
-  final double aspect;
+  final double aspect, startZoom;
   final Widget child;
 
   @override
@@ -507,8 +551,6 @@ class _ZoomedCafe extends StatefulWidget {
 class _ZoomedCafeState extends State<_ZoomedCafe> {
   final _t = TransformationController();
   Size? _for;
-
-  static const _startZoom = 1.8;
 
   @override
   void dispose() {
@@ -523,7 +565,7 @@ class _ZoomedCafeState extends State<_ZoomedCafe> {
       final view = box.biggest;
       if (_for != view) {
         _for = view;
-        const s = _startZoom;
+        final s = widget.startZoom;
         final dx = (view.width / 2 - widget.focus.dx * w * s).clamp(
           view.width - w * s,
           0.0,
@@ -926,7 +968,8 @@ class _Seat extends StatelessWidget {
   }
 }
 
-/// The route with the plane along it, and the passengers in their seats.
+/// The route strip on top and the cut-away cabin with everyone in their
+/// seats below.
 class _Cabin extends StatelessWidget {
   const _Cabin({required this.room, required this.clock, required this.map});
   final Room room;
@@ -934,46 +977,52 @@ class _Cabin extends StatelessWidget {
   final TourMap map;
 
   @override
-  Widget build(BuildContext context) {
-    final focusing = clock.segment?.focus ?? true;
-    final cap = RoomRules.capacity(RoomKind.flight);
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      children: [
-        RouteMap(
-          map: map,
-          from: room.from,
-          to: room.to,
+  Widget build(BuildContext context) => Column(
+    children: [
+      SizedBox(
+        height: 96,
+        child: Center(
+          child: RouteMap(
+            map: map,
+            from: room.from,
+            to: room.to,
+            progress: clock.progress,
+          ),
+        ),
+      ),
+      const SizedBox(height: 6),
+      Expanded(
+        child: _CafeRoom(
+          room: room,
+          focusing: clock.segment?.focus ?? true,
+          dir: 'cabin',
           progress: clock.progress,
         ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.7),
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(60),
-              bottom: Radius.circular(20),
-            ),
-          ),
-          child: GridView.count(
-            crossAxisCount: 4,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            childAspectRatio: 0.95,
-            children: [
-              for (var i = 0; i < cap; i++)
-                _Seat(
-                  member: room.members.where((m) => m.seat == i).firstOrNull,
-                  focusing: focusing,
-                  compact: true,
-                ),
-            ],
-          ),
+      ),
+    ],
+  );
+}
+
+/// Seats as a simple grid, while the cabin picture loads.
+class _CabinGrid extends StatelessWidget {
+  const _CabinGrid({required this.room, required this.focusing});
+  final Room room;
+  final bool focusing;
+
+  @override
+  Widget build(BuildContext context) => GridView.count(
+    crossAxisCount: 4,
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    childAspectRatio: 0.95,
+    children: [
+      for (var i = 0; i < RoomRules.capacity(RoomKind.flight); i++)
+        _Seat(
+          member: room.members.where((m) => m.seat == i).firstOrNull,
+          focusing: focusing,
+          compact: true,
         ),
-      ],
-    );
-  }
+    ],
+  );
 }
 
 class _Reactions extends StatelessWidget {

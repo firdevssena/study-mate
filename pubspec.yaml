@@ -75,6 +75,8 @@ flutter:
     - assets/branding/
     - assets/cafe/
     - assets/cafe/people/
+    - assets/cabin/
+    - assets/cabin/people/
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/
@@ -88,6 +90,7 @@ flutter:
     - assets/audio/
     - assets/audio/cities/
     - assets/audio/ambient/
+    - assets/audio/rooms/
   shaders:
     - shaders/water_edge.frag
 

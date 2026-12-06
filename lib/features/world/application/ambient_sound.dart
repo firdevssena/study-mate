@@ -15,7 +15,7 @@ import '../../settings/application/settings_controller.dart';
 /// happens until the setting is turned on, or when the theme has no sound
 /// file bundled yet.
 /// Mixes with the user's own music instead of stopping it.
-Future<void> _configureSession() async {
+Future<void> configureAmbientSession() async {
   if (_sessionReady) return;
   final session = await AudioSession.instance;
   await session.configure(const AudioSessionConfiguration(
@@ -45,7 +45,7 @@ Future<bool> _isBundled(String asset) async {
 Future<void> playAmbientSfx(String asset) async {
   try {
     if (!await _isBundled(asset)) return;
-    await _configureSession();
+    await configureAmbientSession();
     final p = _sfx ??= AudioPlayer();
     await p.setAsset(asset);
     await p.setVolume(0.6);
@@ -95,7 +95,7 @@ class _AmbientSoundHostState extends ConsumerState<AmbientSoundHost>
     if (asset == null) return;
     try {
       if (!await _isBundled(asset) || _wanted != asset) return;
-      await _configureSession();
+      await configureAmbientSession();
       final p = _player ??= AudioPlayer();
       await p.setAsset(asset);
       await p.setLoopMode(LoopMode.one);

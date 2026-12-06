@@ -350,4 +350,5 @@ def main():
     print('CAFE DONE')
 
 
-main()
+if __name__ == '__main__':
+    main()

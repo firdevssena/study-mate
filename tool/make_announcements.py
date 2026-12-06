@@ -1,5 +1,9 @@
 """Cabin announcements for group flights: a two-tone chime, then a voice
-through a little PA speaker. Voices from Google Translate text-to-speech.
+through a little PA speaker. Voice: Google AI Studio (Gemini 3.8 Flash TTS,
+"Sulafat"), recorded once into tool/announcements_raw/<lang>_<moment>.wav with
+the style "Experienced flight attendant on the cabin PA: warm, calm, natural,
+gently smiling, unhurried, native pronunciation". To change a line, generate
+its TEXT again there and replace the recording.
 
     python3 tool/make_announcements.py
 
@@ -15,60 +19,42 @@ import wave
 
 import numpy as np
 
-SR = 22050
+SR = 24000
+RAW = 'tool/announcements_raw'
 OUT = 'assets/audio/rooms/announce'
 
 TEXT = {
     'tr': {
-        'takeoff': ('Yelda', 'Sayın yolcularımız, Study Mate Havayolları\'na hoş geldiniz. '
+        'takeoff': ('Sayın yolcularımız, Study Mate Havayolları\'na hoş geldiniz. '
                     'Kemerlerinizi bağlayınız, kalkışa hazırlanıyoruz. Odaklı ve keyifli bir uçuş dileriz.'),
-        'cruise': ('Yelda', 'Seyir irtifamıza ulaştık. Kemer işaretleri kapatılmıştır. '
+        'cruise': ('Seyir irtifamıza ulaştık. Kemer işaretleri kapatılmıştır. '
                    'Çalışmalarınızda başarılar dileriz.'),
-        'layover': ('Yelda', 'Kısa bir molaya giriyoruz. Ayaklarınızı uzatabilir, biraz su içebilirsiniz.'),
-        'landing': ('Yelda', 'İnişe geçiyoruz. Lütfen masalarınızı kapatınız ve koltuk arkalıklarınızı '
+        'layover': ('Kısa bir molaya giriyoruz. Ayaklarınızı uzatabilir, biraz su içebilirsiniz.'),
+        'landing': ('İnişe geçiyoruz. Lütfen masalarınızı kapatınız ve koltuk arkalıklarınızı '
                     'dik konuma getiriniz. Bizi tercih ettiğiniz için teşekkür ederiz.'),
     },
     'en': {
-        'takeoff': ('Samantha', 'Ladies and gentlemen, welcome aboard Study Mate Airlines. '
+        'takeoff': ('Ladies and gentlemen, welcome aboard Study Mate Airlines. '
                     'Please fasten your seatbelts, we are preparing for take off. Have a focused flight.'),
-        'cruise': ('Samantha', 'We have reached our cruising altitude. The seatbelt sign is now off. '
+        'cruise': ('We have reached our cruising altitude. The seatbelt sign is now off. '
                    'Good luck with your studies.'),
-        'layover': ('Samantha', 'We are now taking a short break. Feel free to stretch your legs and have some water.'),
-        'landing': ('Samantha', 'We are starting our descent. Please stow your tables and bring your seat '
+        'layover': ('We are now taking a short break. Feel free to stretch your legs and have some water.'),
+        'landing': ('We are starting our descent. Please stow your tables and bring your seat '
                     'backs to the upright position. Thank you for flying with us.'),
     },
 }
 
 
-def say(text, voice):
-    """Google's neural voice, sentence by sentence (its limit is ~200 chars)."""
-    import re
-    import urllib.parse
-    import urllib.request
-    lang = 'tr' if voice == 'Yelda' else 'en-GB'
-    out = []
-    with tempfile.TemporaryDirectory() as d:
-        for i, s in enumerate(re.split(r'(?<=[.!?])\s+', text.strip())):
-            url = ('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
-                   + lang + '&q=' + urllib.parse.quote(s))
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            mp3, wav = os.path.join(d, f'{i}.mp3'), os.path.join(d, f'{i}.wav')
-            open(mp3, 'wb').write(urllib.request.urlopen(req).read())
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp3, '-filter:a', 'atempo=0.94',
-                            '-ar', str(SR), '-ac', '1', wav], check=True)
-            with wave.open(wav) as w:
-                out.append(np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768)
-            out.append(np.zeros(int(0.25 * SR)))
-    return np.concatenate(out)
-
-
-def say_mac(text, voice):
-    with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, 'v.wav')
-        subprocess.run(['say', '-v', voice, '-r', '165', '-o', p, '--file-format=WAVE',
-                        f'--data-format=LEI16@{SR}', text], check=True)
-        with wave.open(p) as w:
-            return np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+def voice(lang, moment):
+    """The recorded line, without the silence at its ends."""
+    path = os.path.join(RAW, f'{lang}_{moment}.wav')
+    pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-ar', str(SR), '-ac', '1',
+                          '-f', 's16le', '-'], check=True, capture_output=True).stdout
+    x = np.frombuffer(pcm, '<i2') / 32768
+    loud = np.flatnonzero(np.abs(x) > 0.01)
+    pad = int(0.08 * SR)
+    x = x[max(0, loud[0] - pad):loud[-1] + pad]
+    return x / np.max(np.abs(x)) * 0.8
 
 
 def chime():
@@ -82,11 +68,11 @@ def chime():
 
 
 def pa(x):
-    """A small cabin speaker: band-limited, a touch of drive (gentler)."""
+    """A small cabin speaker: band-limited, barely any drive, so the voice stays natural."""
     f = np.fft.rfftfreq(x.size, 1 / SR)
-    g = (f / (f + 350)) / (1 + (f / 3400) ** 4)
+    g = (f / (f + 180)) / (1 + (f / 6500) ** 4)
     y = np.fft.irfft(np.fft.rfft(x) * g, x.size)
-    y = np.tanh(y * 1.4) / np.tanh(1.4)
+    y = np.tanh(y * 1.1) / np.tanh(1.1)
     return y
 
 
@@ -107,11 +93,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     gap = np.zeros(int(0.35 * SR))
     for lang, moments in TEXT.items():
-        for moment, (voice, text) in moments.items():
-            parts = [chime(), gap, pa(say(text, voice))]
+        for moment in moments:
+            parts = [chime(), gap, pa(voice(lang, moment))]
             if lang == 'tr':  # then in English, as on real flights
-                ev, et = TEXT['en'][moment]
-                parts += [np.zeros(int(0.6 * SR)), pa(say(et, ev))]
+                parts += [np.zeros(int(0.6 * SR)), pa(voice('en', moment))]
             parts.append(np.zeros(int(0.4 * SR)))
             write_m4a(os.path.join(OUT, f'{lang}_{moment}.m4a'), np.concatenate(parts))
 

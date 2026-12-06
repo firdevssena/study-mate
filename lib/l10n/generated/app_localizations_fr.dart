@@ -1,0 +1,1168 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appTitle => 'Study Mate';
+
+  @override
+  String get tabFocus => 'Concentration';
+
+  @override
+  String get tabWorld => 'Mon monde';
+
+  @override
+  String get tabStats => 'Statistiques';
+
+  @override
+  String get tabSettings => 'Réglages';
+
+  @override
+  String get phaseFocus => 'Concentration';
+
+  @override
+  String get phaseShortBreak => 'Pause courte';
+
+  @override
+  String get phaseLongBreak => 'Pause longue';
+
+  @override
+  String get start => 'Démarrer';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Reprendre';
+
+  @override
+  String get giveUp => 'Abandonner';
+
+  @override
+  String get skipBreak => 'Passer la pause';
+
+  @override
+  String pausesLeft(int count) {
+    return 'Encore $count pauses';
+  }
+
+  @override
+  String get noPausesLeft => 'Plus de pauses, tu peux le faire !';
+
+  @override
+  String pausedHint(int minutes) {
+    return 'En pause. Reviens dans $minutes min ou ta plante va faner.';
+  }
+
+  @override
+  String growing(String name) {
+    return 'En croissance : $name';
+  }
+
+  @override
+  String get giveUpTitle => 'Abandonner cette session ?';
+
+  @override
+  String get giveUpBody =>
+      'Ta plante la plus récente va un peu faner. Une session terminée la ramène.';
+
+  @override
+  String get giveUpGraceBody => 'Tu viens de commencer, rien ne fanera.';
+
+  @override
+  String get keepGoing => 'Continuer';
+
+  @override
+  String get giveUpConfirm => 'Abandonner';
+
+  @override
+  String get sessionDoneTitle => 'Session terminée !';
+
+  @override
+  String rewardMinutes(int minutes) {
+    return '+$minutes min d\'étude';
+  }
+
+  @override
+  String rewardCoins(int coins) {
+    return '+$coins pièces';
+  }
+
+  @override
+  String newLevelUnlocked(String name) {
+    return 'Nouveau débloqué : $name';
+  }
+
+  @override
+  String get revived => 'Tes plantes fanées sont de nouveau fraîches 🌱';
+
+  @override
+  String get wiltedTitle => 'Ta plante a un peu fané';
+
+  @override
+  String get notWiltedTitle => 'Session terminée';
+
+  @override
+  String get pauseTooLongTitle => 'La pause était trop longue';
+
+  @override
+  String get breakDoneTitle => 'Fin de la pause';
+
+  @override
+  String get breakDoneBody => 'Prêt pour une nouvelle session ?';
+
+  @override
+  String get startBreak => 'Commencer la pause';
+
+  @override
+  String get startFocus => 'Commencer la concentration';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get notifFocusTitle => 'Session de concentration terminée 🎉';
+
+  @override
+  String get notifFocusBody =>
+      'Ta nouvelle plante est prête. C\'est l\'heure de la pause !';
+
+  @override
+  String get notifBreakTitle => 'Fin de la pause';
+
+  @override
+  String get notifBreakBody => 'Faisons pousser quelque chose de nouveau.';
+
+  @override
+  String get motivationDone0 => 'Bravo, un pas de plus ! 🌟';
+
+  @override
+  String get motivationDone1 => 'Ton jardin te remercie 🌳';
+
+  @override
+  String get motivationDone2 => 'La concentration te va bien ✨';
+
+  @override
+  String get motivationDone3 => 'Petites sessions, grands rêves 💪';
+
+  @override
+  String get motivationDone4 => 'Tu étais là, c\'est ce qui compte 💛';
+
+  @override
+  String get motivationWilt0 =>
+      'Ton arbre a un peu soif 🌱 Encore une session ?';
+
+  @override
+  String get motivationWilt1 =>
+      'Tout le monde a besoin d\'une pause. Reviens quand tu es prêt 💛';
+
+  @override
+  String get motivationWilt2 =>
+      'Pas d\'inquiétude, elle refleurira à la prochaine session 🌸';
+
+  @override
+  String get motivationWilt3 =>
+      'Toi de demain remerciera toi d\'aujourd\'hui d\'avoir réessayé ✨';
+
+  @override
+  String get motivationWilt4 =>
+      'Les petits pas comptent aussi. On en essaie une plus courte ? 🐢';
+
+  @override
+  String get chooseThemeTitle => 'Choisis ton monde';
+
+  @override
+  String get chooseThemeBody =>
+      'Que veux-tu faire pousser pendant que tu étudies ? Tu peux changer à tout moment.';
+
+  @override
+  String get continueBtn => 'Continuer';
+
+  @override
+  String coins(int coins) {
+    return '$coins pièces';
+  }
+
+  @override
+  String themeMinutes(int minutes) {
+    return '$minutes min dans ce monde';
+  }
+
+  @override
+  String get changeTheme => 'Changer de monde';
+
+  @override
+  String get levels => 'Niveaux';
+
+  @override
+  String get myCollection => 'Ma collection';
+
+  @override
+  String get emptyCollection =>
+      'Termine une session de concentration pour faire pousser le premier !';
+
+  @override
+  String unlockWithTime(int minutes) {
+    return 'Débloqué à $minutes min';
+  }
+
+  @override
+  String buyFor(int price) {
+    return '$price 🪙';
+  }
+
+  @override
+  String get selected => 'Sélectionné';
+
+  @override
+  String get select => 'Choisir';
+
+  @override
+  String get notEnoughCoins =>
+      'Pas encore assez de pièces, continue d\'étudier !';
+
+  @override
+  String unlocked(String name) {
+    return 'Débloqué : $name';
+  }
+
+  @override
+  String get statsToday => 'Aujourd\'hui';
+
+  @override
+  String get statsWeek => 'Cette semaine';
+
+  @override
+  String get statsTotal => 'Total';
+
+  @override
+  String get statsStreak => 'Série';
+
+  @override
+  String get statsLongest => 'Meilleure série';
+
+  @override
+  String get statsSessions => 'Sessions';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get last7Days => '7 derniers jours';
+
+  @override
+  String get settingsTimer => 'Minuteur';
+
+  @override
+  String get focusMinutes => 'Durée de concentration';
+
+  @override
+  String get shortBreakMinutes => 'Pause courte';
+
+  @override
+  String get longBreakMinutes => 'Pause longue';
+
+  @override
+  String get longBreakEvery => 'Pause longue après';
+
+  @override
+  String sessionsCount(int count) {
+    return '$count sessions';
+  }
+
+  @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get languageSystem => 'Langue de l\'appareil';
+
+  @override
+  String get settingsAppliesNext =>
+      'Les changements du minuteur s\'appliquent à la prochaine session.';
+
+  @override
+  String get loading => 'Chargement…';
+
+  @override
+  String get errorGeneric => 'Un problème est survenu. Réessaie.';
+
+  @override
+  String semanticTimer(int minutes, int seconds) {
+    return 'Il reste $minutes minutes $seconds secondes';
+  }
+
+  @override
+  String get studyInThisWorld => 'Étudier dans ce monde';
+
+  @override
+  String get currentWorld => 'Tu es ici';
+
+  @override
+  String get lockedDuringSession => 'Impossible à changer pendant une session.';
+
+  @override
+  String get buildThis => 'Construire ceci';
+
+  @override
+  String get buildingNext => 'Prochaine construction';
+
+  @override
+  String get underConstruction => 'En construction';
+
+  @override
+  String builtTimes(int count) {
+    return 'Construit $count fois';
+  }
+
+  @override
+  String get notBuiltYet =>
+      'Pas encore construit. Construis-le avec une session de concentration !';
+
+  @override
+  String openedOn(String date) {
+    return 'Ouvert : $date';
+  }
+
+  @override
+  String minutesOnBuilding(int minutes) {
+    return 'Tu as étudié $minutes min pour ceci';
+  }
+
+  @override
+  String get wiltedBuilding =>
+      'Un peu délabré. La prochaine session le répare.';
+
+  @override
+  String lockedNeeds(int minutes, int price) {
+    return 'S\'ouvre après $minutes min ou pour $price pièces';
+  }
+
+  @override
+  String get reduceMotion => 'Réduire les animations';
+
+  @override
+  String get reduceMotionBody => 'Désactive les animations du monde';
+
+  @override
+  String worldSceneLabel(String name, int built, int total) {
+    return '$name : $built sur $total obtenus';
+  }
+
+  @override
+  String get tapThemeToChange => 'Touche pour changer de monde';
+
+  @override
+  String get ambientSound => 'Son d\'ambiance';
+
+  @override
+  String get ambientSoundBody =>
+      'Un léger bourdonnement dans l\'espace, des bulles et de l\'eau sous la mer';
+
+  @override
+  String themeRetired(String name, String next) {
+    return 'Le monde « $name » a été retiré. Nous t\'avons emmené vers $next ; tes pièces et minutes sont en sécurité.';
+  }
+
+  @override
+  String get panelExpand => 'Agrandir le panneau';
+
+  @override
+  String get panelCollapse => 'Réduire le panneau';
+
+  @override
+  String get realSeasons => 'Vraies saisons';
+
+  @override
+  String get realSeasonsBody => 'Le verger suit la saison du calendrier';
+
+  @override
+  String plantedOn(String date) {
+    return 'Planté : $date';
+  }
+
+  @override
+  String treesOf(int count) {
+    return '$count arbres de ce fruit';
+  }
+
+  @override
+  String get zoneOpened => 'Une nouvelle zone s\'est ouverte !';
+
+  @override
+  String get greetingIstanbul => 'Merhaba';
+
+  @override
+  String get factIstanbul =>
+      'Istanbul est la seule grande ville qui s\'étend sur deux continents.';
+
+  @override
+  String get greetingParis => 'Bonjour';
+
+  @override
+  String get factParis =>
+      'La tour Eiffel grandit d\'environ 15 cm avec la chaleur de l\'été.';
+
+  @override
+  String get greetingRome => 'Ciao';
+
+  @override
+  String get factRome =>
+      'Des milliers d\'euros en pièces sont jetés chaque jour dans la fontaine de Trevi.';
+
+  @override
+  String get greetingTokyo => 'Konnichiwa';
+
+  @override
+  String get factTokyo =>
+      'Tokyo est l\'agglomération la plus peuplée du monde.';
+
+  @override
+  String get greetingCairo => 'Marhaba';
+
+  @override
+  String get factCairo =>
+      'Les pyramides de Gizeh sont la seule merveille du monde antique encore debout.';
+
+  @override
+  String get greetingNewYork => 'Hello';
+
+  @override
+  String get factNewYork => 'Plus de 800 langues sont parlées à New York.';
+
+  @override
+  String get greetingRio => 'Olá';
+
+  @override
+  String get factRio => 'Le Christ Rédempteur a été achevé en 1931.';
+
+  @override
+  String get greetingSydney => 'G\'day';
+
+  @override
+  String get factSydney =>
+      'Le toit de l\'Opéra est couvert de plus d\'un million de tuiles.';
+
+  @override
+  String get passport => 'Passeport';
+
+  @override
+  String get passportHint =>
+      'Chaque session s\'envole vers une ville et ajoute un tampon.';
+
+  @override
+  String localTime(String time) {
+    return 'Heure locale $time';
+  }
+
+  @override
+  String visitedOn(String date) {
+    return 'Visité : $date';
+  }
+
+  @override
+  String minutesInCity(int minutes) {
+    return 'Tu as étudié $minutes min ici';
+  }
+
+  @override
+  String get notVisitedYet => 'Pas encore visité';
+
+  @override
+  String get backToMap => 'Retour à la carte';
+
+  @override
+  String flyingTo(String name) {
+    return 'En vol vers : $name';
+  }
+
+  @override
+  String get mapPacific => 'Océan Pacifique';
+
+  @override
+  String get mapAtlantic => 'Océan Atlantique';
+
+  @override
+  String get mapIndian => 'Océan Indien';
+
+  @override
+  String get mapArctic => 'Océan Arctique';
+
+  @override
+  String get mapSouthern => 'Océan Austral';
+
+  @override
+  String get mapNorthAmerica => 'Amérique du Nord';
+
+  @override
+  String get mapSouthAmerica => 'Amérique du Sud';
+
+  @override
+  String get mapEurope => 'Europe';
+
+  @override
+  String get mapAfrica => 'Afrique';
+
+  @override
+  String get mapAsia => 'Asie';
+
+  @override
+  String get mapOceania => 'Océanie';
+
+  @override
+  String get mapAntarctica => 'Antarctique';
+
+  @override
+  String get passportCityStamps => 'Tampons des villes';
+
+  @override
+  String get passportSpecialStamps => 'Tampons spéciaux';
+
+  @override
+  String get passportSpecialHint =>
+      'Gagnés selon ta façon de voyager. Touche-en un pour savoir comment.';
+
+  @override
+  String get stampLocked => 'Pas encore obtenu';
+
+  @override
+  String stampEarnedOn(String date) {
+    return 'Obtenu le $date';
+  }
+
+  @override
+  String newSpecialStamp(String name) {
+    return 'Nouveau tampon spécial : $name';
+  }
+
+  @override
+  String get statFlights => 'Vols';
+
+  @override
+  String get statDistance => 'Distance';
+
+  @override
+  String get statCities => 'Villes';
+
+  @override
+  String get statContinents => 'Continents';
+
+  @override
+  String kmShort(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get stampFirstFlight => 'Premier vol';
+
+  @override
+  String get stampFirstFlightHow =>
+      'Envole-toi pour la première fois vers une nouvelle ville.';
+
+  @override
+  String get stampEurope => 'Europe';
+
+  @override
+  String get stampEuropeHow => 'Étudie dans une ville européenne.';
+
+  @override
+  String get stampAsia => 'Asie';
+
+  @override
+  String get stampAsiaHow => 'Étudie dans une ville asiatique.';
+
+  @override
+  String get stampAfrica => 'Afrique';
+
+  @override
+  String get stampAfricaHow => 'Étudie dans une ville africaine.';
+
+  @override
+  String get stampNorthAmerica => 'Amérique du Nord';
+
+  @override
+  String get stampNorthAmericaHow => 'Étudie dans une ville nord-américaine.';
+
+  @override
+  String get stampSouthAmerica => 'Amérique du Sud';
+
+  @override
+  String get stampSouthAmericaHow => 'Étudie dans une ville sud-américaine.';
+
+  @override
+  String get stampOceania => 'Océanie';
+
+  @override
+  String get stampOceaniaHow => 'Étudie dans une ville d\'Océanie.';
+
+  @override
+  String get stampEquator => 'Passage de l\'équateur';
+
+  @override
+  String get stampEquatorHow => 'Vole d\'un hémisphère à l\'autre.';
+
+  @override
+  String get stampLongHaul => 'Long-courrier';
+
+  @override
+  String get stampLongHaulHow => 'Fais un seul vol de 8 000 km ou plus.';
+
+  @override
+  String get stampNightLanding => 'Atterrissage de nuit';
+
+  @override
+  String get stampNightLandingHow =>
+      'Atterris dans une ville quand il y fait nuit.';
+
+  @override
+  String get stampHomecoming => 'Retour au bercail';
+
+  @override
+  String get stampHomecomingHow => 'Reviens à Istanbul après un voyage.';
+
+  @override
+  String get stampExplorer => 'Explorateur';
+
+  @override
+  String get stampExplorerHow => 'Vole 10 000 km au total.';
+
+  @override
+  String get stampAroundTheWorld => 'Tour du monde';
+
+  @override
+  String get stampAroundTheWorldHow =>
+      'Vole 40 075 km au total, un tour de l\'équateur.';
+
+  @override
+  String get stampFrequentFlyer => 'Grand voyageur';
+
+  @override
+  String get stampFrequentFlyerHow => 'Fais 10 vols.';
+
+  @override
+  String get stampGoldFlyer => 'Voyageur or';
+
+  @override
+  String get stampGoldFlyerHow => 'Fais 25 vols.';
+
+  @override
+  String get stampWorldTour => 'Tour du monde terminé';
+
+  @override
+  String get stampWorldTourHow => 'Visite toutes les villes du circuit.';
+
+  @override
+  String get tabTogether => 'Ensemble';
+
+  @override
+  String get togetherTitle => 'Étudier ensemble';
+
+  @override
+  String get togetherSubtitle =>
+      'Concentre-toi en même temps que tes amis. Les salles ne s\'ouvrent qu\'avec un code d\'invitation.';
+
+  @override
+  String get cafeCardTitle => 'Étudier au café';
+
+  @override
+  String get cafeCardBody =>
+      'Ouvre une table et invite des amis : 4 tours de 25 min de concentration + 5 min de pause.';
+
+  @override
+  String get flightCardTitle => 'Voler ensemble';
+
+  @override
+  String get flightCardBody =>
+      'Choisis l\'itinéraire ; la durée vient de la distance : 100 km = 1 min de concentration.';
+
+  @override
+  String get joinWithCode => 'Rejoindre avec un code';
+
+  @override
+  String get codeHint => 'ex. K7P2QM';
+
+  @override
+  String get join => 'Rejoindre';
+
+  @override
+  String get codeNotFound =>
+      'Aucune salle ouverte avec ce code, ou elle est pleine.';
+
+  @override
+  String get demoNote =>
+      'Aperçu : les autres sont des amis fictifs pour l\'instant. Les vraies salles arriveront avec les comptes.';
+
+  @override
+  String get myTable => 'Ma table';
+
+  @override
+  String get inviteCode => 'Code d\'invitation';
+
+  @override
+  String get codeCopied => 'Code copié';
+
+  @override
+  String get startTogether => 'Tout le monde est prêt, c\'est parti';
+
+  @override
+  String get waitingHost => 'En attente du lancement par l\'hôte…';
+
+  @override
+  String get roomFocus => 'Concentration';
+
+  @override
+  String get roomBreak => 'Pause';
+
+  @override
+  String get roomLayover => 'Escale';
+
+  @override
+  String get roomLeave => 'Quitter';
+
+  @override
+  String get roomLeaveTitle => 'Quitter la salle ?';
+
+  @override
+  String get roomLeaveBody =>
+      'Les autres continuent ; seule ta plante la plus récente fane.';
+
+  @override
+  String get flightLeaveTitle => 'Sauter en parachute ?';
+
+  @override
+  String get flightLeaveBody =>
+      'L\'avion continue ; seule ta plante la plus récente fane.';
+
+  @override
+  String get stay => 'Rester';
+
+  @override
+  String get roomDoneTitle => 'Vous avez réussi ensemble !';
+
+  @override
+  String roomDoneBody(Object minutes, Object coins) {
+    return '$minutes min de concentration, $coins pièces gagnées.';
+  }
+
+  @override
+  String landedIn(Object city) {
+    return 'Atterri à $city ! 🛬';
+  }
+
+  @override
+  String seatsLeft(Object count) {
+    return 'Encore $count places';
+  }
+
+  @override
+  String get planFrom => 'De';
+
+  @override
+  String get planTo => 'Vers';
+
+  @override
+  String planSummary(Object km, Object minutes) {
+    return '$km km · $minutes min de concentration';
+  }
+
+  @override
+  String planLegs(Object count) {
+    return '$count étapes, escales de 10 min entre elles';
+  }
+
+  @override
+  String get createFlight => 'Créer le vol';
+
+  @override
+  String get openTable => 'Ouvrir une table';
+
+  @override
+  String get memberLeft => 'parti';
+
+  @override
+  String get you => 'Toi';
+
+  @override
+  String get passportGroupStamps => 'Tampons de vols en groupe';
+
+  @override
+  String get passportGroupHint =>
+      'Chaque ville où tu atterris avec des amis tamponne ton passeport.';
+
+  @override
+  String newCityStamp(Object city) {
+    return '$city a été tamponnée dans ton passeport !';
+  }
+
+  @override
+  String get statsCalendar => '12 dernières semaines';
+
+  @override
+  String get statsHours => 'À quelle heure de la journée ?';
+
+  @override
+  String get statsBestDay => 'Meilleur jour';
+
+  @override
+  String get statsAverage => 'Moyenne quotidienne';
+
+  @override
+  String get statsLess => 'Moins';
+
+  @override
+  String get statsMore => 'Plus';
+
+  @override
+  String get statsEmptyTitle => 'Pas encore de statistiques';
+
+  @override
+  String get statsEmptyBody =>
+      'Termine ta première session et ta série, tes graphiques et ton calendrier apparaîtront ici.';
+
+  @override
+  String statsStreakHint(int count) {
+    return 'Plus longue série : $count jours';
+  }
+
+  @override
+  String get statsKeepGoing =>
+      'Une session aujourd\'hui garde ta série en vie !';
+
+  @override
+  String get statsStreakToday => 'Tu as étudié aujourd\'hui, la série continue';
+
+  @override
+  String statsDayValue(String day, int minutes) {
+    return '$day : $minutes min';
+  }
+
+  @override
+  String statsHourValue(int hour, int minutes) {
+    return '$hour:00 · $minutes min';
+  }
+
+  @override
+  String get introSkip => 'Passer';
+
+  @override
+  String get introNext => 'Suivant';
+
+  @override
+  String get introStart => 'C\'est parti';
+
+  @override
+  String get intro1Title => 'Concentre-toi, et ton monde grandit';
+
+  @override
+  String get intro1Body =>
+      'Chaque session ajoute quelque chose à ton monde : un arbre, un animal, un bâtiment, une ville.';
+
+  @override
+  String get intro2Title => 'Un petit coup de pouce';
+
+  @override
+  String get intro2Body =>
+      'Abandonne en cours de route et seule ta plante la plus récente fane. Termine la session suivante et elle revit.';
+
+  @override
+  String get intro3Title => 'Étudier ensemble';
+
+  @override
+  String get intro3Body =>
+      'Concentre-toi avec des amis à une table de café ou dans un vol, avec un minuteur partagé.';
+
+  @override
+  String get roomNameTitle => 'Nomme ta salle';
+
+  @override
+  String get roomNameHint => 'ex. Salle de lecture';
+
+  @override
+  String get roomPresetReading => 'Salle de lecture';
+
+  @override
+  String get roomPresetExam => 'Révisions d\'examen';
+
+  @override
+  String get roomPresetCode => 'Programmation';
+
+  @override
+  String get roomPresetLanguage => 'Pratique des langues';
+
+  @override
+  String get roomPresetQuiet => 'Étude silencieuse';
+
+  @override
+  String get roomCreate => 'Ouvrir la salle';
+
+  @override
+  String get friendsTitle => 'Amis';
+
+  @override
+  String get friendsEmpty =>
+      'Pas encore d\'amis. Ajoute quelqu\'un avec son code ami.';
+
+  @override
+  String get addFriend => 'Ajouter un ami';
+
+  @override
+  String get myFriendCode => 'Ton code ami';
+
+  @override
+  String get myFriendCodeBody =>
+      'Envoie ce code à un ami pour qu\'il puisse t\'ajouter.';
+
+  @override
+  String get friendCodeHint => 'Code de ton ami';
+
+  @override
+  String friendAdded(String name) {
+    return '$name est maintenant ton ami 🎉';
+  }
+
+  @override
+  String get friendNotFound =>
+      'Ce code n\'est pas valide, ou cette personne est déjà dans ta liste.';
+
+  @override
+  String get friendOnline => 'En ligne';
+
+  @override
+  String get friendOffline => 'Hors ligne';
+
+  @override
+  String friendInRoom(String room) {
+    return 'Étudie · $room';
+  }
+
+  @override
+  String get removeFriend => 'Retirer l\'ami';
+
+  @override
+  String get poke => 'Faire coucou';
+
+  @override
+  String get sendCoffee => 'Offrir un café';
+
+  @override
+  String pokeSent(String name) {
+    return 'Tu as fait coucou à $name 👉';
+  }
+
+  @override
+  String pokeWait(String name) {
+    return 'Attends un peu, tu viens de faire coucou à $name.';
+  }
+
+  @override
+  String coffeeSent(String name) {
+    return 'Café offert à $name ☕';
+  }
+
+  @override
+  String eventPoke(String name) {
+    return '$name t\'a fait coucou 👉';
+  }
+
+  @override
+  String eventCoffee(String name) {
+    return '$name t\'a offert un café ☕';
+  }
+
+  @override
+  String eventJoinedRoom(String name, String room) {
+    return '$name est entré dans « $room »';
+  }
+
+  @override
+  String eventFriendAdded(String name) {
+    return '$name et toi êtes maintenant amis';
+  }
+
+  @override
+  String eventMyPoke(String name) {
+    return 'Tu as fait coucou à $name';
+  }
+
+  @override
+  String eventMyCoffee(String name) {
+    return 'Tu as offert un café à $name';
+  }
+
+  @override
+  String get activityTitle => 'Activité';
+
+  @override
+  String get activityEmpty =>
+      'Rien pour l\'instant. Et si tu faisais coucou à un ami ?';
+
+  @override
+  String get pokeBack => 'Répondre au coucou';
+
+  @override
+  String get justNow => 'à l\'instant';
+
+  @override
+  String minutesAgo(int minutes) {
+    return 'il y a $minutes min';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return 'il y a $hours h';
+  }
+
+  @override
+  String get roomSoundOn => 'Activer l\'ambiance';
+
+  @override
+  String get roomSoundOff => 'Couper l\'ambiance';
+
+  @override
+  String seatsSummary(int count) {
+    return '$count étudient';
+  }
+
+  @override
+  String get colorTheme => 'Thème de couleur';
+
+  @override
+  String get paletteSage => 'Sauge';
+
+  @override
+  String get paletteLavender => 'Lavande';
+
+  @override
+  String get paletteOcean => 'Océan';
+
+  @override
+  String get paletteRose => 'Rose';
+
+  @override
+  String get paletteAmber => 'Ambre';
+
+  @override
+  String get myCharacter => 'Mon personnage';
+
+  @override
+  String get editCharacter => 'Modifier ton personnage';
+
+  @override
+  String get editCharacterBody =>
+      'Choisis tes cheveux, vêtements et accessoires ; c\'est ton apparence au café et dans l\'avion.';
+
+  @override
+  String get characterRandom => 'Surprends-moi';
+
+  @override
+  String get tabSkin => 'Peau';
+
+  @override
+  String get tabHair => 'Cheveux';
+
+  @override
+  String get tabClothes => 'Vêtements';
+
+  @override
+  String get tabAccessories => 'Accessoires';
+
+  @override
+  String get skinTone => 'Teint';
+
+  @override
+  String get hairStyle => 'Coiffure';
+
+  @override
+  String get hairColor => 'Couleur des cheveux';
+
+  @override
+  String get topColor => 'Haut';
+
+  @override
+  String get legsColor => 'Pantalon';
+
+  @override
+  String get headItem => 'Sur la tête';
+
+  @override
+  String get faceItem => 'Sur le visage';
+
+  @override
+  String get accessoryColor => 'Couleur de l\'accessoire';
+
+  @override
+  String get optionNone => 'Aucun';
+
+  @override
+  String get hairShort => 'Courts';
+
+  @override
+  String get hairLong => 'Longs';
+
+  @override
+  String get hairBun => 'Chignon';
+
+  @override
+  String get hairCurly => 'Bouclés';
+
+  @override
+  String get hairBob => 'Carré';
+
+  @override
+  String get hairPonytail => 'Queue de cheval';
+
+  @override
+  String get hairNone => 'Chauve';
+
+  @override
+  String get itemCap => 'Casquette';
+
+  @override
+  String get itemBeanie => 'Bonnet';
+
+  @override
+  String get itemHeadphones => 'Casque audio';
+
+  @override
+  String get itemBow => 'Nœud';
+
+  @override
+  String get itemGlasses => 'Lunettes';
+
+  @override
+  String get itemSunglasses => 'Lunettes de soleil';
+
+  @override
+  String get itemBeard => 'Barbe';
+}

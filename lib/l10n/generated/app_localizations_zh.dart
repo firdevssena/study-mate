@@ -1,0 +1,1124 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'Study Mate';
+
+  @override
+  String get tabFocus => '专注';
+
+  @override
+  String get tabWorld => '我的世界';
+
+  @override
+  String get tabStats => '统计';
+
+  @override
+  String get tabSettings => '设置';
+
+  @override
+  String get phaseFocus => '专注';
+
+  @override
+  String get phaseShortBreak => '短休息';
+
+  @override
+  String get phaseLongBreak => '长休息';
+
+  @override
+  String get start => '开始';
+
+  @override
+  String get pause => '暂停';
+
+  @override
+  String get resume => '继续';
+
+  @override
+  String get giveUp => '放弃';
+
+  @override
+  String get skipBreak => '跳过休息';
+
+  @override
+  String pausesLeft(int count) {
+    return '还剩 $count 次暂停';
+  }
+
+  @override
+  String get noPausesLeft => '没有暂停次数了，你可以的！';
+
+  @override
+  String pausedHint(int minutes) {
+    return '已暂停。请在 $minutes 分钟内回来，否则植物会枯萎。';
+  }
+
+  @override
+  String growing(String name) {
+    return '生长中：$name';
+  }
+
+  @override
+  String get giveUpTitle => '要放弃这次专注吗？';
+
+  @override
+  String get giveUpBody => '你最新的植物会有点枯萎。完成一次专注就能让它恢复。';
+
+  @override
+  String get giveUpGraceBody => '你刚开始，不会有任何东西枯萎。';
+
+  @override
+  String get keepGoing => '继续加油';
+
+  @override
+  String get giveUpConfirm => '放弃';
+
+  @override
+  String get sessionDoneTitle => '专注完成！';
+
+  @override
+  String rewardMinutes(int minutes) {
+    return '+$minutes 分钟学习';
+  }
+
+  @override
+  String rewardCoins(int coins) {
+    return '+$coins 金币';
+  }
+
+  @override
+  String newLevelUnlocked(String name) {
+    return '新解锁：$name';
+  }
+
+  @override
+  String get revived => '枯萎的植物又恢复生机了 🌱';
+
+  @override
+  String get wiltedTitle => '你的植物有点枯萎了';
+
+  @override
+  String get notWiltedTitle => '专注结束';
+
+  @override
+  String get pauseTooLongTitle => '暂停时间太长了';
+
+  @override
+  String get breakDoneTitle => '休息结束';
+
+  @override
+  String get breakDoneBody => '准备好下一次专注了吗？';
+
+  @override
+  String get startBreak => '开始休息';
+
+  @override
+  String get startFocus => '开始专注';
+
+  @override
+  String get ok => '好的';
+
+  @override
+  String get notifFocusTitle => '专注完成 🎉';
+
+  @override
+  String get notifFocusBody => '你的新植物已经长好了。休息一下吧！';
+
+  @override
+  String get notifBreakTitle => '休息结束';
+
+  @override
+  String get notifBreakBody => '一起种点新东西吧。';
+
+  @override
+  String get motivationDone0 => '干得好，又近了一步！ 🌟';
+
+  @override
+  String get motivationDone1 => '你的花园在感谢你 🌳';
+
+  @override
+  String get motivationDone2 => '专注的你真好看 ✨';
+
+  @override
+  String get motivationDone3 => '小小专注，大大梦想 💪';
+
+  @override
+  String get motivationDone4 => '你来了，这才最重要 💛';
+
+  @override
+  String get motivationWilt0 => '你的树有点渴了 🌱 再来一次？';
+
+  @override
+  String get motivationWilt1 => '每个人都需要休息。准备好了再回来 💛';
+
+  @override
+  String get motivationWilt2 => '别担心，下一次专注它就会重新开花 🌸';
+
+  @override
+  String get motivationWilt3 => '明天的你会感谢今天再试一次的你 ✨';
+
+  @override
+  String get motivationWilt4 => '小步也算数。试试短一点的？ 🐢';
+
+  @override
+  String get chooseThemeTitle => '选择你的世界';
+
+  @override
+  String get chooseThemeBody => '学习时你想种出什么？随时都可以更换。';
+
+  @override
+  String get continueBtn => '继续';
+
+  @override
+  String coins(int coins) {
+    return '$coins 金币';
+  }
+
+  @override
+  String themeMinutes(int minutes) {
+    return '在这个世界 $minutes 分钟';
+  }
+
+  @override
+  String get changeTheme => '更换世界';
+
+  @override
+  String get levels => '等级';
+
+  @override
+  String get myCollection => '我的收藏';
+
+  @override
+  String get emptyCollection => '完成一次专注，种出你的第一个吧！';
+
+  @override
+  String unlockWithTime(int minutes) {
+    return '$minutes 分钟时解锁';
+  }
+
+  @override
+  String buyFor(int price) {
+    return '$price 🪙';
+  }
+
+  @override
+  String get selected => '已选择';
+
+  @override
+  String get select => '选择';
+
+  @override
+  String get notEnoughCoins => '金币还不够，继续学习吧！';
+
+  @override
+  String unlocked(String name) {
+    return '已解锁：$name';
+  }
+
+  @override
+  String get statsToday => '今天';
+
+  @override
+  String get statsWeek => '本周';
+
+  @override
+  String get statsTotal => '总计';
+
+  @override
+  String get statsStreak => '连续天数';
+
+  @override
+  String get statsLongest => '最长连续';
+
+  @override
+  String get statsSessions => '专注次数';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get last7Days => '最近 7 天';
+
+  @override
+  String get settingsTimer => '计时器';
+
+  @override
+  String get focusMinutes => '专注时长';
+
+  @override
+  String get shortBreakMinutes => '短休息';
+
+  @override
+  String get longBreakMinutes => '长休息';
+
+  @override
+  String get longBreakEvery => '长休息间隔';
+
+  @override
+  String sessionsCount(int count) {
+    return '$count 次专注';
+  }
+
+  @override
+  String get settingsAppearance => '外观';
+
+  @override
+  String get themeSystem => '跟随系统';
+
+  @override
+  String get themeLight => '浅色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get languageSystem => '设备语言';
+
+  @override
+  String get settingsAppliesNext => '计时器的修改将在下一次专注生效。';
+
+  @override
+  String get loading => '加载中…';
+
+  @override
+  String get errorGeneric => '出了点问题，请重试。';
+
+  @override
+  String semanticTimer(int minutes, int seconds) {
+    return '还剩 $minutes 分 $seconds 秒';
+  }
+
+  @override
+  String get studyInThisWorld => '在这个世界学习';
+
+  @override
+  String get currentWorld => '你在这里';
+
+  @override
+  String get lockedDuringSession => '专注期间无法更改。';
+
+  @override
+  String get buildThis => '建造这个';
+
+  @override
+  String get buildingNext => '下一个建造';
+
+  @override
+  String get underConstruction => '建造中';
+
+  @override
+  String builtTimes(int count) {
+    return '已建造 $count 次';
+  }
+
+  @override
+  String get notBuiltYet => '还没有建造。用一次专注来建造它吧！';
+
+  @override
+  String openedOn(String date) {
+    return '开放：$date';
+  }
+
+  @override
+  String minutesOnBuilding(int minutes) {
+    return '你为它学习了 $minutes 分钟';
+  }
+
+  @override
+  String get wiltedBuilding => '有点破旧了。下一次专注会修好它。';
+
+  @override
+  String lockedNeeds(int minutes, int price) {
+    return '$minutes 分钟后或用 $price 金币开启';
+  }
+
+  @override
+  String get reduceMotion => '减少动态效果';
+
+  @override
+  String get reduceMotionBody => '关闭世界动画';
+
+  @override
+  String worldSceneLabel(String name, int built, int total) {
+    return '$name：已获得 $built/$total';
+  }
+
+  @override
+  String get tapThemeToChange => '点按更换世界';
+
+  @override
+  String get ambientSound => '环境音';
+
+  @override
+  String get ambientSoundBody => '太空中的低鸣，海底的气泡和水声';
+
+  @override
+  String themeRetired(String name, String next) {
+    return '“$name”世界已下线。我们已带你前往$next；你的金币和时长都在。';
+  }
+
+  @override
+  String get panelExpand => '展开面板';
+
+  @override
+  String get panelCollapse => '收起面板';
+
+  @override
+  String get realSeasons => '真实季节';
+
+  @override
+  String get realSeasonsBody => '果园会跟随日历上的季节变化';
+
+  @override
+  String plantedOn(String date) {
+    return '种植于：$date';
+  }
+
+  @override
+  String treesOf(int count) {
+    return '这种水果有 $count 棵树';
+  }
+
+  @override
+  String get zoneOpened => '新区域开放了！';
+
+  @override
+  String get greetingIstanbul => 'Merhaba';
+
+  @override
+  String get factIstanbul => '伊斯坦布尔是唯一横跨两大洲的大城市。';
+
+  @override
+  String get greetingParis => 'Bonjour';
+
+  @override
+  String get factParis => '埃菲尔铁塔在夏天高温下会长高约 15 厘米。';
+
+  @override
+  String get greetingRome => 'Ciao';
+
+  @override
+  String get factRome => '每天都有价值数千欧元的硬币被扔进特雷维喷泉。';
+
+  @override
+  String get greetingTokyo => 'Konnichiwa';
+
+  @override
+  String get factTokyo => '东京是世界上人口最多的都市圈。';
+
+  @override
+  String get greetingCairo => 'Marhaba';
+
+  @override
+  String get factCairo => '吉萨金字塔是古代世界七大奇迹中唯一留存至今的。';
+
+  @override
+  String get greetingNewYork => 'Hello';
+
+  @override
+  String get factNewYork => '纽约有超过 800 种语言在使用。';
+
+  @override
+  String get greetingRio => 'Olá';
+
+  @override
+  String get factRio => '救世基督像于 1931 年建成。';
+
+  @override
+  String get greetingSydney => 'G\'day';
+
+  @override
+  String get factSydney => '悉尼歌剧院的屋顶覆盖着一百多万块瓷砖。';
+
+  @override
+  String get passport => '护照';
+
+  @override
+  String get passportHint => '每次专注都会飞往一座城市，盖上一个印章。';
+
+  @override
+  String localTime(String time) {
+    return '当地时间 $time';
+  }
+
+  @override
+  String visitedOn(String date) {
+    return '到访：$date';
+  }
+
+  @override
+  String minutesInCity(int minutes) {
+    return '你在这里学习了 $minutes 分钟';
+  }
+
+  @override
+  String get notVisitedYet => '尚未到访';
+
+  @override
+  String get backToMap => '返回地图';
+
+  @override
+  String flyingTo(String name) {
+    return '飞往：$name';
+  }
+
+  @override
+  String get mapPacific => '太平洋';
+
+  @override
+  String get mapAtlantic => '大西洋';
+
+  @override
+  String get mapIndian => '印度洋';
+
+  @override
+  String get mapArctic => '北冰洋';
+
+  @override
+  String get mapSouthern => '南大洋';
+
+  @override
+  String get mapNorthAmerica => '北美洲';
+
+  @override
+  String get mapSouthAmerica => '南美洲';
+
+  @override
+  String get mapEurope => '欧洲';
+
+  @override
+  String get mapAfrica => '非洲';
+
+  @override
+  String get mapAsia => '亚洲';
+
+  @override
+  String get mapOceania => '大洋洲';
+
+  @override
+  String get mapAntarctica => '南极洲';
+
+  @override
+  String get passportCityStamps => '城市印章';
+
+  @override
+  String get passportSpecialStamps => '特别印章';
+
+  @override
+  String get passportSpecialHint => '根据你的旅行方式获得。点按查看获得方法。';
+
+  @override
+  String get stampLocked => '尚未获得';
+
+  @override
+  String stampEarnedOn(String date) {
+    return '$date 获得';
+  }
+
+  @override
+  String newSpecialStamp(String name) {
+    return '新的特别印章：$name';
+  }
+
+  @override
+  String get statFlights => '航班';
+
+  @override
+  String get statDistance => '距离';
+
+  @override
+  String get statCities => '城市';
+
+  @override
+  String get statContinents => '大洲';
+
+  @override
+  String kmShort(String km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get stampFirstFlight => '首次飞行';
+
+  @override
+  String get stampFirstFlightHow => '第一次飞往一座新城市。';
+
+  @override
+  String get stampEurope => '欧洲';
+
+  @override
+  String get stampEuropeHow => '在欧洲城市学习。';
+
+  @override
+  String get stampAsia => '亚洲';
+
+  @override
+  String get stampAsiaHow => '在亚洲城市学习。';
+
+  @override
+  String get stampAfrica => '非洲';
+
+  @override
+  String get stampAfricaHow => '在非洲城市学习。';
+
+  @override
+  String get stampNorthAmerica => '北美洲';
+
+  @override
+  String get stampNorthAmericaHow => '在北美城市学习。';
+
+  @override
+  String get stampSouthAmerica => '南美洲';
+
+  @override
+  String get stampSouthAmericaHow => '在南美城市学习。';
+
+  @override
+  String get stampOceania => '大洋洲';
+
+  @override
+  String get stampOceaniaHow => '在大洋洲城市学习。';
+
+  @override
+  String get stampEquator => '穿越赤道';
+
+  @override
+  String get stampEquatorHow => '从一个半球飞到另一个半球。';
+
+  @override
+  String get stampLongHaul => '远程航线';
+
+  @override
+  String get stampLongHaulHow => '单次飞行 8,000 公里以上。';
+
+  @override
+  String get stampNightLanding => '夜间降落';
+
+  @override
+  String get stampNightLandingHow => '在当地是夜晚的城市降落。';
+
+  @override
+  String get stampHomecoming => '回家';
+
+  @override
+  String get stampHomecomingHow => '旅行后飞回伊斯坦布尔。';
+
+  @override
+  String get stampExplorer => '探险家';
+
+  @override
+  String get stampExplorerHow => '累计飞行 10,000 公里。';
+
+  @override
+  String get stampAroundTheWorld => '环游世界';
+
+  @override
+  String get stampAroundTheWorldHow => '累计飞行 40,075 公里，绕赤道一圈。';
+
+  @override
+  String get stampFrequentFlyer => '常旅客';
+
+  @override
+  String get stampFrequentFlyerHow => '完成 10 次飞行。';
+
+  @override
+  String get stampGoldFlyer => '金卡旅客';
+
+  @override
+  String get stampGoldFlyerHow => '完成 25 次飞行。';
+
+  @override
+  String get stampWorldTour => '环球之旅完成';
+
+  @override
+  String get stampWorldTourHow => '到访路线上的每一座城市。';
+
+  @override
+  String get tabTogether => '一起';
+
+  @override
+  String get togetherTitle => '一起学习';
+
+  @override
+  String get togetherSubtitle => '和朋友同时专注。房间只能通过邀请码进入。';
+
+  @override
+  String get cafeCardTitle => '在咖啡馆学习';
+
+  @override
+  String get cafeCardBody => '开一张桌子邀请朋友：4 轮 25 分钟专注 + 5 分钟休息。';
+
+  @override
+  String get flightCardTitle => '一起飞行';
+
+  @override
+  String get flightCardBody => '选择航线，时长由距离决定：100 公里 = 1 分钟专注。';
+
+  @override
+  String get joinWithCode => '用邀请码加入';
+
+  @override
+  String get codeHint => '例如 K7P2QM';
+
+  @override
+  String get join => '加入';
+
+  @override
+  String get codeNotFound => '没有使用该邀请码的开放房间，或房间已满。';
+
+  @override
+  String get demoNote => '预览：目前其他人是示例好友。真正的房间将随账号功能推出。';
+
+  @override
+  String get myTable => '我的桌子';
+
+  @override
+  String get inviteCode => '邀请码';
+
+  @override
+  String get codeCopied => '邀请码已复制';
+
+  @override
+  String get startTogether => '大家都准备好了，开始';
+
+  @override
+  String get waitingHost => '等待房主开始…';
+
+  @override
+  String get roomFocus => '专注';
+
+  @override
+  String get roomBreak => '休息';
+
+  @override
+  String get roomLayover => '中转';
+
+  @override
+  String get roomLeave => '离开';
+
+  @override
+  String get roomLeaveTitle => '要离开房间吗？';
+
+  @override
+  String get roomLeaveBody => '其他人会继续；只有你最新的植物会枯萎。';
+
+  @override
+  String get flightLeaveTitle => '要跳伞离开吗？';
+
+  @override
+  String get flightLeaveBody => '飞机会继续飞行；只有你最新的植物会枯萎。';
+
+  @override
+  String get stay => '留下';
+
+  @override
+  String get roomDoneTitle => '你们一起做到了！';
+
+  @override
+  String roomDoneBody(Object minutes, Object coins) {
+    return '专注 $minutes 分钟，获得 $coins 金币。';
+  }
+
+  @override
+  String landedIn(Object city) {
+    return '抵达$city！ 🛬';
+  }
+
+  @override
+  String seatsLeft(Object count) {
+    return '还剩 $count 个座位';
+  }
+
+  @override
+  String get planFrom => '出发';
+
+  @override
+  String get planTo => '到达';
+
+  @override
+  String planSummary(Object km, Object minutes) {
+    return '$km 公里 · 专注 $minutes 分钟';
+  }
+
+  @override
+  String planLegs(Object count) {
+    return '$count 段航程，中间中转 10 分钟';
+  }
+
+  @override
+  String get createFlight => '创建航班';
+
+  @override
+  String get openTable => '开一张桌子';
+
+  @override
+  String get memberLeft => '已离开';
+
+  @override
+  String get you => '你';
+
+  @override
+  String get passportGroupStamps => '团体航班印章';
+
+  @override
+  String get passportGroupHint => '和朋友一起降落的每座城市都会盖进你的护照。';
+
+  @override
+  String newCityStamp(Object city) {
+    return '$city已盖进你的护照！';
+  }
+
+  @override
+  String get statsCalendar => '最近 12 周';
+
+  @override
+  String get statsHours => '一天中的哪个时段？';
+
+  @override
+  String get statsBestDay => '最佳一天';
+
+  @override
+  String get statsAverage => '每日平均';
+
+  @override
+  String get statsLess => '少';
+
+  @override
+  String get statsMore => '多';
+
+  @override
+  String get statsEmptyTitle => '还没有统计';
+
+  @override
+  String get statsEmptyBody => '完成第一次专注后，连续天数、图表和日历会显示在这里。';
+
+  @override
+  String statsStreakHint(int count) {
+    return '最长连续：$count 天';
+  }
+
+  @override
+  String get statsKeepGoing => '今天专注一次就能保持连续！';
+
+  @override
+  String get statsStreakToday => '今天已学习，连续继续';
+
+  @override
+  String statsDayValue(String day, int minutes) {
+    return '$day：$minutes 分钟';
+  }
+
+  @override
+  String statsHourValue(int hour, int minutes) {
+    return '$hour:00 · $minutes 分钟';
+  }
+
+  @override
+  String get introSkip => '跳过';
+
+  @override
+  String get introNext => '下一步';
+
+  @override
+  String get introStart => '开始吧';
+
+  @override
+  String get intro1Title => '专注，你的世界就会成长';
+
+  @override
+  String get intro1Body => '每次专注都会为你的世界添上一样东西：一棵树、一只动物、一座建筑、一座城市。';
+
+  @override
+  String get intro2Title => '温柔的提醒';
+
+  @override
+  String get intro2Body => '中途放弃只会让最新的植物枯萎。完成下一次专注，它就会复活。';
+
+  @override
+  String get intro3Title => '一起学习';
+
+  @override
+  String get intro3Body => '和朋友在同一张咖啡桌或同一架航班上，用同一个计时器专注。';
+
+  @override
+  String get roomNameTitle => '给房间起个名字';
+
+  @override
+  String get roomNameHint => '例如 阅读室';
+
+  @override
+  String get roomPresetReading => '阅读室';
+
+  @override
+  String get roomPresetExam => '备考';
+
+  @override
+  String get roomPresetCode => '编程';
+
+  @override
+  String get roomPresetLanguage => '语言练习';
+
+  @override
+  String get roomPresetQuiet => '安静自习';
+
+  @override
+  String get roomCreate => '开启房间';
+
+  @override
+  String get friendsTitle => '好友';
+
+  @override
+  String get friendsEmpty => '还没有好友。用好友码添加吧。';
+
+  @override
+  String get addFriend => '添加好友';
+
+  @override
+  String get myFriendCode => '你的好友码';
+
+  @override
+  String get myFriendCodeBody => '把这个码发给朋友，他们就能添加你。';
+
+  @override
+  String get friendCodeHint => '朋友的好友码';
+
+  @override
+  String friendAdded(String name) {
+    return '$name 已成为你的好友 🎉';
+  }
+
+  @override
+  String get friendNotFound => '好友码无效，或此人已在你的列表中。';
+
+  @override
+  String get friendOnline => '在线';
+
+  @override
+  String get friendOffline => '离线';
+
+  @override
+  String friendInRoom(String room) {
+    return '学习中 · $room';
+  }
+
+  @override
+  String get removeFriend => '删除好友';
+
+  @override
+  String get poke => '戳一下';
+
+  @override
+  String get sendCoffee => '送杯咖啡';
+
+  @override
+  String pokeSent(String name) {
+    return '你戳了 $name 👉';
+  }
+
+  @override
+  String pokeWait(String name) {
+    return '稍等一下，你刚戳过 $name。';
+  }
+
+  @override
+  String coffeeSent(String name) {
+    return '已给 $name 送咖啡 ☕';
+  }
+
+  @override
+  String eventPoke(String name) {
+    return '$name 戳了你 👉';
+  }
+
+  @override
+  String eventCoffee(String name) {
+    return '$name 送了你一杯咖啡 ☕';
+  }
+
+  @override
+  String eventJoinedRoom(String name, String room) {
+    return '$name 进入了“$room”';
+  }
+
+  @override
+  String eventFriendAdded(String name) {
+    return '你和 $name 成为了好友';
+  }
+
+  @override
+  String eventMyPoke(String name) {
+    return '你戳了 $name';
+  }
+
+  @override
+  String eventMyCoffee(String name) {
+    return '你给 $name 送了咖啡';
+  }
+
+  @override
+  String get activityTitle => '动态';
+
+  @override
+  String get activityEmpty => '还没有动态。戳戳朋友吧？';
+
+  @override
+  String get pokeBack => '戳回去';
+
+  @override
+  String get justNow => '刚刚';
+
+  @override
+  String minutesAgo(int minutes) {
+    return '$minutes 分钟前';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return '$hours 小时前';
+  }
+
+  @override
+  String get roomSoundOn => '打开环境音';
+
+  @override
+  String get roomSoundOff => '关闭环境音';
+
+  @override
+  String seatsSummary(int count) {
+    return '$count 人在学习';
+  }
+
+  @override
+  String get colorTheme => '配色主题';
+
+  @override
+  String get paletteSage => '鼠尾草';
+
+  @override
+  String get paletteLavender => '薰衣草';
+
+  @override
+  String get paletteOcean => '海洋';
+
+  @override
+  String get paletteRose => '玫瑰';
+
+  @override
+  String get paletteAmber => '琥珀';
+
+  @override
+  String get myCharacter => '我的角色';
+
+  @override
+  String get editCharacter => '编辑角色';
+
+  @override
+  String get editCharacterBody => '选择发型、衣服和配饰；在咖啡馆和飞机上你就是这个样子。';
+
+  @override
+  String get characterRandom => '随机一下';
+
+  @override
+  String get tabSkin => '肤色';
+
+  @override
+  String get tabHair => '头发';
+
+  @override
+  String get tabClothes => '衣服';
+
+  @override
+  String get tabAccessories => '配饰';
+
+  @override
+  String get skinTone => '肤色';
+
+  @override
+  String get hairStyle => '发型';
+
+  @override
+  String get hairColor => '发色';
+
+  @override
+  String get topColor => '上衣';
+
+  @override
+  String get legsColor => '裤子';
+
+  @override
+  String get headItem => '头部';
+
+  @override
+  String get faceItem => '脸部';
+
+  @override
+  String get accessoryColor => '配饰颜色';
+
+  @override
+  String get optionNone => '无';
+
+  @override
+  String get hairShort => '短发';
+
+  @override
+  String get hairLong => '长发';
+
+  @override
+  String get hairBun => '丸子头';
+
+  @override
+  String get hairCurly => '卷发';
+
+  @override
+  String get hairBob => '波波头';
+
+  @override
+  String get hairPonytail => '马尾';
+
+  @override
+  String get hairNone => '光头';
+
+  @override
+  String get itemCap => '棒球帽';
+
+  @override
+  String get itemBeanie => '针织帽';
+
+  @override
+  String get itemHeadphones => '耳机';
+
+  @override
+  String get itemBow => '蝴蝶结';
+
+  @override
+  String get itemGlasses => '眼镜';
+
+  @override
+  String get itemSunglasses => '墨镜';
+
+  @override
+  String get itemBeard => '胡子';
+}

@@ -1,0 +1,1161 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'Study Mate';
+
+  @override
+  String get tabFocus => 'Фокус';
+
+  @override
+  String get tabWorld => 'Мой мир';
+
+  @override
+  String get tabStats => 'Статистика';
+
+  @override
+  String get tabSettings => 'Настройки';
+
+  @override
+  String get phaseFocus => 'Фокус';
+
+  @override
+  String get phaseShortBreak => 'Короткий перерыв';
+
+  @override
+  String get phaseLongBreak => 'Длинный перерыв';
+
+  @override
+  String get start => 'Начать';
+
+  @override
+  String get pause => 'Пауза';
+
+  @override
+  String get resume => 'Продолжить';
+
+  @override
+  String get giveUp => 'Сдаться';
+
+  @override
+  String get skipBreak => 'Пропустить перерыв';
+
+  @override
+  String pausesLeft(int count) {
+    return 'Осталось пауз: $count';
+  }
+
+  @override
+  String get noPausesLeft => 'Пауз больше нет, ты справишься!';
+
+  @override
+  String pausedHint(int minutes) {
+    return 'Пауза. Вернись в течение $minutes мин, иначе растение завянет.';
+  }
+
+  @override
+  String growing(String name) {
+    return 'Растёт: $name';
+  }
+
+  @override
+  String get giveUpTitle => 'Прервать эту сессию?';
+
+  @override
+  String get giveUpBody =>
+      'Твоё новое растение немного завянет. Одна завершённая сессия вернёт его.';
+
+  @override
+  String get giveUpGraceBody => 'Ты только начал, ничего не завянет.';
+
+  @override
+  String get keepGoing => 'Продолжить';
+
+  @override
+  String get giveUpConfirm => 'Сдаться';
+
+  @override
+  String get sessionDoneTitle => 'Сессия завершена!';
+
+  @override
+  String rewardMinutes(int minutes) {
+    return '+$minutes мин учёбы';
+  }
+
+  @override
+  String rewardCoins(int coins) {
+    return '+$coins монет';
+  }
+
+  @override
+  String newLevelUnlocked(String name) {
+    return 'Открыто новое: $name';
+  }
+
+  @override
+  String get revived => 'Увядшие растения снова свежие 🌱';
+
+  @override
+  String get wiltedTitle => 'Растение немного завяло';
+
+  @override
+  String get notWiltedTitle => 'Сессия завершена';
+
+  @override
+  String get pauseTooLongTitle => 'Пауза была слишком долгой';
+
+  @override
+  String get breakDoneTitle => 'Перерыв окончен';
+
+  @override
+  String get breakDoneBody => 'Готов к следующей сессии фокуса?';
+
+  @override
+  String get startBreak => 'Начать перерыв';
+
+  @override
+  String get startFocus => 'Начать фокус';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get notifFocusTitle => 'Сессия фокуса завершена 🎉';
+
+  @override
+  String get notifFocusBody => 'Новое растение готово. Время отдохнуть!';
+
+  @override
+  String get notifBreakTitle => 'Перерыв окончен';
+
+  @override
+  String get notifBreakBody => 'Давай вырастим что-нибудь новое.';
+
+  @override
+  String get motivationDone0 => 'Отлично, ещё на шаг ближе! 🌟';
+
+  @override
+  String get motivationDone1 => 'Твой сад благодарит тебя 🌳';
+
+  @override
+  String get motivationDone2 => 'Сосредоточенность тебе к лицу ✨';
+
+  @override
+  String get motivationDone3 => 'Маленькие сессии, большие мечты 💪';
+
+  @override
+  String get motivationDone4 => 'Ты пришёл, и это главное 💛';
+
+  @override
+  String get motivationWilt0 => 'Дерево немного хочет пить 🌱 Ещё одну сессию?';
+
+  @override
+  String get motivationWilt1 =>
+      'Всем нужна передышка. Возвращайся, когда будешь готов 💛';
+
+  @override
+  String get motivationWilt2 =>
+      'Не переживай, со следующей сессией оно снова зацветёт 🌸';
+
+  @override
+  String get motivationWilt3 =>
+      'Завтрашний ты скажет спасибо за то, что ты попробовал снова ✨';
+
+  @override
+  String get motivationWilt4 =>
+      'Маленькие шаги тоже считаются. Попробуем покороче? 🐢';
+
+  @override
+  String get chooseThemeTitle => 'Выбери свой мир';
+
+  @override
+  String get chooseThemeBody =>
+      'Что ты хочешь выращивать, пока учишься? Сменить можно в любой момент.';
+
+  @override
+  String get continueBtn => 'Продолжить';
+
+  @override
+  String coins(int coins) {
+    return '$coins монет';
+  }
+
+  @override
+  String themeMinutes(int minutes) {
+    return '$minutes мин в этом мире';
+  }
+
+  @override
+  String get changeTheme => 'Сменить мир';
+
+  @override
+  String get levels => 'Уровни';
+
+  @override
+  String get myCollection => 'Моя коллекция';
+
+  @override
+  String get emptyCollection =>
+      'Заверши сессию фокуса, чтобы вырастить первое!';
+
+  @override
+  String unlockWithTime(int minutes) {
+    return 'Откроется на $minutes мин';
+  }
+
+  @override
+  String buyFor(int price) {
+    return '$price 🪙';
+  }
+
+  @override
+  String get selected => 'Выбрано';
+
+  @override
+  String get select => 'Выбрать';
+
+  @override
+  String get notEnoughCoins => 'Монет пока не хватает, продолжай учиться!';
+
+  @override
+  String unlocked(String name) {
+    return 'Открыто: $name';
+  }
+
+  @override
+  String get statsToday => 'Сегодня';
+
+  @override
+  String get statsWeek => 'Эта неделя';
+
+  @override
+  String get statsTotal => 'Всего';
+
+  @override
+  String get statsStreak => 'Серия';
+
+  @override
+  String get statsLongest => 'Лучшая серия';
+
+  @override
+  String get statsSessions => 'Сессии';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get last7Days => 'Последние 7 дней';
+
+  @override
+  String get settingsTimer => 'Таймер';
+
+  @override
+  String get focusMinutes => 'Длительность фокуса';
+
+  @override
+  String get shortBreakMinutes => 'Короткий перерыв';
+
+  @override
+  String get longBreakMinutes => 'Длинный перерыв';
+
+  @override
+  String get longBreakEvery => 'Длинный перерыв после';
+
+  @override
+  String sessionsCount(int count) {
+    return 'Сессий: $count';
+  }
+
+  @override
+  String get settingsAppearance => 'Оформление';
+
+  @override
+  String get themeSystem => 'Системная';
+
+  @override
+  String get themeLight => 'Светлая';
+
+  @override
+  String get themeDark => 'Тёмная';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get languageSystem => 'Язык устройства';
+
+  @override
+  String get settingsAppliesNext =>
+      'Изменения таймера вступят в силу со следующей сессии.';
+
+  @override
+  String get loading => 'Загрузка…';
+
+  @override
+  String get errorGeneric => 'Что-то пошло не так. Попробуй ещё раз.';
+
+  @override
+  String semanticTimer(int minutes, int seconds) {
+    return 'Осталось $minutes мин $seconds с';
+  }
+
+  @override
+  String get studyInThisWorld => 'Учиться в этом мире';
+
+  @override
+  String get currentWorld => 'Ты здесь';
+
+  @override
+  String get lockedDuringSession => 'Нельзя изменить во время сессии.';
+
+  @override
+  String get buildThis => 'Построить это';
+
+  @override
+  String get buildingNext => 'Следующая постройка';
+
+  @override
+  String get underConstruction => 'Строится';
+
+  @override
+  String builtTimes(int count) {
+    return 'Построено раз: $count';
+  }
+
+  @override
+  String get notBuiltYet =>
+      'Ещё не построено. Построй с помощью сессии фокуса!';
+
+  @override
+  String openedOn(String date) {
+    return 'Открыто: $date';
+  }
+
+  @override
+  String minutesOnBuilding(int minutes) {
+    return 'Ты учился ради этого $minutes мин';
+  }
+
+  @override
+  String get wiltedBuilding =>
+      'Немного обветшало. Следующая сессия всё починит.';
+
+  @override
+  String lockedNeeds(int minutes, int price) {
+    return 'Откроется через $minutes мин или за $price монет';
+  }
+
+  @override
+  String get reduceMotion => 'Меньше движения';
+
+  @override
+  String get reduceMotionBody => 'Выключает анимации мира';
+
+  @override
+  String worldSceneLabel(String name, int built, int total) {
+    return '$name: получено $built из $total';
+  }
+
+  @override
+  String get tapThemeToChange => 'Нажми, чтобы сменить мир';
+
+  @override
+  String get ambientSound => 'Фоновый звук';
+
+  @override
+  String get ambientSoundBody =>
+      'Тихий гул в космосе, пузырьки и вода под морем';
+
+  @override
+  String themeRetired(String name, String next) {
+    return 'Мир «$name» закрыт. Мы перенесли тебя в $next; монеты и минуты сохранены.';
+  }
+
+  @override
+  String get panelExpand => 'Развернуть панель';
+
+  @override
+  String get panelCollapse => 'Свернуть панель';
+
+  @override
+  String get realSeasons => 'Настоящие времена года';
+
+  @override
+  String get realSeasonsBody => 'Сад меняется вместе с сезоном по календарю';
+
+  @override
+  String plantedOn(String date) {
+    return 'Посажено: $date';
+  }
+
+  @override
+  String treesOf(int count) {
+    return 'Деревьев этого фрукта: $count';
+  }
+
+  @override
+  String get zoneOpened => 'Открылась новая зона!';
+
+  @override
+  String get greetingIstanbul => 'Merhaba';
+
+  @override
+  String get factIstanbul =>
+      'Стамбул — единственный крупный город, раскинувшийся на двух континентах.';
+
+  @override
+  String get greetingParis => 'Bonjour';
+
+  @override
+  String get factParis =>
+      'В летнюю жару Эйфелева башня вырастает примерно на 15 см.';
+
+  @override
+  String get greetingRome => 'Ciao';
+
+  @override
+  String get factRome =>
+      'Каждый день в фонтан Треви бросают монет на тысячи евро.';
+
+  @override
+  String get greetingTokyo => 'Konnichiwa';
+
+  @override
+  String get factTokyo => 'Токио — самая населённая агломерация в мире.';
+
+  @override
+  String get greetingCairo => 'Marhaba';
+
+  @override
+  String get factCairo =>
+      'Пирамиды Гизы — единственное сохранившееся чудо света древности.';
+
+  @override
+  String get greetingNewYork => 'Hello';
+
+  @override
+  String get factNewYork => 'В Нью-Йорке говорят более чем на 800 языках.';
+
+  @override
+  String get greetingRio => 'Olá';
+
+  @override
+  String get factRio => 'Статуя Христа-Искупителя была завершена в 1931 году.';
+
+  @override
+  String get greetingSydney => 'G\'day';
+
+  @override
+  String get factSydney =>
+      'Крыша Сиднейского оперного театра покрыта более чем миллионом плиток.';
+
+  @override
+  String get passport => 'Паспорт';
+
+  @override
+  String get passportHint => 'Каждая сессия — полёт в город и новый штамп.';
+
+  @override
+  String localTime(String time) {
+    return 'Местное время $time';
+  }
+
+  @override
+  String visitedOn(String date) {
+    return 'Посещено: $date';
+  }
+
+  @override
+  String minutesInCity(int minutes) {
+    return 'Ты учился здесь $minutes мин';
+  }
+
+  @override
+  String get notVisitedYet => 'Ещё не посещено';
+
+  @override
+  String get backToMap => 'Назад к карте';
+
+  @override
+  String flyingTo(String name) {
+    return 'Летим в: $name';
+  }
+
+  @override
+  String get mapPacific => 'Тихий океан';
+
+  @override
+  String get mapAtlantic => 'Атлантический океан';
+
+  @override
+  String get mapIndian => 'Индийский океан';
+
+  @override
+  String get mapArctic => 'Северный Ледовитый океан';
+
+  @override
+  String get mapSouthern => 'Южный океан';
+
+  @override
+  String get mapNorthAmerica => 'Северная Америка';
+
+  @override
+  String get mapSouthAmerica => 'Южная Америка';
+
+  @override
+  String get mapEurope => 'Европа';
+
+  @override
+  String get mapAfrica => 'Африка';
+
+  @override
+  String get mapAsia => 'Азия';
+
+  @override
+  String get mapOceania => 'Океания';
+
+  @override
+  String get mapAntarctica => 'Антарктида';
+
+  @override
+  String get passportCityStamps => 'Штампы городов';
+
+  @override
+  String get passportSpecialStamps => 'Особые штампы';
+
+  @override
+  String get passportSpecialHint =>
+      'Даются за то, как ты путешествуешь. Нажми, чтобы узнать как.';
+
+  @override
+  String get stampLocked => 'Ещё не получен';
+
+  @override
+  String stampEarnedOn(String date) {
+    return 'Получен $date';
+  }
+
+  @override
+  String newSpecialStamp(String name) {
+    return 'Новый особый штамп: $name';
+  }
+
+  @override
+  String get statFlights => 'Перелёты';
+
+  @override
+  String get statDistance => 'Расстояние';
+
+  @override
+  String get statCities => 'Города';
+
+  @override
+  String get statContinents => 'Континенты';
+
+  @override
+  String kmShort(String km) {
+    return '$km км';
+  }
+
+  @override
+  String get stampFirstFlight => 'Первый полёт';
+
+  @override
+  String get stampFirstFlightHow => 'Впервые слетай в новый город.';
+
+  @override
+  String get stampEurope => 'Европа';
+
+  @override
+  String get stampEuropeHow => 'Поучись в европейском городе.';
+
+  @override
+  String get stampAsia => 'Азия';
+
+  @override
+  String get stampAsiaHow => 'Поучись в азиатском городе.';
+
+  @override
+  String get stampAfrica => 'Африка';
+
+  @override
+  String get stampAfricaHow => 'Поучись в африканском городе.';
+
+  @override
+  String get stampNorthAmerica => 'Северная Америка';
+
+  @override
+  String get stampNorthAmericaHow => 'Поучись в городе Северной Америки.';
+
+  @override
+  String get stampSouthAmerica => 'Южная Америка';
+
+  @override
+  String get stampSouthAmericaHow => 'Поучись в городе Южной Америки.';
+
+  @override
+  String get stampOceania => 'Океания';
+
+  @override
+  String get stampOceaniaHow => 'Поучись в городе Океании.';
+
+  @override
+  String get stampEquator => 'Пересечение экватора';
+
+  @override
+  String get stampEquatorHow => 'Перелети из одного полушария в другое.';
+
+  @override
+  String get stampLongHaul => 'Дальний рейс';
+
+  @override
+  String get stampLongHaulHow => 'Соверши один перелёт на 8000 км или больше.';
+
+  @override
+  String get stampNightLanding => 'Ночная посадка';
+
+  @override
+  String get stampNightLandingHow => 'Приземлись в городе, где сейчас ночь.';
+
+  @override
+  String get stampHomecoming => 'Возвращение домой';
+
+  @override
+  String get stampHomecomingHow => 'Вернись в Стамбул после путешествия.';
+
+  @override
+  String get stampExplorer => 'Исследователь';
+
+  @override
+  String get stampExplorerHow => 'Пролети в сумме 10 000 км.';
+
+  @override
+  String get stampAroundTheWorld => 'Вокруг света';
+
+  @override
+  String get stampAroundTheWorldHow =>
+      'Пролети в сумме 40 075 км — один оборот по экватору.';
+
+  @override
+  String get stampFrequentFlyer => 'Частый пассажир';
+
+  @override
+  String get stampFrequentFlyerHow => 'Соверши 10 перелётов.';
+
+  @override
+  String get stampGoldFlyer => 'Золотой пассажир';
+
+  @override
+  String get stampGoldFlyerHow => 'Соверши 25 перелётов.';
+
+  @override
+  String get stampWorldTour => 'Кругосветка пройдена';
+
+  @override
+  String get stampWorldTourHow => 'Посети все города маршрута.';
+
+  @override
+  String get tabTogether => 'Вместе';
+
+  @override
+  String get togetherTitle => 'Учиться вместе';
+
+  @override
+  String get togetherSubtitle =>
+      'Сосредоточься одновременно с друзьями. Комнаты открываются только по коду приглашения.';
+
+  @override
+  String get cafeCardTitle => 'Учиться в кафе';
+
+  @override
+  String get cafeCardBody =>
+      'Открой столик и позови друзей: 4 раунда по 25 мин фокуса + 5 мин перерыва.';
+
+  @override
+  String get flightCardTitle => 'Лететь вместе';
+
+  @override
+  String get flightCardBody =>
+      'Выбери маршрут; время зависит от расстояния: 100 км = 1 мин фокуса.';
+
+  @override
+  String get joinWithCode => 'Войти по коду приглашения';
+
+  @override
+  String get codeHint => 'напр. K7P2QM';
+
+  @override
+  String get join => 'Войти';
+
+  @override
+  String get codeNotFound =>
+      'Нет открытой комнаты с таким кодом, или она заполнена.';
+
+  @override
+  String get demoNote =>
+      'Предпросмотр: пока остальные — примерные друзья. Настоящие комнаты появятся вместе с аккаунтами.';
+
+  @override
+  String get myTable => 'Мой столик';
+
+  @override
+  String get inviteCode => 'Код приглашения';
+
+  @override
+  String get codeCopied => 'Код скопирован';
+
+  @override
+  String get startTogether => 'Все готовы, начинаем';
+
+  @override
+  String get waitingHost => 'Ждём, когда хозяин начнёт…';
+
+  @override
+  String get roomFocus => 'Фокус';
+
+  @override
+  String get roomBreak => 'Перерыв';
+
+  @override
+  String get roomLayover => 'Пересадка';
+
+  @override
+  String get roomLeave => 'Выйти';
+
+  @override
+  String get roomLeaveTitle => 'Выйти из комнаты?';
+
+  @override
+  String get roomLeaveBody =>
+      'Остальные продолжат; завянет только твоё новое растение.';
+
+  @override
+  String get flightLeaveTitle => 'Прыгнуть с парашютом?';
+
+  @override
+  String get flightLeaveBody =>
+      'Самолёт летит дальше; завянет только твоё новое растение.';
+
+  @override
+  String get stay => 'Остаться';
+
+  @override
+  String get roomDoneTitle => 'Вы справились вместе!';
+
+  @override
+  String roomDoneBody(Object minutes, Object coins) {
+    return '$minutes мин фокуса, заработано монет: $coins.';
+  }
+
+  @override
+  String landedIn(Object city) {
+    return 'Приземлились в $city! 🛬';
+  }
+
+  @override
+  String seatsLeft(Object count) {
+    return 'Свободных мест: $count';
+  }
+
+  @override
+  String get planFrom => 'Откуда';
+
+  @override
+  String get planTo => 'Куда';
+
+  @override
+  String planSummary(Object km, Object minutes) {
+    return '$km км · $minutes мин фокуса';
+  }
+
+  @override
+  String planLegs(Object count) {
+    return 'Этапов: $count, между ними пересадки по 10 мин';
+  }
+
+  @override
+  String get createFlight => 'Создать рейс';
+
+  @override
+  String get openTable => 'Открыть столик';
+
+  @override
+  String get memberLeft => 'вышел';
+
+  @override
+  String get you => 'Ты';
+
+  @override
+  String get passportGroupStamps => 'Штампы групповых рейсов';
+
+  @override
+  String get passportGroupHint =>
+      'Каждый город, где ты приземлился с друзьями, появляется в паспорте.';
+
+  @override
+  String newCityStamp(Object city) {
+    return '$city теперь в твоём паспорте!';
+  }
+
+  @override
+  String get statsCalendar => 'Последние 12 недель';
+
+  @override
+  String get statsHours => 'В какое время дня?';
+
+  @override
+  String get statsBestDay => 'Лучший день';
+
+  @override
+  String get statsAverage => 'В среднем за день';
+
+  @override
+  String get statsLess => 'Меньше';
+
+  @override
+  String get statsMore => 'Больше';
+
+  @override
+  String get statsEmptyTitle => 'Статистики пока нет';
+
+  @override
+  String get statsEmptyBody =>
+      'Заверши первую сессию фокуса, и здесь появятся серия, графики и календарь.';
+
+  @override
+  String statsStreakHint(int count) {
+    return 'Самая длинная серия, дней: $count';
+  }
+
+  @override
+  String get statsKeepGoing => 'Одна сессия сегодня сохранит серию!';
+
+  @override
+  String get statsStreakToday => 'Сегодня ты учился, серия продолжается';
+
+  @override
+  String statsDayValue(String day, int minutes) {
+    return '$day: $minutes мин';
+  }
+
+  @override
+  String statsHourValue(int hour, int minutes) {
+    return '$hour:00 · $minutes мин';
+  }
+
+  @override
+  String get introSkip => 'Пропустить';
+
+  @override
+  String get introNext => 'Далее';
+
+  @override
+  String get introStart => 'Начнём';
+
+  @override
+  String get intro1Title => 'Сосредоточься, и твой мир растёт';
+
+  @override
+  String get intro1Body =>
+      'Каждая сессия фокуса добавляет что-то в твой мир: дерево, животное, здание, город.';
+
+  @override
+  String get intro2Title => 'Мягкий толчок';
+
+  @override
+  String get intro2Body =>
+      'Сдашься на полпути — завянет только новое растение. Заверши следующую сессию, и оно оживёт.';
+
+  @override
+  String get intro3Title => 'Учиться вместе';
+
+  @override
+  String get intro3Body =>
+      'Сосредоточься с друзьями за одним столиком в кафе или в одном самолёте, с общим таймером.';
+
+  @override
+  String get roomNameTitle => 'Назови комнату';
+
+  @override
+  String get roomNameHint => 'напр. Читальный зал';
+
+  @override
+  String get roomPresetReading => 'Читальный зал';
+
+  @override
+  String get roomPresetExam => 'Подготовка к экзамену';
+
+  @override
+  String get roomPresetCode => 'Программирование';
+
+  @override
+  String get roomPresetLanguage => 'Языковая практика';
+
+  @override
+  String get roomPresetQuiet => 'Тихая учёба';
+
+  @override
+  String get roomCreate => 'Открыть комнату';
+
+  @override
+  String get friendsTitle => 'Друзья';
+
+  @override
+  String get friendsEmpty =>
+      'Друзей пока нет. Добавь кого-нибудь по коду друга.';
+
+  @override
+  String get addFriend => 'Добавить друга';
+
+  @override
+  String get myFriendCode => 'Твой код друга';
+
+  @override
+  String get myFriendCodeBody =>
+      'Отправь этот код другу, чтобы он смог тебя добавить.';
+
+  @override
+  String get friendCodeHint => 'Код друга';
+
+  @override
+  String friendAdded(String name) {
+    return '$name теперь твой друг 🎉';
+  }
+
+  @override
+  String get friendNotFound =>
+      'Код неверный, или этот человек уже в твоём списке.';
+
+  @override
+  String get friendOnline => 'В сети';
+
+  @override
+  String get friendOffline => 'Не в сети';
+
+  @override
+  String friendInRoom(String room) {
+    return 'Учится · $room';
+  }
+
+  @override
+  String get removeFriend => 'Удалить из друзей';
+
+  @override
+  String get poke => 'Толкнуть';
+
+  @override
+  String get sendCoffee => 'Отправить кофе';
+
+  @override
+  String pokeSent(String name) {
+    return 'Ты толкнул $name 👉';
+  }
+
+  @override
+  String pokeWait(String name) {
+    return 'Подожди немного, ты только что толкнул $name.';
+  }
+
+  @override
+  String coffeeSent(String name) {
+    return 'Кофе отправлен $name ☕';
+  }
+
+  @override
+  String eventPoke(String name) {
+    return '$name толкнул тебя 👉';
+  }
+
+  @override
+  String eventCoffee(String name) {
+    return '$name отправил тебе кофе ☕';
+  }
+
+  @override
+  String eventJoinedRoom(String name, String room) {
+    return '$name вошёл в «$room»';
+  }
+
+  @override
+  String eventFriendAdded(String name) {
+    return 'Ты и $name теперь друзья';
+  }
+
+  @override
+  String eventMyPoke(String name) {
+    return 'Ты толкнул $name';
+  }
+
+  @override
+  String eventMyCoffee(String name) {
+    return 'Ты отправил кофе $name';
+  }
+
+  @override
+  String get activityTitle => 'Активность';
+
+  @override
+  String get activityEmpty => 'Пока ничего. Может, толкнёшь друга?';
+
+  @override
+  String get pokeBack => 'Толкнуть в ответ';
+
+  @override
+  String get justNow => 'только что';
+
+  @override
+  String minutesAgo(int minutes) {
+    return '$minutes мин назад';
+  }
+
+  @override
+  String hoursAgo(int hours) {
+    return '$hours ч назад';
+  }
+
+  @override
+  String get roomSoundOn => 'Включить атмосферу';
+
+  @override
+  String get roomSoundOff => 'Выключить атмосферу';
+
+  @override
+  String seatsSummary(int count) {
+    return 'Учатся: $count';
+  }
+
+  @override
+  String get colorTheme => 'Цветовая тема';
+
+  @override
+  String get paletteSage => 'Шалфей';
+
+  @override
+  String get paletteLavender => 'Лаванда';
+
+  @override
+  String get paletteOcean => 'Океан';
+
+  @override
+  String get paletteRose => 'Роза';
+
+  @override
+  String get paletteAmber => 'Янтарь';
+
+  @override
+  String get myCharacter => 'Мой персонаж';
+
+  @override
+  String get editCharacter => 'Изменить персонажа';
+
+  @override
+  String get editCharacterBody =>
+      'Выбери причёску, одежду и аксессуары; так ты будешь выглядеть в кафе и в самолёте.';
+
+  @override
+  String get characterRandom => 'Удиви меня';
+
+  @override
+  String get tabSkin => 'Кожа';
+
+  @override
+  String get tabHair => 'Волосы';
+
+  @override
+  String get tabClothes => 'Одежда';
+
+  @override
+  String get tabAccessories => 'Аксессуары';
+
+  @override
+  String get skinTone => 'Тон кожи';
+
+  @override
+  String get hairStyle => 'Причёска';
+
+  @override
+  String get hairColor => 'Цвет волос';
+
+  @override
+  String get topColor => 'Верх';
+
+  @override
+  String get legsColor => 'Брюки';
+
+  @override
+  String get headItem => 'На голове';
+
+  @override
+  String get faceItem => 'На лице';
+
+  @override
+  String get accessoryColor => 'Цвет аксессуара';
+
+  @override
+  String get optionNone => 'Нет';
+
+  @override
+  String get hairShort => 'Короткие';
+
+  @override
+  String get hairLong => 'Длинные';
+
+  @override
+  String get hairBun => 'Пучок';
+
+  @override
+  String get hairCurly => 'Кудрявые';
+
+  @override
+  String get hairBob => 'Каре';
+
+  @override
+  String get hairPonytail => 'Хвост';
+
+  @override
+  String get hairNone => 'Лысый';
+
+  @override
+  String get itemCap => 'Кепка';
+
+  @override
+  String get itemBeanie => 'Шапка';
+
+  @override
+  String get itemHeadphones => 'Наушники';
+
+  @override
+  String get itemBow => 'Бант';
+
+  @override
+  String get itemGlasses => 'Очки';
+
+  @override
+  String get itemSunglasses => 'Солнечные очки';
+
+  @override
+  String get itemBeard => 'Борода';
+}

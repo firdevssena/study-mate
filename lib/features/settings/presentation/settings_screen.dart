@@ -155,22 +155,47 @@ class SettingsScreen extends ConsumerWidget {
           ),
           if (kDebugMode) const _PreviewSwitch(),
           _Header(l.settingsLanguage),
-          for (final (code, label) in [
-            (null, l.languageSystem),
-            ('tr', 'Türkçe'),
-            ('en', 'English'),
-          ])
-            ListTile(
-              title: Text(label),
-              trailing: s.locale?.languageCode == code
-                  ? Icon(
-                      Icons.check,
-                      color: Theme.of(context).colorScheme.primary,
-                    )
-                  : null,
-              selected: s.locale?.languageCode == code,
-              onTap: () => c.setLocale(code == null ? null : Locale(code)),
+          ListTile(
+            leading: const Icon(Icons.language_rounded),
+            title: Text(
+              s.locale == null
+                  ? l.languageSystem
+                  : languageNames[s.locale!.languageCode] ??
+                        s.locale!.languageCode,
             ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => showModalBottomSheet<void>(
+              context: context,
+              showDragHandle: true,
+              isScrollControlled: true,
+              builder: (ctx) => DraggableScrollableSheet(
+                expand: false,
+                initialChildSize: 0.7,
+                builder: (ctx, scroll) => ListView(
+                  controller: scroll,
+                  children: [
+                    for (final code in [null, ...languageNames.keys])
+                      ListTile(
+                        title: Text(
+                          code == null ? l.languageSystem : languageNames[code]!,
+                        ),
+                        trailing: s.locale?.languageCode == code
+                            ? Icon(
+                                Icons.check,
+                                color: Theme.of(ctx).colorScheme.primary,
+                              )
+                            : null,
+                        selected: s.locale?.languageCode == code,
+                        onTap: () {
+                          c.setLocale(code == null ? null : Locale(code));
+                          Navigator.pop(ctx);
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 32),
         ],
       ),
@@ -327,3 +352,21 @@ class _CharacterTile extends ConsumerWidget {
     );
   }
 }
+
+/// Every language the app ships, each named in itself.
+const languageNames = {
+  'en': 'English',
+  'tr': 'Türkçe',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'pt': 'Português',
+  'ru': 'Русский',
+  'ar': 'العربية',
+  'hi': 'हिन्दी',
+  'ja': '日本語',
+  'ko': '한국어',
+  'zh': '简体中文',
+  'id': 'Bahasa Indonesia',
+};

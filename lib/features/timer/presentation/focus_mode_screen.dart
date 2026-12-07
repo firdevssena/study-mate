@@ -59,6 +59,9 @@ class FocusModeScreen extends ConsumerStatefulWidget {
   });
   final VoidCallback onPause, onResume, onGiveUp;
 
+  /// How many are on screen; in-app notices stay quiet while one is.
+  static int open = 0;
+
   @override
   ConsumerState<FocusModeScreen> createState() => _FocusModeScreenState();
 }
@@ -74,6 +77,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
   @override
   void initState() {
     super.initState();
+    FocusModeScreen.open++;
     _ticker = createTicker((d) => _clock.value = d.inMicroseconds / 1e6)
       ..start();
     _second = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -86,6 +90,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
 
   @override
   void dispose() {
+    FocusModeScreen.open--;
     _ticker.dispose();
     _second?.cancel();
     _clock.dispose();
@@ -93,11 +98,20 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
     super.dispose();
   }
 
-  void _close() {
-    if (_closing) return;
+  /// Removes exactly this screen, wherever it sits in the navigator stack
+  /// (a sheet or dialog may have been pushed above or below it). A tap on
+  /// the arrow always tries again, even if an automatic close went nowhere.
+  void _close({bool force = false}) {
+    if (_closing && !force) return;
     _closing = true;
-    final nav = Navigator.of(context, rootNavigator: true);
-    if (nav.canPop()) nav.pop();
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isActive) return;
+    final nav = Navigator.of(context);
+    if (route.isCurrent) {
+      nav.pop();
+    } else {
+      nav.removeRoute(route);
+    }
   }
 
   @override
@@ -175,7 +189,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                                 _GlassIcon(
                                   icon: Icons.keyboard_arrow_down_rounded,
                                   tooltip: l.showWorld,
-                                  onTap: _close,
+                                  onTap: () => _close(force: true),
                                 ),
                                 const Spacer(),
                                 _GlassIcon(

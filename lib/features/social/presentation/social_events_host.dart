@@ -12,6 +12,7 @@ import '../../progress/application/progress_service.dart';
 import '../../timer/application/timer_controller.dart';
 import '../../timer/data/notification_service.dart';
 import '../../timer/domain/pomodoro.dart';
+import '../../timer/presentation/focus_mode_screen.dart';
 import '../domain/ranking.dart';
 import 'leaderboard_screen.dart';
 import '../application/social_controller.dart';
@@ -46,7 +47,9 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
   static const _placeWeekKey = 'rank.placeWeek';
   static const _nudgeKey = 'rank.nudgeAt';
 
-  bool get _focusing => ref.read(timerControllerProvider).active?.phase == Phase.focus;
+  /// No in-app notices while focusing, nor while the focus screen is up.
+  bool get _focusing =>
+      ref.read(timerControllerProvider).active?.phase == Phase.focus || FocusModeScreen.open > 0;
 
   @override
   void initState() {

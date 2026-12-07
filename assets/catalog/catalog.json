@@ -1210,13 +1210,15 @@
             "type": "rock",
             "x": 0.8,
             "y": 0.59,
-            "size": 0.1444
+            "size": 0.1444,
+            "sprite": "rock"
           },
           {
             "type": "rock",
             "x": 0.12,
             "y": 0.66,
-            "size": 0.0889
+            "size": 0.0889,
+            "sprite": "rock"
           },
           {
             "type": "coral",
@@ -1275,8 +1277,9 @@
           {
             "type": "rock",
             "x": 0.46,
-            "y": 0.63,
-            "size": 0.1111
+            "y": 0.68,
+            "size": 0.1111,
+            "sprite": "rock"
           },
           {
             "type": "coral",

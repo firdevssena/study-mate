@@ -413,12 +413,24 @@ class OrchardRenderer extends FreeRenderer {
       if (open.contains(z.id) && !lifting) continue;
       final a = lifting ? (1 - f.reveal.value) : 1.0;
       if (a <= 0.001) continue;
-      final rect = Rect.fromLTRB((z.x - z.rx) * w, h * 0.18, (z.x + z.rx) * w, h);
-      canvas.drawRect(rect, Paint()..color = const Color(0xFFEFF3F6).withValues(alpha: 0.82 * a));
-      for (final (x, y, s) in Motion.scatter(z.id.hashCode, 14)) {
-        final drift = f.animate ? math.sin(f.t * 0.3 + s * 6) * 20 : 0.0;
-        canvas.drawCircle(Offset(rect.left + x * rect.width + drift, rect.top + y * rect.height), 60 + s * 80,
-            Paint()..color = Colors.white.withValues(alpha: 0.35 * a));
+      // A soft bank of mist: feathered edges, rolling puffs, the land still
+      // faintly visible underneath so the locked zone reads as "to explore".
+      final rect = Rect.fromLTRB((z.x - z.rx) * w, h * 0.14, (z.x + z.rx) * w, h);
+      final soft = MaskFilter.blur(BlurStyle.normal, rect.width * 0.06);
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(rect.deflate(rect.width * 0.04), Radius.circular(rect.width * 0.2)),
+          Paint()
+            ..maskFilter = soft
+            ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [
+              const Color(0xFFF4F7FA).withValues(alpha: 0.0),
+              const Color(0xFFF4F7FA).withValues(alpha: 0.62 * a),
+              const Color(0xFFEAF0F4).withValues(alpha: 0.7 * a),
+            ], [0.0, 0.25, 1.0]));
+      final puff = Paint()..maskFilter = MaskFilter.blur(BlurStyle.normal, 26);
+      for (final (x, y, s) in Motion.scatter(z.id.hashCode, 18)) {
+        final drift = f.animate ? math.sin(f.t * 0.25 + s * 6) * 24 : 0.0;
+        final c = Offset(rect.left + (0.08 + x * 0.84) * rect.width + drift, rect.top + (0.08 + y * 0.9) * rect.height);
+        canvas.drawCircle(c, 50 + s * 70, puff..color = Colors.white.withValues(alpha: (0.3 + 0.2 * s) * a));
       }
     }
 

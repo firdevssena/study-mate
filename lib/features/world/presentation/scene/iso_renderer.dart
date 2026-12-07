@@ -182,15 +182,17 @@ class IsoRenderer extends SceneRenderer {
 
   // --------------------------------------------------------------- objects
 
+  // Sized to the Blender buildings (tool/pack_town.py prints true scale;
+  // these are a little larger so small things still read on a phone).
   static const _decoSize = {
-    'tree': 0.5,
-    'pine': 0.5,
-    'flowers': 0.24,
-    'fence': 0.3,
-    'dock': 0.32,
-    'rock': 0.26,
-    'bench': 0.28,
-    'kennel': 0.3,
+    'tree': 0.3,
+    'pine': 0.16,
+    'flowers': 0.15,
+    'fence': 0.18,
+    'dock': 0.24,
+    'rock': 0.14,
+    'bench': 0.16,
+    'kennel': 0.15,
   };
 
   void _paintObjects(Canvas canvas, SceneFrame f) {

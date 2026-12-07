@@ -843,4 +843,5 @@ def main():
         print('building', name)
 
 
-main()
+if __name__ == '__main__':
+    main()

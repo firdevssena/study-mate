@@ -24,3 +24,30 @@ for name in NAMES:
     h = round(im.height * WIDTH / im.width)
     im.resize((WIDTH, h), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
     print(name, WIDTH, h)
+
+
+# Decorations: trimmed, 220 px wide; prints the renderer's size factor
+# (picture width over tile width / 1.6) so they match the buildings.
+DECOS = ['tree', 'pine', 'flowers', 'rock', 'fence', 'kennel', 'dock']
+TILES = ['ground_grass', 'path', 'water']
+deco_src = Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/tdeco')
+for name in DECOS:
+    if not (deco_src / f'{name}.png').exists():
+        continue
+    im = Image.open(deco_src / f'{name}.png').convert('RGBA')
+    info = json.loads((deco_src / f'{name}.json').read_text())
+    box = im.getchannel('A').getbbox()
+    im = im.crop(box)
+    metres = im.width * info['width_m'] / 1100
+    # A plot (14.14 m across its diamond) is drawn 0.98 of a tile wide.
+    size = metres * 0.98 / (10 * 2 ** 0.5) / 1.6
+    im.resize((220, round(im.height * 220 / im.width)), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
+    print(name, f'size {size:.3f}')
+for name in TILES:
+    if not (deco_src / f'{name}.png').exists():
+        continue
+    im = Image.open(deco_src / f'{name}.png').convert('RGBA')
+    c = json.loads((deco_src / f'{name}.json').read_text())
+    im = im.crop((round(c['left'][0]), round(c['back'][1]), round(c['right'][0]), round(c['front'][1])))
+    im.resize((256, 128), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
+    print(name, 'tile')

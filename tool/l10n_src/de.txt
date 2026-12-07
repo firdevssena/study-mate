@@ -377,3 +377,4 @@ reply1=Klar, bin dabei! 📚
 reply2=Gerade Mathe, fast fertig.
 reply3=Danke, du auch! 💪
 reply4=Nach dieser Runde Kaffee? ☕
+parachuteBye=Wir sehen uns am Boden! 🪂

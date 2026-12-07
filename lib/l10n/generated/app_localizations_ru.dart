@@ -1309,4 +1309,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get reply4 => 'Кофе после этой сессии? ☕';
+
+  @override
+  String get parachuteBye => 'Увидимся на земле! 🪂';
 }

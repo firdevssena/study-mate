@@ -377,3 +377,4 @@ reply1=Siap, aku ikut! 📚
 reply2=Lagi matematika, hampir selesai.
 reply3=Makasih, kamu juga! 💪
 reply4=Habis sesi ini ngopi? ☕
+parachuteBye=Sampai jumpa di darat! 🪂

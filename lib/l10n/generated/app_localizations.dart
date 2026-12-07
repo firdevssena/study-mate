@@ -2401,6 +2401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After this session, coffee? ☕'**
   String get reply4;
+
+  /// No description provided for @parachuteBye.
+  ///
+  /// In en, this message translates to:
+  /// **'See you on the ground! 🪂'**
+  String get parachuteBye;
 }
 
 class _AppLocalizationsDelegate

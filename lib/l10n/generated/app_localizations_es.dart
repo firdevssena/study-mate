@@ -1313,4 +1313,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reply4 => '¿Café después de esta sesión? ☕';
+
+  @override
+  String get parachuteBye => '¡Nos vemos en tierra! 🪂';
 }

@@ -1270,4 +1270,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reply4 => '이 세션 끝나고 커피 어때? ☕';
+
+  @override
+  String get parachuteBye => '땅에서 만나요! 🪂';
 }

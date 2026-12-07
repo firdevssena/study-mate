@@ -1320,4 +1320,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reply4 => 'Nach dieser Runde Kaffee? ☕';
+
+  @override
+  String get parachuteBye => 'Wir sehen uns am Boden! 🪂';
 }

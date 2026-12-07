@@ -1295,4 +1295,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reply4 => 'قهوة بعد هذه الجلسة؟ ☕';
+
+  @override
+  String get parachuteBye => 'أراك على الأرض! 🪂';
 }

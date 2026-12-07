@@ -1314,4 +1314,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reply4 => 'Habis sesi ini ngopi? ☕';
+
+  @override
+  String get parachuteBye => 'Sampai jumpa di darat! 🪂';
 }

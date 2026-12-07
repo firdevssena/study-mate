@@ -1269,4 +1269,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reply4 => '这轮结束后喝杯咖啡？☕';
+
+  @override
+  String get parachuteBye => '地面上见！🪂';
 }

@@ -1270,4 +1270,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reply4 => 'このセッションの後にコーヒーは？☕';
+
+  @override
+  String get parachuteBye => '地上で会おう！🪂';
 }

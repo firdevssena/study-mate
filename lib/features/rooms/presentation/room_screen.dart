@@ -11,6 +11,7 @@ import '../../progress/application/progress_service.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
 import '../data/flight_log.dart';
+import 'parachute_jump.dart';
 import '../data/room_service.dart';
 import '../domain/room.dart';
 import 'room_ambience.dart';
@@ -151,6 +152,8 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
             plannedSeconds: RoomRules.focusMinutesOf(room.plan) * 60,
             penalize: true,
           );
+      // Out of the plane: a short skydive on the way down.
+      if (flight && mounted) await playParachuteJump(context);
     }
     _leaving = true;
     await _service.leave(room.code);

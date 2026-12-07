@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
@@ -193,19 +194,24 @@ class TimerController extends Notifier<TimerState> {
     _finishing = true;
     try {
       if (a.phase == Phase.focus) {
-        final reward =
-            await ref.read(progressServiceProvider).recordCompletedFocus(
-                  sessionId: a.id,
-                  startedAt: a.startedAt,
-                  // The real end time, even if the app was closed for hours.
-                  endedAt: a.endsAt,
-                  plannedSeconds: a.plannedSeconds,
-                );
+        Reward? reward;
+        try {
+          reward = await ref.read(progressServiceProvider).recordCompletedFocus(
+                sessionId: a.id,
+                startedAt: a.startedAt,
+                // The real end time, even if the app was closed for hours.
+                endedAt: a.endsAt,
+                plannedSeconds: a.plannedSeconds,
+              );
+        } catch (e, st) {
+          // Never leave the user stuck at 00:00: end the session anyway.
+          debugPrint('recordCompletedFocus failed: $e\n$st');
+        }
         final count = state.completedFocusCount + 1;
         state = TimerState(
           nextPhase: _config.breakAfter(count),
           completedFocusCount: count % _config.longBreakEvery,
-          event: FocusCompleted(reward),
+          event: reward == null ? null : FocusCompleted(reward),
         );
       } else {
         state = state.copyWith(

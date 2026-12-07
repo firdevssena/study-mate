@@ -150,6 +150,11 @@ class ProgressService {
           );
 
     await _db.transaction(() async {
+      // Already recorded (the app was closed mid-save): don't pay twice.
+      final seen = await (_db.select(_db.focusSessions)
+            ..where((f) => f.id.equals(sessionId)))
+          .getSingleOrNull();
+      if (seen != null) return;
       await _db.into(_db.focusSessions).insert(FocusSessionsCompanion.insert(
             id: sessionId,
             phase: 'focus',

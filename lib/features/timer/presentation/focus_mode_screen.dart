@@ -77,6 +77,8 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
     _ticker = createTicker((d) => _clock.value = d.inMicroseconds / 1e6)
       ..start();
     _second = Timer.periodic(const Duration(seconds: 1), (_) {
+      // Finish the session here too, whichever tab is under this screen.
+      ref.read(timerControllerProvider.notifier).refresh();
       if (mounted) setState(() {});
     });
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);

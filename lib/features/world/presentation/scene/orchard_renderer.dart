@@ -43,8 +43,12 @@ class OrchardRenderer extends FreeRenderer {
   @override
   List<Color> get backdrop => [const Color(0xFF9FD3F2), c('grass', 0xFF8CC86A)];
 
+  /// Open on the fruit being grown (its own zone), else the first orchard.
   @override
-  (double, double) get focus => (0.14, 0.5);
+  (double, double) get focus {
+    final pl = scene.plots.where((p) => p.isSelected).firstOrNull?.level.place;
+    return pl == null ? (0.14, 0.5) : (pl.x + 0.05, pl.y);
+  }
 
   Color c(String name, int fallback) => color(name, Color(fallback));
 
@@ -618,7 +622,8 @@ class OrchardRenderer extends FreeRenderer {
     canvas.translate(base.dx, base.dy);
     canvas.rotate(sway);
     canvas.translate(-base.dx, -base.dy);
-    if (kind == 'coconut') {
+    // The palm is drawn by hand only if its rendered picture is missing.
+    if (kind == 'coconut' && sprites['tree_coconut'] == null) {
       _palm(canvas, base, r * 2.2, time, season);
       if (fruit) {
         for (final dx in [-6.0, 4.0, 12.0]) {

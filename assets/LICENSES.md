@@ -21,8 +21,9 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/branding/*`, uygulama ikonu ve açılış logosu | Kendi tasarımımız: yapraklı kronometre (`tool/make_icon.py`) | Bizim |
 | `assets/worlds/fruit_garden/{sign,sprout}.png` | Kendi modelimiz (`tool/make_critters.py`) | Bizim |
 | `assets/worlds/aquarium/{goldfish,tropical}{,_swim}.png`, `aquarium/ambient/` balıkları (palyaço, cerrah, melek, Mağribi idolü, mandarin, beta, disk, neon tetra, aslan, kelebek, papağan, koi, sardalya) | Kendi üretimimiz (`tool/make_fish.py` Blender ile, `tool/pack_fish.py`) | Bizim |
-| `assets/worlds/fruit_garden/tree_*.png` (meyve ağaçları, her mevsim) | Ağaç ve saksı modelleri: Poly Haven — `tree_small_02`, `planter_pot_clay`, `food_apple_01` (polyhaven.com); meyveler, mevsim renkleri ve çizim kendi üretimimiz (`tool/make_orchard.py`, `tool/pack_orchard.py`) | CC0 1.0 |
-| `town/ambient/{villager,villager_2,villager_3,baker,child_bike}*.png`, `zoo/ambient/keeper*.png` | Kenney — Toon Characters 1 (kenney.nl), `tool/build_people.py` | CC0 1.0 |
+| `assets/worlds/fruit_garden/tree_coconut{,_leaf}.png` (hindistancevizi palmiyesi) | Kendi modelimiz (`tool/make_palm.py`) | Bizim |
+| `assets/worlds/fruit_garden/tree_*.png` (diğer meyve ağaçları, her mevsim) | Ağaç ve saksı modelleri: Poly Haven — `tree_small_02`, `planter_pot_clay`, `food_apple_01` (polyhaven.com); meyveler, mevsim renkleri ve çizim kendi üretimimiz (`tool/make_orchard.py`, `tool/pack_orchard.py`) | CC0 1.0 |
+| `town/ambient/{villager,villager_2,villager_3,baker,child_bike}*.png`, `zoo/ambient/keeper*.png` | Kendi modelimiz (`tool/make_people.py`, `tool/pack_people.py`) | Bizim |
 | `assets/worlds/space_station/*` (modül, roket, ay, Mars, Satürn, astronot, uydu, asteroitler) | Kendi modelimiz (`tool/make_space.py`) | Bizim |
 | `assets/cafe/*` (kitaplık, saksı, lamba, kahve makinesi) | Kenney — Furniture Kit (kenney.nl) | CC0 1.0 |
 | `assets/avatars/*` (karakterler) | Kenney — Toon Characters 1 (kenney.nl) | CC0 1.0 |

@@ -5,8 +5,9 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | İçerik | Kaynak | Lisans |
 |---|---|---|
 | `assets/worlds/town/*` (evler, ağaçlar, çit, kaya, çiçek, tabela, park, kule, stadyum) | Kenney — City Kit (Suburban), Nature Kit, Mini Forest (kenney.nl) | CC0 1.0 |
-| `assets/worlds/zoo/*` (hayvanlar) | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
-| `assets/worlds/zoo/zebra.png`, `flamingo.png`, `giraffe.png`, `ambient/mouse.png` | Kendi modelimiz, Cube Pets tarzında (`tool/make_animals.py`) | Bizim |
+| `assets/worlds/zoo/{lion,elephant,giraffe,zebra,panda,penguin,flamingo,rabbit}.png` | Kendi üretimimiz (`tool/make_zoo.py` Blender ile, `tool/pack_zoo.py`) | Bizim |
+| `assets/worlds/zoo/*` (diğer hayvanlar) | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
+| `assets/worlds/zoo/ambient/mouse.png` | Kendi modelimiz, Cube Pets tarzında (`tool/make_animals.py`) | Bizim |
 | Akvaryum canlıları (`crab.png` hariç), mercan, deniz kabuğu; hayvanat bahçesi ve kasaba ortam kuşları/hayvanları (ördek, tavuk, civciv, tavus kuşu, sincap, kelebek, kaplumbağa); uzay `module.png`, `drone`, `ufo`, `space_whale` | Kendi modelimiz (`tool/make_creatures.py`) | Bizim |
 | `assets/worlds/countries/landmark_*.png`, `plane.png`; `assets/worlds/fruit_garden/{bucket,basket}.png` | Kendi modelimiz (`tool/make_props.py`) | Bizim |
 | `assets/cafe/room.png`, `assets/cafe/people/*` (kafe odası ve oturan karakterler) | Kendi modelimiz (`tool/make_cafe.py`, `tool/pack_cafe.py`); kahve makinesi, bitkiler, tabureler ve kitaplık Kenney — Furniture Kit (CC0) | Bizim + CC0 1.0 |

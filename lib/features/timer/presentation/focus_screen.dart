@@ -39,7 +39,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
 
   /// The focus session full-screen mode was last opened for, and whether it
   /// is showing now. Closing it keeps the session going in the world view.
-  String? _modeFor;
+  /// The session already shown full screen once. Static, so leaving the
+  /// full screen stays left even when this tab is rebuilt from scratch.
+  static String? _modeFor;
   var _modeOpen = false;
 
   void _openMode(ActiveSession a) {

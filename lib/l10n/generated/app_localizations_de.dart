@@ -1327,4 +1327,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get parachuteCost =>
       'Fokus abgebrochen: deine neueste Pflanze ist verwelkt 🥀';
+
+  @override
+  String get visitWorld => 'Welt besuchen';
+
+  @override
+  String get leaveHeart => 'Herz dalassen';
+
+  @override
+  String get heartSent => 'Herz gesendet! ❤️';
 }

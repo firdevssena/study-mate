@@ -1320,4 +1320,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get parachuteCost => 'Fokus terhenti: tanaman terbarumu layu 🥀';
+
+  @override
+  String get visitWorld => 'Kunjungi dunianya';
+
+  @override
+  String get leaveHeart => 'Tinggalkan hati';
+
+  @override
+  String get heartSent => 'Hati terkirim! ❤️';
 }

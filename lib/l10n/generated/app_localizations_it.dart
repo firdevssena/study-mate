@@ -1321,4 +1321,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get parachuteCost =>
       'Concentrazione interrotta: la tua pianta più nuova è appassita 🥀';
+
+  @override
+  String get visitWorld => 'Visita il suo mondo';
+
+  @override
+  String get leaveHeart => 'Lascia un cuore';
+
+  @override
+  String get heartSent => 'Cuore inviato! ❤️';
 }

@@ -168,6 +168,15 @@ class SocialController extends Notifier<SocialState> {
     return true;
   }
 
+  /// Leaves a heart in a friend's world (once); it also lands in your chat
+  /// with them. False when already given.
+  bool sendHeart(String friendId) {
+    if (state.hearted.contains(friendId) || state.friend(friendId) == null) return false;
+    state = state.copyWith(hearted: {...state.hearted, friendId});
+    sendMessage(friendId, '❤️');
+    return true;
+  }
+
   void _receive(String friendId, int reply) {
     if (state.friend(friendId) == null) return;
     final open = openChat == friendId;

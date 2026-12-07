@@ -1304,4 +1304,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get parachuteCost => 'Odak yarıda kaldı: en yeni bitkin soldu 🥀';
+
+  @override
+  String get visitWorld => 'Dünyasını gez';
+
+  @override
+  String get leaveHeart => 'Kalp bırak';
+
+  @override
+  String get heartSent => 'Kalbin gönderildi! ❤️';
 }

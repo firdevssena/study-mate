@@ -2413,6 +2413,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Focus left halfway: your newest plant wilted 🥀'**
   String get parachuteCost;
+
+  /// No description provided for @visitWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit their world'**
+  String get visitWorld;
+
+  /// No description provided for @leaveHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a heart'**
+  String get leaveHeart;
+
+  /// No description provided for @heartSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart sent! ❤️'**
+  String get heartSent;
 }
 
 class _AppLocalizationsDelegate

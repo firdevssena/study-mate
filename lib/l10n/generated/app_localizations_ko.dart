@@ -1276,4 +1276,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get parachuteCost => '집중이 중간에 끝났어요: 가장 새 식물이 시들었어요 🥀';
+
+  @override
+  String get visitWorld => '월드 방문하기';
+
+  @override
+  String get leaveHeart => '하트 남기기';
+
+  @override
+  String get heartSent => '하트를 보냈어요! ❤️';
 }

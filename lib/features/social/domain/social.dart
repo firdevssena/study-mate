@@ -109,8 +109,12 @@ class SocialState {
     this.friends = const [],
     this.events = const [],
     this.messages = const [],
+    this.hearted = const {},
   });
   final String myCode;
+
+  /// Friends whose world you left a heart in.
+  final Set<String> hearted;
   final List<Friend> friends;
 
   /// Every chat, oldest first.
@@ -133,8 +137,10 @@ class SocialState {
     List<Friend>? friends,
     List<SocialEvent>? events,
     List<ChatMessage>? messages,
+    Set<String>? hearted,
   }) => SocialState(
     myCode: myCode,
+    hearted: hearted ?? this.hearted,
     friends: friends ?? this.friends,
     events: events ?? this.events,
     messages: messages ?? this.messages,

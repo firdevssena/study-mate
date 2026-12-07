@@ -1308,4 +1308,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get parachuteCost =>
       'फ़ोकस बीच में छूटा: तुम्हारा सबसे नया पौधा मुरझा गया 🥀';
+
+  @override
+  String get visitWorld => 'दुनिया देखें';
+
+  @override
+  String get leaveHeart => 'दिल छोड़ें';
+
+  @override
+  String get heartSent => 'दिल भेज दिया! ❤️';
 }

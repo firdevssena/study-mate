@@ -1276,4 +1276,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get parachuteCost => '集中が途中で終了：いちばん新しい植物がしおれました 🥀';
+
+  @override
+  String get visitWorld => 'ワールドを訪ねる';
+
+  @override
+  String get leaveHeart => 'ハートを贈る';
+
+  @override
+  String get heartSent => 'ハートを贈りました！❤️';
 }

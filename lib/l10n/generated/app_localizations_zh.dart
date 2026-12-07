@@ -1275,4 +1275,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get parachuteCost => '专注中途结束：你最新的植物枯萎了 🥀';
+
+  @override
+  String get visitWorld => '参观TA的世界';
+
+  @override
+  String get leaveHeart => '留下爱心';
+
+  @override
+  String get heartSent => '爱心已送出！❤️';
 }

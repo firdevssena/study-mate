@@ -12,6 +12,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../rooms/presentation/room_screen.dart' show Avatar;
 import '../application/social_controller.dart';
 import '../domain/social.dart';
+import 'visit_screen.dart';
 
 const _ink = Color(0xFF2E2A24);
 Color get _sage => AppColors.sage;
@@ -385,6 +386,11 @@ class _FriendTile extends ConsumerWidget {
                 ),
               ),
             ),
+          IconButton(
+            tooltip: l.visitWorld,
+            onPressed: () => visitFriend(context, f.id),
+            icon: const Text('🏡', style: TextStyle(fontSize: 20)),
+          ),
           IconButton(
             tooltip: l.poke,
             onPressed: () => pokeFriend(context, ref, f),

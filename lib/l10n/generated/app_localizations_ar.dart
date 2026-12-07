@@ -1301,4 +1301,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parachuteCost => 'توقف التركيز في منتصفه: ذبلت أحدث نبتة لديك 🥀';
+
+  @override
+  String get visitWorld => 'زيارة عالمه';
+
+  @override
+  String get leaveHeart => 'اترك قلبًا';
+
+  @override
+  String get heartSent => 'تم إرسال القلب! ❤️';
 }

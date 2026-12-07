@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'features/social/presentation/chat_screen.dart';
+import 'features/social/presentation/visit_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,6 +69,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/passport', builder: (_, _) => const PassportScreen()),
       GoRoute(path: '/character', builder: (_, _) => const CharacterScreen()),
+      GoRoute(
+        path: '/visit/:id',
+        builder: (_, state) => VisitScreen(friendId: state.pathParameters['id']!),
+      ),
       GoRoute(
         path: '/chat/:id',
         builder: (_, state) => ChatScreen(friendId: state.pathParameters['id']!),

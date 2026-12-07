@@ -1320,4 +1320,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get parachuteCost =>
       'Enfoque a medias: tu planta más nueva se marchitó 🥀';
+
+  @override
+  String get visitWorld => 'Visitar su mundo';
+
+  @override
+  String get leaveHeart => 'Dejar un corazón';
+
+  @override
+  String get heartSent => '¡Corazón enviado! ❤️';
 }

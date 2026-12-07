@@ -379,3 +379,6 @@ reply3=Valeu, você também! 💪
 reply4=Café depois desta sessão? ☕
 parachuteBye=Nos vemos em terra! 🪂
 parachuteCost=Foco interrompido: sua planta mais nova murchou 🥀
+visitWorld=Visitar o mundo
+leaveHeart=Deixar um coração
+heartSent=Coração enviado! ❤️

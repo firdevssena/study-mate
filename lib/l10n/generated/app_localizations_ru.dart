@@ -1315,4 +1315,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get parachuteCost => 'Фокус прерван: твоё новое растение завяло 🥀';
+
+  @override
+  String get visitWorld => 'Посетить мир';
+
+  @override
+  String get leaveHeart => 'Оставить сердечко';
+
+  @override
+  String get heartSent => 'Сердечко отправлено! ❤️';
 }

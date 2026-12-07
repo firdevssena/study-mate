@@ -801,5 +801,8 @@
   "reply3": "Thanks, you too! 💪",
   "reply4": "After this session, coffee? ☕",
   "parachuteBye": "See you on the ground! 🪂",
-  "parachuteCost": "Focus left halfway: your newest plant wilted 🥀"
+  "parachuteCost": "Focus left halfway: your newest plant wilted 🥀",
+  "visitWorld": "Visit their world",
+  "leaveHeart": "Leave a heart",
+  "heartSent": "Heart sent! ❤️"
 }

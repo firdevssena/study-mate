@@ -127,6 +127,21 @@ void main() {
     await settle(3);
     expect(find.byType(FocusModeScreen), findsOneWidget);
 
+    // Giving up from full screen: the dialog shows, "keep going" stays.
+    await tester.tap(find.text('Vazgeç'));
+    await settle(3);
+    expect(find.text('Bu seanstan vazgeçilsin mi?'), findsOneWidget);
+    await tester.tap(find.text('Devam edeyim'));
+    await settle(3);
+    expect(find.byType(FocusModeScreen), findsOneWidget);
+
+    // An iOS-style back swipe (to the right) closes full screen too.
+    await tester.dragFrom(const Offset(5, 400), const Offset(250, 0));
+    await settle(3);
+    expect(find.byType(FocusModeScreen), findsNothing);
+    await tester.tap(find.byTooltip('Odağa dön'));
+    await settle(3);
+
     // Time passes: the session completes and focus mode closes by itself.
     now = now.add(const Duration(minutes: 26));
     await settle(6, 1000);

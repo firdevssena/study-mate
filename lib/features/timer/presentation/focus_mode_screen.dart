@@ -69,6 +69,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
   final _clock = ValueNotifier<double>(0);
   Timer? _second;
   var _closing = false;
+  double _dragX = 0, _dragY = 0;
 
   @override
   void initState() {
@@ -129,9 +130,18 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
       child: PopScope(
         canPop: true,
         child: GestureDetector(
-          // Swipe down anywhere to get back to the world.
+          // Back gestures: swipe right (as iOS "back") or swipe down,
+          // anywhere on the screen, to get back to the world.
+          behavior: HitTestBehavior.translucent,
+          onHorizontalDragUpdate: (d) => _dragX += d.delta.dx,
+          onHorizontalDragEnd: (d) {
+            if ((d.primaryVelocity ?? 0) > 250 || _dragX > 80) _close();
+            _dragX = 0;
+          },
+          onVerticalDragUpdate: (d) => _dragY += d.delta.dy,
           onVerticalDragEnd: (d) {
-            if ((d.primaryVelocity ?? 0) > 300) _close();
+            if ((d.primaryVelocity ?? 0) > 250 || _dragY > 100) _close();
+            _dragY = 0;
           },
           child: Scaffold(
             backgroundColor: Colors.black,

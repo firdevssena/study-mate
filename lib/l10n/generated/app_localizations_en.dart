@@ -1309,4 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parachuteBye => 'See you on the ground! 🪂';
+
+  @override
+  String get parachuteCost => 'Focus left halfway: your newest plant wilted 🥀';
 }

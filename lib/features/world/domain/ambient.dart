@@ -187,6 +187,16 @@ class AmbientRules {
   /// Birds: one flight between perches every [skyPeriod] seconds.
   static const skyPeriod = 36.0, flightFor = 8.0;
 
+  /// How dark the sky is at [now]: 0 by day, 1 at night, easing through
+  /// dusk (18–21) and dawn (5–7).
+  static double darkness(DateTime now) {
+    final h = now.hour + now.minute / 60;
+    if (h >= 21 || h < 5) return 1;
+    if (h >= 18) return (h - 18) / 3;
+    if (h < 7) return 1 - (h - 5) / 2;
+    return 0;
+  }
+
   /// Night or break light: most creatures sleep or go home.
   static bool isNight({required double evening, required DateTime now}) =>
       evening >= 0.5 || now.hour >= 22 || now.hour < 6;

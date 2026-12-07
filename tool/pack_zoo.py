@@ -13,12 +13,30 @@ SIZES = {'lion': (260, 283), 'elephant': (260, 252), 'giraffe': (220, 421),
          'flamingo': (200, 302), 'rabbit': (260, 368)}
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/zoo')
 out = Path('assets/worlds/zoo')
-for name, (w, h) in SIZES.items():
-    im = Image.open(src / f'{name}.png').convert('RGBA')
-    im = im.crop(im.getchannel('A').getbbox())
+
+
+def fit(im, box, w, h):
+    """Crop [box], pad to w:h (bottom-aligned, centred), scale to w×h."""
+    im = im.crop(box)
     cw = max(im.width, round(im.height * w / h))
     ch = max(im.height, round(cw * h / w))
     canvas = Image.new('RGBA', (cw, ch))
     canvas.paste(im, ((cw - im.width) // 2, ch - im.height))
-    canvas.resize((w, h), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
-    print(name, w, h)
+    return canvas.resize((w, h), Image.LANCZOS)
+
+
+for name, (w, h) in SIZES.items():
+    rest = Image.open(src / f'{name}.png').convert('RGBA')
+    walk = [src / f'{name}_walk{i}.png' for i in range(4)]
+    walk = [Image.open(f).convert('RGBA') for f in walk] if all(f.exists() for f in walk) else []
+    # One box around every pose, so frames line up with the still.
+    boxes = [im.getchannel('A').getbbox() for im in [rest, *walk]]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+           max(b[2] for b in boxes), max(b[3] for b in boxes))
+    fit(rest, box, w, h).save(out / f'{name}.png', optimize=True)
+    if walk:
+        strip = Image.new('RGBA', (w * 4, h))
+        for i, im in enumerate(walk):
+            strip.paste(fit(im, box, w, h), (w * i, 0))
+        strip.save(out / f'{name}_walk.png', optimize=True)
+    print(name, w, h, 'walk' if walk else '')

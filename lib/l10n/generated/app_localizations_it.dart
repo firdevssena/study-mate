@@ -1317,4 +1317,8 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get parachuteBye => 'Ci vediamo a terra! 🪂';
+
+  @override
+  String get parachuteCost =>
+      'Concentrazione interrotta: la tua pianta più nuova è appassita 🥀';
 }

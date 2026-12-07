@@ -1312,4 +1312,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get parachuteBye => 'Увидимся на земле! 🪂';
+
+  @override
+  String get parachuteCost => 'Фокус прерван: твоё новое растение завяло 🥀';
 }

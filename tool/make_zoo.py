@@ -178,6 +178,28 @@ def plain(name, color, rough=0.5, coat=0.0, emit=0.0):
 # ------------------------------------------------------------------ shapes
 
 
+# Walk cycle: None = standing; 0..3 = frame of a diagonal-pair trot.
+PHASE = None
+STRIDE = 0.0
+
+
+def _step(x, y):
+    """How far a foot at (x, y) is swung forward in this frame (−x is ahead)."""
+    if PHASE is None or not STRIDE:
+        return 0.0
+    pair = (y > 0) == (x < 0.2)  # front-left with back-right
+    k = math.sin(PHASE * math.pi / 2 + (0 if pair else math.pi))
+    return -k * STRIDE
+
+
+def _lift(x, y):
+    if PHASE is None or not STRIDE:
+        return 0.0
+    pair = (y > 0) == (x < 0.2)
+    k = math.cos(PHASE * math.pi / 2 + (0 if pair else math.pi))
+    return max(0.0, k) * STRIDE * 0.35
+
+
 def E(c, s, rot=(0, 0, 0)):
     """Ellipsoid: centre, semi-axes, rotation in degrees."""
     return ('e', c, s, rot)
@@ -186,6 +208,23 @@ def E(c, s, rot=(0, 0, 0)):
 def L(a, b, r0, r1=None):
     """Tapered limb from a to b."""
     return ('l', a, b, r0, r1 if r1 is not None else r0)
+
+
+def _walk(p):
+    """The part in this walk frame: feet and legs reaching the ground swing."""
+    if p[0] == 'e':
+        c = p[1]
+        if c[2] < 0.12 and c[1] != 0:
+            c = (c[0] + _step(c[0], c[1]), c[1], c[2] + _lift(c[0], c[1]))
+        return ('e', c, *p[2:])
+    a, b = p[1], p[2]
+    if b[2] < 0.15 and a[2] > b[2] and b[1] != 0:
+        b = (b[0] + _step(b[0], b[1]), b[1], b[2] + _lift(b[0], b[1]))
+    elif b[2] < 0.7 and a[2] > b[2] + 0.3 and b[1] != 0 and abs(a[0] - b[0]) < 0.2:
+        b = (b[0] + _step(b[0], b[1]) * 0.5, b[1], b[2])  # knee of a two-part leg
+    if a[2] < 0.7 and a[2] > 0.3 and a[1] != 0 and abs(a[0] - b[0]) < 0.2 and b[2] < 0.15:
+        a = (a[0] + _step(a[0], a[1]) * 0.5, a[1], a[2])  # shin starts at the knee
+    return ('l', a, b, *p[3:])
 
 
 def mirror(parts):
@@ -224,7 +263,7 @@ def _limb(a, b, r0, r1):
 
 def group(name, parts, material, voxel, smooth=8, shag=0.0):
     objs = []
-    for p in parts:
+    for p in map(_walk, parts):
         if p[0] == 'e':
             objs.append(_ellipsoid(*p[1:]))
         else:
@@ -441,7 +480,9 @@ def stage():
     bg.inputs['Strength'].default_value = 1.0
 
 
-def frame_and_light():
+def frame_and_light(fit=True):
+    if not fit:
+        return
     objs = [o for o in bpy.data.objects if o.type == 'MESH']
     pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
@@ -466,6 +507,11 @@ def frame_and_light():
     so.rotation_euler = (math.radians(48), math.radians(12), math.radians(-40))
 
 
+# Stride of each walking animal (scene units); penguin and rabbit
+# waddle and hop in the app instead.
+WALK = {'lion': 0.14, 'elephant': 0.12, 'giraffe': 0.14, 'zebra': 0.14, 'panda': 0.1, 'flamingo': 0.1}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     stage()
@@ -476,10 +522,22 @@ def main():
             bpy.data.objects.remove(o)
         for m in list(bpy.data.materials):
             bpy.data.materials.remove(m)
+        global PHASE, STRIDE
+        PHASE, STRIDE = None, 0.0
         build()
         frame_and_light()
         bpy.context.scene.render.filepath = os.path.join(OUT, f'{name}.png')
         bpy.ops.render.render(write_still=True)
+        STRIDE = WALK.get(name, 0.0)
+        for phase in range(4) if STRIDE else []:
+            PHASE = phase
+            for o in [o for o in bpy.data.objects if o.type == 'MESH']:
+                bpy.data.objects.remove(o)
+            for m in list(bpy.data.materials):
+                bpy.data.materials.remove(m)
+            build()
+            bpy.context.scene.render.filepath = os.path.join(OUT, f'{name}_walk{phase}.png')
+            bpy.ops.render.render(write_still=True)
         print('animal', name)
 
 

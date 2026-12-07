@@ -1273,4 +1273,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get parachuteBye => '地上で会おう！🪂';
+
+  @override
+  String get parachuteCost => '集中が途中で終了：いちばん新しい植物がしおれました 🥀';
 }

@@ -2407,6 +2407,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See you on the ground! 🪂'**
   String get parachuteBye;
+
+  /// No description provided for @parachuteCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus left halfway: your newest plant wilted 🥀'**
+  String get parachuteCost;
 }
 
 class _AppLocalizationsDelegate

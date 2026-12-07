@@ -1272,4 +1272,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get parachuteBye => '地面上见！🪂';
+
+  @override
+  String get parachuteCost => '专注中途结束：你最新的植物枯萎了 🥀';
 }

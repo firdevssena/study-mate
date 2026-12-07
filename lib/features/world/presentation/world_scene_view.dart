@@ -13,6 +13,7 @@ import '../../catalog/domain/catalog.dart' show SceneType;
 import '../application/ambient_sound.dart';
 import '../application/scene_sprites.dart';
 import '../application/tour_map_provider.dart';
+import '../domain/ambient.dart';
 import '../domain/orchard.dart';
 import '../domain/viewport.dart';
 import '../domain/world_scene.dart';
@@ -93,7 +94,23 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     vsync: this,
     duration: const Duration(milliseconds: 1500),
   );
-  late final _evening = AnimationController(vsync: this, value: widget.evening);
+  late final _evening = AnimationController(vsync: this, value: _eveningTarget);
+  Timer? _dayTimer;
+
+  /// Break light, or the real sky getting dark in the evening.
+  double get _eveningTarget {
+    final dark = AmbientRules.darkness(ref.read(clockProvider)());
+    return widget.evening > dark ? widget.evening : dark;
+  }
+
+  void _syncEvening() {
+    final target = _eveningTarget;
+    if ((target - _evening.value).abs() < 0.01) return;
+    _evening.animateTo(
+      target,
+      duration: _motionAllowed ? const Duration(milliseconds: 1500) : Duration.zero,
+    );
+  }
   late final _reveal = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 2500), value: 1);
   Set<String> _revealing = const {};
@@ -109,20 +126,15 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   void initState() {
     super.initState();
     _maybeCelebrate(null);
+    _evening.value; // created now: disposing must not read providers
+    _dayTimer = Timer.periodic(const Duration(minutes: 1), (_) => _syncEvening());
   }
 
   @override
   void didUpdateWidget(covariant WorldSceneView old) {
     super.didUpdateWidget(old);
     _maybeCelebrate(old.celebration);
-    if (old.evening != widget.evening) {
-      _evening.animateTo(
-        widget.evening,
-        duration: _motionAllowed
-            ? const Duration(milliseconds: 1500)
-            : Duration.zero,
-      );
-    }
+    if (old.evening != widget.evening) _syncEvening();
   }
 
   void _maybeCelebrate(SceneCelebration? old) {
@@ -189,6 +201,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   void dispose() {
     _ticker.dispose();
     _celebrate.dispose();
+    _dayTimer?.cancel();
     _evening.dispose();
     _reveal.dispose();
     _clock.dispose();

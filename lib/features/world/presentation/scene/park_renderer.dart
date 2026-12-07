@@ -437,8 +437,22 @@ class ParkRenderer extends FreeRenderer {
       case AnimalState.sleep:
         _sleeping(canvas, plot, img, o - Offset(0, jump), r, t);
       case AnimalState.walk:
-        final hop = kind == 'rabbit' ? math.sin(t * 10 + a.index).abs() * 8 : math.sin(t * 8 + a.index).abs() * 3;
-        _body(canvas, plot, img, o, r, facing: a.facing, bob: hop + jump);
+        // Legs step through the rendered walk cycle; the penguin waddles
+        // side to side and the rabbit hops.
+        final strip = f.animate ? sprite(plot, '_walk') : null;
+        final step = strip != null ? (t * 6 + a.index).floor() % 4 : 0;
+        final hop = switch (kind) {
+          'rabbit' => math.sin(t * 10 + a.index).abs() * 8,
+          'penguin' => math.sin(t * 9 + a.index).abs() * 2,
+          _ => strip != null ? (step.isOdd ? 1.5 : 0.0) : math.sin(t * 8 + a.index).abs() * 3,
+        };
+        final waddle = kind == 'penguin' ? 0.14 * math.sin(t * 9 + a.index) : 0.0;
+        _body(canvas, plot, img, o, r, facing: a.facing, bob: hop + jump, tilt: waddle, strip: strip, frame: step);
+      case AnimalState.eat when kind == 'giraffe':
+        // Reaches up into a branch and nibbles: small tugs of the head.
+        final tug = 0.04 * math.sin(t * 5).abs();
+        _body(canvas, plot, img, o, r, facing: a.facing, tilt: tug * a.facing, bob: jump);
+        _eatEffect(canvas, kind, o, r, a.facing, t);
       case AnimalState.eat:
         _body(canvas, plot, img, o, r, facing: a.facing, tilt: -0.18 * a.facing, bob: jump);
         _eatEffect(canvas, kind, o, r, a.facing, t);
@@ -451,7 +465,7 @@ class ParkRenderer extends FreeRenderer {
   }
 
   void _body(Canvas canvas, PlotView plot, ui.Image? img, Offset o, double r,
-      {double facing = -1, double bob = 0, double tilt = 0, Paint? layer}) {
+      {double facing = -1, double bob = 0, double tilt = 0, Paint? layer, ui.Image? strip, int frame = 0}) {
     // A soft shadow keeps feet on the ground.
     canvas.drawOval(Rect.fromCenter(center: o + Offset(0, r * 0.75), width: r * 1.5, height: r * 0.35),
         Paint()..color = Colors.black.withValues(alpha: 0.18));
@@ -460,7 +474,13 @@ class ParkRenderer extends FreeRenderer {
     if (tilt != 0) canvas.rotate(tilt);
     // Emoji and side-view art face left; mirror when heading right.
     if (facing > 0) canvas.scale(-1, 1);
-    if (img != null) {
+    if (strip != null) {
+      // Four walk frames side by side, each the size of the still.
+      final fw = strip.width / 4;
+      final w = r * 2, h = w * strip.height / fw;
+      canvas.drawImageRect(strip, Rect.fromLTWH(fw * frame, 0, fw, strip.height.toDouble()),
+          Rect.fromCenter(center: Offset.zero, width: w, height: h), layer ?? (Paint()..filterQuality = FilterQuality.medium));
+    } else if (img != null) {
       drawSpriteCentered(canvas, img, 0, 0, r * 2, paint: layer);
     } else {
       emoji.paintCentered(canvas, plot.level.emoji, 0, 0, r * 1.8);
@@ -505,7 +525,20 @@ class ParkRenderer extends FreeRenderer {
     final mouth = o + Offset(-facing * r * 0.7, r * 0.4);
     switch (kind) {
       case 'giraffe':
-        // Leaves from the treetop above.
+        // An acacia branch at head height, and leaves drifting from it.
+        final head = o + Offset(-facing * r * 0.95, -r * 1.75);
+        final twig = Paint()
+          ..color = const Color(0xFF6B4A2B)
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round;
+        canvas.drawLine(head + Offset(-facing * r * 0.9, -r * 0.35), head + Offset(facing * r * 0.05, r * 0.05), twig);
+        for (var i = 0; i < 7; i++) {
+          final along = i / 6;
+          final c = head + Offset(-facing * r * (0.9 - along * 0.9), -r * (0.35 - along * 0.35)) +
+              Offset(math.sin(i * 2.3) * 9, math.cos(i * 1.7) * 7 + math.sin(t * 2 + i) * 1.5);
+          canvas.drawOval(Rect.fromCenter(center: c, width: 18, height: 10),
+              Paint()..color = Color.lerp(const Color(0xFF4F8A31), const Color(0xFF7DB04A), (i % 3) / 2)!);
+        }
         for (var i = 0; i < 4; i++) {
           final k = (t * 0.6 + i / 4) % 1;
           canvas.drawOval(

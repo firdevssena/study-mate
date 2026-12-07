@@ -1298,4 +1298,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parachuteBye => 'أراك على الأرض! 🪂';
+
+  @override
+  String get parachuteCost => 'توقف التركيز في منتصفه: ذبلت أحدث نبتة لديك 🥀';
 }

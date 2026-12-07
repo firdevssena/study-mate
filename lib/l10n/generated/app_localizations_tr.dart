@@ -1301,4 +1301,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get parachuteBye => 'Yerde görüşürüz! 🪂';
+
+  @override
+  String get parachuteCost => 'Odak yarıda kaldı: en yeni bitkin soldu 🥀';
 }

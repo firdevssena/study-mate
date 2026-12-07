@@ -1273,4 +1273,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get parachuteBye => '땅에서 만나요! 🪂';
+
+  @override
+  String get parachuteCost => '집중이 중간에 끝났어요: 가장 새 식물이 시들었어요 🥀';
 }

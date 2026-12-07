@@ -7,25 +7,30 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../avatar/application/character_controller.dart';
 import '../../avatar/presentation/character_view.dart';
+import 'room_screen.dart' show Avatar;
 
 /// Leaving a flight early: a short scene of you jumping out of the plane,
 /// falling, opening a parachute and drifting down to the ground. A tap
-/// skips it; it closes by itself after [ParachuteJump.length].
-Future<void> playParachuteJump(BuildContext context) {
+/// skips it; it closes by itself after [ParachuteJump.length]. The [crew]
+/// (fellow passengers' avatars) wave from the plane; on landing a note says
+/// what leaving cost.
+Future<void> playParachuteJump(BuildContext context, {List<String> crew = const []}) {
   if (MediaQuery.disableAnimationsOf(context)) return Future.value();
   return Navigator.of(context, rootNavigator: true).push(PageRouteBuilder<void>(
     opaque: true,
     transitionDuration: const Duration(milliseconds: 250),
     reverseTransitionDuration: const Duration(milliseconds: 350),
-    pageBuilder: (_, _, _) => const ParachuteJump(),
+    pageBuilder: (_, _, _) => ParachuteJump(crew: crew),
     transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
   ));
 }
 
 class ParachuteJump extends ConsumerStatefulWidget {
-  const ParachuteJump({super.key});
+  const ParachuteJump({super.key, this.crew = const []});
 
-  static const length = Duration(milliseconds: 4200);
+  final List<String> crew;
+
+  static const length = Duration(milliseconds: 5200);
 
   @override
   ConsumerState<ParachuteJump> createState() => _ParachuteJumpState();
@@ -76,9 +81,32 @@ class _ParachuteJumpState extends ConsumerState<ParachuteJump> with SingleTicker
             builder: (context, _) {
               final t = _c.value;
               final j = _Jump(t, size);
+              final plane = _Plane.at(t, size);
+              final ps = size.width * 0.32;
+              final face = ps * 0.13;
               return Stack(
                 children: [
                   Positioned.fill(child: CustomPaint(painter: _SkyPainter(t))),
+                  // Friends lean out over the plane and wave goodbye.
+                  if (t < 0.5)
+                    for (final (i, a) in widget.crew.take(4).indexed)
+                      Positioned(
+                        left: plane.dx + ps * (-0.18 + i * 0.12) - face / 2,
+                        top: plane.dy - ps * 0.07 - face,
+                        width: face * 1.8,
+                        height: face,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Avatar(a, size: face),
+                            Transform.rotate(
+                              angle: 0.5 * math.sin(t * 60 + i),
+                              alignment: Alignment.bottomCenter,
+                              child: Text('👋', style: TextStyle(fontSize: face * 0.6)),
+                            ),
+                          ],
+                        ),
+                      ),
                   // The jumper: tumbling while falling, upright under the canopy.
                   Positioned(
                     left: j.pos.dx - figure / 2,
@@ -104,16 +132,40 @@ class _ParachuteJumpState extends ConsumerState<ParachuteJump> with SingleTicker
                     right: 24,
                     bottom: MediaQuery.paddingOf(context).bottom + 32,
                     child: Opacity(
-                      opacity: ((t - 0.45) / 0.15).clamp(0.0, 1.0) * (1 - ((t - 0.92) / 0.08).clamp(0.0, 1.0)),
-                      child: Text(
-                        context.l10n.parachuteBye,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          shadows: [Shadow(blurRadius: 8, color: Color(0x66000000))],
-                        ),
+                      opacity: ((t - 0.4) / 0.12).clamp(0.0, 1.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            context.l10n.parachuteBye,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              shadows: [Shadow(blurRadius: 8, color: Color(0x66000000))],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          // After landing: a gentle reminder of the cost.
+                          Opacity(
+                            opacity: ((t - _Jump.land + 0.06) / 0.08).clamp(0.0, 1.0),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.92),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                                child: Text(
+                                  context.l10n.parachuteCost,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(color: Color(0xFF5A3A2E), fontSize: 15, fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -150,7 +202,7 @@ class _Jump {
     }
   }
 
-  static const exit = 0.16, open = 0.38, land = 0.92;
+  static const exit = 0.13, open = 0.31, land = 0.78;
 
   late final Offset pos;
   late final double spin, canopy, sway;
@@ -232,7 +284,7 @@ class _SkyPainter extends CustomPainter {
     }
 
     // The ground comes up at the end.
-    final g = ((t - 0.62) / 0.3).clamp(0.0, 1.0);
+    final g = ((t - 0.5) / 0.28).clamp(0.0, 1.0);
     if (g > 0) {
       final top = h * (1.05 - 0.27 * Curves.easeOut.transform(g));
       canvas.drawPath(

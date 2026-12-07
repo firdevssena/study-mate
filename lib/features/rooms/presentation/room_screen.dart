@@ -153,7 +153,12 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
             penalize: true,
           );
       // Out of the plane: a short skydive on the way down.
-      if (flight && mounted) await playParachuteJump(context);
+      if (flight && mounted) {
+        await playParachuteJump(context, crew: [
+          for (final m in room.members)
+            if (!m.isMe && m.status != MemberStatus.left) m.avatar,
+        ]);
+      }
     }
     _leaving = true;
     await _service.leave(room.code);

@@ -1320,4 +1320,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get parachuteBye => 'On se retrouve au sol ! 🪂';
+
+  @override
+  String get parachuteCost =>
+      'Concentration interrompue : ta plante la plus récente a fané 🥀';
 }

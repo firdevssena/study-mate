@@ -1263,4 +1263,55 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get strictLocked =>
       'Keluar dari aplikasi dinonaktifkan sampai sesi berakhir.';
+
+  @override
+  String get inviteFriend => 'Undang teman';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Ayo fokus bareng di Study Mate! Tambahkan aku dengan kode: $code';
+  }
+
+  @override
+  String get messageFriend => 'Pesan';
+
+  @override
+  String get chatHint => 'Tulis pesan…';
+
+  @override
+  String get chatSend => 'Kirim';
+
+  @override
+  String chatEmpty(String name) {
+    return 'Sapa $name 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name mengirimimu pesan 💬';
+  }
+
+  @override
+  String get quick1 => 'Ayo belajar! 📚';
+
+  @override
+  String get quick2 => 'Lagi ngerjain apa?';
+
+  @override
+  String get quick3 => 'Istirahat? ☕';
+
+  @override
+  String get quick4 => 'Kamu pasti bisa! 💪';
+
+  @override
+  String get reply1 => 'Siap, aku ikut! 📚';
+
+  @override
+  String get reply2 => 'Lagi matematika, hampir selesai.';
+
+  @override
+  String get reply3 => 'Makasih, kamu juga! 💪';
+
+  @override
+  String get reply4 => 'Habis sesi ini ngopi? ☕';
 }

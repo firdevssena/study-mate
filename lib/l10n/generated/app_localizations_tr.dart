@@ -1247,4 +1247,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get strictLocked => 'Oturum bitene kadar uygulamadan çıkış kapalı.';
+
+  @override
+  String get inviteFriend => 'Arkadaşını davet et';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Study Mate\'te birlikte odaklanalım! Arkadaş kodumla beni ekle: $code';
+  }
+
+  @override
+  String get messageFriend => 'Mesaj';
+
+  @override
+  String get chatHint => 'Bir mesaj yaz…';
+
+  @override
+  String get chatSend => 'Gönder';
+
+  @override
+  String chatEmpty(String name) {
+    return '$name ile selamlaş 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name sana mesaj gönderdi 💬';
+  }
+
+  @override
+  String get quick1 => 'Hadi çalışalım! 📚';
+
+  @override
+  String get quick2 => 'Ne çalışıyorsun?';
+
+  @override
+  String get quick3 => 'Mola mı? ☕';
+
+  @override
+  String get quick4 => 'Başaracaksın! 💪';
+
+  @override
+  String get reply1 => 'Tabii, ben varım! 📚';
+
+  @override
+  String get reply2 => 'Şu an matematik, az kaldı.';
+
+  @override
+  String get reply3 => 'Sağ ol, sen de! 💪';
+
+  @override
+  String get reply4 => 'Bu seanstan sonra kahve? ☕';
 }

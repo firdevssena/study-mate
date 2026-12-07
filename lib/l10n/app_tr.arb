@@ -364,5 +364,20 @@
   "strictFailedBody": "Katı moddayken uygulamadan çıktığın için bu oturum sayılmadı. En yeni bitkin biraz soldu.",
   "strictNotifTitle": "Study Mate'e geri dön!",
   "strictNotifBody": "Katı mod açık: {seconds} saniye içinde dönmezsen oturum bozulur.",
-  "strictLocked": "Oturum bitene kadar uygulamadan çıkış kapalı."
+  "strictLocked": "Oturum bitene kadar uygulamadan çıkış kapalı.",
+  "inviteFriend": "Arkadaşını davet et",
+  "inviteMessage": "Study Mate'te birlikte odaklanalım! Arkadaş kodumla beni ekle: {code}",
+  "messageFriend": "Mesaj",
+  "chatHint": "Bir mesaj yaz…",
+  "chatSend": "Gönder",
+  "chatEmpty": "{name} ile selamlaş 👋",
+  "eventMessage": "{name} sana mesaj gönderdi 💬",
+  "quick1": "Hadi çalışalım! 📚",
+  "quick2": "Ne çalışıyorsun?",
+  "quick3": "Mola mı? ☕",
+  "quick4": "Başaracaksın! 💪",
+  "reply1": "Tabii, ben varım! 📚",
+  "reply2": "Şu an matematik, az kaldı.",
+  "reply3": "Sağ ol, sen de! 💪",
+  "reply4": "Bu seanstan sonra kahve? ☕"
 }

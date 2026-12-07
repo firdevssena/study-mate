@@ -1219,4 +1219,55 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get strictLocked => 'セッションが終わるまでアプリを離れられません。';
+
+  @override
+  String get inviteFriend => '友だちを招待';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Study Mateで一緒に集中しよう！フレンドコードで追加してね: $code';
+  }
+
+  @override
+  String get messageFriend => 'メッセージ';
+
+  @override
+  String get chatHint => 'メッセージを入力…';
+
+  @override
+  String get chatSend => '送信';
+
+  @override
+  String chatEmpty(String name) {
+    return '$nameさんにあいさつしよう 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$nameさんからメッセージ 💬';
+  }
+
+  @override
+  String get quick1 => '勉強しよう！📚';
+
+  @override
+  String get quick2 => '何やってるの？';
+
+  @override
+  String get quick3 => '休憩する？☕';
+
+  @override
+  String get quick4 => 'がんばって！💪';
+
+  @override
+  String get reply1 => 'いいよ、やろう！📚';
+
+  @override
+  String get reply2 => '今は数学、もうすぐ終わる。';
+
+  @override
+  String get reply3 => 'ありがとう、そっちもね！💪';
+
+  @override
+  String get reply4 => 'このセッションの後にコーヒーは？☕';
 }

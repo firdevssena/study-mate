@@ -763,5 +763,41 @@
       }
     }
   },
-  "strictLocked": "Leaving the app is turned off until the session ends."
+  "strictLocked": "Leaving the app is turned off until the session ends.",
+  "inviteFriend": "Invite a friend",
+  "inviteMessage": "Let's focus together on Study Mate! Add me with my friend code: {code}",
+  "@inviteMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "messageFriend": "Message",
+  "chatHint": "Write a message…",
+  "chatSend": "Send",
+  "chatEmpty": "Say hi to {name} 👋",
+  "@chatEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventMessage": "{name} sent you a message 💬",
+  "@eventMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quick1": "Let's study! 📚",
+  "quick2": "What are you working on?",
+  "quick3": "Break time? ☕",
+  "quick4": "You've got this! 💪",
+  "reply1": "Sure, I'm in! 📚",
+  "reply2": "Maths right now, nearly done.",
+  "reply3": "Thanks, you too! 💪",
+  "reply4": "After this session, coffee? ☕"
 }

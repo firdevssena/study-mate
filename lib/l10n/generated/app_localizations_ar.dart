@@ -1244,4 +1244,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get strictLocked => 'مغادرة التطبيق معطّلة حتى تنتهي الجلسة.';
+
+  @override
+  String get inviteFriend => 'ادعُ صديقًا';
+
+  @override
+  String inviteMessage(String code) {
+    return 'لنركّز معًا في Study Mate! أضفني برمز الصداقة: $code';
+  }
+
+  @override
+  String get messageFriend => 'رسالة';
+
+  @override
+  String get chatHint => 'اكتب رسالة…';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String chatEmpty(String name) {
+    return 'قل مرحبًا لـ $name 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return 'أرسل لك $name رسالة 💬';
+  }
+
+  @override
+  String get quick1 => 'هيا نذاكر! 📚';
+
+  @override
+  String get quick2 => 'على ماذا تعمل؟';
+
+  @override
+  String get quick3 => 'استراحة؟ ☕';
+
+  @override
+  String get quick4 => 'تستطيع فعلها! 💪';
+
+  @override
+  String get reply1 => 'بالتأكيد، أنا معك! 📚';
+
+  @override
+  String get reply2 => 'الرياضيات الآن، أوشكت على الانتهاء.';
+
+  @override
+  String get reply3 => 'شكرًا، وأنت أيضًا! 💪';
+
+  @override
+  String get reply4 => 'قهوة بعد هذه الجلسة؟ ☕';
 }

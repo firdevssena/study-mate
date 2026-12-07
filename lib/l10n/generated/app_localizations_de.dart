@@ -1269,4 +1269,55 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get strictLocked =>
       'Das Verlassen der App ist bis zum Ende der Sitzung gesperrt.';
+
+  @override
+  String get inviteFriend => 'Freund einladen';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Lass uns zusammen in Study Mate lernen! Füge mich mit meinem Code hinzu: $code';
+  }
+
+  @override
+  String get messageFriend => 'Nachricht';
+
+  @override
+  String get chatHint => 'Nachricht schreiben…';
+
+  @override
+  String get chatSend => 'Senden';
+
+  @override
+  String chatEmpty(String name) {
+    return 'Sag $name hallo 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name hat dir geschrieben 💬';
+  }
+
+  @override
+  String get quick1 => 'Lass uns lernen! 📚';
+
+  @override
+  String get quick2 => 'Woran arbeitest du?';
+
+  @override
+  String get quick3 => 'Pause? ☕';
+
+  @override
+  String get quick4 => 'Du schaffst das! 💪';
+
+  @override
+  String get reply1 => 'Klar, bin dabei! 📚';
+
+  @override
+  String get reply2 => 'Gerade Mathe, fast fertig.';
+
+  @override
+  String get reply3 => 'Danke, du auch! 💪';
+
+  @override
+  String get reply4 => 'Nach dieser Runde Kaffee? ☕';
 }

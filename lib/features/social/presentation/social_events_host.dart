@@ -20,8 +20,7 @@ class SocialEventsHost extends ConsumerStatefulWidget {
   ConsumerState<SocialEventsHost> createState() => _SocialEventsHostState();
 }
 
-class _SocialEventsHostState extends ConsumerState<SocialEventsHost>
-    with WidgetsBindingObserver {
+class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with WidgetsBindingObserver {
   var _seen = 0;
   var _resumed = true;
 
@@ -45,10 +44,7 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost>
       _resumed = state == AppLifecycleState.resumed;
 
   void _onChange(SocialState? before, SocialState now) {
-    final fresh = now.events
-        .where((e) => e.incoming && e.id > _seen)
-        .toList()
-        .reversed;
+    final fresh = now.events.where((e) => e.incoming && e.id > _seen).toList().reversed;
     for (final e in fresh) {
       _seen = e.id;
       final f = now.friend(e.friendId);
@@ -73,6 +69,10 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost>
       EventKind.joinedRoom => SnackBarAction(
         label: l.join,
         onPressed: () => joinFriendRoom(context, ref, f),
+      ),
+      EventKind.message => SnackBarAction(
+        label: l.messageFriend,
+        onPressed: () => openChat(context, f),
       ),
       _ => null,
     };

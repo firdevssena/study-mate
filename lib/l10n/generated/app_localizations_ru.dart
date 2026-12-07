@@ -1258,4 +1258,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get strictLocked => 'Выход из приложения отключён до конца сессии.';
+
+  @override
+  String get inviteFriend => 'Пригласить друга';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Давай заниматься вместе в Study Mate! Добавь меня по коду: $code';
+  }
+
+  @override
+  String get messageFriend => 'Сообщение';
+
+  @override
+  String get chatHint => 'Напиши сообщение…';
+
+  @override
+  String get chatSend => 'Отправить';
+
+  @override
+  String chatEmpty(String name) {
+    return 'Поздоровайся с $name 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name написал(а) тебе 💬';
+  }
+
+  @override
+  String get quick1 => 'Давай заниматься! 📚';
+
+  @override
+  String get quick2 => 'Над чем работаешь?';
+
+  @override
+  String get quick3 => 'Перерыв? ☕';
+
+  @override
+  String get quick4 => 'У тебя получится! 💪';
+
+  @override
+  String get reply1 => 'Конечно, я в деле! 📚';
+
+  @override
+  String get reply2 => 'Сейчас математика, почти всё.';
+
+  @override
+  String get reply3 => 'Спасибо, и тебе! 💪';
+
+  @override
+  String get reply4 => 'Кофе после этой сессии? ☕';
 }

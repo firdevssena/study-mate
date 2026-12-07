@@ -36,7 +36,7 @@ class Friend {
   );
 }
 
-enum EventKind { poke, coffee, joinedRoom, friendAdded }
+enum EventKind { poke, coffee, joinedRoom, friendAdded, message }
 
 class SocialEvent {
   const SocialEvent({
@@ -71,14 +71,56 @@ class SocialEvent {
   );
 }
 
+/// One line in a chat with a friend. What I write is [text]; until accounts
+/// exist the sample friends answer with one of the app's own lines, kept as
+/// [reply] (1–4) so it shows in the reader's language.
+class ChatMessage {
+  const ChatMessage({
+    required this.id,
+    required this.friendId,
+    required this.at,
+    required this.mine,
+    this.text,
+    this.reply,
+    this.read = false,
+  }) : assert((text == null) != (reply == null));
+  final int id;
+  final String friendId;
+  final DateTime at;
+  final bool mine;
+  final String? text;
+  final int? reply;
+  final bool read;
+
+  ChatMessage markRead() => ChatMessage(
+    id: id,
+    friendId: friendId,
+    at: at,
+    mine: mine,
+    text: text,
+    reply: reply,
+    read: true,
+  );
+}
+
 class SocialState {
   const SocialState({
     required this.myCode,
     this.friends = const [],
     this.events = const [],
+    this.messages = const [],
   });
   final String myCode;
   final List<Friend> friends;
+
+  /// Every chat, oldest first.
+  final List<ChatMessage> messages;
+
+  List<ChatMessage> chatWith(String friendId) =>
+      messages.where((m) => m.friendId == friendId).toList();
+
+  int unreadFrom(String friendId) =>
+      messages.where((m) => m.friendId == friendId && !m.mine && !m.read).length;
 
   /// Newest first.
   final List<SocialEvent> events;
@@ -87,16 +129,30 @@ class SocialState {
 
   Friend? friend(String id) => friends.where((f) => f.id == id).firstOrNull;
 
-  SocialState copyWith({List<Friend>? friends, List<SocialEvent>? events}) =>
-      SocialState(
-        myCode: myCode,
-        friends: friends ?? this.friends,
-        events: events ?? this.events,
-      );
+  SocialState copyWith({
+    List<Friend>? friends,
+    List<SocialEvent>? events,
+    List<ChatMessage>? messages,
+  }) => SocialState(
+    myCode: myCode,
+    friends: friends ?? this.friends,
+    events: events ?? this.events,
+    messages: messages ?? this.messages,
+  );
 }
 
 class SocialRules {
   const SocialRules._();
+
+  /// The longest message one can send.
+  static const maxMessage = 500;
+
+  /// A message as it will be sent: trimmed, capped; null when empty.
+  static String? cleanMessage(String raw) {
+    final t = raw.trim();
+    if (t.isEmpty) return null;
+    return t.length > maxMessage ? t.substring(0, maxMessage) : t;
+  }
 
   /// One poke per friend per this long, so nobody gets spammed.
   static const pokeCooldown = Duration(seconds: 30);
@@ -111,10 +167,7 @@ class SocialRules {
   /// Whether I may poke [friendId] again at [now].
   static bool canPoke(List<SocialEvent> events, String friendId, DateTime now) {
     final last = events
-        .where(
-          (e) =>
-              !e.incoming && e.friendId == friendId && e.kind == EventKind.poke,
-        )
+        .where((e) => !e.incoming && e.friendId == friendId && e.kind == EventKind.poke)
         .firstOrNull;
     return last == null || now.difference(last.at) >= pokeCooldown;
   }

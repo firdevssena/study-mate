@@ -1250,4 +1250,55 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get strictLocked => 'सत्र खत्म होने तक ऐप से बाहर जाना बंद है।';
+
+  @override
+  String get inviteFriend => 'दोस्त को आमंत्रित करें';
+
+  @override
+  String inviteMessage(String code) {
+    return 'चलो Study Mate पर साथ पढ़ें! मेरे कोड से मुझे जोड़ो: $code';
+  }
+
+  @override
+  String get messageFriend => 'संदेश';
+
+  @override
+  String get chatHint => 'संदेश लिखें…';
+
+  @override
+  String get chatSend => 'भेजें';
+
+  @override
+  String chatEmpty(String name) {
+    return '$name को हाय कहें 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name ने आपको संदेश भेजा 💬';
+  }
+
+  @override
+  String get quick1 => 'चलो पढ़ें! 📚';
+
+  @override
+  String get quick2 => 'क्या पढ़ रहे हो?';
+
+  @override
+  String get quick3 => 'ब्रेक? ☕';
+
+  @override
+  String get quick4 => 'तुम कर लोगे! 💪';
+
+  @override
+  String get reply1 => 'हाँ, मैं तैयार हूँ! 📚';
+
+  @override
+  String get reply2 => 'अभी गणित, लगभग हो गया।';
+
+  @override
+  String get reply3 => 'धन्यवाद, तुम भी! 💪';
+
+  @override
+  String get reply4 => 'इस सत्र के बाद कॉफ़ी? ☕';
 }

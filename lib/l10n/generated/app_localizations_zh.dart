@@ -1218,4 +1218,55 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get strictLocked => '专注结束前无法离开应用。';
+
+  @override
+  String get inviteFriend => '邀请好友';
+
+  @override
+  String inviteMessage(String code) {
+    return '一起在 Study Mate 专注吧！用我的好友码加我：$code';
+  }
+
+  @override
+  String get messageFriend => '消息';
+
+  @override
+  String get chatHint => '写条消息…';
+
+  @override
+  String get chatSend => '发送';
+
+  @override
+  String chatEmpty(String name) {
+    return '和 $name 打个招呼 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name 给你发了消息 💬';
+  }
+
+  @override
+  String get quick1 => '一起学习吧！📚';
+
+  @override
+  String get quick2 => '你在学什么？';
+
+  @override
+  String get quick3 => '休息一下？☕';
+
+  @override
+  String get quick4 => '你一定行！💪';
+
+  @override
+  String get reply1 => '好呀，我加入！📚';
+
+  @override
+  String get reply2 => '在做数学，快做完了。';
+
+  @override
+  String get reply3 => '谢谢，你也是！💪';
+
+  @override
+  String get reply4 => '这轮结束后喝杯咖啡？☕';
 }

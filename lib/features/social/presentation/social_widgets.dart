@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../avatar/application/character_controller.dart';
@@ -16,14 +17,19 @@ const _ink = Color(0xFF2E2A24);
 Color get _sage => AppColors.sage;
 
 /// What an event says, e.g. "Ela poked you 👉".
-String eventText(AppLocalizations l, SocialEvent e, String name) =>
-    switch (e.kind) {
-      EventKind.poke => e.incoming ? l.eventPoke(name) : l.eventMyPoke(name),
-      EventKind.coffee =>
-        e.incoming ? l.eventCoffee(name) : l.eventMyCoffee(name),
-      EventKind.joinedRoom => l.eventJoinedRoom(name, e.roomTitle ?? ''),
-      EventKind.friendAdded => l.eventFriendAdded(name),
-    };
+String eventText(AppLocalizations l, SocialEvent e, String name) => switch (e.kind) {
+  EventKind.poke => e.incoming ? l.eventPoke(name) : l.eventMyPoke(name),
+  EventKind.coffee => e.incoming ? l.eventCoffee(name) : l.eventMyCoffee(name),
+  EventKind.joinedRoom => l.eventJoinedRoom(name, e.roomTitle ?? ''),
+  EventKind.friendAdded => l.eventFriendAdded(name),
+  EventKind.message => l.eventMessage(name),
+};
+
+void openChat(BuildContext context, Friend f) => context.push('/chat/${f.id}');
+
+/// Shares my friend code through the system share sheet.
+Future<void> inviteFriend(BuildContext context, String code) =>
+    SharePlus.instance.share(ShareParams(text: context.l10n.inviteMessage(code)));
 
 String timeAgo(AppLocalizations l, DateTime at, DateTime now) {
   final d = now.difference(at);
@@ -58,18 +64,10 @@ void coffeeFriend(BuildContext context, WidgetRef ref, Friend f) {
   _toast(context, context.l10n.coffeeSent(f.nickname));
 }
 
-Future<void> joinFriendRoom(
-  BuildContext context,
-  WidgetRef ref,
-  Friend f,
-) async {
+Future<void> joinFriendRoom(BuildContext context, WidgetRef ref, Friend f) async {
   final room = await ref
       .read(socialProvider.notifier)
-      .joinFriend(
-        f,
-        nickname: context.l10n.you,
-        avatar: ref.read(myAvatarProvider),
-      );
+      .joinFriend(f, nickname: context.l10n.you, avatar: ref.read(myAvatarProvider));
   if (room != null && context.mounted) context.push('/room/${room.code}');
 }
 
@@ -131,9 +129,7 @@ class _ActivitySheetState extends ConsumerState<_ActivitySheet> {
         children: [
           Text(
             l.activityTitle,
-            style: t.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
           if (s.events.isEmpty)
@@ -146,8 +142,7 @@ class _ActivitySheetState extends ConsumerState<_ActivitySheet> {
               ),
             ),
           for (final e in s.events)
-            if (s.friend(e.friendId) case final f?)
-              _EventTile(event: e, friend: f, now: now),
+            if (s.friend(e.friendId) case final f?) _EventTile(event: e, friend: f, now: now),
         ],
       ),
     );
@@ -155,11 +150,7 @@ class _ActivitySheetState extends ConsumerState<_ActivitySheet> {
 }
 
 class _EventTile extends ConsumerWidget {
-  const _EventTile({
-    required this.event,
-    required this.friend,
-    required this.now,
-  });
+  const _EventTile({required this.event, required this.friend, required this.now});
   final SocialEvent event;
   final Friend friend;
   final DateTime now;
@@ -180,6 +171,14 @@ class _EventTile extends ConsumerWidget {
         tooltip: l.sendCoffee,
         onPressed: () => coffeeFriend(context, ref, friend),
         icon: const Text('☕', style: TextStyle(fontSize: 20)),
+      );
+    } else if (event.incoming && event.kind == EventKind.message) {
+      action = TextButton(
+        onPressed: () {
+          Navigator.pop(context);
+          openChat(context, friend);
+        },
+        child: Text(l.messageFriend),
       );
     } else if (event.kind == EventKind.joinedRoom &&
         friend.roomCode == event.roomCode &&
@@ -203,7 +202,7 @@ class _EventTile extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          _Face(friend: friend, size: 40),
+          FriendFace(friend: friend, size: 40),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -228,8 +227,8 @@ class _EventTile extends ConsumerWidget {
 }
 
 /// A round face with a presence dot.
-class _Face extends StatelessWidget {
-  const _Face({required this.friend, this.size = 48});
+class FriendFace extends StatelessWidget {
+  const FriendFace({super.key, required this.friend, this.size = 48});
   final Friend friend;
   final double size;
 
@@ -249,10 +248,7 @@ class _Face extends StatelessWidget {
           Container(
             width: size,
             height: size,
-            decoration: const BoxDecoration(
-              color: Color(0xFFF3E9D8),
-              shape: BoxShape.circle,
-            ),
+            decoration: const BoxDecoration(color: Color(0xFFF3E9D8), shape: BoxShape.circle),
             clipBehavior: Clip.antiAlias,
             child: Avatar(friend.avatar, size: size),
           ),
@@ -289,8 +285,11 @@ class FriendsSection extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(l.friendsTitle, style: t.textTheme.titleMedium),
+            Expanded(child: Text(l.friendsTitle, style: t.textTheme.titleMedium)),
+            IconButton(
+              tooltip: l.inviteFriend,
+              onPressed: () => inviteFriend(context, ref.read(socialProvider).myCode),
+              icon: const Icon(Icons.ios_share_rounded, size: 20),
             ),
             TextButton.icon(
               onPressed: () => showAddFriend(context),
@@ -320,6 +319,7 @@ class _FriendTile extends ConsumerWidget {
     final l = context.l10n;
     final t = Theme.of(context);
     final f = friend;
+    final unread = ref.watch(socialProvider.select((s) => s.unreadFrom(f.id)));
     final status = switch (f.presence) {
       Presence.inRoom => l.friendInRoom(f.roomTitle ?? ''),
       Presence.online => l.friendOnline,
@@ -338,26 +338,28 @@ class _FriendTile extends ConsumerWidget {
         children: [
           GestureDetector(
             onLongPress: () => _confirmRemove(context, ref),
-            child: _Face(friend: f),
+            child: FriendFace(friend: f),
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  f.nickname,
-                  style: t.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => openChat(context, f),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    f.nickname,
+                    style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                   ),
-                ),
-                Text(
-                  status,
-                  style: t.textTheme.bodySmall,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+                  Text(
+                    status,
+                    style: t.textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ),
           if (f.presence == Presence.inRoom)
@@ -367,10 +369,7 @@ class _FriendTile extends ConsumerWidget {
                 child: GestureDetector(
                   onTap: () => joinFriendRoom(context, ref, f),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
                       color: _sage,
                       borderRadius: BorderRadius.circular(20),
@@ -392,9 +391,13 @@ class _FriendTile extends ConsumerWidget {
             icon: const Text('👉', style: TextStyle(fontSize: 20)),
           ),
           IconButton(
-            tooltip: l.sendCoffee,
-            onPressed: () => coffeeFriend(context, ref, f),
-            icon: const Text('☕', style: TextStyle(fontSize: 20)),
+            tooltip: l.messageFriend,
+            onPressed: () => openChat(context, f),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text('$unread'),
+              child: const Text('💬', style: TextStyle(fontSize: 20)),
+            ),
           ),
         ],
       ),
@@ -408,10 +411,7 @@ class _FriendTile extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         title: Text(friend.nickname),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.removeFriend),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.removeFriend)),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
@@ -464,22 +464,12 @@ class _AddFriendSheetState extends ConsumerState<_AddFriendSheet> {
     final t = Theme.of(context);
     final myCode = ref.watch(socialProvider.select((s) => s.myCode));
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        0,
-        20,
-        20 + MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l.addFriend,
-            style: t.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          Text(l.addFriend, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(14),
@@ -515,6 +505,12 @@ class _AddFriendSheetState extends ConsumerState<_AddFriendSheet> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () => inviteFriend(context, myCode),
+            icon: const Icon(Icons.ios_share_rounded),
+            label: Text(l.inviteFriend),
           ),
           const SizedBox(height: 16),
           Row(

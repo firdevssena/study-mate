@@ -1219,4 +1219,55 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get strictLocked => '세션이 끝날 때까지 앱을 나갈 수 없어요.';
+
+  @override
+  String get inviteFriend => '친구 초대';
+
+  @override
+  String inviteMessage(String code) {
+    return 'Study Mate에서 같이 집중하자! 내 친구 코드로 추가해 줘: $code';
+  }
+
+  @override
+  String get messageFriend => '메시지';
+
+  @override
+  String get chatHint => '메시지를 입력하세요…';
+
+  @override
+  String get chatSend => '보내기';
+
+  @override
+  String chatEmpty(String name) {
+    return '$name에게 인사해 보세요 👋';
+  }
+
+  @override
+  String eventMessage(String name) {
+    return '$name님이 메시지를 보냈어요 💬';
+  }
+
+  @override
+  String get quick1 => '공부하자! 📚';
+
+  @override
+  String get quick2 => '뭐 공부해?';
+
+  @override
+  String get quick3 => '쉬는 시간? ☕';
+
+  @override
+  String get quick4 => '넌 할 수 있어! 💪';
+
+  @override
+  String get reply1 => '좋아, 나도 할래! 📚';
+
+  @override
+  String get reply2 => '지금 수학, 거의 다 했어.';
+
+  @override
+  String get reply3 => '고마워, 너도! 💪';
+
+  @override
+  String get reply4 => '이 세션 끝나고 커피 어때? ☕';
 }

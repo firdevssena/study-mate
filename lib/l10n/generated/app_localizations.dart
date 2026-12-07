@@ -2311,6 +2311,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leaving the app is turned off until the session ends.'**
   String get strictLocked;
+
+  /// No description provided for @inviteFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get inviteFriend;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s focus together on Study Mate! Add me with my friend code: {code}'**
+  String inviteMessage(String code);
+
+  /// No description provided for @messageFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageFriend;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to {name} 👋'**
+  String chatEmpty(String name);
+
+  /// No description provided for @eventMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a message 💬'**
+  String eventMessage(String name);
+
+  /// No description provided for @quick1.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s study! 📚'**
+  String get quick1;
+
+  /// No description provided for @quick2.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working on?'**
+  String get quick2;
+
+  /// No description provided for @quick3.
+  ///
+  /// In en, this message translates to:
+  /// **'Break time? ☕'**
+  String get quick3;
+
+  /// No description provided for @quick4.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve got this! 💪'**
+  String get quick4;
+
+  /// No description provided for @reply1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sure, I\'m in! 📚'**
+  String get reply1;
+
+  /// No description provided for @reply2.
+  ///
+  /// In en, this message translates to:
+  /// **'Maths right now, nearly done.'**
+  String get reply2;
+
+  /// No description provided for @reply3.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, you too! 💪'**
+  String get reply3;
+
+  /// No description provided for @reply4.
+  ///
+  /// In en, this message translates to:
+  /// **'After this session, coffee? ☕'**
+  String get reply4;
 }
 
 class _AppLocalizationsDelegate

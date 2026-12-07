@@ -29,5 +29,7 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/avatars/*` (karakterler) | Kenney — Toon Characters 1 (kenney.nl) | CC0 1.0 |
 | `assets/worlds/countries/map.json` | Natural Earth (naturalearthdata.com) | Kamu malı |
 | Şehir manzaraları, harita çizimi, damgalar | Kendi kod çizimimiz | Bizim |
+| `assets/worlds/countries/earth.png` | Natural Earth verisinden `tool/build_globe_texture.py` ile üretildi | Kamu malı veri, bizim çizim |
+| `shaders/globe.frag` (3D küre) | Kendi kodumuz | Bizim |
 
 Kenney modelleri 3D'den 2D'ye `tool/build_sprites.py` (Blender) ile, avatarlar `tool/build_avatars.py` ile üretildi. Renkler uygulamanın paletine göre değiştirildi. CC0 atıf gerektirmez; yine de teşekkür olarak Kenney'yi uygulamanın "Hakkında" bölümünde anabiliriz.

@@ -40,8 +40,6 @@ class ViewportRules {
   /// How far in we allow beyond "cover", at most.
   static const maxZoomFactor = 4.0;
 
-  /// How far out a pinch may go below "cover" (the edges then show sky).
-  static const minZoomFactor = 0.7;
 
   /// Scale at which the canvas covers the viewport in both directions.
   static double coverScale(Size2 canvas, Size2 viewport) =>

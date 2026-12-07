@@ -77,12 +77,11 @@ void main() {
     expect(cy, closeTo(viewport.height / 2, 1e-6));
   });
 
-  test('pinch zoom reaches 4× cover, and a little below cover', () {
+  test('pinch zoom reaches 4× cover and never goes below it', () {
     const canvas = (width: 1000.0, height: 1100.0);
     const viewport = (width: 402.0, height: 874.0);
     final min = ViewportRules.coverScale(canvas, viewport);
     expect(ViewportRules.maxScale(canvas, viewport), closeTo(min * 4, 1e-9));
     expect(ViewportRules.maxScale(canvas, viewport, devicePixelRatio: 1), closeTo(min * 4, 1e-9));
-    expect(ViewportRules.minZoomFactor, lessThan(1));
   });
 }

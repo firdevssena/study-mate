@@ -395,11 +395,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
           body = InteractiveViewer(
             transformationController: _transform,
             constrained: false,
-            minScale: fit.minScale * ViewportRules.minZoomFactor,
+            minScale: fit.minScale,
             maxScale: fit.maxScale,
-            // A little room past the edges so a pinch-out can centre.
-            boundaryMargin: EdgeInsets.symmetric(
-                horizontal: viewport.width * 0.2, vertical: viewport.height * 0.2),
             child: world,
           );
         } else {

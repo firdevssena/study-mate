@@ -97,9 +97,10 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
   late final _evening = AnimationController(vsync: this, value: _eveningTarget);
   Timer? _dayTimer;
 
-  /// Break light, or the real sky getting dark in the evening.
+  /// Break light, or a soft dusk tint as the real evening comes.
   double get _eveningTarget {
-    final dark = AmbientRules.darkness(ref.read(clockProvider)());
+    // The real clock only tints the world (dusk mood); full dark is for breaks.
+    final dark = AmbientRules.darkness(ref.read(clockProvider)()) * 0.4;
     return widget.evening > dark ? widget.evening : dark;
   }
 

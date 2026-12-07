@@ -838,8 +838,8 @@
         "assetDir": "assets/worlds/countries",
         "seed": 5,
         "colors": {
-          "ocean": "#3FA3CF",
-          "oceanDeep": "#1F6C9C",
+          "ocean": "#62C6E6",
+          "oceanDeep": "#3796C8",
           "land": "#F2D6A2",
           "landEdge": "#C9A46B",
           "paper": "#F6EBD2",
@@ -1199,8 +1199,8 @@
         "assetDir": "assets/worlds/aquarium",
         "seed": 11,
         "colors": {
-          "top": "#4FD6E0",
-          "bottom": "#06305E",
+          "top": "#8EEAF0",
+          "bottom": "#1A7FB0",
           "sand": "#E8D2A0",
           "sandDark": "#C9AE78",
           "rock": "#5B6B7A"
@@ -3019,11 +3019,11 @@
         "assetDir": "assets/worlds/zoo",
         "seed": 21,
         "colors": {
-          "skyTop": "#6B4C9A",
-          "skyMid": "#F08A6C",
-          "skyLow": "#FFD39B",
+          "skyTop": "#5AAEEA",
+          "skyMid": "#A8DCF6",
+          "skyLow": "#EAF7FF",
           "hills": "#8FAE7A",
-          "hillsFar": "#B8A6C8",
+          "hillsFar": "#A9C9BC",
           "grass": "#8CC46A",
           "grassDark": "#77B058",
           "water": "#69C3E0",

@@ -124,7 +124,7 @@ class OrchardRenderer extends FreeRenderer {
     // Ground per zone.
     final grass = switch (season) {
       Season.autumn => const Color(0xFFA9B860),
-      Season.winter => const Color(0xFFC9D9C2),
+      Season.winter => const Color(0xFFF3F7FB),
       _ => c('grass', 0xFF8CC86A),
     };
     final tx1 = (temperate.x + temperate.rx) * w;
@@ -132,8 +132,21 @@ class OrchardRenderer extends FreeRenderer {
         Paint()..shader = ui.Gradient.linear(Offset(0, skyH), Offset(0, h), [grass, Color.lerp(grass, Colors.black, 0.12)!]));
     if (season == Season.winter) {
       for (final (x, y, s) in Motion.scatter(spec.seed + 40, 40)) {
-        canvas.drawOval(Rect.fromCenter(center: Offset(x * tx1, skyH + y * (h - skyH)), width: 40 + s * 60, height: 10 + s * 10),
-            Paint()..color = Colors.white.withValues(alpha: 0.7));
+        // Soft blue drifts and a few tufts of grass poking through the snow.
+        final o = Offset(x * tx1, skyH + y * (h - skyH));
+        canvas.drawOval(Rect.fromCenter(center: o, width: 60 + s * 80, height: 14 + s * 12),
+            Paint()
+              ..color = const Color(0xFFBFD3E6).withValues(alpha: 0.55)
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+        if (s > 0.6) {
+          for (var k = -1; k <= 1; k++) {
+            canvas.drawLine(o + Offset(k * 4.0, 0), o + Offset(k * 7.0, -10 - s * 6),
+                Paint()
+                  ..color = const Color(0xFF7FA36A)
+                  ..strokeWidth = 2
+                  ..strokeCap = StrokeCap.round);
+          }
+        }
       }
     }
     final mx1 = (med.x + med.rx) * w;

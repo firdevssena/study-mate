@@ -108,6 +108,18 @@ class UnderwaterRenderer extends FreeRenderer {
           Paint()..color = _sandDark.withValues(alpha: 0.6));
     }
 
+    // Caustics: a shifting net of sunlight on the sand.
+    final glow = Paint()
+      ..color = Colors.white.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 13, 70).indexed) {
+      final c = Offset(x * w + 10 * math.sin(t * 0.8 + i), h * (_floorY + 0.02 + y * 0.3) + 4 * math.cos(t * 0.6 + i));
+      final r = 14 + s * 22;
+      canvas.drawOval(Rect.fromCenter(center: c, width: r * 2, height: r * 0.7), glow);
+    }
+
     for (final d in spec.decorations) {
       final c = Offset(d.x * w, d.y * h);
       final r = d.size * w / 2;

@@ -1365,4 +1365,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rankLeading => 'Você está na frente! Continue 🏆';
+
+  @override
+  String get weeklyChampion => 'Você foi o campeão da semana passada! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return 'Semana passada você ficou em $placeº! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => 'Uma nova semana começou';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return 'Semana passada você focou $minutes min.';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 de prêmio';
+  }
+
+  @override
+  String get weeklyGo => 'Mostre de novo esta semana 💪';
+
+  @override
+  String get weeklyNice => 'Ótimo!';
+
+  @override
+  String overtaken(String name) {
+    return '$name passou você! Comece um foco para recuperar 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return '$count notificações chegaram durante o foco';
+  }
+
+  @override
+  String get seeAll => 'Ver';
 }

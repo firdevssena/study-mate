@@ -1322,4 +1322,44 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rankLeading => '你领先了！继续加油 🏆';
+
+  @override
+  String get weeklyChampion => '你是上周冠军！🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return '上周你排第$place名！🎉';
+  }
+
+  @override
+  String get weeklyRecap => '新的一周开始了';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return '上周你专注了$minutes分钟。';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 奖励';
+  }
+
+  @override
+  String get weeklyGo => '这周也拿出实力 💪';
+
+  @override
+  String get weeklyNice => '太棒了！';
+
+  @override
+  String overtaken(String name) {
+    return '$name超过了你！开始专注夺回来 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return '专注期间收到$count条通知';
+  }
+
+  @override
+  String get seeAll => '查看';
 }

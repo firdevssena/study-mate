@@ -46,4 +46,34 @@ void main() {
     ]);
     expect(b.map((e) => e.id), ['b', 'me', 'a']);
   });
+
+  test('prizes go to the podium; last week runs Monday to Monday', () {
+    expect([1, 2, 3, 4].map(RankRules.weeklyPrize), [100, 50, 25, 0]);
+    final (from, to) = RankRules.lastWeek(DateTime(2026, 12, 9, 10));
+    expect(from, DateTime(2026, 11, 30));
+    expect(to, DateTime(2026, 12, 7));
+  });
+
+  test('nudges: never in focus, never at night, once a day', () {
+    final noon = DateTime(2026, 12, 9, 12);
+    expect(NudgeRules.mayNudge(now: noon, focusing: false), isTrue);
+    expect(NudgeRules.mayNudge(now: noon, focusing: true), isFalse);
+    expect(NudgeRules.mayNudge(now: DateTime(2026, 12, 9, 23), focusing: false), isFalse);
+    expect(NudgeRules.mayNudge(now: DateTime(2026, 12, 9, 7), focusing: false), isFalse);
+    expect(NudgeRules.mayNudge(now: noon, focusing: false, lastNudge: noon.subtract(const Duration(hours: 5))), isFalse);
+    expect(NudgeRules.mayNudge(now: noon, focusing: false, lastNudge: noon.subtract(const Duration(hours: 25))), isTrue);
+  });
+
+  test('being passed is noticed only when your place drops', () {
+    final lv = PlayerLevel.of(0);
+    final board = rankBoard([
+      RankEntry(id: 'me', minutes: 40, level: lv, isMe: true),
+      RankEntry(id: 'a', minutes: 60, level: lv),
+      RankEntry(id: 'b', minutes: 10, level: lv),
+    ]);
+    expect(NudgeRules.overtakenBy(board, 1), 'a');
+    expect(NudgeRules.overtakenBy(board, 2), isNull);
+    expect(NudgeRules.overtakenBy(board, 3), isNull);
+    expect(NudgeRules.overtakenBy(board, null), isNull);
+  });
 }

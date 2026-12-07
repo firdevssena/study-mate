@@ -1362,4 +1362,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rankLeading => 'Ты лидируешь! Так держать 🏆';
+
+  @override
+  String get weeklyChampion => 'Ты чемпион прошлой недели! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return 'На прошлой неделе ты занял $place-е место! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => 'Началась новая неделя';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return 'На прошлой неделе ты сосредоточился на $minutes мин.';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 награда';
+  }
+
+  @override
+  String get weeklyGo => 'Покажи себя и на этой неделе 💪';
+
+  @override
+  String get weeklyNice => 'Отлично!';
+
+  @override
+  String overtaken(String name) {
+    return '$name обогнал тебя! Начни фокус, чтобы вернуть место 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return 'Пока ты был в фокусе, пришло уведомлений: $count';
+  }
+
+  @override
+  String get seeAll => 'Смотреть';
 }

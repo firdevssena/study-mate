@@ -2491,6 +2491,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re in the lead! Keep it up 🏆'**
   String get rankLeading;
+
+  /// No description provided for @weeklyChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'You were last week\'s champion! 🏆'**
+  String get weeklyChampion;
+
+  /// No description provided for @weeklyPodium.
+  ///
+  /// In en, this message translates to:
+  /// **'You came #{place} last week! 🎉'**
+  String weeklyPodium(int place);
+
+  /// No description provided for @weeklyRecap.
+  ///
+  /// In en, this message translates to:
+  /// **'A new week has begun'**
+  String get weeklyRecap;
+
+  /// No description provided for @weeklyMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week you focused for {minutes} min.'**
+  String weeklyMinutes(int minutes);
+
+  /// No description provided for @weeklyPrize.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} 🪙 prize'**
+  String weeklyPrize(int coins);
+
+  /// No description provided for @weeklyGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Show them again this week 💪'**
+  String get weeklyGo;
+
+  /// No description provided for @weeklyNice.
+  ///
+  /// In en, this message translates to:
+  /// **'Great!'**
+  String get weeklyNice;
+
+  /// No description provided for @overtaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} just passed you on the leaderboard! Start a focus to win it back 🔥'**
+  String overtaken(String name);
+
+  /// No description provided for @heldNotices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} notifications arrived while you focused'**
+  String heldNotices(int count);
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get seeAll;
 }
 
 class _AppLocalizationsDelegate

@@ -1367,4 +1367,44 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rankLeading => 'Kamu memimpin! Pertahankan 🏆';
+
+  @override
+  String get weeklyChampion => 'Kamu juara minggu lalu! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return 'Minggu lalu kamu peringkat $place! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => 'Minggu baru dimulai';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return 'Minggu lalu kamu fokus $minutes mnt.';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 hadiah';
+  }
+
+  @override
+  String get weeklyGo => 'Tunjukkan lagi minggu ini 💪';
+
+  @override
+  String get weeklyNice => 'Mantap!';
+
+  @override
+  String overtaken(String name) {
+    return '$name menyalipmu! Mulai fokus untuk merebutnya kembali 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return '$count notifikasi masuk saat kamu fokus';
+  }
+
+  @override
+  String get seeAll => 'Lihat';
 }

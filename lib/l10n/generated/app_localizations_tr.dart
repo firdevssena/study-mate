@@ -1351,4 +1351,44 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rankLeading => 'Zirvedesin! Böyle devam 🏆';
+
+  @override
+  String get weeklyChampion => 'Geçen haftanın şampiyonu sensin! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return 'Geçen hafta $place. oldun! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => 'Yeni hafta başladı';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return 'Geçen hafta $minutes dk odaklandın.';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 ödül';
+  }
+
+  @override
+  String get weeklyGo => 'Bu hafta da göster kendini 💪';
+
+  @override
+  String get weeklyNice => 'Harika!';
+
+  @override
+  String overtaken(String name) {
+    return '$name seni sıralamada geçti! Geri almak için bir odak başlat 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return 'Odaktayken $count bildirim geldi';
+  }
+
+  @override
+  String get seeAll => 'Gör';
 }

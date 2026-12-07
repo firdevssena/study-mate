@@ -1323,4 +1323,44 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rankLeading => 'トップです！その調子 🏆';
+
+  @override
+  String get weeklyChampion => '先週のチャンピオンはあなた！🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return '先週は$place位でした！🎉';
+  }
+
+  @override
+  String get weeklyRecap => '新しい週が始まりました';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return '先週は$minutes分集中しました。';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 の賞品';
+  }
+
+  @override
+  String get weeklyGo => '今週も見せつけよう 💪';
+
+  @override
+  String get weeklyNice => 'やった！';
+
+  @override
+  String overtaken(String name) {
+    return '$nameに抜かれました！集中して取り返そう 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return '集中中に$count件の通知が届きました';
+  }
+
+  @override
+  String get seeAll => '見る';
 }

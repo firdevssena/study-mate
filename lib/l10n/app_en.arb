@@ -845,5 +845,50 @@
       }
     }
   },
-  "rankLeading": "You're in the lead! Keep it up 🏆"
+  "rankLeading": "You're in the lead! Keep it up 🏆",
+  "weeklyChampion": "You were last week's champion! 🏆",
+  "weeklyPodium": "You came #{place} last week! 🎉",
+  "@weeklyPodium": {
+    "placeholders": {
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyRecap": "A new week has begun",
+  "weeklyMinutes": "Last week you focused for {minutes} min.",
+  "@weeklyMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyPrize": "+{coins} 🪙 prize",
+  "@weeklyPrize": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "weeklyGo": "Show them again this week 💪",
+  "weeklyNice": "Great!",
+  "overtaken": "{name} just passed you on the leaderboard! Start a focus to win it back 🔥",
+  "@overtaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "heldNotices": "{count} notifications arrived while you focused",
+  "@heldNotices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAll": "See"
 }

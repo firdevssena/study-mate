@@ -1323,4 +1323,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rankLeading => '1등이에요! 계속 화이팅 🏆';
+
+  @override
+  String get weeklyChampion => '지난주 챔피언은 바로 당신! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return '지난주 $place위를 했어요! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => '새로운 한 주가 시작됐어요';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return '지난주 $minutes분 집중했어요.';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 상금';
+  }
+
+  @override
+  String get weeklyGo => '이번 주도 보여주자 💪';
+
+  @override
+  String get weeklyNice => '좋아요!';
+
+  @override
+  String overtaken(String name) {
+    return '$name님이 당신을 앞질렀어요! 집중을 시작해 되찾아요 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return '집중하는 동안 알림 $count개가 왔어요';
+  }
+
+  @override
+  String get seeAll => '보기';
 }

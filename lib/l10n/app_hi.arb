@@ -394,5 +394,15 @@
   "rankPlace": "तुम {place}वें स्थान पर हो",
   "rankBehind": "{name} से आगे निकलने को {minutes} मिनट",
   "rankLeading": "तुम सबसे आगे हो! ऐसे ही चलते रहो 🏆",
+  "weeklyChampion": "पिछले हफ़्ते के चैंपियन तुम थे! 🏆",
+  "weeklyPodium": "पिछले हफ़्ते तुम {place}वें स्थान पर रहे! 🎉",
+  "weeklyRecap": "नया हफ़्ता शुरू हो गया",
+  "weeklyMinutes": "पिछले हफ़्ते तुमने {minutes} मिनट फ़ोकस किया।",
+  "weeklyPrize": "+{coins} 🪙 इनाम",
+  "weeklyGo": "इस हफ़्ते भी दिखा दो 💪",
+  "weeklyNice": "बढ़िया!",
+  "overtaken": "{name} तुमसे आगे निकल गया! वापस पाने के लिए फ़ोकस शुरू करो 🔥",
+  "heldNotices": "फ़ोकस के दौरान {count} सूचनाएँ आईं",
+  "seeAll": "देखें",
   "appTitle": "Study Mate"
 }

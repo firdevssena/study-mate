@@ -394,5 +394,15 @@
   "rankYou": "Sen",
   "rankPlace": "{place}. sıradasın",
   "rankBehind": "{name} seni {minutes} dk geçiyor",
-  "rankLeading": "Zirvedesin! Böyle devam 🏆"
+  "rankLeading": "Zirvedesin! Böyle devam 🏆",
+  "weeklyChampion": "Geçen haftanın şampiyonu sensin! 🏆",
+  "weeklyPodium": "Geçen hafta {place}. oldun! 🎉",
+  "weeklyRecap": "Yeni hafta başladı",
+  "weeklyMinutes": "Geçen hafta {minutes} dk odaklandın.",
+  "weeklyPrize": "+{coins} 🪙 ödül",
+  "weeklyGo": "Bu hafta da göster kendini 💪",
+  "weeklyNice": "Harika!",
+  "overtaken": "{name} seni sıralamada geçti! Geri almak için bir odak başlat 🔥",
+  "heldNotices": "Odaktayken {count} bildirim geldi",
+  "seeAll": "Gör"
 }

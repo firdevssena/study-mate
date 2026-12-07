@@ -394,5 +394,15 @@
   "rankPlace": "Du bist auf Platz {place}",
   "rankBehind": "Noch {minutes} Min., um {name} zu überholen",
   "rankLeading": "Du führst! Weiter so 🏆",
+  "weeklyChampion": "Du warst der Champion der letzten Woche! 🏆",
+  "weeklyPodium": "Letzte Woche warst du auf Platz {place}! 🎉",
+  "weeklyRecap": "Eine neue Woche beginnt",
+  "weeklyMinutes": "Letzte Woche warst du {minutes} Min. fokussiert.",
+  "weeklyPrize": "+{coins} 🪙 Preis",
+  "weeklyGo": "Zeig es ihnen auch diese Woche 💪",
+  "weeklyNice": "Super!",
+  "overtaken": "{name} hat dich überholt! Starte einen Fokus und hol es dir zurück 🔥",
+  "heldNotices": "{count} Benachrichtigungen während deines Fokus",
+  "seeAll": "Ansehen",
   "appTitle": "Study Mate"
 }

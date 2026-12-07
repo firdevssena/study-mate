@@ -268,6 +268,24 @@ class ProgressService {
     _changed();
     return true;
   }
+
+  /// Pays a leaderboard prize once per [refId] (e.g. the week). False when
+  /// it was already paid.
+  Future<bool> awardPrize(int coins, String refId) async {
+    if (coins <= 0) return false;
+    final paid = await (_db.select(_db.coinLedger)
+          ..where((c) => c.reason.equals('rank') & c.refId.equals(refId)))
+        .get();
+    if (paid.isNotEmpty) return false;
+    await _db.into(_db.coinLedger).insert(CoinLedgerCompanion.insert(
+          delta: coins,
+          reason: 'rank',
+          refId: Value(refId),
+          createdAt: _ref.read(clockProvider)(),
+        ));
+    _changed();
+    return true;
+  }
 }
 
 final progressServiceProvider = Provider(ProgressService.new);

@@ -1355,4 +1355,44 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rankLeading => 'तुम सबसे आगे हो! ऐसे ही चलते रहो 🏆';
+
+  @override
+  String get weeklyChampion => 'पिछले हफ़्ते के चैंपियन तुम थे! 🏆';
+
+  @override
+  String weeklyPodium(int place) {
+    return 'पिछले हफ़्ते तुम $placeवें स्थान पर रहे! 🎉';
+  }
+
+  @override
+  String get weeklyRecap => 'नया हफ़्ता शुरू हो गया';
+
+  @override
+  String weeklyMinutes(int minutes) {
+    return 'पिछले हफ़्ते तुमने $minutes मिनट फ़ोकस किया।';
+  }
+
+  @override
+  String weeklyPrize(int coins) {
+    return '+$coins 🪙 इनाम';
+  }
+
+  @override
+  String get weeklyGo => 'इस हफ़्ते भी दिखा दो 💪';
+
+  @override
+  String get weeklyNice => 'बढ़िया!';
+
+  @override
+  String overtaken(String name) {
+    return '$name तुमसे आगे निकल गया! वापस पाने के लिए फ़ोकस शुरू करो 🔥';
+  }
+
+  @override
+  String heldNotices(int count) {
+    return 'फ़ोकस के दौरान $count सूचनाएँ आईं';
+  }
+
+  @override
+  String get seeAll => 'देखें';
 }

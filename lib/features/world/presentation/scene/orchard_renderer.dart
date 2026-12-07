@@ -603,6 +603,20 @@ class OrchardRenderer extends FreeRenderer {
       canvas.restore();
       return;
     }
+    // A rendered tree for this fruit and season, when the app has one.
+    final img = sprites['tree_$kind${switch (season) {
+      Season.spring => '_spring',
+      Season.autumn => '_autumn',
+      Season.winter => '_winter',
+      Season.summer => fruit && t.maturity != Maturity.young ? '' : '_leaf',
+    }}'];
+    if (img != null) {
+      final h = r * 3.8;
+      drawSprite(canvas, img, base.dx, base.dy + r * 0.05, h * img.width / img.height);
+      if (season == Season.autumn && f.animate) _fallingLeaves(canvas, base - Offset(0, r * 2.0), r, time, t);
+      canvas.restore();
+      return;
+    }
     if (kind == 'lemon') {
       canvas.drawPath(
           Path()
@@ -652,15 +666,17 @@ class OrchardRenderer extends FreeRenderer {
               kind == 'cherry' ? 4 : 6, Paint()..color = _fruitColor[kind] ?? Colors.red);
         }
       }
-      if (season == Season.autumn && f.animate) {
-        for (var i = 0; i < 2; i++) {
-          final k = (time * 0.25 + i * 0.5 + t.slot * 0.13) % 1;
-          canvas.drawOval(Rect.fromCenter(center: top + Offset(math.sin(k * 8 + i) * r, k * r * 1.8), width: 9, height: 5),
-              Paint()..color = const Color(0xFFD35400).withValues(alpha: 1 - k));
-        }
-      }
+      if (season == Season.autumn && f.animate) _fallingLeaves(canvas, top, r, time, t);
     }
     canvas.restore();
+  }
+
+  void _fallingLeaves(Canvas canvas, Offset top, double r, double time, OrchardTree t) {
+    for (var i = 0; i < 2; i++) {
+      final k = (time * 0.25 + i * 0.5 + t.slot * 0.13) % 1;
+      canvas.drawOval(Rect.fromCenter(center: top + Offset(math.sin(k * 8 + i) * r, k * r * 1.8), width: 9, height: 5),
+          Paint()..color = const Color(0xFFD35400).withValues(alpha: 1 - k));
+    }
   }
 
   void _palm(Canvas canvas, Offset base, double s, double t, Season season) {

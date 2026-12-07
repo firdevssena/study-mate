@@ -19,6 +19,7 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/worlds/fruit_garden/{sign,sprout}.png` | Kenney — Nature Kit (kenney.nl) | CC0 1.0 |
 | `assets/worlds/aquarium/crab.png`, `town/ambient/{cat,dog,bird}.png` | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
 | `assets/worlds/aquarium/{goldfish,tropical}{,_swim}.png`, `aquarium/ambient/` balıkları (palyaço, cerrah, melek, Mağribi idolü, mandarin, beta, disk, neon tetra, aslan, kelebek, papağan, koi, sardalya) | Kendi üretimimiz (`tool/make_fish.py` Blender ile, `tool/pack_fish.py`) | Bizim |
+| `assets/worlds/fruit_garden/tree_*.png` (meyve ağaçları, her mevsim) | Ağaç ve saksı modelleri: Poly Haven — `tree_small_02`, `planter_pot_clay`, `food_apple_01` (polyhaven.com); meyveler, mevsim renkleri ve çizim kendi üretimimiz (`tool/make_orchard.py`, `tool/pack_orchard.py`) | CC0 1.0 |
 | `assets/worlds/space_station/ambient/asteroid_*.png` | Kenney — Space Kit (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/{tree,pine,flowers}.png` | Kenney — Nature Kit (kenney.nl) | CC0 1.0 |
 | `town/ambient/{villager,villager_2,villager_3,baker,child_bike}*.png`, `zoo/ambient/keeper*.png` | Kenney — Toon Characters 1 (kenney.nl), `tool/build_people.py` | CC0 1.0 |

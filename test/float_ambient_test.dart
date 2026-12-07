@@ -153,9 +153,10 @@ void main() {
       expect(AmbientRules.pose(spec(sea, 'ray'), 0, seaWorld, 5, animate: true, night: true).act, AmbientAct.sleep);
     });
 
-    test('a full aquarium keeps every creature within 25 moving things', () {
+    test('a full aquarium keeps every creature within the moving things', () {
       final full = build(sea, times: 9);
-      expect(AmbientRules.movingObjectCount(full), lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
+      expect(AmbientRules.movingObjectCount(full),
+          lessThanOrEqualTo(FreeSceneRules.maxMovingFor(SceneType.underwater)));
       expect(AmbientRules.trim(sea.ambient, AmbientRules.room(full)), [for (final a in sea.ambient) a.count]);
     });
   });
@@ -228,7 +229,7 @@ void main() {
       expect(night('asteroids_low', 5).act, AmbientAct.fly);
     });
 
-    test('a full station stays within 25 moving things', () {
+    test('a full station stays within the moving things', () {
       final full = build(space, times: 9);
       expect(AmbientRules.movingObjectCount(full), lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
     });

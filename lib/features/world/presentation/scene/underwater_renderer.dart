@@ -358,7 +358,15 @@ class UnderwaterRenderer extends FreeRenderer {
     if (octopus) {
       canvas.saveLayer(null, Paint()..colorFilter = hueRotate(Motion.spin(t, p.level.place!.period) / (2 * math.pi)));
     }
-    if (img != null) {
+    final strip = f.animate && !octopus ? sprite(p, '_swim') : null;
+    if (strip != null) {
+      // Four swimming frames side by side.
+      final fw = strip.width / 4;
+      final frame = (t * 7 + p.level.order).floor() % 4;
+      final w = r * 2, h = w * strip.height / fw;
+      canvas.drawImageRect(strip, Rect.fromLTWH(fw * frame, 0, fw, strip.height.toDouble()),
+          Rect.fromCenter(center: Offset.zero, width: w, height: h), Paint()..filterQuality = FilterQuality.medium);
+    } else if (img != null) {
       drawSpriteCentered(canvas, img, 0, 0, r * 2);
     } else {
       emoji.paintCentered(canvas, p.level.emoji, 0, 0, r * 1.8);

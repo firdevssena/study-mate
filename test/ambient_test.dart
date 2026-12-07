@@ -201,7 +201,7 @@ void main() {
   });
 
   group('budget and space', () {
-    test('a full zoo stays within 25 moving things; ambient life gives way first', () {
+    test('a full zoo stays within the moving things; ambient life gives way first', () {
       final full = build(zoo, times: 9);
       expect(AmbientRules.movingObjectCount(full), lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
       final counts = AmbientRules.trim(zoo.ambient, AmbientRules.room(full));

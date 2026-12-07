@@ -19,7 +19,7 @@ Set<String> spriteNamesFor(StudyTheme theme) {
     'plane',
     ?iso?.groundSprite,
     for (final l in theme.levels)
-      if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted'],
+      if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted', '${b}_swim'],
     for (final d in iso?.decorations ?? const <SceneDecoration>[]) ?d.sprite,
     for (final a in theme.ambient)
       for (final n in a.sprites)

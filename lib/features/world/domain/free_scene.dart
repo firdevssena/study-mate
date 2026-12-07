@@ -51,6 +51,10 @@ class FreeSceneRules {
   /// Performance budget: moving things on screen at once.
   static const maxMovingObjects = 25;
 
+  /// The aquarium's fish are small and cheap to draw, so it holds more.
+  static int maxMovingFor(SceneType type) =>
+      type == SceneType.underwater ? 40 : maxMovingObjects;
+
   /// Bubbles in the water; parallax layers + shooting star in space.
   static const bubbleCount = 8;
   static const ambientMoving = {

@@ -226,7 +226,8 @@ class AmbientRules {
           (FreeSceneRules.ambientMoving[scene.type] ?? 0);
 
   /// Room left for ambient life in the moving-object budget.
-  static int room(WorldScene scene) => FreeSceneRules.maxMovingObjects - baseMovers(scene);
+  static int room(WorldScene scene) =>
+      FreeSceneRules.maxMovingFor(scene.type) - baseMovers(scene);
 
   /// Everything that moves, ambient life included.
   static int movingObjectCount(WorldScene scene) {

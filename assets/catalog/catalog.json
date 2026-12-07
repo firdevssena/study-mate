@@ -909,7 +909,7 @@
           "adUnlockable": false,
           "place": {
             "motion": "school",
-            "size": 0.075,
+            "size": 0.0417,
             "zone": [
               0.08,
               0.92,
@@ -947,7 +947,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "school",
-            "size": 0.075,
+            "size": 0.0417,
             "zone": [
               0.08,
               0.92,
@@ -985,7 +985,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "cruise",
-            "size": 0.1,
+            "size": 0.0556,
             "zone": [
               0.15,
               0.85,
@@ -1023,7 +1023,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "crawl",
-            "size": 0.055,
+            "size": 0.0306,
             "zone": [
               0.12,
               0.5,
@@ -1062,7 +1062,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "sidestep",
-            "size": 0.075,
+            "size": 0.0417,
             "zone": [
               0.5,
               0.92,
@@ -1103,7 +1103,7 @@
             "motion": "perch",
             "x": 0.8,
             "y": 0.49,
-            "size": 0.11,
+            "size": 0.0611,
             "period": 12
           },
           "sprite": "octopus"
@@ -1133,7 +1133,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "pass",
-            "size": 0.14,
+            "size": 0.0778,
             "zone": [
               0,
               1,
@@ -1173,7 +1173,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "dash",
-            "size": 0.16,
+            "size": 0.0889,
             "zone": [
               0,
               1,
@@ -1193,7 +1193,7 @@
       "ambientSound": "assets/audio/underwater.mp3",
       "scene": {
         "size": {
-          "w": 1000,
+          "w": 1800,
           "h": 1100
         },
         "assetDir": "assets/worlds/aquarium",
@@ -1210,19 +1210,19 @@
             "type": "rock",
             "x": 0.8,
             "y": 0.59,
-            "size": 0.26
+            "size": 0.1444
           },
           {
             "type": "rock",
             "x": 0.12,
             "y": 0.66,
-            "size": 0.16
+            "size": 0.0889
           },
           {
             "type": "coral",
             "x": 0.3,
             "y": 0.66,
-            "size": 0.09,
+            "size": 0.05,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -1230,7 +1230,7 @@
             "type": "coral",
             "x": 0.62,
             "y": 0.68,
-            "size": 0.08,
+            "size": 0.0444,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -1238,31 +1238,31 @@
             "type": "seaweed",
             "x": 0.06,
             "y": 0.68,
-            "size": 0.2
+            "size": 0.1111
           },
           {
             "type": "seaweed",
             "x": 0.42,
             "y": 0.7,
-            "size": 0.16
+            "size": 0.0889
           },
           {
             "type": "seaweed",
             "x": 0.93,
             "y": 0.7,
-            "size": 0.22
+            "size": 0.1222
           },
           {
             "type": "seaweed",
             "x": 0.68,
             "y": 0.66,
-            "size": 0.14
+            "size": 0.0778
           },
           {
             "type": "shell",
             "x": 0.52,
             "y": 0.75,
-            "size": 0.04,
+            "size": 0.0222,
             "emoji": "🐚",
             "sprite": "shell"
           },
@@ -1270,7 +1270,77 @@
             "type": "anemone",
             "x": 0.2,
             "y": 0.69,
-            "size": 0.09
+            "size": 0.05
+          },
+          {
+            "type": "rock",
+            "x": 0.46,
+            "y": 0.63,
+            "size": 0.1111
+          },
+          {
+            "type": "coral",
+            "x": 0.08,
+            "y": 0.67,
+            "size": 0.05,
+            "emoji": "🪸",
+            "sprite": "coral"
+          },
+          {
+            "type": "coral",
+            "x": 0.87,
+            "y": 0.67,
+            "size": 0.0556,
+            "emoji": "🪸",
+            "sprite": "coral"
+          },
+          {
+            "type": "coral",
+            "x": 0.5,
+            "y": 0.7,
+            "size": 0.0389,
+            "emoji": "🪸",
+            "sprite": "coral"
+          },
+          {
+            "type": "seaweed",
+            "x": 0.25,
+            "y": 0.69,
+            "size": 0.1
+          },
+          {
+            "type": "seaweed",
+            "x": 0.56,
+            "y": 0.67,
+            "size": 0.0833
+          },
+          {
+            "type": "seaweed",
+            "x": 0.78,
+            "y": 0.71,
+            "size": 0.1056
+          },
+          {
+            "type": "shell",
+            "x": 0.15,
+            "y": 0.76,
+            "size": 0.0222,
+            "emoji": "🐚",
+            "sprite": "shell"
+          },
+          {
+            "type": "shell",
+            "x": 0.83,
+            "y": 0.77,
+            "size": 0.0194,
+            "emoji": "🐚",
+            "sprite": "shell"
+          },
+          {
+            "type": "anemone",
+            "x": 0.74,
+            "y": 0.7,
+            "size": 0.0444
           }
         ],
         "regions": [
@@ -1303,7 +1373,7 @@
             "type": "rock",
             "x": 0.71,
             "y": 0.555,
-            "rx": 0.02,
+            "rx": 0.0111,
             "ry": 0.012
           }
         ],
@@ -1323,6 +1393,18 @@
           [
             0.68,
             0.615
+          ],
+          [
+            0.25,
+            0.63
+          ],
+          [
+            0.56,
+            0.62
+          ],
+          [
+            0.78,
+            0.65
           ]
         ]
       },
@@ -1337,7 +1419,7 @@
           "x": 0.62,
           "y": 0.52,
           "speed": 0.02,
-          "size": 0.022,
+          "size": 0.0122,
           "seed": 4,
           "night": "slow",
           "react": "scatter"
@@ -1350,7 +1432,7 @@
           "count": 2,
           "region": "upper",
           "speed": 0.006,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 2,
           "night": "glow",
           "react": "rise"
@@ -1362,7 +1444,7 @@
           "sprite": "clownfish",
           "x": 0.2,
           "y": 0.66,
-          "size": 0.04,
+          "size": 0.0222,
           "seed": 6,
           "night": "sleep",
           "react": "hide"
@@ -1372,7 +1454,7 @@
           "motion": "anchor",
           "emoji": "",
           "sprite": "seahorse",
-          "size": 0.045,
+          "size": 0.025,
           "seed": 3,
           "night": "sleep",
           "react": "curl"
@@ -1384,7 +1466,7 @@
           "sprite": "ray",
           "region": "floor",
           "speed": 0.012,
-          "size": 0.09,
+          "size": 0.05,
           "seed": 5,
           "night": "sleep",
           "react": "flee"
@@ -1398,7 +1480,7 @@
           "region": "upper",
           "layer": "back",
           "speed": 0.004,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 9,
           "night": "glow",
           "react": "rise"
@@ -1410,7 +1492,7 @@
           "sprite": "starfish",
           "region": "rock_face",
           "speed": 0.0015,
-          "size": 0.035,
+          "size": 0.0194,
           "seed": 8,
           "night": "keep",
           "react": "jump"
@@ -1422,7 +1504,7 @@
           "sprite": "urchin",
           "x": 0.56,
           "y": 0.68,
-          "size": 0.035,
+          "size": 0.0194,
           "seed": 1,
           "night": "keep",
           "react": "bristle"
@@ -1437,7 +1519,7 @@
           "x": 0.35,
           "y": 0.55,
           "speed": 0.022,
-          "size": 0.018,
+          "size": 0.01,
           "seed": 21,
           "night": "slow",
           "react": "scatter",
@@ -1453,7 +1535,7 @@
           "x": 0.3,
           "y": 0.5,
           "speed": 0.016,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 22,
           "night": "slow",
           "react": "scatter"
@@ -1468,7 +1550,7 @@
           "x": 0.7,
           "y": 0.48,
           "speed": 0.015,
-          "size": 0.045,
+          "size": 0.025,
           "seed": 23,
           "night": "slow",
           "react": "scatter"
@@ -1483,7 +1565,7 @@
           "x": 0.25,
           "y": 0.45,
           "speed": 0.009,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 24,
           "night": "slow",
           "react": "scatter",
@@ -1499,7 +1581,7 @@
           "x": 0.6,
           "y": 0.5,
           "speed": 0.012,
-          "size": 0.055,
+          "size": 0.0306,
           "seed": 25,
           "night": "slow",
           "react": "scatter"
@@ -1514,7 +1596,7 @@
           "x": 0.4,
           "y": 0.62,
           "speed": 0.006,
-          "size": 0.04,
+          "size": 0.0222,
           "seed": 26,
           "night": "slow",
           "react": "scatter"
@@ -1529,7 +1611,7 @@
           "x": 0.8,
           "y": 0.4,
           "speed": 0.008,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 27,
           "night": "slow",
           "react": "scatter"
@@ -1544,7 +1626,7 @@
           "x": 0.5,
           "y": 0.52,
           "speed": 0.01,
-          "size": 0.05,
+          "size": 0.0278,
           "seed": 28,
           "night": "slow",
           "react": "scatter",
@@ -1560,7 +1642,7 @@
           "x": 0.65,
           "y": 0.6,
           "speed": 0.005,
-          "size": 0.055,
+          "size": 0.0306,
           "seed": 29,
           "night": "slow",
           "react": "scatter"
@@ -1575,7 +1657,7 @@
           "x": 0.45,
           "y": 0.5,
           "speed": 0.014,
-          "size": 0.045,
+          "size": 0.025,
           "seed": 30,
           "night": "slow",
           "react": "scatter"
@@ -1590,7 +1672,7 @@
           "x": 0.2,
           "y": 0.55,
           "speed": 0.011,
-          "size": 0.06,
+          "size": 0.0333,
           "seed": 31,
           "night": "slow",
           "react": "scatter",
@@ -1606,7 +1688,7 @@
           "x": 0.55,
           "y": 0.42,
           "speed": 0.01,
-          "size": 0.06,
+          "size": 0.0333,
           "seed": 32,
           "night": "slow",
           "react": "scatter",

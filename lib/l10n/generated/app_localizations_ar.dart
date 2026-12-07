@@ -1310,4 +1310,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get heartSent => 'تم إرسال القلب! ❤️';
+
+  @override
+  String get leaderboard => 'الترتيب';
+
+  @override
+  String get rankWeek => 'هذا الأسبوع';
+
+  @override
+  String get rankMonth => 'هذا الشهر';
+
+  @override
+  String get rankAll => 'كل الأوقات';
+
+  @override
+  String playerLevel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '$minutes دقيقة للمستوى التالي';
+  }
+
+  @override
+  String get rankYou => 'أنت';
+
+  @override
+  String rankPlace(int place) {
+    return 'أنت في المركز $place';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$minutes دقيقة لتتجاوز $name';
+  }
+
+  @override
+  String get rankLeading => 'أنت في الصدارة! استمر 🏆';
 }

@@ -1317,4 +1317,42 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get heartSent => 'दिल भेज दिया! ❤️';
+
+  @override
+  String get leaderboard => 'रैंकिंग';
+
+  @override
+  String get rankWeek => 'इस हफ़्ते';
+
+  @override
+  String get rankMonth => 'इस महीने';
+
+  @override
+  String get rankAll => 'अब तक';
+
+  @override
+  String playerLevel(int level) {
+    return 'लेवल $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return 'अगले लेवल तक $minutes मिनट';
+  }
+
+  @override
+  String get rankYou => 'तुम';
+
+  @override
+  String rankPlace(int place) {
+    return 'तुम $placeवें स्थान पर हो';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$name से आगे निकलने को $minutes मिनट';
+  }
+
+  @override
+  String get rankLeading => 'तुम सबसे आगे हो! ऐसे ही चलते रहो 🏆';
 }

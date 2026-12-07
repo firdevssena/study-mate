@@ -1285,4 +1285,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get heartSent => '하트를 보냈어요! ❤️';
+
+  @override
+  String get leaderboard => '순위';
+
+  @override
+  String get rankWeek => '이번 주';
+
+  @override
+  String get rankMonth => '이번 달';
+
+  @override
+  String get rankAll => '전체';
+
+  @override
+  String playerLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '다음 레벨까지 $minutes분';
+  }
+
+  @override
+  String get rankYou => '나';
+
+  @override
+  String rankPlace(int place) {
+    return '$place위예요';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$name님을 앞지르려면 $minutes분';
+  }
+
+  @override
+  String get rankLeading => '1등이에요! 계속 화이팅 🏆';
 }

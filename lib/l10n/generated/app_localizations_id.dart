@@ -1329,4 +1329,42 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get heartSent => 'Hati terkirim! ❤️';
+
+  @override
+  String get leaderboard => 'Peringkat';
+
+  @override
+  String get rankWeek => 'Minggu ini';
+
+  @override
+  String get rankMonth => 'Bulan ini';
+
+  @override
+  String get rankAll => 'Sepanjang waktu';
+
+  @override
+  String playerLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '$minutes mnt lagi ke level berikutnya';
+  }
+
+  @override
+  String get rankYou => 'Kamu';
+
+  @override
+  String rankPlace(int place) {
+    return 'Kamu di peringkat $place';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$minutes mnt lagi untuk menyalip $name';
+  }
+
+  @override
+  String get rankLeading => 'Kamu memimpin! Pertahankan 🏆';
 }

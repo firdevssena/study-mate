@@ -1329,4 +1329,42 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get heartSent => '¡Corazón enviado! ❤️';
+
+  @override
+  String get leaderboard => 'Clasificación';
+
+  @override
+  String get rankWeek => 'Esta semana';
+
+  @override
+  String get rankMonth => 'Este mes';
+
+  @override
+  String get rankAll => 'Siempre';
+
+  @override
+  String playerLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '$minutes min para el siguiente nivel';
+  }
+
+  @override
+  String get rankYou => 'Tú';
+
+  @override
+  String rankPlace(int place) {
+    return 'Vas en el puesto $place';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$minutes min para superar a $name';
+  }
+
+  @override
+  String get rankLeading => '¡Vas primero! Sigue así 🏆';
 }

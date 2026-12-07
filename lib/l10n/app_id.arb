@@ -384,5 +384,15 @@
   "visitWorld": "Kunjungi dunianya",
   "leaveHeart": "Tinggalkan hati",
   "heartSent": "Hati terkirim! ❤️",
+  "leaderboard": "Peringkat",
+  "rankWeek": "Minggu ini",
+  "rankMonth": "Bulan ini",
+  "rankAll": "Sepanjang waktu",
+  "playerLevel": "Level {level}",
+  "levelToNext": "{minutes} mnt lagi ke level berikutnya",
+  "rankYou": "Kamu",
+  "rankPlace": "Kamu di peringkat {place}",
+  "rankBehind": "{minutes} mnt lagi untuk menyalip {name}",
+  "rankLeading": "Kamu memimpin! Pertahankan 🏆",
   "appTitle": "Study Mate"
 }

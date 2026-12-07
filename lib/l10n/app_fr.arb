@@ -384,5 +384,15 @@
   "visitWorld": "Visiter son monde",
   "leaveHeart": "Laisser un cœur",
   "heartSent": "Cœur envoyé ! ❤️",
+  "leaderboard": "Classement",
+  "rankWeek": "Cette semaine",
+  "rankMonth": "Ce mois-ci",
+  "rankAll": "Depuis toujours",
+  "playerLevel": "Niveau {level}",
+  "levelToNext": "{minutes} min avant le niveau suivant",
+  "rankYou": "Toi",
+  "rankPlace": "Tu es {place}e",
+  "rankBehind": "{minutes} min pour dépasser {name}",
+  "rankLeading": "Tu es en tête ! Continue 🏆",
   "appTitle": "Study Mate"
 }

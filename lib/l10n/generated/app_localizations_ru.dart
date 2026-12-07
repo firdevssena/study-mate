@@ -1324,4 +1324,42 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get heartSent => 'Сердечко отправлено! ❤️';
+
+  @override
+  String get leaderboard => 'Рейтинг';
+
+  @override
+  String get rankWeek => 'Эта неделя';
+
+  @override
+  String get rankMonth => 'Этот месяц';
+
+  @override
+  String get rankAll => 'За всё время';
+
+  @override
+  String playerLevel(int level) {
+    return 'Уровень $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '$minutes мин до следующего уровня';
+  }
+
+  @override
+  String get rankYou => 'Ты';
+
+  @override
+  String rankPlace(int place) {
+    return 'Ты на $place-м месте';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$minutes мин, чтобы обогнать $name';
+  }
+
+  @override
+  String get rankLeading => 'Ты лидируешь! Так держать 🏆';
 }

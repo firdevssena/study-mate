@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../avatar/application/character_controller.dart';
 import '../../avatar/presentation/character_view.dart';
+import '../../social/presentation/leaderboard_screen.dart';
 import '../application/progress_service.dart';
 
 /// The top-right corner of the main screens: the coin balance and the
@@ -18,6 +19,7 @@ class AccountBadge extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final coins = ref.watch(progressProvider).value?.coins;
     final c = ref.watch(characterProvider);
+    final level = ref.watch(myLevelProvider);
     return Material(
       color: scheme.surface.withValues(alpha: 0.92),
       shape: const StadiumBorder(),
@@ -59,10 +61,18 @@ class AccountBadge extends ConsumerWidget {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 onTap: () => context.push('/character'),
-                child: ClipOval(
-                  child: ColoredBox(
-                    color: scheme.primaryContainer,
-                    child: CharacterPortrait(c, size: 38, headshot: true),
+                child: Badge(
+                  // Your level, on the corner of your face.
+                  isLabelVisible: level != null,
+                  label: Text('${level?.level ?? ''}'),
+                  backgroundColor: scheme.tertiary,
+                  textColor: scheme.onTertiary,
+                  offset: const Offset(2, 30),
+                  child: ClipOval(
+                    child: ColoredBox(
+                      color: scheme.primaryContainer,
+                      child: CharacterPortrait(c, size: 38, headshot: true),
+                    ),
                   ),
                 ),
               ),

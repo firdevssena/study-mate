@@ -384,5 +384,15 @@
   "visitWorld": "参观TA的世界",
   "leaveHeart": "留下爱心",
   "heartSent": "爱心已送出！❤️",
+  "leaderboard": "排行榜",
+  "rankWeek": "本周",
+  "rankMonth": "本月",
+  "rankAll": "全部",
+  "playerLevel": "等级 {level}",
+  "levelToNext": "距下一级还差{minutes}分钟",
+  "rankYou": "你",
+  "rankPlace": "你排第{place}名",
+  "rankBehind": "再{minutes}分钟就能超过{name}",
+  "rankLeading": "你领先了！继续加油 🏆",
   "appTitle": "Study Mate"
 }

@@ -1284,4 +1284,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get heartSent => '爱心已送出！❤️';
+
+  @override
+  String get leaderboard => '排行榜';
+
+  @override
+  String get rankWeek => '本周';
+
+  @override
+  String get rankMonth => '本月';
+
+  @override
+  String get rankAll => '全部';
+
+  @override
+  String playerLevel(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '距下一级还差$minutes分钟';
+  }
+
+  @override
+  String get rankYou => '你';
+
+  @override
+  String rankPlace(int place) {
+    return '你排第$place名';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '再$minutes分钟就能超过$name';
+  }
+
+  @override
+  String get rankLeading => '你领先了！继续加油 🏆';
 }

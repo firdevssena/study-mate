@@ -1285,4 +1285,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get heartSent => 'ハートを贈りました！❤️';
+
+  @override
+  String get leaderboard => 'ランキング';
+
+  @override
+  String get rankWeek => '今週';
+
+  @override
+  String get rankMonth => '今月';
+
+  @override
+  String get rankAll => '全期間';
+
+  @override
+  String playerLevel(int level) {
+    return 'レベル $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return '次のレベルまで$minutes分';
+  }
+
+  @override
+  String get rankYou => 'あなた';
+
+  @override
+  String rankPlace(int place) {
+    return 'あなたは$place位';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$nameを抜くまで$minutes分';
+  }
+
+  @override
+  String get rankLeading => 'トップです！その調子 🏆';
 }

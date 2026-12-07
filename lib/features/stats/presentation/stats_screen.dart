@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../../progress/presentation/account_badge.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,7 +34,15 @@ class StatsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.tabStats),
-        actions: const [AccountBadge(), SizedBox(width: 12)],
+        actions: [
+          IconButton(
+            tooltip: l.leaderboard,
+            onPressed: () => context.push('/leaderboard'),
+            icon: const Text('🏆', style: TextStyle(fontSize: 22)),
+          ),
+          const AccountBadge(),
+          const SizedBox(width: 12),
+        ],
       ),
       body: stats.when(
         loading: () => Center(child: Text(l.loading)),

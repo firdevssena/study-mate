@@ -288,6 +288,11 @@ class FriendsSection extends ConsumerWidget {
           children: [
             Expanded(child: Text(l.friendsTitle, style: t.textTheme.titleMedium)),
             IconButton(
+              tooltip: l.leaderboard,
+              onPressed: () => context.push('/leaderboard'),
+              icon: const Text('🏆', style: TextStyle(fontSize: 18)),
+            ),
+            IconButton(
               tooltip: l.inviteFriend,
               onPressed: () => inviteFriend(context, ref.read(socialProvider).myCode),
               icon: const Icon(Icons.ios_share_rounded, size: 20),

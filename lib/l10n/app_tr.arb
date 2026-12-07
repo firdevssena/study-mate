@@ -384,5 +384,15 @@
   "parachuteCost": "Odak yarıda kaldı: en yeni bitkin soldu 🥀",
   "visitWorld": "Dünyasını gez",
   "leaveHeart": "Kalp bırak",
-  "heartSent": "Kalbin gönderildi! ❤️"
+  "heartSent": "Kalbin gönderildi! ❤️",
+  "leaderboard": "Sıralama",
+  "rankWeek": "Bu hafta",
+  "rankMonth": "Bu ay",
+  "rankAll": "Tüm zamanlar",
+  "playerLevel": "Seviye {level}",
+  "levelToNext": "Sonraki seviyeye {minutes} dk",
+  "rankYou": "Sen",
+  "rankPlace": "{place}. sıradasın",
+  "rankBehind": "{name} seni {minutes} dk geçiyor",
+  "rankLeading": "Zirvedesin! Böyle devam 🏆"
 }

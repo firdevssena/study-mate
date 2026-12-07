@@ -804,5 +804,46 @@
   "parachuteCost": "Focus left halfway: your newest plant wilted 🥀",
   "visitWorld": "Visit their world",
   "leaveHeart": "Leave a heart",
-  "heartSent": "Heart sent! ❤️"
+  "heartSent": "Heart sent! ❤️",
+  "leaderboard": "Leaderboard",
+  "rankWeek": "This week",
+  "rankMonth": "This month",
+  "rankAll": "All time",
+  "playerLevel": "Level {level}",
+  "@playerLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelToNext": "{minutes} min to the next level",
+  "@levelToNext": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "rankYou": "You",
+  "rankPlace": "You are #{place}",
+  "@rankPlace": {
+    "placeholders": {
+      "place": {
+        "type": "int"
+      }
+    }
+  },
+  "rankBehind": "{minutes} min to pass {name}",
+  "@rankBehind": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rankLeading": "You're in the lead! Keep it up 🏆"
 }

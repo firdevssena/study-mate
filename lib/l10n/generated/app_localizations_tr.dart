@@ -1313,4 +1313,42 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get heartSent => 'Kalbin gönderildi! ❤️';
+
+  @override
+  String get leaderboard => 'Sıralama';
+
+  @override
+  String get rankWeek => 'Bu hafta';
+
+  @override
+  String get rankMonth => 'Bu ay';
+
+  @override
+  String get rankAll => 'Tüm zamanlar';
+
+  @override
+  String playerLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String levelToNext(int minutes) {
+    return 'Sonraki seviyeye $minutes dk';
+  }
+
+  @override
+  String get rankYou => 'Sen';
+
+  @override
+  String rankPlace(int place) {
+    return '$place. sıradasın';
+  }
+
+  @override
+  String rankBehind(int minutes, String name) {
+    return '$name seni $minutes dk geçiyor';
+  }
+
+  @override
+  String get rankLeading => 'Zirvedesin! Böyle devam 🏆';
 }

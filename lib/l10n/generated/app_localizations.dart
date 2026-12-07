@@ -2431,6 +2431,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heart sent! ❤️'**
   String get heartSent;
+
+  /// No description provided for @leaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get leaderboard;
+
+  /// No description provided for @rankWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rankWeek;
+
+  /// No description provided for @rankMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rankMonth;
+
+  /// No description provided for @rankAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get rankAll;
+
+  /// No description provided for @playerLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String playerLevel(int level);
+
+  /// No description provided for @levelToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min to the next level'**
+  String levelToNext(int minutes);
+
+  /// No description provided for @rankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get rankYou;
+
+  /// No description provided for @rankPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'You are #{place}'**
+  String rankPlace(int place);
+
+  /// No description provided for @rankBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min to pass {name}'**
+  String rankBehind(int minutes, String name);
+
+  /// No description provided for @rankLeading.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in the lead! Keep it up 🏆'**
+  String get rankLeading;
 }
 
 class _AppLocalizationsDelegate

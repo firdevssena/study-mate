@@ -4,7 +4,8 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 
 | İçerik | Kaynak | Lisans |
 |---|---|---|
-| `assets/worlds/town/*` (evler, ağaçlar, çit, kaya, çiçek, tabela, park, kule, stadyum) | Kenney — City Kit (Suburban), Nature Kit, Mini Forest (kenney.nl) | CC0 1.0 |
+| `assets/worlds/town/{house,bakery,library,market,school,park,tower,stadium}.png` | Kendi üretimimiz (`tool/make_town.py` Blender ile, `tool/pack_town.py`) | Bizim |
+| `assets/worlds/town/*` (ağaçlar, çit, kaya, çiçek, tabela) | Kenney — Nature Kit, Mini Forest (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/{lion,elephant,giraffe,zebra,panda,penguin,flamingo,rabbit}.png` | Kendi üretimimiz (`tool/make_zoo.py` Blender ile, `tool/pack_zoo.py`) | Bizim |
 | `assets/worlds/zoo/*` (diğer hayvanlar) | Kenney — Cube Pets (kenney.nl) | CC0 1.0 |
 | `assets/worlds/zoo/ambient/mouse.png` | Kendi modelimiz, Cube Pets tarzında (`tool/make_animals.py`) | Bizim |

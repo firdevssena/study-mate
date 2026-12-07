@@ -269,8 +269,9 @@ class IsoRenderer extends SceneRenderer {
 
   void _plot(Canvas canvas, PlotView p, double t, SceneFrame f) {
     final (cx, cy) = g.center(p.tile!.x.toDouble(), p.tile!.y.toDouble());
-    final base = g.baseY(cy);
-    final size = g.buildingSize;
+    final plotArt = g.spec.plotSprites && p.level.sprite != null && sprites[p.level.sprite] != null;
+    final base = plotArt ? cy + g.tileH / 2 : g.baseY(cy);
+    final size = plotArt ? g.tileW * 0.98 / 1.6 : g.buildingSize;
     final sprite = p.level.sprite;
     ui.Image? img(String suffix) => sprite == null ? null : sprites['$sprite$suffix'];
 

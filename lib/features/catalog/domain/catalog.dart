@@ -118,6 +118,7 @@ class SceneSpec {
     this.regions = const [],
     this.paths = const [],
     this.perches = const [],
+    this.plotSprites = false,
   });
 
   factory SceneSpec.fromJson(Map<String, Object?> j) {
@@ -144,8 +145,13 @@ class SceneSpec {
       ],
       paths: [for (final p in (j['paths'] as List?) ?? const []) _pts(p)],
       perches: _perches(j['perches']),
+      plotSprites: (j['plotSprites'] as bool?) ?? false,
     );
   }
+
+  /// Building sprites include their whole plot (kerb, garden, paving):
+  /// they are drawn tile-wide with the plot's front corner on the tile's.
+  final bool plotSprites;
 
   final int gridW, gridH;
 

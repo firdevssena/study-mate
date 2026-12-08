@@ -13,10 +13,13 @@ from pathlib import Path
 from PIL import Image
 
 WIDTH = 360
-NAMES = ['house', 'bakery', 'library', 'market', 'school', 'park', 'tower', 'stadium']
+NAMES = ['house', 'bakery', 'library', 'market', 'school', 'park', 'tower', 'stadium',
+         'cafe', 'post_office', 'fire_station', 'cinema', 'hospital', 'hotel', 'museum', 'town_hall']
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/town')
 out = Path('assets/worlds/town')
 for name in NAMES:
+    if not (src / f'{name}.png').exists():
+        continue
     im = Image.open(src / f'{name}.png').convert('RGBA')
     c = json.loads((src / f'{name}.json').read_text())
     top = im.getchannel('A').getbbox()[1]

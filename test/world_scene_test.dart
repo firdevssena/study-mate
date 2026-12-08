@@ -31,7 +31,7 @@ void main() {
   group('catalog scene data', () {
     test('town has a hand-made scene with every level on its own tile', () {
       final spec = town.scene!;
-      expect(spec.gridW, 9);
+      expect(spec.gridW, 13);
       expect(spec.tileW, 2 * spec.tileH, reason: '2:1 isometric');
       final tiles = {for (final l in town.levels) l.tile!};
       expect(tiles, hasLength(town.levels.length));

@@ -63,10 +63,10 @@ void main() {
       ],
       child: const StudyMateApp(),
     ));
-    await settle(40);
+    await settle(50);
 
     expect(find.text('🏡 Kasaba Kur'), findsOneWidget);
-    expect(find.bySemanticsLabel('Kasaba Kur: 0 / 8 kazanıldı'), findsOneWidget);
+    expect(find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı'), findsOneWidget);
 
     // A full focus session builds the house.
     await tester.tap(find.text('Başlat'));
@@ -77,7 +77,7 @@ void main() {
     // The pop animation plays first, then the result sheet opens.
     await settle(4, 500);
     expect(find.text('Seans tamamlandı!'), findsOneWidget);
-    expect(find.bySemanticsLabel('Kasaba Kur: 1 / 8 kazanıldı'), findsOneWidget);
+    expect(find.bySemanticsLabel('Kasaba Kur: 1 / 16 kazanıldı'), findsOneWidget);
     await tester.tap(find.text('Tamam'));
     await settle(2);
 
@@ -89,7 +89,7 @@ void main() {
     expect(find.text('1 kez inşa edildi'), findsOneWidget);
     expect(find.text('Bunun için 25 dk çalıştın'), findsOneWidget);
     expect(find.text('Sıradaki inşaat'), findsOneWidget);
-    await tester.tapAt(const Offset(20, 120)); // close the sheet
+    await tester.binding.handlePopRoute(); // close the sheet
     await settle(2);
 
     // A locked plot offers the coin unlock.
@@ -97,7 +97,7 @@ void main() {
     await settle(2);
     expect(find.text('60 dk çalışınca ya da 50 coin ile açılır'), findsOneWidget);
     expect(find.text('50 🪙'), findsOneWidget);
-    await tester.tapAt(const Offset(20, 120));
+    await tester.binding.handlePopRoute();
     await settle(2);
 
     // Giving up after the grace period ruins the house.
@@ -107,6 +107,11 @@ void main() {
         ? find.text('Başlat')
         : find.text('Odaklanmaya başla'));
     await settle(2);
+    // A friend's poke may be showing over the buttons: clear it first.
+    for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+      m.removeCurrentSnackBar();
+    }
+    await settle(1);
     // After a focus the next phase is a break: skip it, then start focus.
     if (find.text('Molayı geç').evaluate().isNotEmpty) {
       await tester.tap(find.text('Molayı geç'));

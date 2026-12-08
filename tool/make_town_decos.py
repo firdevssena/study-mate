@@ -265,7 +265,39 @@ def water():
     return m
 
 
+def vehicle(body, length=4.2, width=1.9, cab=None, bus=False):
+    """A car or bus pointing along -x (the art faces left)."""
+    def make():
+        paint = T.plain('paint' + body, body, 0.3, 0.3, coat=1.0)
+        h = 2.6 if bus else 0.8
+        T.box((0, 0, 0.45 + h / 2), (length, width, h), paint, 0.25)
+        if bus:
+            for i in range(5):
+                T.box((-length / 2 + 1.2 + i * 1.6, -width / 2 - 0.02, 2.2), (1.2, 0.06, 0.9), T.GLASS, 0.02)
+            T.box((-length / 2 - 0.02, 0, 2.0), (0.06, width * 0.8, 1.2), T.GLASS, 0.02)
+            T.box((0, -width / 2 - 0.03, 1.1), (length * 0.9, 0.04, 0.2), T.plain('busstripe', '#ffffff', 0.4), 0)
+        else:
+            cab_m = T.plain('cab' + body, cab or body, 0.3, 0.3, coat=1.0)
+            T.box((0.3, 0, 1.55), (length * 0.55, width * 0.9, 0.75), cab_m, 0.25)
+            T.box((0.3, -width * 0.45 - 0.02, 1.55), (length * 0.5, 0.05, 0.5), T.GLASS, 0.02)
+            T.box((0.3 - length * 0.275 - 0.02, 0, 1.55), (0.05, width * 0.8, 0.55), T.GLASS, 0.02)
+        lamp = T.plain('headlamp', '#fff4c4', 0.2, emit=2.0)
+        for s in (-1, 1):
+            T.box((-length / 2 - 0.02, s * width * 0.32, 0.8), (0.06, 0.35, 0.22), lamp, 0.02)
+        tyre = T.plain('tyre', '#1d1d1f', 0.8)
+        hub = T.plain('hub', '#c9ccd2', 0.3, 0.9)
+        for x in (-length * 0.32, length * 0.32):
+            for y in (-width / 2, width / 2):
+                bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.42, depth=0.3, location=(x, y, 0.42), rotation=(math.pi / 2, 0, 0))
+                bpy.context.object.data.materials.append(tyre)
+                bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.2, depth=0.32, location=(x, y, 0.42), rotation=(math.pi / 2, 0, 0))
+                bpy.context.object.data.materials.append(hub)
+    return make
+
+
 THINGS = {
+    'car': vehicle('#d7322d'), 'car_2': vehicle('#2e6fb8', cab='#2e6fb8'),
+    'taxi': vehicle('#f2b632'), 'bus': vehicle('#2f8f5b', length=8.0, width=2.3, bus=True),
     'tree': tree, 'pine': pine, 'flowers': flowers, 'rock': rock, 'fence': fence,
     'kennel': kennel, 'dock': dock,
     'ground_grass': lambda: tile('grass'), 'path': lambda: tile('path'), 'water': lambda: tile('water'),

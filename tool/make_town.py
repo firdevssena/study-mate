@@ -748,7 +748,242 @@ def stadium():
     flowers((3.5, -4.3, 0), 8, 0.8, 9)
 
 
+def _block(x0, x1, y0, y1, h, mat, z=0.0):
+    box(((x0 + x1) / 2, (y0 + y1) / 2, z + h / 2), (x1 - x0, y1 - y0, h), mat, 0.03)
+
+
+def _flat_roof(x0, x1, y0, y1, z, mat=None):
+    mat = mat or plain('flatroof', '#7d7f84', 0.9)
+    _block(x0 - 0.15, x1 + 0.15, y0 - 0.15, y1 + 0.15, 0.3, mat, z)
+
+
+def _awning(x0, x1, y, z, c1, c2, depth=1.4):
+    aw = stripes('aw' + c1, c1, c2, 9)
+    o = mesh([(x0, y, z), (x1, y, z), (x1, y - depth, z - 0.5), (x0, y - depth, z - 0.5)], [(0, 1, 2, 3)], aw)
+    o.modifiers.new('t', 'SOLIDIFY').thickness = 0.06
+
+
+def _sign(x, y, z, w, color, h=0.8):
+    box((x, y - 0.1, z), (w, 0.14, h), plain('sign' + color, color, 0.4), 0.03)
+    box((x, y - 0.19, z), (w * 0.8, 0.04, h * 0.35), plain('signtext', '#f8f4ea', 0.4, emit=0.4), 0.0)
+
+
+def cafe():
+    plot_base('paving')
+    walls = plaster('mint', '#bfe3cf')
+    x0, x1, y0, y1 = -3.4, 3.4, -1.6, 3.4
+    _block(x0, x1, y0, y1, 4.4, walls)
+    gable_ends(x0, x1, y0, y1, 4.4, 1.8, walls)
+    gable(x0, x1, y0, y1, 4.4, 1.8, tiles('cafetiles', '#4f6d7a', '#445f6a'))
+    front = ('front', y0)
+    box((-1.2, y0 - 0.05, 1.5), (3.8, 0.12, 2.2), FRAME, 0.01)
+    box((-1.2, y0 - 0.09, 1.5), (3.6, 0.1, 2.0), GLASS, 0.0)
+    door(front, 2.2, glass=True)
+    _awning(x0 - 0.1, x1 + 0.1, y0, 3.1, '#2f6e57', '#f3efe4')
+    _sign(0, y0, 3.7, 3.2, '#2f2a26')
+    sphere((-1.4, y0 - 0.32, 3.7), 0.28, plain('cup', '#f4f1ea', 0.3), (1, 0.6, 0.8))
+    for u in (-0.8, 1.8):
+        window(('right', x1), u, 1.4)
+    umb = stripes('umb', '#e76f51', '#fff6e8', 8)
+    for x in (-2.6, 0.0, 2.6):
+        cyl((x, -3.5, 0), 0.06, 2.4, plain('iron', '#2f3336', 0.4, 0.8), 8)
+        cyl((x, -3.5, 2.3), 1.1, 0.5, umb, 16, r2=0.05)
+        cyl((x, -3.5, 0.95), 0.5, 0.06, plain('tabletop', '#f4f1ea', 0.4), 20)
+        for s in (-0.8, 0.8):
+            cyl((x + s, -3.5, 0), 0.25, 0.55, plain('chair', '#2f6e57', 0.5), 12)
+    bush((-4.1, 3.6, 0.4), 0.55)
+    bush((4.1, 3.6, 0.4), 0.55)
+
+
+def post_office():
+    plot_base('paving')
+    walls = brick('postbrick', '#c9a26b', '#b38f5c')
+    x0, x1, y0, y1 = -3.6, 3.6, -2.0, 3.4
+    _block(x0, x1, y0, y1, 5.4, walls)
+    hip(x0, x1, y0, y1, 5.4, 1.8, tiles('posttiles', '#3a5a8c', '#324e7a'))
+    front = ('front', y0)
+    door(front, 0, w=1.6, glass=True)
+    for u in (-2.4, 2.4):
+        window(front, u, 1.3)
+        window(front, u, 3.6, h=1.1)
+    window(front, 0, 3.6, h=1.1)
+    for u in (-1.0, 1.8):
+        window(('right', x1), u, 1.3)
+    _sign(0, y0, 2.9, 2.8, '#f2b632', 0.6)
+    # post box and a parked van
+    cyl((2.8, -3.6, 0), 0.35, 1.3, plain('postbox', '#d7322d', 0.4), 20)
+    sphere((2.8, -3.6, 1.3), 0.35, plain('postbox', '#d7322d', 0.4), (1, 1, 0.5))
+    van = plain('van', '#f2b632', 0.4)
+    box((-2.2, -3.9, 0.9), (3.0, 1.4, 1.4), van, 0.2)
+    box((-0.9, -3.9, 0.7), (0.9, 1.35, 1.0), van, 0.2)
+    box((-0.55, -3.9, 1.15), (0.1, 1.2, 0.5), GLASS, 0)
+    for x in (-3.2, -1.2):
+        for y in (-4.6, -3.2):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.35, depth=0.25, location=(x, y, 0.35), rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(plain('tyre', '#1d1d1f', 0.8))
+
+
+def fire_station():
+    plot_base('paving')
+    walls = brick('firebrick', '#b23b2e', '#9a3327')
+    x0, x1, y0, y1 = -3.8, 3.8, -2.2, 3.4
+    _block(x0, x1, y0, y1, 5.6, walls)
+    _flat_roof(x0, x1, y0, y1, 5.6)
+    for u in (-1.8, 1.8):
+        box((u, y0 - 0.05, 1.6), (2.8, 0.12, 3.2), plain('garage', '#e9e4da', 0.5), 0.02)
+        for k in range(5):
+            box((u, y0 - 0.12, 0.4 + k * 0.6), (2.6, 0.04, 0.06), plain('slat', '#bdb7ac', 0.5), 0)
+    for u in (-2.4, 0, 2.4):
+        window(('front', y0), u, 4.0, h=1.0)
+    _sign(0, y0, 3.55, 4.0, '#1f2a44', 0.6)
+    # hose tower
+    _block(2.6, 3.8, 1.8, 3.4, 8.6, walls)
+    hip(2.6, 3.8, 1.8, 3.4, 8.6, 1.0, plain('towerroof', '#3a3d42', 0.6), over=0.15)
+    # fire engine
+    red = plain('engine', '#d7322d', 0.35, 0.2)
+    box((-1.8, -4.1, 0.95), (3.6, 1.4, 1.3), red, 0.15)
+    box((-3.3, -4.1, 1.15), (1.0, 1.35, 1.7), red, 0.15)
+    box((-3.82, -4.1, 1.5), (0.1, 1.2, 0.6), GLASS, 0)
+    box((-1.6, -4.1, 1.75), (3.0, 0.3, 0.12), plain('ladder', '#c9ccd2', 0.3, 0.9), 0)
+    box((-3.3, -4.1, 2.08), (0.4, 0.8, 0.14), plain('siren', '#5bb6ff', 0.2, emit=2), 0.02)
+    for x in (-3.2, -0.6):
+        for y in (-4.8, -3.4):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.38, depth=0.25, location=(x, y, 0.38), rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(plain('tyre', '#1d1d1f', 0.8))
+    cyl((3.4, -3.8, 0), 0.22, 0.8, plain('hydrant', '#f2b632', 0.4), 12)
+
+
+def cinema():
+    plot_base('paving')
+    walls = plaster('plum', '#5a3d6b')
+    x0, x1, y0, y1 = -3.8, 3.8, -1.8, 3.8
+    _block(x0, x1, y0, y1, 6.4, walls)
+    _flat_roof(x0, x1, y0, y1, 6.4, plain('cinroof', '#3b2847', 0.8))
+    # marquee with bulbs
+    box((0, y0 - 0.8, 3.4), (6.4, 1.6, 0.6), plain('marquee', '#f4f1ea', 0.4), 0.05)
+    bulb = plain('bulb', '#ffe9a8', 0.3, emit=4)
+    for i in range(16):
+        sphere((-3.0 + i * 0.4, y0 - 1.62, 3.4), 0.08, bulb)
+    box((0, y0 - 0.08, 5.1), (2.2, 0.16, 2.0), plain('screenbill', '#d7322d', 0.4, emit=0.3), 0.04)
+    box((0, y0 - 0.18, 5.1), (1.8, 0.04, 0.4), plain('billtext', '#ffe9a8', 0.3, emit=1.5), 0)
+    door(('front', y0), -1.0, glass=True)
+    door(('front', y0), 1.0, glass=True)
+    for u in (-2.8, 2.8):
+        box((u, y0 - 0.06, 1.5), (1.0, 0.1, 1.6), plain('poster%d' % (u > 0), '#2e86c1' if u > 0 else '#f39c12', 0.4, emit=0.4), 0.02)
+    for u in (0.0, 2.2):
+        window(('right', x1), u, 4.4, h=1.0)
+    for x in (-3.5, 3.5):
+        lamp((x, -3.8, 0))
+
+
+def hospital():
+    plot_base('paving')
+    walls = plaster('white', '#f4f4f1', 0.03)
+    x0, x1, y0, y1 = -3.8, 3.8, -1.8, 3.6
+    _block(x0, x1, y0, y1, 7.6, walls)
+    _flat_roof(x0, x1, y0, y1, 7.6)
+    for z in (1.4, 3.6, 5.8):
+        for u in (-2.6, -1.3, 1.3, 2.6):
+            window(('front', y0), u, z, w=0.9, h=1.1, sill=False)
+        for u in (-0.8, 0.8, 2.4):
+            window(('right', x1), u, z, w=0.9, h=1.1, sill=False)
+    door(('front', y0), 0, w=1.8, glass=True)
+    box((0, y0 - 1.0, 2.8), (3.0, 2.0, 0.2), walls, 0.03)
+    for x in (-1.3, 1.3):
+        cyl((x, y0 - 1.8, 0), 0.08, 2.8, walls, 10)
+    red = plain('cross', '#e63946', 0.4, emit=0.6)
+    box((0, y0 - 0.1, 6.6), (1.4, 0.14, 0.4), red, 0)
+    box((0, y0 - 0.1, 6.6), (0.4, 0.14, 1.4), red, 0)
+    # ambulance
+    amb = plain('ambulance', '#fafafa', 0.35)
+    box((2.4, -4.0, 1.0), (2.6, 1.3, 1.5), amb, 0.15)
+    box((2.4, -4.66, 1.1), (2.0, 0.04, 0.3), red, 0)
+    box((2.4, -4.0, 1.85), (0.5, 0.6, 0.14), plain('siren', '#5bb6ff', 0.2, emit=2), 0.02)
+    for x in (1.6, 3.2):
+        for y in (-4.6, -3.4):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.32, depth=0.22, location=(x, y, 0.32), rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(plain('tyre', '#1d1d1f', 0.8))
+    tree((-3.8, -3.8, 0), 3.5, 1.1, 7)
+
+
+def hotel():
+    plot_base('paving')
+    walls = plaster('sand', '#e8d5b0')
+    x0, x1, y0, y1 = -3.4, 3.4, -1.6, 3.6
+    _block(x0, x1, y0, y1, 10.0, walls)
+    _flat_roof(x0, x1, y0, y1, 10.0, plain('hotelroof', '#6b5a48', 0.8))
+    rail = plain('rail', '#3b3f45', 0.4, 0.8)
+    for z in (2.6, 5.0, 7.4):
+        for u in (-2.0, 0.0, 2.0):
+            window(('front', y0), u, z, w=1.1, h=1.5, sill=False)
+            box((u, y0 - 0.45, z - 0.05), (1.6, 0.8, 0.1), walls, 0.02)
+            box((u, y0 - 0.85, z + 0.4), (1.6, 0.04, 0.8), rail, 0)
+        for u in (-0.4, 2.0):
+            window(('right', x1), u, z, w=1.1, h=1.5, sill=False)
+    door(('front', y0), 0, w=1.8, glass=True)
+    _awning(-1.6, 1.6, y0, 2.4, '#7b1e2b', '#7b1e2b', 1.8)
+    for u in (-2.2, 2.2):
+        window(('front', y0), u, 0.8, w=1.2, h=1.4)
+    _sign(0, y0, 9.2, 3.4, '#7b1e2b', 0.9)
+    for x in (-2.6, 2.6):
+        cyl((x, -3.4, 0), 0.4, 0.7, stone('pot', '#b8b0a2', '#aaa294'), 16)
+        sphere((x, -3.4, 1.1), 0.55, plain('topiary', '#3f7a32', 0.9))
+
+
+def museum():
+    plot_base('paving')
+    marble = stone('marble', '#efeae0', '#e2dccd')
+    x0, x1, y0, y1 = -3.8, 3.8, -1.0, 3.6
+    for k, (dz, w) in enumerate([(0.0, 8.6), (0.3, 8.2), (0.6, 7.8)]):
+        box((0, 0.8, dz + 0.15), (w, 6.4 - k * 0.3, 0.3), marble, 0.02)
+    _block(x0, x1, y0, y1, 5.0, marble, 0.9)
+    for i in range(6):
+        x = x0 + 0.5 + i * (x1 - x0 - 1.0) / 5
+        cyl((x, y0 - 1.2, 0.9), 0.3, 4.6, marble, 20)
+        box((x, y0 - 1.2, 5.6), (0.8, 0.8, 0.3), marble, 0.02)
+    box((0, 0.3, 6.1), (x1 - x0 + 0.6, y1 - y0 + 2.6, 0.8), marble, 0.03)
+    mesh([(x0 - 0.3, y0 - 2.0, 6.5), (x1 + 0.3, y0 - 2.0, 6.5), (0, y0 - 2.0, 8.2)], [(0, 1, 2)], marble)
+    gable(x0, x1, y0 - 1.7, y1, 6.5, 1.7, tiles('museumroof', '#8f9aa3', '#7f8a93'))
+    door(('front', y0), 0, w=1.8, h=3.0, z=0.9, mat=plain('bronze', '#7a5a2e', 0.4, 0.8))
+    for x in (-3.4, 3.4):
+        box((x, -4.0, 0.5), (0.9, 0.9, 1.0), marble, 0.03)
+        sphere((x, -4.0, 1.4), 0.4, plain('statue', '#7f9a8a', 0.5, 0.6))
+
+
+def town_hall():
+    plot_base('paving')
+    walls = stone('hallstone', '#d9c7a3', '#cbb894')
+    roof = tiles('hallroof', '#2f5a46', '#284e3c')
+    x0, x1, y0, y1 = -4.0, 4.0, -1.6, 3.6
+    _block(x0, x1, y0, y1, 6.0, walls)
+    hip(x0, x1, y0, y1, 6.0, 1.8, roof)
+    for u in (-3.0, -1.6, 1.6, 3.0):
+        window(('front', y0), u, 1.2, w=0.9, h=1.6)
+        window(('front', y0), u, 3.8, w=0.9, h=1.4)
+    for u in (-0.6, 1.0, 2.6):
+        window(('right', x1), u, 1.2, w=0.9, h=1.6)
+        window(('right', x1), u, 3.8, w=0.9, h=1.4)
+    door(('front', y0), 0, w=1.6, h=2.6)
+    box((0, y0 - 0.6, 0.15), (3.2, 1.2, 0.3), walls, 0.02)
+    # clock tower and dome
+    _block(-1.0, 1.0, -0.2, 1.8, 3.6, walls, 6.0)
+    clock(('front', -0.2), 0, 8.0, 0.65)
+    cyl((0, 0.8, 9.6), 1.0, 0.4, walls, 32)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=32, ring_count=16, location=(0, 0.8, 10.0))
+    o = bpy.context.object
+    o.scale.z = 1.2
+    o.data.materials.append(plain('dome', '#c9a13b', 0.3, 1.0))
+    cyl((0, 0.8, 11.1), 0.04, 1.2, plain('iron', '#2f3336', 0.4, 0.8), 6)
+    box((0.35, 0.8, 12.0), (0.6, 0.04, 0.4), plain('hallflag', '#d7322d', 0.6), 0)
+    for x in (-3.4, 3.4):
+        hedge((x, -3.6, 0.4), (1.6, 0.8, 0.8))
+    flowers((-3.4, -4.3, 0), 8, 0.8, 5)
+    flowers((3.4, -4.3, 0), 8, 0.8, 6)
+
+
 BUILDINGS = {
+    'cafe': cafe, 'post_office': post_office, 'fire_station': fire_station, 'cinema': cinema,
+    'hospital': hospital, 'hotel': hotel, 'museum': museum, 'town_hall': town_hall,
     'house': house, 'bakery': bakery, 'library': library, 'market': market,
     'school': school, 'park': park, 'tower': tower, 'stadium': stadium,
 }

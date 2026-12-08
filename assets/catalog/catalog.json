@@ -3208,8 +3208,8 @@
           "coinPrice": 0,
           "adUnlockable": false,
           "tile": {
-            "x": 3,
-            "y": 3
+            "x": 5,
+            "y": 5
           },
           "sprite": "house",
           "effects": [
@@ -3240,8 +3240,8 @@
           "coinPrice": 50,
           "adUnlockable": true,
           "tile": {
-            "x": 5,
-            "y": 3
+            "x": 7,
+            "y": 5
           },
           "sprite": "bakery",
           "effects": [
@@ -3249,8 +3249,37 @@
           ]
         },
         {
-          "id": "town.library",
+          "id": "town.cafe",
           "order": 2,
+          "emoji": "☕",
+          "name": {
+            "tr": "Kafe",
+            "en": "Café",
+            "de": "Café",
+            "es": "Cafetería",
+            "fr": "Café",
+            "it": "Caffè",
+            "pt": "Café",
+            "ru": "Кафе",
+            "ar": "مقهى",
+            "hi": "कैफ़े",
+            "ja": "カフェ",
+            "ko": "카페",
+            "zh": "咖啡馆",
+            "id": "Kafe"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "tile": {
+            "x": 1,
+            "y": 5
+          },
+          "sprite": "cafe"
+        },
+        {
+          "id": "town.library",
+          "order": 3,
           "emoji": "📚",
           "name": {
             "tr": "Kütüphane",
@@ -3272,14 +3301,43 @@
           "coinPrice": 150,
           "adUnlockable": true,
           "tile": {
-            "x": 5,
-            "y": 5
+            "x": 7,
+            "y": 7
           },
           "sprite": "library"
         },
         {
+          "id": "town.post_office",
+          "order": 4,
+          "emoji": "📮",
+          "name": {
+            "tr": "Postane",
+            "en": "Post Office",
+            "de": "Postamt",
+            "es": "Correos",
+            "fr": "Bureau de poste",
+            "it": "Ufficio postale",
+            "pt": "Correios",
+            "ru": "Почта",
+            "ar": "مكتب البريد",
+            "hi": "डाकघर",
+            "ja": "郵便局",
+            "ko": "우체국",
+            "zh": "邮局",
+            "id": "Kantor pos"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "tile": {
+            "x": 1,
+            "y": 7
+          },
+          "sprite": "post_office"
+        },
+        {
           "id": "town.park",
-          "order": 3,
+          "order": 5,
           "emoji": "⛲",
           "name": {
             "tr": "Park",
@@ -3301,8 +3359,8 @@
           "coinPrice": 300,
           "adUnlockable": true,
           "tile": {
-            "x": 3,
-            "y": 5
+            "x": 5,
+            "y": 7
           },
           "sprite": "park",
           "effects": [
@@ -3310,8 +3368,37 @@
           ]
         },
         {
+          "id": "town.fire_station",
+          "order": 6,
+          "emoji": "🚒",
+          "name": {
+            "tr": "İtfaiye",
+            "en": "Fire Station",
+            "de": "Feuerwache",
+            "es": "Estación de bomberos",
+            "fr": "Caserne de pompiers",
+            "it": "Caserma dei pompieri",
+            "pt": "Quartel de bombeiros",
+            "ru": "Пожарная часть",
+            "ar": "محطة إطفاء",
+            "hi": "दमकल केंद्र",
+            "ja": "消防署",
+            "ko": "소방서",
+            "zh": "消防站",
+            "id": "Pemadam kebakaran"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "tile": {
+            "x": 11,
+            "y": 5
+          },
+          "sprite": "fire_station"
+        },
+        {
           "id": "town.school",
-          "order": 4,
+          "order": 7,
           "emoji": "🏫",
           "name": {
             "tr": "Okul",
@@ -3333,14 +3420,43 @@
           "coinPrice": 500,
           "adUnlockable": true,
           "tile": {
-            "x": 1,
-            "y": 3
+            "x": 3,
+            "y": 5
           },
           "sprite": "school"
         },
         {
+          "id": "town.cinema",
+          "order": 8,
+          "emoji": "🎬",
+          "name": {
+            "tr": "Sinema",
+            "en": "Cinema",
+            "de": "Kino",
+            "es": "Cine",
+            "fr": "Cinéma",
+            "it": "Cinema",
+            "pt": "Cinema",
+            "ru": "Кинотеатр",
+            "ar": "سينما",
+            "hi": "सिनेमाघर",
+            "ja": "映画館",
+            "ko": "영화관",
+            "zh": "电影院",
+            "id": "Bioskop"
+          },
+          "requiredMinutes": 750,
+          "coinPrice": 620,
+          "adUnlockable": true,
+          "tile": {
+            "x": 11,
+            "y": 7
+          },
+          "sprite": "cinema"
+        },
+        {
           "id": "town.market",
-          "order": 5,
+          "order": 9,
           "emoji": "🏪",
           "name": {
             "tr": "Market",
@@ -3362,14 +3478,72 @@
           "coinPrice": 750,
           "adUnlockable": true,
           "tile": {
-            "x": 7,
-            "y": 3
+            "x": 9,
+            "y": 5
           },
           "sprite": "market"
         },
         {
+          "id": "town.hospital",
+          "order": 10,
+          "emoji": "🏥",
+          "name": {
+            "tr": "Hastane",
+            "en": "Hospital",
+            "de": "Krankenhaus",
+            "es": "Hospital",
+            "fr": "Hôpital",
+            "it": "Ospedale",
+            "pt": "Hospital",
+            "ru": "Больница",
+            "ar": "مستشفى",
+            "hi": "अस्पताल",
+            "ja": "病院",
+            "ko": "병원",
+            "zh": "医院",
+            "id": "Rumah sakit"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "tile": {
+            "x": 7,
+            "y": 11
+          },
+          "sprite": "hospital"
+        },
+        {
+          "id": "town.hotel",
+          "order": 11,
+          "emoji": "🏨",
+          "name": {
+            "tr": "Otel",
+            "en": "Hotel",
+            "de": "Hotel",
+            "es": "Hotel",
+            "fr": "Hôtel",
+            "it": "Albergo",
+            "pt": "Hotel",
+            "ru": "Отель",
+            "ar": "فندق",
+            "hi": "होटल",
+            "ja": "ホテル",
+            "ko": "호텔",
+            "zh": "酒店",
+            "id": "Hotel"
+          },
+          "requiredMinutes": 1200,
+          "coinPrice": 950,
+          "adUnlockable": true,
+          "tile": {
+            "x": 5,
+            "y": 11
+          },
+          "sprite": "hotel"
+        },
+        {
           "id": "town.tower",
-          "order": 6,
+          "order": 12,
           "emoji": "🏰",
           "name": {
             "tr": "Kale",
@@ -3391,8 +3565,8 @@
           "coinPrice": 1200,
           "adUnlockable": true,
           "tile": {
-            "x": 7,
-            "y": 5
+            "x": 9,
+            "y": 7
           },
           "sprite": "tower",
           "effects": [
@@ -3400,8 +3574,37 @@
           ]
         },
         {
+          "id": "town.museum",
+          "order": 13,
+          "emoji": "🏛️",
+          "name": {
+            "tr": "Müze",
+            "en": "Museum",
+            "de": "Museum",
+            "es": "Museo",
+            "fr": "Musée",
+            "it": "Museo",
+            "pt": "Museu",
+            "ru": "Музей",
+            "ar": "متحف",
+            "hi": "संग्रहालय",
+            "ja": "博物館",
+            "ko": "박물관",
+            "zh": "博物馆",
+            "id": "Museum"
+          },
+          "requiredMinutes": 1800,
+          "coinPrice": 1450,
+          "adUnlockable": true,
+          "tile": {
+            "x": 5,
+            "y": 1
+          },
+          "sprite": "museum"
+        },
+        {
           "id": "town.stadium",
-          "order": 7,
+          "order": 14,
           "emoji": "🏟️",
           "name": {
             "tr": "Stadyum",
@@ -3423,16 +3626,45 @@
           "coinPrice": 1800,
           "adUnlockable": true,
           "tile": {
-            "x": 5,
-            "y": 7
+            "x": 7,
+            "y": 9
           },
           "sprite": "stadium"
+        },
+        {
+          "id": "town.town_hall",
+          "order": 15,
+          "emoji": "🏛",
+          "name": {
+            "tr": "Belediye Binası",
+            "en": "Town Hall",
+            "de": "Rathaus",
+            "es": "Ayuntamiento",
+            "fr": "Hôtel de ville",
+            "it": "Municipio",
+            "pt": "Prefeitura",
+            "ru": "Ратуша",
+            "ar": "دار البلدية",
+            "hi": "नगर भवन",
+            "ja": "市役所",
+            "ko": "시청",
+            "zh": "市政厅",
+            "id": "Balai kota"
+          },
+          "requiredMinutes": 3000,
+          "coinPrice": 2400,
+          "adUnlockable": true,
+          "tile": {
+            "x": 7,
+            "y": 1
+          },
+          "sprite": "town_hall"
         }
       ],
       "scene": {
         "grid": {
-          "w": 9,
-          "h": 9
+          "w": 13,
+          "h": 13
         },
         "tile": {
           "w": 128,
@@ -3450,8 +3682,8 @@
             "type": "path",
             "rect": [
               0,
-              4,
-              9,
+              6,
+              13,
               1
             ],
             "sprite": "path",
@@ -3460,10 +3692,10 @@
           {
             "type": "path",
             "rect": [
-              4,
+              6,
               0,
               1,
-              9
+              13
             ],
             "sprite": "path",
             "color": "#C9A66B"
@@ -3471,8 +3703,8 @@
           {
             "type": "water",
             "rect": [
-              1,
-              6,
+              3,
+              8,
               2,
               2
             ],
@@ -3482,8 +3714,32 @@
           },
           {
             "type": "tree",
-            "x": 0,
-            "y": 0,
+            "x": 2,
+            "y": 2,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 4,
+            "y": 2,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 2,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 10,
+            "y": 2,
             "emoji": "🌳",
             "sprite": "tree",
             "anim": "sway"
@@ -3491,87 +3747,15 @@
           {
             "type": "tree",
             "x": 2,
-            "y": 0,
+            "y": 4,
             "emoji": "🌳",
             "sprite": "tree",
             "anim": "sway"
           },
           {
             "type": "tree",
-            "x": 6,
-            "y": 0,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 8,
-            "y": 0,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 0,
-            "y": 2,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 8,
-            "y": 2,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 0,
-            "y": 5,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 8,
-            "y": 8,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 6,
-            "y": 8,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 3,
-            "y": 8,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 0,
-            "y": 8,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "tree",
-            "x": 8,
-            "y": 6,
+            "x": 10,
+            "y": 4,
             "emoji": "🌳",
             "sprite": "tree",
             "anim": "sway"
@@ -3579,127 +3763,305 @@
           {
             "type": "tree",
             "x": 2,
-            "y": 1,
-            "emoji": "🌳",
-            "sprite": "tree",
-            "anim": "sway"
-          },
-          {
-            "type": "pine",
-            "x": 7,
-            "y": 1,
-            "emoji": "🌲",
-            "sprite": "pine",
-            "anim": "sway"
-          },
-          {
-            "type": "pine",
-            "x": 1,
-            "y": 1,
-            "emoji": "🌲",
-            "sprite": "pine",
-            "anim": "sway"
-          },
-          {
-            "type": "fence",
-            "x": 5,
-            "y": 2,
-            "emoji": "🪵",
-            "sprite": "fence"
-          },
-          {
-            "type": "fence",
-            "x": 6,
-            "y": 2,
-            "emoji": "🪵",
-            "sprite": "fence"
-          },
-          {
-            "type": "fence",
-            "x": 7,
-            "y": 2,
-            "emoji": "🪵",
-            "sprite": "fence"
-          },
-          {
-            "type": "fence",
-            "x": 8,
-            "y": 2,
-            "emoji": "🪵",
-            "sprite": "fence"
-          },
-          {
-            "type": "flowers",
-            "x": 2,
-            "y": 2,
-            "emoji": "🌷",
-            "sprite": "flowers"
-          },
-          {
-            "type": "flowers",
-            "x": 6,
-            "y": 6,
-            "emoji": "🌷",
-            "sprite": "flowers"
-          },
-          {
-            "type": "flowers",
-            "x": 3,
-            "y": 6,
-            "emoji": "🌷",
-            "sprite": "flowers"
-          },
-          {
-            "type": "flowers",
-            "x": 7,
             "y": 7,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 10,
+            "y": 10,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 10,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 5,
+            "y": 10,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 2,
+            "y": 10,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 10,
+            "y": 8,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "tree",
+            "x": 4,
+            "y": 3,
+            "emoji": "🌳",
+            "sprite": "tree",
+            "anim": "sway"
+          },
+          {
+            "type": "pine",
+            "x": 9,
+            "y": 3,
+            "emoji": "🌲",
+            "sprite": "pine",
+            "anim": "sway"
+          },
+          {
+            "type": "pine",
+            "x": 3,
+            "y": 3,
+            "emoji": "🌲",
+            "sprite": "pine",
+            "anim": "sway"
+          },
+          {
+            "type": "fence",
+            "x": 7,
+            "y": 4,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 8,
+            "y": 4,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 9,
+            "y": 4,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "fence",
+            "x": 10,
+            "y": 4,
+            "emoji": "🪵",
+            "sprite": "fence"
+          },
+          {
+            "type": "flowers",
+            "x": 4,
+            "y": 4,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 8,
+            "y": 8,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 5,
+            "y": 8,
+            "emoji": "🌷",
+            "sprite": "flowers"
+          },
+          {
+            "type": "flowers",
+            "x": 9,
+            "y": 9,
             "emoji": "🌷",
             "sprite": "flowers"
           },
           {
             "type": "dock",
-            "x": 3,
-            "y": 7,
+            "x": 5,
+            "y": 9,
             "emoji": "🛶",
             "sprite": "dock"
           },
           {
             "type": "rock",
-            "x": 1,
-            "y": 8,
+            "x": 3,
+            "y": 10,
             "emoji": "🪨",
             "sprite": "rock"
           },
           {
             "type": "kennel",
-            "x": 2,
-            "y": 5,
+            "x": 4,
+            "y": 7,
             "emoji": "🛖",
             "sprite": "kennel"
+          },
+          {
+            "type": "tree",
+            "x": 12,
+            "y": 0
+          },
+          {
+            "type": "tree",
+            "x": 11,
+            "y": 1
+          },
+          {
+            "type": "pine",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "type": "tree",
+            "x": 11,
+            "y": 10
+          },
+          {
+            "type": "flowers",
+            "x": 9,
+            "y": 11
+          },
+          {
+            "type": "pine",
+            "x": 0,
+            "y": 3
+          },
+          {
+            "type": "rock",
+            "x": 0,
+            "y": 11
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 2
+          },
+          {
+            "type": "tree",
+            "x": 11,
+            "y": 11
+          },
+          {
+            "type": "tree",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "type": "pine",
+            "x": 8,
+            "y": 1
+          },
+          {
+            "type": "tree",
+            "x": 4,
+            "y": 0
+          },
+          {
+            "type": "flowers",
+            "x": 12,
+            "y": 12
+          },
+          {
+            "type": "pine",
+            "x": 3,
+            "y": 0
+          },
+          {
+            "type": "rock",
+            "x": 2,
+            "y": 12
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 12
+          },
+          {
+            "type": "tree",
+            "x": 8,
+            "y": 11
+          },
+          {
+            "type": "tree",
+            "x": 12,
+            "y": 2
+          },
+          {
+            "type": "pine",
+            "x": 0,
+            "y": 7
+          },
+          {
+            "type": "tree",
+            "x": 10,
+            "y": 12
+          },
+          {
+            "type": "flowers",
+            "x": 10,
+            "y": 11
+          },
+          {
+            "type": "pine",
+            "x": 10,
+            "y": 0
+          },
+          {
+            "type": "rock",
+            "x": 2,
+            "y": 11
+          },
+          {
+            "type": "tree",
+            "x": 1,
+            "y": 12
+          },
+          {
+            "type": "tree",
+            "x": 12,
+            "y": 9
+          },
+          {
+            "type": "tree",
+            "x": 0,
+            "y": 4
           }
         ],
         "regions": [
           {
             "id": "yard",
             "type": "yard",
-            "x": 5.8,
-            "y": 1.0,
+            "x": 7.8,
+            "y": 3.0,
             "rx": 0.7,
             "ry": 0.55
           },
           {
             "id": "pond",
             "type": "pond",
-            "x": 1.5,
-            "y": 6.5,
+            "x": 3.5,
+            "y": 8.5,
             "rx": 0.72,
             "ry": 0.72
           },
           {
             "id": "bakery_front",
             "type": "street",
-            "x": 5.55,
-            "y": 3.62,
+            "x": 7.55,
+            "y": 5.62,
             "rx": 0.3,
             "ry": 0.16
           }
@@ -3708,48 +4070,48 @@
           [
             [
               0,
-              4
+              6
             ],
             [
-              8,
-              4
+              12,
+              6
             ]
           ],
           [
             [
-              4,
+              6,
               0
             ],
             [
-              4,
-              8
+              6,
+              12
             ]
           ]
         ],
         "perches": [
           [
-            5,
-            2,
-            22
-          ],
-          [
             7,
-            2,
+            4,
             22
           ],
           [
+            9,
+            4,
+            22
+          ],
+          [
+            10,
+            4,
+            22
+          ],
+          [
+            5,
             8,
-            2,
-            22
-          ],
-          [
-            3,
-            6,
             0
           ],
           [
-            6,
-            6,
+            8,
+            8,
             0
           ]
         ],
@@ -3804,8 +4166,8 @@
           "speed": 0.55,
           "size": 0.2,
           "seed": 3,
-          "x": 2.15,
-          "y": 5.3,
+          "x": 4.15,
+          "y": 7.3,
           "night": "home",
           "react": "wag",
           "sound": "assets/audio/ambient/dog.mp3"
@@ -3816,8 +4178,8 @@
           "emoji": "🐈",
           "sprite": "cat",
           "count": 1,
-          "x": 6,
-          "y": 2,
+          "x": 8,
+          "y": 4,
           "lift": 20,
           "size": 0.17,
           "seed": 2,
@@ -3899,6 +4261,94 @@
           "seed": 12,
           "night": "hide",
           "react": "ring"
+        },
+        {
+          "id": "car_a",
+          "kind": "car",
+          "emoji": "🚗",
+          "sprite": [
+            "car",
+            "car_2"
+          ],
+          "path": 0,
+          "speed": 1.2,
+          "size": 0.3,
+          "seed": 31,
+          "night": "hide",
+          "react": "ring",
+          "motion": "path",
+          "count": 2
+        },
+        {
+          "id": "taxi",
+          "kind": "car",
+          "emoji": "🚕",
+          "sprite": "taxi",
+          "path": 1,
+          "speed": 1.0,
+          "size": 0.3,
+          "seed": 32,
+          "night": "hide",
+          "react": "ring",
+          "motion": "path",
+          "count": 1
+        },
+        {
+          "id": "bus",
+          "kind": "bus",
+          "emoji": "🚌",
+          "sprite": "bus",
+          "path": 1,
+          "speed": 0.7,
+          "size": 0.45,
+          "seed": 33,
+          "night": "hide",
+          "react": "ring",
+          "motion": "path",
+          "count": 1,
+          "requires": "town.post_office"
+        },
+        {
+          "id": "villager_c",
+          "kind": "villager",
+          "motion": "path",
+          "emoji": [
+            "🚶",
+            "🚶‍♀️"
+          ],
+          "sprite": [
+            "villager_2",
+            "villager_3",
+            "villager"
+          ],
+          "count": 3,
+          "path": 1,
+          "speed": 0.42,
+          "size": 0.2,
+          "seed": 34,
+          "night": "hide",
+          "react": "wave",
+          "requires": "town.cafe"
+        },
+        {
+          "id": "villager_d",
+          "kind": "villager",
+          "motion": "path",
+          "emoji": [
+            "🚶"
+          ],
+          "sprite": [
+            "villager",
+            "villager_3"
+          ],
+          "count": 2,
+          "path": 0,
+          "speed": 0.5,
+          "size": 0.2,
+          "seed": 35,
+          "night": "hide",
+          "react": "wave",
+          "requires": "town.market"
         }
       ]
     },

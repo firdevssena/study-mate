@@ -174,7 +174,7 @@ class SceneSpec {
 
   /// Full asset path for a sprite name, or null without an asset folder.
   String? assetPath(String? sprite) =>
-      sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';
+      sprite == null || assetDir == null ? null : sprite.endsWith('.jpg') ? '$assetDir/$sprite' : '$assetDir/$sprite.png';
 }
 
 class Level {
@@ -769,7 +769,7 @@ class FreeSceneSpec {
   FreeRegion? region(String? id) => _regionIn(regions, id);
 
   String? assetPath(String? sprite) =>
-      sprite == null || assetDir == null ? null : '$assetDir/$sprite.png';
+      sprite == null || assetDir == null ? null : sprite.endsWith('.jpg') ? '$assetDir/$sprite' : '$assetDir/$sprite.png';
 }
 
 /// An elliptical habitat in a park (normalised centre and radii).

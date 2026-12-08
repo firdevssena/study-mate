@@ -38,279 +38,34 @@ class TourRenderer extends FreeRenderer {
 
   @override
   List<Color> get backdrop =>
-      _globeReady ? const [Color(0xFF060A22), Color(0xFF1A1440)] : [c('oceanDeep', 0xFF3F7EA6), c('oceanDeep', 0xFF3F7EA6)];
+      [c('oceanDeep', 0xFF3F7EA6), c('oceanDeep', 0xFF3F7EA6)];
 
   @override
-  double get initialZoom => _globeReady ? 1.0 : 1.1;
+  double get initialZoom => 1.1;
 
-  /// Open centred on the globe, or on the city we are flying to (flat map).
+  /// Open centred on the city we are flying to.
   @override
   (double, double) get focus {
-    if (_globeReady) return (0.5, _globeY);
     final p = _selected?.level.place;
     return p == null ? (0.55, 0.4) : (p.x, p.y);
   }
 
   @override
   CustomPainter background(SceneFrame f) => FnPainter(
-      (cv, s) => _globeReady ? _paintGlobe(cv, f) : _paintMap(cv, f),
+      (cv, s) => _paintMap(cv, f),
       key: paintKey,
       repaint: f.animate ? f.clock : null);
 
   @override
   CustomPainter foreground(SceneFrame f) => FnPainter(
-      (cv, s) => _globeReady ? _paintGlobeTour(cv, f) : _paintTour(cv, f),
+      (cv, s) => _paintTour(cv, f),
       key: paintKey,
       repaint: f.animate ? f.clock : f.repaint);
-
-  // ------------------------------------------------------------------ globe
-
-  static ui.FragmentProgram? _program;
-  static var _loading = false;
-
-  /// The shader loads once; until then (or if it can't) the flat map shows.
-  static void _loadProgram() {
-    if (_loading) return;
-    _loading = true;
-    ui.FragmentProgram.fromAsset('shaders/globe.frag').then((p) => _program = p, onError: (Object _) {});
-  }
-
-  bool get _globeReady {
-    _loadProgram();
-    return _program != null && sprites['earth'] != null;
-  }
-
-  static const _globeY = 0.47;
-  Offset get _globeC => Offset(w * 0.5, h * _globeY);
-  double get _globeR => h * 0.2;
-
-  /// Seconds the globe has been turning; kept for taps between frames.
-  double _t = 0;
-
-  /// The view centre: the city being flown to (or the plane), swaying a
-  /// little east and west so the globe always feels alive.
-  (double, double) _view() {
-    final dest = scene.plots.where((p) => p.status == PlotStatus.construction).firstOrNull;
-    (double, double)? at;
-    final progress = scene.progress;
-    if (dest != null && progress != null) {
-      final from = scene.plotFor(TourRules.origin(scene, dest.level.id))?.level.place;
-      final to = dest.level.place;
-      if (from != null && to != null) at = _slerp(_lonLat(from.x, from.y), _lonLat(to.x, to.y), progress);
-    }
-    final sel = _selected?.level.place;
-    at ??= sel == null ? (20.0, 35.0) : _lonLat(sel.x, sel.y);
-    final lon = at.$1 + 14 * math.sin(_t * 0.06);
-    final lat = (at.$2 * 0.75).clamp(-35.0, 45.0);
-    return (lon * math.pi / 180, lat * math.pi / 180);
-  }
-
-  /// Map point (0–1) back to (lon, lat) in degrees; inverse of TourRules.project.
-  static (double, double) _lonLat(double x, double y) {
-    double mill(double lat) => 1.25 * math.log(math.tan(math.pi / 4 + 0.4 * lat * math.pi / 180));
-    final yTop = mill(TourRules.mapNorth);
-    const ySpan = 2 * math.pi / TourRules.mapAspect;
-    final m = yTop - y * ySpan;
-    final lat = (math.atan(math.exp(m / 1.25)) - math.pi / 4) / 0.4 * 180 / math.pi;
-    return (x * 360 - 180, lat);
-  }
-
-  static (double, double, double) _vec(double lon, double lat) {
-    final lo = lon * math.pi / 180, la = lat * math.pi / 180;
-    return (math.cos(la) * math.sin(lo), math.sin(la), math.cos(la) * math.cos(lo));
-  }
-
-  /// Along the great circle from [a] to [b] (lon, lat in degrees).
-  static (double, double) _slerp((double, double) a, (double, double) b, double t) {
-    final (ax, ay, az) = _vec(a.$1, a.$2);
-    final (bx, by, bz) = _vec(b.$1, b.$2);
-    final d = (ax * bx + ay * by + az * bz).clamp(-1.0, 1.0);
-    final om = math.acos(d);
-    final s = math.sin(om);
-    final ka = s < 1e-6 ? 1 - t : math.sin((1 - t) * om) / s;
-    final kb = s < 1e-6 ? t : math.sin(t * om) / s;
-    final x = ax * ka + bx * kb, y = ay * ka + by * kb, z = az * ka + bz * kb;
-    return (math.atan2(x, z) * 180 / math.pi, math.asin(y.clamp(-1.0, 1.0)) * 180 / math.pi);
-  }
-
-  /// A point on (or [lift] above) the globe: screen position and depth
-  /// (z > 0 faces us).
-  (Offset, double) _proj(double lon, double lat, (double, double) view, {double lift = 1}) {
-    final (lon0, lat0) = view;
-    final lo = lon * math.pi / 180 - lon0, la = lat * math.pi / 180;
-    final x = math.cos(la) * math.sin(lo), y = math.sin(la), z = math.cos(la) * math.cos(lo);
-    final y2 = y * math.cos(lat0) - z * math.sin(lat0);
-    final z2 = y * math.sin(lat0) + z * math.cos(lat0);
-    final r = _globeR * lift;
-    return (_globeC + Offset(x * r, -y2 * r), z2);
-  }
-
-  /// The sun's direction in view space, from the real date and time.
-  (double, double, double) _sunView((double, double) view) {
-    final now = DateTime.now().toUtc();
-    final doy = now.difference(DateTime.utc(now.year)).inHours / 24;
-    final decl = 23.44 * math.sin(2 * math.pi * (doy - 81) / 365);
-    final hours = now.hour + now.minute / 60;
-    final lon = -15 * (hours - 12);
-    final (o, z) = _proj(lon, decl, view);
-    final d = (o - _globeC) / _globeR;
-    return (d.dx, -d.dy, z);
-  }
-
-  void _paintGlobe(Canvas canvas, SceneFrame f) {
-    _t = f.animate ? f.t : 0;
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-        rect,
-        Paint()
-          ..shader = ui.Gradient.radial(_globeC, w * 0.6,
-              [const Color(0xFF1B2456), const Color(0xFF0A0E2A), const Color(0xFF05071A)], [0, 0.45, 1]));
-    // Stars, twinkling gently, and a faint band of the Milky Way.
-    canvas.drawOval(
-        Rect.fromCenter(center: Offset(w * 0.5, h * 0.2), width: w * 1.4, height: h * 0.25),
-        Paint()
-          ..color = const Color(0xFF8C7CFF).withValues(alpha: 0.06)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 60));
-    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 91, 260).indexed) {
-      final tw = 0.55 + 0.45 * math.sin(_t * (0.8 + s * 2) + i);
-      canvas.drawCircle(Offset(x * w, y * h), 0.8 + s * 1.8, Paint()..color = Colors.white.withValues(alpha: 0.25 + 0.55 * s * tw));
-    }
-
-    final view = _view();
-    final (sx, sy, sz) = _sunView(view);
-    final r = _globeR;
-    final shader = _program!.fragmentShader()
-      ..setFloat(0, _globeC.dx)
-      ..setFloat(1, _globeC.dy)
-      ..setFloat(2, r)
-      ..setFloat(3, view.$1)
-      ..setFloat(4, view.$2)
-      ..setFloat(5, sx)
-      ..setFloat(6, sy)
-      ..setFloat(7, sz)
-      ..setFloat(8, _t)
-      ..setImageSampler(0, sprites['earth']!);
-    canvas.drawRect(Rect.fromCircle(center: _globeC, radius: r * 1.25), Paint()..shader = shader);
-    shader.dispose();
-  }
-
-  void _paintGlobeTour(Canvas canvas, SceneFrame f) {
-    _t = f.animate ? f.t : 0;
-    final t = _t;
-    final view = _view();
-    final plots = scene.plots.where((p) => p.level.place != null).toList();
-    (double, double) ll(PlotView p) => _lonLat(p.level.place!.x, p.level.place!.y);
-
-    // Golden arcs between the cities, lifted off the surface.
-    final arc = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    for (var i = 1; i < plots.length; i++) {
-      final a = ll(plots[i - 1]), b = ll(plots[i]);
-      final visited = plots[i].stars > 0;
-      for (var k = 0; k < 40; k++) {
-        final p0 = _slerp(a, b, k / 40), p1 = _slerp(a, b, (k + 1) / 40);
-        final (o0, z0) = _proj(p0.$1, p0.$2, view, lift: 1 + 0.07 * math.sin(math.pi * k / 40));
-        final (o1, z1) = _proj(p1.$1, p1.$2, view, lift: 1 + 0.07 * math.sin(math.pi * (k + 1) / 40));
-        if (z0 < 0 || z1 < 0) continue;
-        if (!visited && k.isOdd) continue; // dashed until flown
-        arc.color = (visited ? const Color(0xFFFFD27A) : Colors.white).withValues(alpha: 0.85 * math.min(1, z0 * 3));
-        canvas.drawLine(o0, o1, arc);
-      }
-    }
-
-    for (final p in plots) {
-      final (lon, lat) = ll(p);
-      final (o, z) = _proj(lon, lat, view);
-      if (z < 0.08) continue; // behind the globe
-      final fade = math.min(1.0, (z - 0.08) * 4);
-      final visited = p.stars > 0 && p.status != PlotStatus.construction || p.isRebuilding;
-      if (visited) {
-        final glow = 0.6 + 0.4 * math.sin(t * 2 + lon);
-        canvas.drawCircle(o, 26, Paint()
-          ..shader = ui.Gradient.radial(o, 26, [const Color(0xFFFFE08A).withValues(alpha: 0.8 * glow * fade), const Color(0x00FFE08A)]));
-        final mark = sprites['landmark_${p.level.id.split('.').last}'];
-        if (mark != null && z > 0.35) drawSprite(canvas, mark, o.dx, o.dy - 10, 48 * z);
-      }
-      canvas.drawCircle(o, 6, Paint()..color = (visited ? const Color(0xFFFFD27A) : Colors.white).withValues(alpha: (p.status == PlotStatus.locked ? 0.45 : 1) * fade));
-      canvas.drawCircle(o, 6, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = Colors.white.withValues(alpha: fade));
-      if (p.isSelected && p.status != PlotStatus.locked) {
-        canvas.drawCircle(o, 14 + 3 * math.sin(t * 3), Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
-          ..color = Colors.white.withValues(alpha: fade));
-      }
-      if (z > 0.3) {
-        final name = labels['name:${p.level.id}'] ?? p.level.name.of('en');
-        final text = p.status == PlotStatus.locked ? labels[p.level.id] : name;
-        if (text != null) drawPill(canvas, emoji, text, o.dx, o.dy + 22, fontSize: 15);
-      }
-    }
-
-    // The plane, flying the current leg while a session runs.
-    final dest = scene.plots.where((p) => p.status == PlotStatus.construction).firstOrNull;
-    final progress = scene.progress;
-    if (dest != null && progress != null) {
-      final from = ll(scene.plotFor(TourRules.origin(scene, dest.level.id))!);
-      final to = ll(dest);
-      final trail = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round;
-      for (var k = 0; k < 30; k++) {
-        final p0 = _slerp(from, to, progress * k / 30), p1 = _slerp(from, to, progress * (k + 1) / 30);
-        final (o0, z0) = _proj(p0.$1, p0.$2, view, lift: 1.07);
-        final (o1, _) = _proj(p1.$1, p1.$2, view, lift: 1.07);
-        if (z0 < 0) continue;
-        trail.color = Colors.white.withValues(alpha: 0.3 + 0.6 * k / 30);
-        canvas.drawLine(o0, o1, trail);
-      }
-      final here = _slerp(from, to, progress), ahead = _slerp(from, to, math.min(1, progress + 0.02));
-      final (q, z) = _proj(here.$1, here.$2, view, lift: 1.08);
-      final (q2, _) = _proj(ahead.$1, ahead.$2, view, lift: 1.08);
-      if (z > 0) {
-        canvas.save();
-        canvas.translate(q.dx, q.dy + math.sin(t * 2) * 2);
-        // The sprite points north-east; turn it to the flight direction.
-        canvas.rotate(math.atan2(q2.dy - q.dy, q2.dx - q.dx) + math.pi / 4);
-        final img = sprites['plane'];
-        if (img != null) {
-          drawSpriteCentered(canvas, img, 0, 0, 44);
-        } else {
-          emoji.paintCentered(canvas, '✈️', 0, 0, 36);
-        }
-        canvas.restore();
-      }
-    }
-
-    final cel = f.celebration;
-    if (cel != null) {
-      final p = scene.plotFor(cel.levelId);
-      if (p?.level.place != null) {
-        final (lon, lat) = ll(p!);
-        final (o, z) = _proj(lon, lat, view);
-        if (z > 0) paintCelebration(canvas, f, o.dx, o.dy - 40);
-      }
-    }
-  }
-
-  /// Where a city sits on screen right now (null when behind the globe).
-  Offset? _globeAt(PlotView p) {
-    final pl = p.level.place;
-    if (pl == null) return null;
-    final (lon, lat) = _lonLat(pl.x, pl.y);
-    final (o, z) = _proj(lon, lat, _view());
-    return z < 0.08 ? null : o;
-  }
 
   void _paintMap(Canvas canvas, SceneFrame f) {
     final map = TourMap.current ?? const TourMap();
     final lang = labels['map:lang'] ?? 'en';
-    canvas.drawPicture(_land['$lang/${identityHashCode(map)}'] ??= _recordLand(map));
+    canvas.drawPicture(_land['$lang/${identityHashCode(map)}/${sprites['world.jpg'] != null}'] ??= _recordLand(map));
     canvas.drawPicture(_nightPicture(DateTime.now().toUtc()));
 
     // A few soft clouds drifting over the oceans.
@@ -369,6 +124,19 @@ class TourRenderer extends FreeRenderer {
     final canvas = Canvas(rec);
     final rect = Offset.zero & size;
 
+    final photo = sprites['world.jpg'];
+    if (photo != null) {
+      // Realistic relief and sea-floor imagery, with soft white borders.
+      canvas.drawImageRect(photo, Offset.zero & Size(photo.width.toDouble(), photo.height.toDouble()), rect,
+          Paint()..filterQuality = FilterQuality.medium);
+      canvas.drawPath(
+          _all(map.borders, close: false),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0
+            ..strokeJoin = StrokeJoin.round
+            ..color = Colors.white.withValues(alpha: 0.45));
+    } else {
     // Ocean: deep in the middle of the basins, lighter towards the edges.
     canvas.drawRect(
         rect,
@@ -506,6 +274,7 @@ class TourRenderer extends FreeRenderer {
           ..strokeWidth = 1.6
           ..strokeJoin = StrokeJoin.round
           ..color = c('coast', 0xFF4E6B4A).withValues(alpha: 0.75));
+    }
 
     // Ocean and continent names.
     for (final (key, lon, lat, ocean) in TourMap.labels) {
@@ -721,8 +490,7 @@ class TourRenderer extends FreeRenderer {
     for (final p in scene.plots) {
       final pl = p.level.place;
       if (pl == null) continue;
-      final at = _globeReady ? _globeAt(p) : pt((pl.x, pl.y)) - const Offset(0, 16);
-      if (at == null) continue;
+      final at = pt((pl.x, pl.y)) - const Offset(0, 16);
       final d = (at - q).distance;
       if (d < bestD) {
         best = p;
@@ -739,10 +507,6 @@ class TourRenderer extends FreeRenderer {
   Rect homeRect(PlotView p) {
     final pl = p.level.place;
     if (pl == null) return Rect.zero;
-    if (_globeReady) {
-      final at = _globeAt(p);
-      return at == null ? Rect.zero : Rect.fromCenter(center: at, width: 48, height: 48);
-    }
     return Rect.fromCenter(center: pt((pl.x, pl.y)) - const Offset(0, 16), width: 64, height: 64);
   }
 }

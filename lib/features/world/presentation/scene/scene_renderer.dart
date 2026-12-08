@@ -50,7 +50,7 @@ abstract class SceneRenderer {
   final Map<String, ui.Image> sprites;
   final EmojiCache emoji;
 
-  /// Locked-plot labels by level id ("🔒 60 dk · 50🪙").
+  /// Locked-plot labels by level id ("60 dk|50": time and coin price).
   final Map<String, String> labels;
 
   /// Scene size in scene units.

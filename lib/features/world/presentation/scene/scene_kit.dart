@@ -162,6 +162,90 @@ void drawPill(Canvas canvas, EmojiCache emoji, String text, double cx, double cy
   tp.paint(canvas, Offset(cx - tp.width / 2, cy - tp.height / 2));
 }
 
+/// The tag over a locked item: a dark glass capsule with a gold padlock
+/// badge, the focus time, and a minted coin with the price. [label] is
+/// "time|price" (see world_scene_view).
+void drawLockTag(Canvas canvas, EmojiCache emoji, String label, double cx, double cy, {double fontSize = 16}) {
+  final parts = label.split('|');
+  final time = parts.first;
+  final price = parts.length > 1 ? parts[1] : null;
+  final s = fontSize;
+  final tTime = emoji.get(time, s, color: Colors.white, weight: FontWeight.w700);
+  final tPrice = price == null ? null : emoji.get(price, s, color: const Color(0xFFFFE6A3), weight: FontWeight.w800);
+  final badge = s * 1.5, coin = s * 1.05, gap = s * 0.45;
+  final width = s * 0.35 + badge + gap + tTime.width +
+      (tPrice == null ? s * 0.7 : gap * 2 + 1 + coin + s * 0.3 + tPrice.width + s * 0.7);
+  final height = badge + s * 0.4;
+  final rect = Rect.fromCenter(center: Offset(cx, cy), width: width, height: height);
+  final rr = RRect.fromRectAndRadius(rect, Radius.circular(height / 2));
+
+  canvas.drawRRect(rr.shift(Offset(0, s * 0.18)),
+      Paint()
+        ..color = Colors.black.withValues(alpha: 0.28)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.35));
+  canvas.drawRRect(
+      rr,
+      Paint()
+        ..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter,
+            [const Color(0xF2333B4F), const Color(0xF2191E2B)]));
+  canvas.drawRRect(
+      rr.deflate(0.75),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = Colors.white.withValues(alpha: 0.16));
+
+  // gold padlock badge
+  var x = rect.left + s * 0.2 + badge / 2;
+  final cyB = rect.center.dy;
+  final bc = Offset(x, cyB);
+  canvas.drawCircle(
+      bc,
+      badge / 2,
+      Paint()
+        ..shader = ui.Gradient.linear(bc - Offset(0, badge / 2), bc + Offset(0, badge / 2),
+            [const Color(0xFFFFD978), const Color(0xFFE09B2D)]));
+  final lw = badge * 0.36, lh = badge * 0.28;
+  final body = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: bc + Offset(0, badge * 0.09), width: lw, height: lh), Radius.circular(lw * 0.18));
+  canvas.drawArc(Rect.fromCenter(center: bc + Offset(0, -badge * 0.06), width: lw * 0.66, height: lw * 0.8), math.pi,
+      math.pi, false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = badge * 0.075
+        ..color = const Color(0xFF5A3A0E));
+  canvas.drawRRect(body, Paint()..color = const Color(0xFF5A3A0E));
+  canvas.drawCircle(body.center, badge * 0.035, Paint()..color = const Color(0xFFFFD978));
+
+  x += badge / 2 + gap;
+  tTime.paint(canvas, Offset(x, cyB - tTime.height / 2));
+  x += tTime.width;
+  if (tPrice != null) {
+    x += gap;
+    canvas.drawLine(Offset(x, cyB - s * 0.5), Offset(x, cyB + s * 0.5),
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.22)
+          ..strokeWidth = 1);
+    x += 1 + gap + coin / 2;
+    final cc = Offset(x, cyB);
+    canvas.drawCircle(
+        cc,
+        coin / 2,
+        Paint()
+          ..shader = ui.Gradient.radial(cc - Offset(coin * 0.15, coin * 0.18), coin * 0.6,
+              [const Color(0xFFFFF0B3), const Color(0xFFF2B33D), const Color(0xFFB9791C)], [0, 0.6, 1]));
+    canvas.drawCircle(
+        cc,
+        coin * 0.33,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = coin * 0.07
+          ..color = const Color(0xFF9A6115).withValues(alpha: 0.7));
+    x += coin / 2 + s * 0.3;
+    tPrice.paint(canvas, Offset(x, cyB - tPrice.height / 2));
+  }
+}
+
 /// Draws a sprite fitted to [width], bottom-centred at (cx, bottom).
 void drawSprite(Canvas canvas, ui.Image img, double cx, double bottom, double width,
     {Paint? paint}) {

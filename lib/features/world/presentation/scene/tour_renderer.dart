@@ -451,15 +451,22 @@ class TourRenderer extends FreeRenderer {
     final placed = <Rect>[];
     pills.sort((a, b) => a.$2.dy.compareTo(b.$2.dy));
     for (final (text, o) in pills) {
-      final tp = emoji.get(text, 18, color: const Color(0xFF3B3326), weight: FontWeight.w700);
-      var r = Rect.fromCenter(center: o + const Offset(0, 30), width: tp.width + 14, height: tp.height + 8);
+      final lock = text.contains('|');
+      final tp = emoji.get(lock ? text.replaceAll('|', '  ') : text, lock ? 16 : 18,
+          color: const Color(0xFF3B3326), weight: FontWeight.w700);
+      var r = Rect.fromCenter(
+          center: o + const Offset(0, 32),
+          width: tp.width + (lock ? 16 * 3.4 : 14),
+          height: lock ? 16 * 1.9 : tp.height + 8);
       for (var guard = 0; guard < 6; guard++) {
         final hit = placed.where((q) => q.inflate(3).overlaps(r)).firstOrNull;
         if (hit == null) break;
         r = r.shift(Offset(0, hit.bottom + 4 - r.top));
       }
       placed.add(r);
-      drawPill(canvas, emoji, text, r.center.dx, r.center.dy, fontSize: 18);
+      lock
+          ? drawLockTag(canvas, emoji, text, r.center.dx, r.center.dy)
+          : drawPill(canvas, emoji, text, r.center.dx, r.center.dy, fontSize: 18);
     }
 
     // The plane, flying the current leg while a session runs.

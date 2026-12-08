@@ -289,7 +289,7 @@ class IsoRenderer extends SceneRenderer {
       case PlotStatus.locked:
         paintGhost(canvas, null, () => _thing(canvas, img(''), p.level.emoji, cx, base, size));
         final label = labels[p.level.id];
-        if (label != null) drawPill(canvas, emoji, label, cx, base - size * 0.62);
+        if (label != null) drawLockTag(canvas, emoji, label, cx, base - size * 0.62, fontSize: 8);
 
       case PlotStatus.empty:
         // A faint ghost of what can be built here.

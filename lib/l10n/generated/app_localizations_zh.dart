@@ -103,7 +103,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get revived => '枯萎的植物又恢复生机了 🌱';
 
   @override
-  String get wiltedTitle => '你的植物有点枯萎了';
+  String get wiltedTitle => '你最新的作品有点受损了';
 
   @override
   String get notWiltedTitle => '专注结束';
@@ -142,7 +142,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get motivationDone0 => '干得好，又近了一步！ 🌟';
 
   @override
-  String get motivationDone1 => '你的花园在感谢你 🌳';
+  String get motivationDone1 => '你的世界感谢你 🌍';
 
   @override
   String get motivationDone2 => '专注的你真好看 ✨';
@@ -154,13 +154,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get motivationDone4 => '你来了，这才最重要 💛';
 
   @override
-  String get motivationWilt0 => '你的树有点渴了 🌱 再来一次？';
+  String get motivationWilt0 => '你已经完成一半了 💫 再来一次？';
 
   @override
   String get motivationWilt1 => '每个人都需要休息。准备好了再回来 💛';
 
   @override
-  String get motivationWilt2 => '别担心，下一次专注它就会重新开花 🌸';
+  String get motivationWilt2 => '别担心，下一次专注后它会重新焕发光彩 🌸';
 
   @override
   String get motivationWilt3 => '明天的你会感谢今天再试一次的你 ✨';
@@ -1206,7 +1206,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get strictFailedTitle => '本次专注已结束';
 
   @override
-  String get strictFailedBody => '你在严格模式下离开了应用，本次专注不计入。最新的植物有点枯萎了。';
+  String get strictFailedBody => '你在严格模式下离开了应用，因此本次不计入。你最新的作品有点受损了。';
 
   @override
   String get strictNotifTitle => '回到 Study Mate！';
@@ -1274,7 +1274,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get parachuteBye => '地面上见！🪂';
 
   @override
-  String get parachuteCost => '专注中途结束：你最新的植物枯萎了 🥀';
+  String get parachuteCost => '专注中断：你最新的作品有点受损了 🥀';
 
   @override
   String get visitWorld => '参观TA的世界';

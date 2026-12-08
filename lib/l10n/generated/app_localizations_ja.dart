@@ -103,7 +103,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get revived => 'しおれた植物がまた元気になりました 🌱';
 
   @override
-  String get wiltedTitle => '植物が少ししおれました';
+  String get wiltedTitle => 'いちばん新しい作品が少し傷んだ';
 
   @override
   String get notWiltedTitle => 'セッション終了';
@@ -142,7 +142,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get motivationDone0 => 'よくできました、また一歩前進！ 🌟';
 
   @override
-  String get motivationDone1 => '庭があなたに感謝しています 🌳';
+  String get motivationDone1 => 'あなたの世界がありがとうと言っている 🌍';
 
   @override
   String get motivationDone2 => '集中しているあなた、素敵です ✨';
@@ -154,13 +154,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get motivationDone4 => '取り組んだこと、それが大切 💛';
 
   @override
-  String get motivationWilt0 => '木が少しのどが渇いています 🌱 もう1セッションどう？';
+  String get motivationWilt0 => 'あと半分だったよ 💫 もう1セッションどう？';
 
   @override
   String get motivationWilt1 => '誰にでも休みは必要。準備ができたら戻ってきてね 💛';
 
   @override
-  String get motivationWilt2 => '大丈夫、次のセッションでまた花が咲きます 🌸';
+  String get motivationWilt2 => '大丈夫、次のセッションでまた輝くよ 🌸';
 
   @override
   String get motivationWilt3 => 'もう一度挑戦したことを、明日のあなたが感謝します ✨';
@@ -1207,7 +1207,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'ストリクトモード中にアプリを離れたため、このセッションは数えられません。最新の植物が少ししおれました。';
+      'ストリクトモード中にアプリを離れたため、このセッションはカウントされませんでした。いちばん新しい作品が少し傷みました。';
 
   @override
   String get strictNotifTitle => 'Study Mateに戻ろう！';
@@ -1275,7 +1275,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get parachuteBye => '地上で会おう！🪂';
 
   @override
-  String get parachuteCost => '集中が途中で終了：いちばん新しい植物がしおれました 🥀';
+  String get parachuteCost => '集中が途中で終了：いちばん新しい作品が少し傷んだ 🥀';
 
   @override
   String get visitWorld => 'ワールドを訪ねる';

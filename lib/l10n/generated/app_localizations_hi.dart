@@ -104,7 +104,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get revived => 'आपके मुरझाए पौधे फिर से ताज़ा हैं 🌱';
 
   @override
-  String get wiltedTitle => 'आपका पौधा थोड़ा मुरझा गया';
+  String get wiltedTitle => 'आपकी सबसे नई चीज़ थोड़ी घिस गई';
 
   @override
   String get notWiltedTitle => 'सत्र समाप्त';
@@ -143,7 +143,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get motivationDone0 => 'बहुत बढ़िया, एक कदम और करीब! 🌟';
 
   @override
-  String get motivationDone1 => 'आपका बगीचा आपको धन्यवाद देता है 🌳';
+  String get motivationDone1 => 'आपकी दुनिया आपको धन्यवाद देती है 🌍';
 
   @override
   String get motivationDone2 => 'फ़ोकस आप पर अच्छा लगता है ✨';
@@ -155,14 +155,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get motivationDone4 => 'आप आए, यही मायने रखता है 💛';
 
   @override
-  String get motivationWilt0 => 'आपका पेड़ थोड़ा प्यासा है 🌱 एक और सत्र?';
+  String get motivationWilt0 => 'आप आधे रास्ते पर थे 💫 एक और सत्र?';
 
   @override
   String get motivationWilt1 =>
       'हर किसी को ठहराव चाहिए। तैयार हों तो लौट आइए 💛';
 
   @override
-  String get motivationWilt2 => 'चिंता न करें, अगले सत्र में यह फिर खिलेगा 🌸';
+  String get motivationWilt2 => 'चिंता न करें, अगले सत्र से यह फिर चमकेगी 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1238,7 +1238,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'सख़्त मोड में आपने ऐप छोड़ा, इसलिए यह सत्र नहीं गिना गया। आपका सबसे नया पौधा थोड़ा मुरझा गया।';
+      'आपने सख़्त मोड में ऐप छोड़ा, इसलिए यह सत्र नहीं गिना गया। आपकी सबसे नई चीज़ थोड़ी घिस गई।';
 
   @override
   String get strictNotifTitle => 'Study Mate पर लौटिए!';
@@ -1307,7 +1307,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get parachuteCost =>
-      'फ़ोकस बीच में छूटा: तुम्हारा सबसे नया पौधा मुरझा गया 🥀';
+      'फ़ोकस अधूरा रहा: आपकी सबसे नई चीज़ थोड़ी घिस गई 🥀';
 
   @override
   String get visitWorld => 'दुनिया देखें';

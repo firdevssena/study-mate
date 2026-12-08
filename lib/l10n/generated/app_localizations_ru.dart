@@ -104,7 +104,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get revived => 'Увядшие растения снова свежие 🌱';
 
   @override
-  String get wiltedTitle => 'Растение немного завяло';
+  String get wiltedTitle => 'Твоё новое творение немного пострадало';
 
   @override
   String get notWiltedTitle => 'Сессия завершена';
@@ -143,7 +143,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get motivationDone0 => 'Отлично, ещё на шаг ближе! 🌟';
 
   @override
-  String get motivationDone1 => 'Твой сад благодарит тебя 🌳';
+  String get motivationDone1 => 'Твой мир благодарит тебя 🌍';
 
   @override
   String get motivationDone2 => 'Сосредоточенность тебе к лицу ✨';
@@ -155,7 +155,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get motivationDone4 => 'Ты пришёл, и это главное 💛';
 
   @override
-  String get motivationWilt0 => 'Дерево немного хочет пить 🌱 Ещё одну сессию?';
+  String get motivationWilt0 => 'Ты был на полпути 💫 Ещё одну сессию?';
 
   @override
   String get motivationWilt1 =>
@@ -163,7 +163,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Не переживай, со следующей сессией оно снова зацветёт 🌸';
+      'Не волнуйся, со следующей сессией всё снова засияет 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1246,7 +1246,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Ты вышел из приложения в строгом режиме, поэтому сессия не засчитана. Новое растение немного завяло.';
+      'Ты вышел из приложения в строгом режиме, поэтому сессия не засчитана. Твоё новое творение немного пострадало.';
 
   @override
   String get strictNotifTitle => 'Вернись в Study Mate!';
@@ -1314,7 +1314,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get parachuteBye => 'Увидимся на земле! 🪂';
 
   @override
-  String get parachuteCost => 'Фокус прерван: твоё новое растение завяло 🥀';
+  String get parachuteCost =>
+      'Фокус прерван: твоё новое творение немного пострадало 🥀';
 
   @override
   String get visitWorld => 'Посетить мир';

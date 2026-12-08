@@ -104,7 +104,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get revived => 'Tanamanmu yang layu segar kembali 🌱';
 
   @override
-  String get wiltedTitle => 'Tanamanmu sedikit layu';
+  String get wiltedTitle => 'Kreasi terbarumu sedikit rusak';
 
   @override
   String get notWiltedTitle => 'Sesi berakhir';
@@ -143,7 +143,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get motivationDone0 => 'Kerja bagus, selangkah lebih dekat! 🌟';
 
   @override
-  String get motivationDone1 => 'Kebunmu berterima kasih 🌳';
+  String get motivationDone1 => 'Duniamu berterima kasih 🌍';
 
   @override
   String get motivationDone2 => 'Fokus cocok untukmu ✨';
@@ -155,7 +155,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get motivationDone4 => 'Kamu hadir, itu yang penting 💛';
 
   @override
-  String get motivationWilt0 => 'Pohonmu agak haus 🌱 Satu sesi lagi?';
+  String get motivationWilt0 => 'Kamu sudah setengah jalan 💫 Satu sesi lagi?';
 
   @override
   String get motivationWilt1 =>
@@ -163,7 +163,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Tenang, ia akan mekar lagi di sesi berikutnya 🌸';
+      'Tenang, akan bersinar lagi di sesi berikutnya 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1250,7 +1250,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Kamu keluar dari aplikasi saat mode ketat, jadi sesi ini tidak dihitung. Tanaman terbarumu sedikit layu.';
+      'Kamu keluar dari aplikasi dalam mode ketat, jadi sesi ini tidak dihitung. Kreasi terbarumu sedikit rusak.';
 
   @override
   String get strictNotifTitle => 'Kembali ke Study Mate!';
@@ -1319,7 +1319,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get parachuteBye => 'Sampai jumpa di darat! 🪂';
 
   @override
-  String get parachuteCost => 'Fokus terhenti: tanaman terbarumu layu 🥀';
+  String get parachuteCost =>
+      'Fokus terhenti: kreasi terbarumu sedikit rusak 🥀';
 
   @override
   String get visitWorld => 'Kunjungi dunianya';

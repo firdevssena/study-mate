@@ -104,7 +104,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get revived => 'Your wilted plants are fresh again 🌱';
 
   @override
-  String get wiltedTitle => 'Your plant wilted a bit';
+  String get wiltedTitle => 'Your newest piece got a little worn';
 
   @override
   String get notWiltedTitle => 'Session ended';
@@ -143,7 +143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motivationDone0 => 'Great job, one step closer! 🌟';
 
   @override
-  String get motivationDone1 => 'Your garden thanks you 🌳';
+  String get motivationDone1 => 'Your world thanks you 🌍';
 
   @override
   String get motivationDone2 => 'Focus looks good on you ✨';
@@ -155,8 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motivationDone4 => 'You showed up, that\'s what matters 💛';
 
   @override
-  String get motivationWilt0 =>
-      'Your tree is a little thirsty 🌱 One more session?';
+  String get motivationWilt0 => 'You were halfway there 💫 One more session?';
 
   @override
   String get motivationWilt1 =>
@@ -164,7 +163,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'No worries, it\'ll bloom again with the next session 🌸';
+      'No worries, it\'ll shine again with the next session 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1242,7 +1241,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'You left the app in strict mode, so this session didn\'t count. Your newest plant wilted a little.';
+      'You left the app in strict mode, so this session didn\'t count. Your newest piece got a little worn.';
 
   @override
   String get strictNotifTitle => 'Come back to Study Mate!';
@@ -1311,7 +1310,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parachuteBye => 'See you on the ground! 🪂';
 
   @override
-  String get parachuteCost => 'Focus left halfway: your newest plant wilted 🥀';
+  String get parachuteCost =>
+      'Focus left halfway: your newest piece got a little worn 🥀';
 
   @override
   String get visitWorld => 'Visit their world';

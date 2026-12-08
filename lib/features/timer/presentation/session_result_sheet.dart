@@ -15,7 +15,7 @@ Future<void> showSessionResultSheet(
     FocusCompleted() => ('🎉', l.sessionDoneTitle, l.startBreak),
     BreakCompleted() => ('☀️', l.breakDoneTitle, l.startFocus),
     SessionAbandoned(:final reason, :final wilted) => (
-      wilted ? '🥀' : '🌱',
+      wilted ? '🥀' : '⏸️',
       switch (reason) {
         AbandonReason.pauseTooLong => l.pauseTooLongTitle,
         AbandonReason.leftApp => l.strictFailedTitle,

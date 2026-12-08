@@ -104,7 +104,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get revived => 'Suas plantas murchas estão frescas de novo 🌱';
 
   @override
-  String get wiltedTitle => 'Sua planta murchou um pouco';
+  String get wiltedTitle => 'Sua criação mais nova se desgastou um pouco';
 
   @override
   String get notWiltedTitle => 'Sessão encerrada';
@@ -143,7 +143,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get motivationDone0 => 'Muito bem, um passo mais perto! 🌟';
 
   @override
-  String get motivationDone1 => 'Seu jardim agradece 🌳';
+  String get motivationDone1 => 'Seu mundo agradece 🌍';
 
   @override
   String get motivationDone2 => 'O foco combina com você ✨';
@@ -155,8 +155,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get motivationDone4 => 'Você apareceu, é isso que importa 💛';
 
   @override
-  String get motivationWilt0 =>
-      'Sua árvore está com um pouco de sede 🌱 Mais uma sessão?';
+  String get motivationWilt0 => 'Você estava na metade 💫 Mais uma sessão?';
 
   @override
   String get motivationWilt1 =>
@@ -164,7 +163,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Sem problemas, ela floresce de novo na próxima sessão 🌸';
+      'Não se preocupe, vai brilhar de novo na próxima sessão 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1247,7 +1246,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Você saiu do app no modo rigoroso, então esta sessão não contou. Sua planta mais nova murchou um pouco.';
+      'Você saiu do app no modo rigoroso, então esta sessão não contou. Sua criação mais nova se desgastou um pouco.';
 
   @override
   String get strictNotifTitle => 'Volte para o Study Mate!';
@@ -1317,7 +1316,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get parachuteCost =>
-      'Foco interrompido: sua planta mais nova murchou 🥀';
+      'Foco pela metade: sua criação mais nova se desgastou um pouco 🥀';
 
   @override
   String get visitWorld => 'Visitar o mundo';

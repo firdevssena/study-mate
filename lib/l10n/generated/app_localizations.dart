@@ -287,7 +287,7 @@ abstract class AppLocalizations {
   /// No description provided for @wiltedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your plant wilted a bit'**
+  /// **'Your newest piece got a little worn'**
   String get wiltedTitle;
 
   /// No description provided for @notWiltedTitle.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @motivationDone1.
   ///
   /// In en, this message translates to:
-  /// **'Your garden thanks you 🌳'**
+  /// **'Your world thanks you 🌍'**
   String get motivationDone1;
 
   /// No description provided for @motivationDone2.
@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// No description provided for @motivationWilt0.
   ///
   /// In en, this message translates to:
-  /// **'Your tree is a little thirsty 🌱 One more session?'**
+  /// **'You were halfway there 💫 One more session?'**
   String get motivationWilt0;
 
   /// No description provided for @motivationWilt1.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @motivationWilt2.
   ///
   /// In en, this message translates to:
-  /// **'No worries, it\'ll bloom again with the next session 🌸'**
+  /// **'No worries, it\'ll shine again with the next session 🌸'**
   String get motivationWilt2;
 
   /// No description provided for @motivationWilt3.
@@ -2291,7 +2291,7 @@ abstract class AppLocalizations {
   /// No description provided for @strictFailedBody.
   ///
   /// In en, this message translates to:
-  /// **'You left the app in strict mode, so this session didn\'t count. Your newest plant wilted a little.'**
+  /// **'You left the app in strict mode, so this session didn\'t count. Your newest piece got a little worn.'**
   String get strictFailedBody;
 
   /// No description provided for @strictNotifTitle.
@@ -2411,7 +2411,7 @@ abstract class AppLocalizations {
   /// No description provided for @parachuteCost.
   ///
   /// In en, this message translates to:
-  /// **'Focus left halfway: your newest plant wilted 🥀'**
+  /// **'Focus left halfway: your newest piece got a little worn 🥀'**
   String get parachuteCost;
 
   /// No description provided for @visitWorld.

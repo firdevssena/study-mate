@@ -104,7 +104,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get revived => 'Tus plantas marchitas vuelven a estar frescas 🌱';
 
   @override
-  String get wiltedTitle => 'Tu planta se marchitó un poco';
+  String get wiltedTitle => 'Lo más nuevo se desgastó un poco';
 
   @override
   String get notWiltedTitle => 'Sesión terminada';
@@ -144,7 +144,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get motivationDone0 => '¡Buen trabajo, un paso más cerca! 🌟';
 
   @override
-  String get motivationDone1 => 'Tu jardín te lo agradece 🌳';
+  String get motivationDone1 => 'Tu mundo te lo agradece 🌍';
 
   @override
   String get motivationDone2 => 'El enfoque te sienta bien ✨';
@@ -156,8 +156,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get motivationDone4 => 'Apareciste, y eso es lo que cuenta 💛';
 
   @override
-  String get motivationWilt0 =>
-      'Tu árbol tiene un poco de sed 🌱 ¿Una sesión más?';
+  String get motivationWilt0 => 'Ibas por la mitad 💫 ¿Otra sesión?';
 
   @override
   String get motivationWilt1 =>
@@ -165,7 +164,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Tranquilo, volverá a florecer en la próxima sesión 🌸';
+      'Tranquilo, volverá a brillar con la próxima sesión 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1249,7 +1248,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Saliste de la app en modo estricto, así que esta sesión no cuenta. Tu planta más nueva se marchitó un poco.';
+      'Saliste de la app en modo estricto, así que esta sesión no contó. Lo más nuevo se desgastó un poco.';
 
   @override
   String get strictNotifTitle => '¡Vuelve a Study Mate!';
@@ -1319,7 +1318,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parachuteCost =>
-      'Enfoque a medias: tu planta más nueva se marchitó 🥀';
+      'Enfoque a medias: lo más nuevo se desgastó un poco 🥀';
 
   @override
   String get visitWorld => 'Visitar su mundo';

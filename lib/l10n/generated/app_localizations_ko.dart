@@ -103,7 +103,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get revived => '시든 식물들이 다시 싱싱해졌어요 🌱';
 
   @override
-  String get wiltedTitle => '식물이 조금 시들었어요';
+  String get wiltedTitle => '가장 최근 작품이 조금 낡았어요';
 
   @override
   String get notWiltedTitle => '세션 종료';
@@ -142,7 +142,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motivationDone0 => '잘했어요, 한 걸음 더 가까이! 🌟';
 
   @override
-  String get motivationDone1 => '정원이 고마워해요 🌳';
+  String get motivationDone1 => '당신의 세계가 고마워해요 🌍';
 
   @override
   String get motivationDone2 => '집중하는 모습이 멋져요 ✨';
@@ -154,13 +154,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get motivationDone4 => '해냈다는 게 중요해요 💛';
 
   @override
-  String get motivationWilt0 => '나무가 조금 목말라요 🌱 한 세션 더 할까요?';
+  String get motivationWilt0 => '절반까지 왔어요 💫 한 세션 더 할까요?';
 
   @override
   String get motivationWilt1 => '누구나 쉼이 필요해요. 준비되면 돌아와요 💛';
 
   @override
-  String get motivationWilt2 => '걱정 마요, 다음 세션에 다시 꽃이 펴요 🌸';
+  String get motivationWilt2 => '걱정 마세요, 다음 세션이면 다시 빛날 거예요 🌸';
 
   @override
   String get motivationWilt3 => '다시 도전한 오늘의 나에게 내일의 내가 고마워할 거예요 ✨';
@@ -1207,7 +1207,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      '엄격 모드에서 앱을 나가서 이번 세션은 인정되지 않아요. 최신 식물이 조금 시들었어요.';
+      '엄격 모드에서 앱을 나가서 이 세션은 집계되지 않았어요. 가장 최근 작품이 조금 낡았어요.';
 
   @override
   String get strictNotifTitle => 'Study Mate로 돌아와요!';
@@ -1275,7 +1275,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get parachuteBye => '땅에서 만나요! 🪂';
 
   @override
-  String get parachuteCost => '집중이 중간에 끝났어요: 가장 새 식물이 시들었어요 🥀';
+  String get parachuteCost => '집중 중단: 가장 최근 작품이 조금 낡았어요 🥀';
 
   @override
   String get visitWorld => '월드 방문하기';

@@ -104,7 +104,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revived => 'Tes plantes fanées sont de nouveau fraîches 🌱';
 
   @override
-  String get wiltedTitle => 'Ta plante a un peu fané';
+  String get wiltedTitle => 'Ta dernière création s\'est un peu abîmée';
 
   @override
   String get notWiltedTitle => 'Session terminée';
@@ -144,7 +144,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get motivationDone0 => 'Bravo, un pas de plus ! 🌟';
 
   @override
-  String get motivationDone1 => 'Ton jardin te remercie 🌳';
+  String get motivationDone1 => 'Ton monde te remercie 🌍';
 
   @override
   String get motivationDone2 => 'La concentration te va bien ✨';
@@ -156,8 +156,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get motivationDone4 => 'Tu étais là, c\'est ce qui compte 💛';
 
   @override
-  String get motivationWilt0 =>
-      'Ton arbre a un peu soif 🌱 Encore une session ?';
+  String get motivationWilt0 => 'Tu étais à mi-chemin 💫 Une séance de plus ?';
 
   @override
   String get motivationWilt1 =>
@@ -165,7 +164,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Pas d\'inquiétude, elle refleurira à la prochaine session 🌸';
+      'Pas d\'inquiétude, elle brillera à nouveau à la prochaine séance 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1253,7 +1252,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Tu as quitté l\'app en mode strict, cette session ne compte donc pas. Ta plante la plus récente a un peu fané.';
+      'Tu as quitté l\'app en mode strict, cette séance ne compte donc pas. Ta dernière création s\'est un peu abîmée.';
 
   @override
   String get strictNotifTitle => 'Reviens sur Study Mate !';
@@ -1323,7 +1322,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get parachuteCost =>
-      'Concentration interrompue : ta plante la plus récente a fané 🥀';
+      'Concentration interrompue : ta dernière création s\'est un peu abîmée 🥀';
 
   @override
   String get visitWorld => 'Visiter son monde';

@@ -104,7 +104,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get revived => 'Le tue piante appassite sono di nuovo fresche 🌱';
 
   @override
-  String get wiltedTitle => 'La tua pianta è un po\' appassita';
+  String get wiltedTitle => 'La tua ultima creazione si è un po\' rovinata';
 
   @override
   String get notWiltedTitle => 'Sessione terminata';
@@ -144,7 +144,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get motivationDone0 => 'Ottimo lavoro, un passo più vicino! 🌟';
 
   @override
-  String get motivationDone1 => 'Il tuo giardino ti ringrazia 🌳';
+  String get motivationDone1 => 'Il tuo mondo ti ringrazia 🌍';
 
   @override
   String get motivationDone2 => 'La concentrazione ti dona ✨';
@@ -156,8 +156,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get motivationDone4 => 'Ci sei stato, ed è questo che conta 💛';
 
   @override
-  String get motivationWilt0 =>
-      'Il tuo albero ha un po\' sete 🌱 Un\'altra sessione?';
+  String get motivationWilt0 => 'Eri a metà strada 💫 Un\'altra sessione?';
 
   @override
   String get motivationWilt1 =>
@@ -165,7 +164,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Tranquillo, rifiorirà con la prossima sessione 🌸';
+      'Tranquillo, tornerà a brillare con la prossima sessione 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1250,7 +1249,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Sei uscito dall\'app in modalità rigorosa, quindi questa sessione non conta. La tua pianta più nuova è un po\' appassita.';
+      'Hai lasciato l\'app in modalità rigorosa, quindi questa sessione non conta. La tua ultima creazione si è un po\' rovinata.';
 
   @override
   String get strictNotifTitle => 'Torna su Study Mate!';
@@ -1320,7 +1319,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get parachuteCost =>
-      'Concentrazione interrotta: la tua pianta più nuova è appassita 🥀';
+      'Concentrazione interrotta: la tua ultima creazione si è un po\' rovinata 🥀';
 
   @override
   String get visitWorld => 'Visita il suo mondo';

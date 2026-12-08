@@ -104,7 +104,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get revived => 'Solan fidanların yeniden canlandı 🌱';
 
   @override
-  String get wiltedTitle => 'Fidanın biraz soldu';
+  String get wiltedTitle => 'Son eklediğin biraz yıprandı';
 
   @override
   String get notWiltedTitle => 'Seans bitti';
@@ -143,7 +143,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get motivationDone0 => 'Harika iş, bir adım daha yakınsın! 🌟';
 
   @override
-  String get motivationDone1 => 'Bahçen sana teşekkür ediyor 🌳';
+  String get motivationDone1 => 'Dünyan sana teşekkür ediyor 🌍';
 
   @override
   String get motivationDone2 => 'Odaklanmak sana çok yakışıyor ✨';
@@ -156,7 +156,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get motivationWilt0 =>
-      'Ağacın biraz susadı 🌱 Bir seans daha ister misin?';
+      'Yolun yarısındaydın 💫 Bir seans daha ister misin?';
 
   @override
   String get motivationWilt1 =>
@@ -164,7 +164,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get motivationWilt2 =>
-      'Merak etme, bir sonraki seansla yeniden açacak 🌸';
+      'Merak etme, bir sonraki seansla yeniden parlayacak 🌸';
 
   @override
   String get motivationWilt3 =>
@@ -1235,7 +1235,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'Katı moddayken uygulamadan çıktığın için bu oturum sayılmadı. En yeni bitkin biraz soldu.';
+      'Katı moddayken uygulamadan çıktığın için bu oturum sayılmadı. Son eklediğin biraz yıprandı.';
 
   @override
   String get strictNotifTitle => 'Study Mate\'e geri dön!';
@@ -1303,7 +1303,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get parachuteBye => 'Yerde görüşürüz! 🪂';
 
   @override
-  String get parachuteCost => 'Odak yarıda kaldı: en yeni bitkin soldu 🥀';
+  String get parachuteCost =>
+      'Odak yarıda kaldı: son eklediğin biraz yıprandı 🥀';
 
   @override
   String get visitWorld => 'Dünyasını gez';

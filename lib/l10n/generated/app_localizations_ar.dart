@@ -104,7 +104,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get revived => 'نباتاتك الذابلة عادت نضرة 🌱';
 
   @override
-  String get wiltedTitle => 'ذبلت نبتتك قليلًا';
+  String get wiltedTitle => 'تضرّرت أحدث إضافة لك قليلًا';
 
   @override
   String get notWiltedTitle => 'انتهت الجلسة';
@@ -143,7 +143,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get motivationDone0 => 'عمل رائع، خطوة أقرب! 🌟';
 
   @override
-  String get motivationDone1 => 'حديقتك تشكرك 🌳';
+  String get motivationDone1 => 'عالمك يشكرك 🌍';
 
   @override
   String get motivationDone2 => 'التركيز يليق بك ✨';
@@ -155,14 +155,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get motivationDone4 => 'لقد حضرت، وهذا ما يهم 💛';
 
   @override
-  String get motivationWilt0 => 'شجرتك عطشى قليلًا 🌱 جلسة أخرى؟';
+  String get motivationWilt0 => 'كنت في منتصف الطريق 💫 جلسة أخرى؟';
 
   @override
   String get motivationWilt1 =>
       'الجميع يحتاج إلى استراحة. عُد عندما تكون مستعدًا 💛';
 
   @override
-  String get motivationWilt2 => 'لا تقلق، ستزهر من جديد في الجلسة القادمة 🌸';
+  String get motivationWilt2 => 'لا تقلق، ستتألق من جديد مع الجلسة القادمة 🌸';
 
   @override
   String get motivationWilt3 => 'ستشكرك نفسك غدًا لأنك حاولت مجددًا اليوم ✨';
@@ -1232,7 +1232,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get strictFailedBody =>
-      'غادرت التطبيق في الوضع الصارم، لذلك لم تُحتسب هذه الجلسة. ذبلت أحدث نبتة لديك قليلًا.';
+      'غادرت التطبيق في الوضع الصارم، لذا لم تُحتسب هذه الجلسة. تضرّرت أحدث إضافة لك قليلًا.';
 
   @override
   String get strictNotifTitle => 'عُد إلى Study Mate!';
@@ -1300,7 +1300,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parachuteBye => 'أراك على الأرض! 🪂';
 
   @override
-  String get parachuteCost => 'توقف التركيز في منتصفه: ذبلت أحدث نبتة لديك 🥀';
+  String get parachuteCost => 'انقطع التركيز: تضرّرت أحدث إضافة لك قليلًا 🥀';
 
   @override
   String get visitWorld => 'زيارة عالمه';

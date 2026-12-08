@@ -4642,6 +4642,126 @@
             "size": 0.03,
             "emoji": "🌸",
             "sprite": "flowers"
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.03,
+            "y": 0.33,
+            "size": 0.055
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.28,
+            "y": 0.3,
+            "size": 0.05
+          },
+          {
+            "type": "bush",
+            "emoji": "🌲",
+            "sprite": "pine",
+            "x": 0.31,
+            "y": 0.33,
+            "size": 0.045
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.55,
+            "y": 0.31,
+            "size": 0.05
+          },
+          {
+            "type": "bush",
+            "emoji": "🌲",
+            "sprite": "pine",
+            "x": 0.58,
+            "y": 0.33,
+            "size": 0.045
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.78,
+            "y": 0.3,
+            "size": 0.05
+          },
+          {
+            "type": "bush",
+            "emoji": "🌲",
+            "sprite": "pine",
+            "x": 0.99,
+            "y": 0.36,
+            "size": 0.05
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.6,
+            "y": 0.72,
+            "size": 0.045
+          },
+          {
+            "type": "bush",
+            "emoji": "🌳",
+            "sprite": "tree",
+            "x": 0.3,
+            "y": 0.72,
+            "size": 0.045
+          },
+          {
+            "type": "bush",
+            "emoji": "🌲",
+            "sprite": "pine",
+            "x": 0.02,
+            "y": 0.62,
+            "size": 0.05
+          },
+          {
+            "type": "flowers",
+            "emoji": "🌼",
+            "sprite": "flowers",
+            "size": 0.03,
+            "x": 0.25,
+            "y": 0.7
+          },
+          {
+            "type": "flowers",
+            "emoji": "🌼",
+            "sprite": "flowers",
+            "size": 0.03,
+            "x": 0.38,
+            "y": 0.74
+          },
+          {
+            "type": "flowers",
+            "emoji": "🌼",
+            "sprite": "flowers",
+            "size": 0.03,
+            "x": 0.63,
+            "y": 0.69
+          },
+          {
+            "type": "flowers",
+            "emoji": "🌼",
+            "sprite": "flowers",
+            "size": 0.03,
+            "x": 0.84,
+            "y": 0.73
+          },
+          {
+            "type": "flowers",
+            "emoji": "🌼",
+            "sprite": "flowers",
+            "size": 0.03,
+            "x": 0.97,
+            "y": 0.7
           }
         ],
         "perches": [
@@ -4755,8 +4875,43 @@
           }
         },
         {
-          "id": "zoo.flamingo",
+          "id": "zoo.monkey",
           "order": 2,
+          "emoji": "🐒",
+          "name": {
+            "tr": "Maymun",
+            "en": "Monkey",
+            "de": "Affe",
+            "es": "Mono",
+            "fr": "Singe",
+            "it": "Scimmia",
+            "pt": "Macaco",
+            "ru": "Обезьяна",
+            "ar": "قرد",
+            "hi": "बंदर",
+            "ja": "サル",
+            "ko": "원숭이",
+            "zh": "猴子",
+            "id": "Monyet"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "trees",
+            "herd": 2,
+            "size": 0.04,
+            "speed": 0.016,
+            "seed": 240,
+            "x": 0.24,
+            "y": 0.4
+          },
+          "sprite": "monkey"
+        },
+        {
+          "id": "zoo.flamingo",
+          "order": 3,
           "emoji": "🦩",
           "name": {
             "tr": "Flamingo",
@@ -4791,8 +4946,43 @@
           }
         },
         {
+          "id": "zoo.kangaroo",
+          "order": 4,
+          "emoji": "🦘",
+          "name": {
+            "tr": "Kanguru",
+            "en": "Kangaroo",
+            "de": "Känguru",
+            "es": "Canguro",
+            "fr": "Kangourou",
+            "it": "Canguro",
+            "pt": "Canguru",
+            "ru": "Кенгуру",
+            "ar": "كنغر",
+            "hi": "कंगारू",
+            "ja": "カンガルー",
+            "ko": "캥거루",
+            "zh": "袋鼠",
+            "id": "Kanguru"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "meadow",
+            "herd": 2,
+            "size": 0.055,
+            "speed": 0.02,
+            "seed": 257,
+            "x": 0.48,
+            "y": 0.66
+          },
+          "sprite": "kangaroo"
+        },
+        {
           "id": "zoo.zebra",
-          "order": 3,
+          "order": 5,
           "emoji": "🦓",
           "name": {
             "tr": "Zebra",
@@ -4826,8 +5016,43 @@
           }
         },
         {
+          "id": "zoo.crocodile",
+          "order": 6,
+          "emoji": "🐊",
+          "name": {
+            "tr": "Timsah",
+            "en": "Crocodile",
+            "de": "Krokodil",
+            "es": "Cocodrilo",
+            "fr": "Crocodile",
+            "it": "Coccodrillo",
+            "pt": "Crocodilo",
+            "ru": "Крокодил",
+            "ar": "تمساح",
+            "hi": "मगरमच्छ",
+            "ja": "ワニ",
+            "ko": "악어",
+            "zh": "鳄鱼",
+            "id": "Buaya"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "waterhole",
+            "herd": 1,
+            "size": 0.09,
+            "speed": 0.006,
+            "seed": 274,
+            "x": 0.74,
+            "y": 0.6
+          },
+          "sprite": "crocodile"
+        },
+        {
           "id": "zoo.giraffe",
-          "order": 4,
+          "order": 7,
           "emoji": "🦒",
           "name": {
             "tr": "Zürafa",
@@ -4862,8 +5087,43 @@
           }
         },
         {
+          "id": "zoo.hippo",
+          "order": 8,
+          "emoji": "🦛",
+          "name": {
+            "tr": "Su Aygırı",
+            "en": "Hippo",
+            "de": "Flusspferd",
+            "es": "Hipopótamo",
+            "fr": "Hippopotame",
+            "it": "Ippopotamo",
+            "pt": "Hipopótamo",
+            "ru": "Бегемот",
+            "ar": "فرس النهر",
+            "hi": "दरियाई घोड़ा",
+            "ja": "カバ",
+            "ko": "하마",
+            "zh": "河马",
+            "id": "Kuda nil"
+          },
+          "requiredMinutes": 750,
+          "coinPrice": 620,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "waterhole",
+            "herd": 1,
+            "size": 0.11,
+            "speed": 0.008,
+            "seed": 291,
+            "x": 0.68,
+            "y": 0.58
+          },
+          "sprite": "hippo"
+        },
+        {
           "id": "zoo.elephant",
-          "order": 5,
+          "order": 9,
           "emoji": "🐘",
           "name": {
             "tr": "Fil",
@@ -4898,8 +5158,78 @@
           }
         },
         {
+          "id": "zoo.bear",
+          "order": 10,
+          "emoji": "🐻",
+          "name": {
+            "tr": "Boz Ayı",
+            "en": "Brown Bear",
+            "de": "Braunbär",
+            "es": "Oso pardo",
+            "fr": "Ours brun",
+            "it": "Orso bruno",
+            "pt": "Urso-pardo",
+            "ru": "Бурый медведь",
+            "ar": "دب بني",
+            "hi": "भूरा भालू",
+            "ja": "ヒグマ",
+            "ko": "불곰",
+            "zh": "棕熊",
+            "id": "Beruang cokelat"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "trees",
+            "herd": 1,
+            "size": 0.085,
+            "speed": 0.01,
+            "seed": 308,
+            "x": 0.16,
+            "y": 0.38
+          },
+          "sprite": "bear"
+        },
+        {
+          "id": "zoo.rhino",
+          "order": 11,
+          "emoji": "🦏",
+          "name": {
+            "tr": "Gergedan",
+            "en": "Rhino",
+            "de": "Nashorn",
+            "es": "Rinoceronte",
+            "fr": "Rhinocéros",
+            "it": "Rinoceronte",
+            "pt": "Rinoceronte",
+            "ru": "Носорог",
+            "ar": "وحيد القرن",
+            "hi": "गैंडा",
+            "ja": "サイ",
+            "ko": "코뿔소",
+            "zh": "犀牛",
+            "id": "Badak"
+          },
+          "requiredMinutes": 1200,
+          "coinPrice": 950,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "savanna",
+            "herd": 1,
+            "size": 0.11,
+            "speed": 0.012,
+            "seed": 325,
+            "x": 0.42,
+            "y": 0.47
+          },
+          "sprite": "rhino"
+        },
+        {
           "id": "zoo.lion",
-          "order": 6,
+          "order": 12,
           "emoji": "🦁",
           "name": {
             "tr": "Aslan",
@@ -4934,8 +5264,43 @@
           }
         },
         {
+          "id": "zoo.tiger",
+          "order": 13,
+          "emoji": "🐅",
+          "name": {
+            "tr": "Kaplan",
+            "en": "Tiger",
+            "de": "Tiger",
+            "es": "Tigre",
+            "fr": "Tigre",
+            "it": "Tigre",
+            "pt": "Tigre",
+            "ru": "Тигр",
+            "ar": "نمر",
+            "hi": "बाघ",
+            "ja": "トラ",
+            "ko": "호랑이",
+            "zh": "老虎",
+            "id": "Harimau"
+          },
+          "requiredMinutes": 1800,
+          "coinPrice": 1450,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "bamboo",
+            "herd": 1,
+            "size": 0.085,
+            "speed": 0.014,
+            "seed": 342,
+            "x": 0.64,
+            "y": 0.35
+          },
+          "sprite": "tiger"
+        },
+        {
           "id": "zoo.panda",
-          "order": 7,
+          "order": 14,
           "emoji": "🐼",
           "name": {
             "tr": "Panda",
@@ -4968,6 +5333,41 @@
             "y": 0.498,
             "special": "bamboo"
           }
+        },
+        {
+          "id": "zoo.polar_bear",
+          "order": 15,
+          "emoji": "🐻‍❄️",
+          "name": {
+            "tr": "Kutup Ayısı",
+            "en": "Polar Bear",
+            "de": "Eisbär",
+            "es": "Oso polar",
+            "fr": "Ours polaire",
+            "it": "Orso polare",
+            "pt": "Urso-polar",
+            "ru": "Белый медведь",
+            "ar": "دب قطبي",
+            "hi": "ध्रुवीय भालू",
+            "ja": "ホッキョクグマ",
+            "ko": "북극곰",
+            "zh": "北极熊",
+            "id": "Beruang kutub"
+          },
+          "requiredMinutes": 3000,
+          "coinPrice": 2400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "roam",
+            "region": "rocks",
+            "herd": 1,
+            "size": 0.085,
+            "speed": 0.01,
+            "seed": 359,
+            "x": 0.72,
+            "y": 0.32
+          },
+          "sprite": "polar_bear"
         }
       ],
       "ambient": [

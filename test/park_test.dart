@@ -40,7 +40,8 @@ void main() {
       expect(zoo.name.of('en'), 'Zoo');
       expect(zoo.sceneType, SceneType.park);
       expect(zoo.levels.map((l) => l.id.split('.').last),
-          ['rabbit', 'penguin', 'flamingo', 'zebra', 'giraffe', 'elephant', 'lion', 'panda']);
+          ['rabbit', 'penguin', 'monkey', 'flamingo', 'kangaroo', 'zebra', 'crocodile', 'giraffe',
+           'hippo', 'elephant', 'bear', 'rhino', 'lion', 'tiger', 'panda', 'polar_bear']);
       for (final l in zoo.levels) {
         final r = spec.region(l.place!.region);
         expect(r, isNotNull, reason: l.id);
@@ -58,9 +59,9 @@ void main() {
 
     test('minutes and prices unchanged from the shelter', () {
       expect([for (final l in zoo.levels) l.requiredMinutes],
-          [0, 60, 180, 360, 600, 900, 1500, 2400]);
+          [0, 60, 120, 180, 270, 360, 480, 600, 750, 900, 1050, 1200, 1500, 1800, 2400, 3000]);
       expect([for (final l in zoo.levels) l.coinPrice],
-          [0, 50, 150, 300, 500, 750, 1200, 1800]);
+          [0, 50, 100, 150, 220, 300, 400, 500, 620, 750, 850, 950, 1200, 1450, 1800, 2400]);
     });
 
     test('habitats stay in the visible band and do not overlap much', () {
@@ -170,7 +171,7 @@ void main() {
 
     test('within the moving-object budget when every herd is full', () {
       expect(AmbientRules.movingObjectCount(full(9)),
-          lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
+          lessThanOrEqualTo(FreeSceneRules.maxMovingFor(SceneType.park)));
     });
   });
 }

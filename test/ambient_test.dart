@@ -203,12 +203,12 @@ void main() {
   group('budget and space', () {
     test('a full zoo stays within the moving things; ambient life gives way first', () {
       final full = build(zoo, times: 9);
-      expect(AmbientRules.movingObjectCount(full), lessThanOrEqualTo(FreeSceneRules.maxMovingObjects));
+      expect(AmbientRules.movingObjectCount(full), lessThanOrEqualTo(FreeSceneRules.maxMovingFor(SceneType.park)));
       final counts = AmbientRules.trim(zoo.ambient, AmbientRules.room(full));
       expect(counts.first, spec(zoo, 'duck').count, reason: 'the front of the list stays');
       expect(counts.last, 0, reason: 'the keeper (last) goes first');
       // Every level animal is still there.
-      expect(FreeSceneRules.allActors(full, 0, animate: true).where((a) => a.free).length, 15);
+      expect(FreeSceneRules.allActors(full, 0, animate: true).where((a) => a.free).length, 25);
     });
 
     test('trimming takes from the end of the list', () {
@@ -304,7 +304,7 @@ void main() {
         ),
       ),
     ));
-    for (var i = 0; i < 40; i++) {
+    for (var i = 0; i < 80; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -53,7 +53,7 @@ class FreeSceneRules {
 
   /// The aquarium's fish are small and cheap to draw, so it holds more.
   static int maxMovingFor(SceneType type) =>
-      type == SceneType.underwater ? 40 : maxMovingObjects;
+      type == SceneType.underwater ? 48 : maxMovingObjects;
 
   /// Bubbles in the water; parallax layers + shooting star in space.
   static const bubbleCount = 8;

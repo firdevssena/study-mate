@@ -1268,7 +1268,7 @@
             ],
             "seed": 11,
             "x": 0.15,
-            "y": 0.725
+            "y": 0.72
           },
           "sprite": "goldfish"
         },
@@ -1305,14 +1305,52 @@
               0.58
             ],
             "seed": 23,
-            "x": 0.267,
-            "y": 0.768
+            "x": 0.29,
+            "y": 0.72
           },
           "sprite": "tropical"
         },
         {
-          "id": "aquarium.blowfish",
+          "id": "aquarium.seal",
           "order": 2,
+          "emoji": "🦭",
+          "name": {
+            "tr": "Fok",
+            "en": "Seal",
+            "de": "Robbe",
+            "es": "Foca",
+            "fr": "Phoque",
+            "it": "Foca",
+            "pt": "Foca",
+            "ru": "Тюлень",
+            "ar": "فقمة",
+            "hi": "सील",
+            "ja": "アザラシ",
+            "ko": "물범",
+            "zh": "海豹",
+            "id": "Anjing laut"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "place": {
+            "motion": "cruise",
+            "size": 0.0722,
+            "zone": [
+              0.1,
+              0.9,
+              0.18,
+              0.4
+            ],
+            "seed": 41,
+            "x": 0.43,
+            "y": 0.72
+          },
+          "sprite": "seal"
+        },
+        {
+          "id": "aquarium.blowfish",
+          "order": 3,
           "emoji": "🐡",
           "name": {
             "tr": "Balon Balığı",
@@ -1343,14 +1381,53 @@
               0.52
             ],
             "seed": 37,
-            "x": 0.383,
-            "y": 0.725
+            "x": 0.57,
+            "y": 0.72
           },
           "sprite": "blowfish"
         },
         {
+          "id": "aquarium.lobster",
+          "order": 4,
+          "emoji": "🦞",
+          "name": {
+            "tr": "Istakoz",
+            "en": "Lobster",
+            "de": "Hummer",
+            "es": "Langosta",
+            "fr": "Homard",
+            "it": "Aragosta",
+            "pt": "Lagosta",
+            "ru": "Омар",
+            "ar": "كركند",
+            "hi": "लॉबस्टर",
+            "ja": "ロブスター",
+            "ko": "바닷가재",
+            "zh": "龙虾",
+            "id": "Lobster"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "place": {
+            "motion": "crawl",
+            "size": 0.0444,
+            "zone": [
+              0.3,
+              0.8,
+              0.7,
+              0.7
+            ],
+            "speed": 0.02,
+            "seed": 42,
+            "x": 0.71,
+            "y": 0.72
+          },
+          "sprite": "lobster"
+        },
+        {
           "id": "aquarium.shrimp",
-          "order": 3,
+          "order": 5,
           "emoji": "🦐",
           "name": {
             "tr": "Karides",
@@ -1382,14 +1459,52 @@
             ],
             "speed": 0.025,
             "seed": 3,
-            "x": 0.5,
-            "y": 0.768
+            "x": 0.85,
+            "y": 0.72
           },
           "sprite": "shrimp"
         },
         {
+          "id": "aquarium.nautilus",
+          "order": 6,
+          "emoji": "🐚",
+          "name": {
+            "tr": "Nautilus",
+            "en": "Nautilus",
+            "de": "Nautilus",
+            "es": "Nautilo",
+            "fr": "Nautile",
+            "it": "Nautilo",
+            "pt": "Náutilo",
+            "ru": "Наутилус",
+            "ar": "نوتيلوس",
+            "hi": "नॉटिलस",
+            "ja": "オウムガイ",
+            "ko": "앵무조개",
+            "zh": "鹦鹉螺",
+            "id": "Nautilus"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "cruise",
+            "size": 0.0444,
+            "zone": [
+              0.15,
+              0.85,
+              0.3,
+              0.55
+            ],
+            "seed": 43,
+            "x": 0.15,
+            "y": 0.765
+          },
+          "sprite": "nautilus"
+        },
+        {
           "id": "aquarium.crab",
-          "order": 4,
+          "order": 7,
           "emoji": "🦀",
           "name": {
             "tr": "Yengeç",
@@ -1421,14 +1536,46 @@
             ],
             "speed": 0.035,
             "seed": 4,
-            "x": 0.617,
-            "y": 0.725
+            "x": 0.29,
+            "y": 0.765
           },
           "sprite": "crab"
         },
         {
+          "id": "aquarium.moray",
+          "order": 8,
+          "emoji": "🐍",
+          "name": {
+            "tr": "Müren",
+            "en": "Moray Eel",
+            "de": "Muräne",
+            "es": "Morena",
+            "fr": "Murène",
+            "it": "Murena",
+            "pt": "Moreia",
+            "ru": "Мурена",
+            "ar": "ثعبان البحر",
+            "hi": "मोरे ईल",
+            "ja": "ウツボ",
+            "ko": "곰치",
+            "zh": "海鳝",
+            "id": "Belut moray"
+          },
+          "requiredMinutes": 750,
+          "coinPrice": 620,
+          "adUnlockable": true,
+          "place": {
+            "motion": "perch",
+            "x": 0.14,
+            "y": 0.6,
+            "size": 0.0667,
+            "period": 14
+          },
+          "sprite": "moray"
+        },
+        {
           "id": "aquarium.octopus",
-          "order": 5,
+          "order": 9,
           "emoji": "🐙",
           "name": {
             "tr": "Ahtapot",
@@ -1459,8 +1606,88 @@
           "sprite": "octopus"
         },
         {
+          "id": "aquarium.swordfish",
+          "order": 10,
+          "emoji": "🗡️",
+          "name": {
+            "tr": "Kılıç Balığı",
+            "en": "Swordfish",
+            "de": "Schwertfisch",
+            "es": "Pez espada",
+            "fr": "Espadon",
+            "it": "Pesce spada",
+            "pt": "Peixe-espada",
+            "ru": "Рыба-меч",
+            "ar": "سمك أبو سيف",
+            "hi": "स्वोर्डफ़िश",
+            "ja": "メカジキ",
+            "ko": "황새치",
+            "zh": "剑鱼",
+            "id": "Ikan todak"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "place": {
+            "motion": "dash",
+            "size": 0.0833,
+            "zone": [
+              0,
+              1,
+              0.22,
+              0.34
+            ],
+            "period": 22,
+            "duration": 3,
+            "seed": 44,
+            "x": 0.71,
+            "y": 0.765
+          },
+          "sprite": "swordfish"
+        },
+        {
+          "id": "aquarium.shark",
+          "order": 11,
+          "emoji": "🦈",
+          "name": {
+            "tr": "Köpek Balığı",
+            "en": "Shark",
+            "de": "Hai",
+            "es": "Tiburón",
+            "fr": "Requin",
+            "it": "Squalo",
+            "pt": "Tubarão",
+            "ru": "Акула",
+            "ar": "قرش",
+            "hi": "शार्क",
+            "ja": "サメ",
+            "ko": "상어",
+            "zh": "鲨鱼",
+            "id": "Hiu"
+          },
+          "requiredMinutes": 1200,
+          "coinPrice": 950,
+          "adUnlockable": true,
+          "place": {
+            "motion": "pass",
+            "size": 0.1,
+            "zone": [
+              0,
+              1,
+              0.3,
+              0.45
+            ],
+            "period": 34,
+            "duration": 14,
+            "seed": 45,
+            "x": 0.85,
+            "y": 0.765
+          },
+          "sprite": "shark"
+        },
+        {
           "id": "aquarium.turtle",
-          "order": 6,
+          "order": 12,
           "emoji": "🐢",
           "name": {
             "tr": "Kaplumbağa",
@@ -1493,14 +1720,54 @@
             "period": 40,
             "duration": 16,
             "seed": 8,
-            "x": 0.733,
-            "y": 0.768
+            "x": 0.15,
+            "y": 0.81
           },
           "sprite": "turtle"
         },
         {
+          "id": "aquarium.orca",
+          "order": 13,
+          "emoji": "🐋",
+          "name": {
+            "tr": "Katil Balina",
+            "en": "Orca",
+            "de": "Schwertwal",
+            "es": "Orca",
+            "fr": "Orque",
+            "it": "Orca",
+            "pt": "Orca",
+            "ru": "Косатка",
+            "ar": "حوت قاتل",
+            "hi": "ओर्का",
+            "ja": "シャチ",
+            "ko": "범고래",
+            "zh": "虎鲸",
+            "id": "Paus pembunuh"
+          },
+          "requiredMinutes": 1800,
+          "coinPrice": 1450,
+          "adUnlockable": true,
+          "place": {
+            "motion": "pass",
+            "size": 0.1222,
+            "zone": [
+              0,
+              1,
+              0.12,
+              0.28
+            ],
+            "period": 46,
+            "duration": 16,
+            "seed": 46,
+            "x": 0.29,
+            "y": 0.81
+          },
+          "sprite": "orca"
+        },
+        {
           "id": "aquarium.dolphin",
-          "order": 7,
+          "order": 14,
           "emoji": "🐬",
           "name": {
             "tr": "Yunus",
@@ -1533,10 +1800,50 @@
             "period": 18,
             "duration": 3.5,
             "seed": 9,
-            "x": 0.85,
-            "y": 0.725
+            "x": 0.43,
+            "y": 0.81
           },
           "sprite": "dolphin"
+        },
+        {
+          "id": "aquarium.whale",
+          "order": 15,
+          "emoji": "🐳",
+          "name": {
+            "tr": "Balina",
+            "en": "Whale",
+            "de": "Wal",
+            "es": "Ballena",
+            "fr": "Baleine",
+            "it": "Balena",
+            "pt": "Baleia",
+            "ru": "Кит",
+            "ar": "حوت",
+            "hi": "व्हेल",
+            "ja": "クジラ",
+            "ko": "고래",
+            "zh": "鲸鱼",
+            "id": "Paus"
+          },
+          "requiredMinutes": 3000,
+          "coinPrice": 2400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "pass",
+            "size": 0.1667,
+            "zone": [
+              0,
+              1,
+              0.08,
+              0.2
+            ],
+            "period": 60,
+            "duration": 24,
+            "seed": 47,
+            "x": 0.57,
+            "y": 0.81
+          },
+          "sprite": "whale"
         }
       ],
       "sceneType": "underwater",

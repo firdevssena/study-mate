@@ -30,7 +30,7 @@ Set<String> spriteNamesFor(StudyTheme theme) {
     if (theme.sceneType == SceneType.orchard)
       for (final l in theme.levels)
         if (l.sprite case final k?)
-          for (final s in ['', '_leaf', '_spring', '_autumn', '_winter']) 'tree_$k$s',
+          for (final s in ['', '_leaf', '_spring', '_autumn', '_winter', '_harvest']) 'tree_$k$s',
     if (theme.sceneType == SceneType.worldTour) 'world.jpg',
     if (theme.sceneType == SceneType.worldTour)
       for (final l in theme.levels) 'landmark_${l.id.split('.').last}',

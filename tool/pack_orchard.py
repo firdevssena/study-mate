@@ -17,8 +17,9 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 WIDTH = 300
-KINDS = ['apple', 'orange', 'cherry', 'pear', 'peach', 'lemon', 'mango']
-SUFFIXES = ['', '_leaf', '_spring', '_autumn', '_winter']
+KINDS = ['apple', 'orange', 'cherry', 'pear', 'peach', 'lemon', 'mango',
+         'apricot', 'plum', 'fig', 'pomegranate', 'mandarin']
+SUFFIXES = ['', '_leaf', '_spring', '_autumn', '_winter', '_harvest']
 
 for k in KINDS:
     ims = [Image.open(os.path.join(SRC, f'tree_{k}{s}.png')).convert('RGBA') for s in SUFFIXES]

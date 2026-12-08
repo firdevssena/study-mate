@@ -64,12 +64,12 @@
           "sprite": "apple",
           "place": {
             "motion": "orchard",
-            "region": "temperate",
-            "x": 0.05,
+            "region": "autumn",
+            "x": 0.518,
             "y": 0.43,
             "size": 0.03,
             "grid": [
-              5,
+              4,
               2,
               0.024,
               0.085
@@ -102,12 +102,12 @@
           "sprite": "orange",
           "place": {
             "motion": "orchard",
-            "region": "mediterranean",
-            "x": 0.49,
+            "region": "winter",
+            "x": 0.768,
             "y": 0.43,
             "size": 0.03,
             "grid": [
-              6,
+              4,
               2,
               0.024,
               0.085
@@ -115,8 +115,46 @@
           }
         },
         {
-          "id": "fruit_garden.cherry",
+          "id": "fruit_garden.apricot",
           "order": 2,
+          "emoji": "🍑",
+          "name": {
+            "tr": "Kayısı",
+            "en": "Apricot",
+            "de": "Aprikose",
+            "es": "Albaricoque",
+            "fr": "Abricot",
+            "it": "Albicocca",
+            "pt": "Damasco",
+            "ru": "Абрикос",
+            "ar": "مشمش",
+            "hi": "खुबानी",
+            "ja": "アンズ",
+            "ko": "살구",
+            "zh": "杏",
+            "id": "Aprikot"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orchard",
+            "region": "spring",
+            "x": 0.018,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              4,
+              2,
+              0.024,
+              0.085
+            ]
+          },
+          "sprite": "apricot"
+        },
+        {
+          "id": "fruit_garden.cherry",
+          "order": 3,
           "emoji": "🍒",
           "name": {
             "tr": "Kiraz",
@@ -140,12 +178,12 @@
           "sprite": "cherry",
           "place": {
             "motion": "orchard",
-            "region": "temperate",
-            "x": 0.22,
-            "y": 0.43,
+            "region": "spring",
+            "x": 0.018,
+            "y": 0.6,
             "size": 0.03,
             "grid": [
-              5,
+              4,
               2,
               0.024,
               0.085
@@ -153,8 +191,46 @@
           }
         },
         {
+          "id": "fruit_garden.plum",
+          "order": 4,
+          "emoji": "🫐",
+          "name": {
+            "tr": "Erik",
+            "en": "Plum",
+            "de": "Pflaume",
+            "es": "Ciruela",
+            "fr": "Prune",
+            "it": "Prugna",
+            "pt": "Ameixa",
+            "ru": "Слива",
+            "ar": "برقوق",
+            "hi": "आलूबुखारा",
+            "ja": "スモモ",
+            "ko": "자두",
+            "zh": "李子",
+            "id": "Plum"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orchard",
+            "region": "spring",
+            "x": 0.135,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              4,
+              2,
+              0.024,
+              0.085
+            ]
+          },
+          "sprite": "plum"
+        },
+        {
           "id": "fruit_garden.pear",
-          "order": 3,
+          "order": 5,
           "emoji": "🍐",
           "name": {
             "tr": "Armut",
@@ -178,12 +254,12 @@
           "sprite": "pear",
           "place": {
             "motion": "orchard",
-            "region": "temperate",
-            "x": 0.05,
-            "y": 0.6,
+            "region": "autumn",
+            "x": 0.635,
+            "y": 0.43,
             "size": 0.03,
             "grid": [
-              5,
+              4,
               2,
               0.024,
               0.085
@@ -191,8 +267,46 @@
           }
         },
         {
+          "id": "fruit_garden.mandarin",
+          "order": 6,
+          "emoji": "🍊",
+          "name": {
+            "tr": "Mandalina",
+            "en": "Mandarin",
+            "de": "Mandarine",
+            "es": "Mandarina",
+            "fr": "Mandarine",
+            "it": "Mandarino",
+            "pt": "Tangerina",
+            "ru": "Мандарин",
+            "ar": "يوسفي",
+            "hi": "संतरा (मैंडरिन)",
+            "ja": "みかん",
+            "ko": "귤",
+            "zh": "橘子",
+            "id": "Jeruk mandarin"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orchard",
+            "region": "winter",
+            "x": 0.885,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              4,
+              2,
+              0.024,
+              0.085
+            ]
+          },
+          "sprite": "mandarin"
+        },
+        {
           "id": "fruit_garden.peach",
-          "order": 4,
+          "order": 7,
           "emoji": "🍑",
           "name": {
             "tr": "Şeftali",
@@ -216,12 +330,12 @@
           "sprite": "peach",
           "place": {
             "motion": "orchard",
-            "region": "temperate",
-            "x": 0.22,
-            "y": 0.6,
+            "region": "summer",
+            "x": 0.268,
+            "y": 0.43,
             "size": 0.03,
             "grid": [
-              5,
+              4,
               2,
               0.024,
               0.085
@@ -229,8 +343,46 @@
           }
         },
         {
+          "id": "fruit_garden.pomegranate",
+          "order": 8,
+          "emoji": "❤️",
+          "name": {
+            "tr": "Nar",
+            "en": "Pomegranate",
+            "de": "Granatapfel",
+            "es": "Granada",
+            "fr": "Grenade",
+            "it": "Melograno",
+            "pt": "Romã",
+            "ru": "Гранат",
+            "ar": "رمان",
+            "hi": "अनार",
+            "ja": "ザクロ",
+            "ko": "석류",
+            "zh": "石榴",
+            "id": "Delima"
+          },
+          "requiredMinutes": 750,
+          "coinPrice": 620,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orchard",
+            "region": "autumn",
+            "x": 0.518,
+            "y": 0.6,
+            "size": 0.03,
+            "grid": [
+              4,
+              2,
+              0.024,
+              0.085
+            ]
+          },
+          "sprite": "pomegranate"
+        },
+        {
           "id": "fruit_garden.lemon",
-          "order": 5,
+          "order": 9,
           "emoji": "🍋",
           "name": {
             "tr": "Limon",
@@ -254,12 +406,12 @@
           "sprite": "lemon",
           "place": {
             "motion": "orchard",
-            "region": "mediterranean",
-            "x": 0.49,
+            "region": "winter",
+            "x": 0.768,
             "y": 0.6,
             "size": 0.03,
             "grid": [
-              6,
+              4,
               2,
               0.024,
               0.085
@@ -267,8 +419,46 @@
           }
         },
         {
+          "id": "fruit_garden.fig",
+          "order": 10,
+          "emoji": "🟣",
+          "name": {
+            "tr": "İncir",
+            "en": "Fig",
+            "de": "Feige",
+            "es": "Higo",
+            "fr": "Figue",
+            "it": "Fico",
+            "pt": "Figo",
+            "ru": "Инжир",
+            "ar": "تين",
+            "hi": "अंजीर",
+            "ja": "イチジク",
+            "ko": "무화과",
+            "zh": "无花果",
+            "id": "Ara"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orchard",
+            "region": "summer",
+            "x": 0.385,
+            "y": 0.43,
+            "size": 0.03,
+            "grid": [
+              4,
+              2,
+              0.024,
+              0.085
+            ]
+          },
+          "sprite": "fig"
+        },
+        {
           "id": "fruit_garden.mango",
-          "order": 6,
+          "order": 11,
           "emoji": "🥭",
           "name": {
             "tr": "Mango",
@@ -292,12 +482,12 @@
           "sprite": "mango",
           "place": {
             "motion": "orchard",
-            "region": "tropical",
-            "x": 0.74,
-            "y": 0.43,
+            "region": "summer",
+            "x": 0.268,
+            "y": 0.6,
             "size": 0.03,
             "grid": [
-              6,
+              4,
               2,
               0.024,
               0.085
@@ -306,7 +496,7 @@
         },
         {
           "id": "fruit_garden.coconut",
-          "order": 7,
+          "order": 12,
           "emoji": "🥥",
           "name": {
             "tr": "Hindistan Cevizi",
@@ -330,12 +520,12 @@
           "sprite": "coconut",
           "place": {
             "motion": "orchard",
-            "region": "tropical",
-            "x": 0.74,
+            "region": "summer",
+            "x": 0.385,
             "y": 0.6,
             "size": 0.03,
             "grid": [
-              6,
+              4,
               2,
               0.024,
               0.085
@@ -362,27 +552,35 @@
         },
         "regions": [
           {
-            "id": "temperate",
-            "type": "temperate",
-            "x": 0.23,
+            "id": "spring",
+            "type": "spring",
+            "x": 0.125,
             "y": 0.5,
-            "rx": 0.23,
+            "rx": 0.125,
             "ry": 0.5
           },
           {
-            "id": "mediterranean",
-            "type": "mediterranean",
-            "x": 0.59,
+            "id": "summer",
+            "type": "summer",
+            "x": 0.375,
             "y": 0.5,
-            "rx": 0.13,
+            "rx": 0.125,
             "ry": 0.5
           },
           {
-            "id": "tropical",
-            "type": "tropical",
-            "x": 0.86,
+            "id": "autumn",
+            "type": "autumn",
+            "x": 0.625,
             "y": 0.5,
-            "rx": 0.14,
+            "rx": 0.125,
+            "ry": 0.5
+          },
+          {
+            "id": "winter",
+            "type": "winter",
+            "x": 0.875,
+            "y": 0.5,
+            "rx": 0.125,
             "ry": 0.5
           }
         ],
@@ -424,88 +622,78 @@
             0.5
           ],
           [
-            0.3,
+            0.37,
             0.5
           ],
           [
-            0.47,
-            0.5
-          ],
-          [
-            0.66,
+            0.62,
             0.51
           ],
           [
-            0.83,
+            0.87,
             0.51
           ]
         ],
         "decorations": [
           {
             "type": "windmill",
-            "x": 0.035,
+            "x": 0.022,
             "y": 0.37,
             "size": 0.05
           },
           {
-            "type": "barn",
-            "x": 0.4,
-            "y": 0.37,
-            "size": 0.06
-          },
-          {
             "type": "hive",
-            "x": 0.37,
-            "y": 0.66,
+            "x": 0.115,
+            "y": 0.69,
             "size": 0.016
           },
           {
             "type": "hive",
-            "x": 0.395,
-            "y": 0.68,
+            "x": 0.135,
+            "y": 0.7,
             "size": 0.016
           },
           {
             "type": "well",
-            "x": 0.43,
-            "y": 0.62,
+            "x": 0.245,
+            "y": 0.72,
             "size": 0.025
           },
           {
-            "type": "fence",
-            "x": 0.2,
-            "y": 0.37,
-            "size": 0.12
-          },
-          {
             "type": "pot",
-            "x": 0.69,
-            "y": 0.38,
+            "x": 0.36,
+            "y": 0.7,
             "size": 0.015
           },
           {
-            "type": "pot",
-            "x": 0.47,
-            "y": 0.68,
-            "size": 0.015
+            "type": "palm",
+            "x": 0.49,
+            "y": 0.4,
+            "size": 0.05
           },
           {
             "type": "hammock",
-            "x": 0.94,
-            "y": 0.47,
+            "x": 0.47,
+            "y": 0.74,
             "size": 0.06
           },
           {
-            "type": "palm",
-            "x": 0.92,
-            "y": 0.39,
-            "size": 0.05
+            "type": "barn",
+            "x": 0.735,
+            "y": 0.37,
+            "size": 0.06
           },
           {
-            "type": "palm",
-            "x": 0.98,
-            "y": 0.41,
-            "size": 0.05
+            "type": "fence",
+            "x": 0.63,
+            "y": 0.72,
+            "size": 0.1
+          },
+          {
+            "type": "pot",
+            "x": 0.86,
+            "y": 0.72,
+            "size": 0.015
           }
         ]
       }

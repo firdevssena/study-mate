@@ -195,7 +195,7 @@ void main() {
 
       await tester.tap(find.text('Dünyam').last);
       // Many sprites to decode (the aquarium has a dozen swimming fish).
-      await settle(20);
+      await settle(80);
       // Through the screen-reader action: items move, and may be panned away.
       tester.semantics.tap(find.semantics.byLabel(first));
       await settle(2);

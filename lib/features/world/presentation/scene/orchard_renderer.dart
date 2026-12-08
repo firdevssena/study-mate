@@ -11,12 +11,12 @@ import 'free_renderer.dart';
 import 'scene_kit.dart';
 import 'scene_renderer.dart';
 
-/// A wide orchard over three climates, left to right: a temperate farm
-/// (barn, windmill, hives, well), a Mediterranean terrace by the sea and a
-/// tropical beach. Each completed session plants one tree in neat rows
-/// (see domain/orchard.dart); every ten trees merge into a grove. Locked
-/// zones stay under fog until their first fruit opens. Light follows the
-/// real time of day; temperate trees follow the real season.
+/// A wide orchard over the four seasons, left to right: a blossoming
+/// spring meadow, a summer field by the sea, an autumn farm and a snowy
+/// winter grove, each with its own fruit. Each completed session plants
+/// one tree in neat rows (see domain/orchard.dart); every ten trees merge
+/// into a grove. Locked zones stay under fog until their first fruit
+/// opens. Light follows the real time of day.
 class OrchardRenderer extends FreeRenderer {
   OrchardRenderer({
     required super.scene,
@@ -38,6 +38,11 @@ class OrchardRenderer extends FreeRenderer {
     'lemon': Color(0xFFFDD835),
     'mango': Color(0xFFFFB300),
     'coconut': Color(0xFF795548),
+    'apricot': Color(0xFFF9A23B),
+    'plum': Color(0xFF5E2A6E),
+    'fig': Color(0xFF6A3A5C),
+    'pomegranate': Color(0xFFC62828),
+    'mandarin': Color(0xFFF57C00),
   };
 
   @override
@@ -60,8 +65,14 @@ class OrchardRenderer extends FreeRenderer {
       ? OrchardRules.seasonFor(f.now, southern: f.southern)
       : Season.summer;
 
-  /// Tropical trees ignore the calendar.
-  Season _seasonOf(String zone, SceneFrame f) => zone == 'tropical' ? Season.summer : _season(f);
+  /// Each zone is one season all year; any other zone follows the calendar.
+  Season _seasonOf(String zone, SceneFrame f) => switch (zone) {
+        'spring' => Season.spring,
+        'summer' || 'tropical' => Season.summer,
+        'autumn' => Season.autumn,
+        'winter' => Season.winter,
+        _ => _season(f),
+      };
 
   List<OrchardTree> _trees(SceneFrame f) {
     final growing = scene.plots.where((pl) => pl.status == PlotStatus.construction).firstOrNull;
@@ -90,7 +101,6 @@ class OrchardRenderer extends FreeRenderer {
   void _paintLand(Canvas canvas, SceneFrame f) {
     final t = f.animate ? f.t : 0.0;
     final light = OrchardRules.dayLightAt(f.now);
-    final season = _season(f);
     final skyH = h * 0.32;
     final sky = switch (light) {
       DayLight.morning => [const Color(0xFFBDE3F7), const Color(0xFFFFE7C2)],
@@ -112,32 +122,111 @@ class OrchardRenderer extends FreeRenderer {
       _cloud(canvas, Offset(x, h * (0.05 + y0 * 0.14)), 60 + s * 50, i);
     }
 
-    // Distant hills and sea.
-    final temperate = spec.region('temperate')!, med = spec.region('mediterranean')!;
+    // Four seasons side by side, left to right: spring, summer, autumn,
+    // winter. Each zone keeps its season all year, whatever the calendar.
+    final spring = spec.region('spring')!, summer = spec.region('summer')!;
+    final autumn = spec.region('autumn')!, winter = spec.region('winter')!;
+    double x0(FreeRegion z) => (z.x - z.rx) * w;
+    double x1(FreeRegion z) => (z.x + z.rx) * w;
     final seaColor = c('sea', 0xFF3FB7D6);
-    final hills = Path()..moveTo(0, skyH);
-    for (var x = 0.0; x <= (med.x - med.rx) * w; x += 24) {
-      hills.lineTo(x, skyH - 26 - 22 * math.sin(x / 160) - 12 * math.sin(x / 61));
-    }
-    hills
-      ..lineTo((med.x - med.rx) * w, skyH)
-      ..close();
-    canvas.drawPath(hills, Paint()..color = const Color(0xFF9CC48A));
-    canvas.drawRect(Rect.fromLTRB((med.x - med.rx) * w, skyH - 24, w, skyH + 4), Paint()..color = seaColor);
 
-    // Ground per zone.
-    final grass = switch (season) {
-      Season.autumn => const Color(0xFFA9B860),
-      Season.winter => const Color(0xFFF3F7FB),
-      _ => c('grass', 0xFF8CC86A),
-    };
-    final tx1 = (temperate.x + temperate.rx) * w;
-    canvas.drawRect(Rect.fromLTRB(0, skyH, tx1, h),
-        Paint()..shader = ui.Gradient.linear(Offset(0, skyH), Offset(0, h), [grass, Color.lerp(grass, Colors.black, 0.12)!]));
-    if (season == Season.winter) {
+    // Far away: blossoming hills, the summer sea, rust-red hills, snowy peaks.
+    void hills(double a, double b, Color col, double amp, double base) {
+      final p = Path()..moveTo(a, skyH + 4);
+      for (var x = a; x <= b; x += 20) {
+        p.lineTo(x, skyH - base - amp * (0.5 + 0.5 * math.sin(x / 150)) - amp * 0.4 * math.sin(x / 57));
+      }
+      p
+        ..lineTo(b, skyH + 4)
+        ..close();
+      canvas.drawPath(p, Paint()..color = col);
+    }
+
+    hills(0, x1(spring), const Color(0xFF9CCB8A), 26, 10);
+    for (final (x, y, s) in Motion.scatter(spec.seed + 3, 26)) {
+      canvas.drawCircle(Offset(x * x1(spring), skyH - 6 - y * 30), 3 + s * 4,
+          Paint()..color = (s > 0.5 ? const Color(0xFFF6C1D6) : Colors.white).withValues(alpha: 0.85));
+    }
+    canvas.drawRect(Rect.fromLTRB(x0(summer), skyH - 24, x1(summer), skyH + 4), Paint()..color = seaColor);
+    hills(x0(autumn), x1(autumn), const Color(0xFFC9874A), 28, 8);
+    hills(x0(autumn), x1(autumn), const Color(0xFFAD5F35), 14, 0);
+    final peaks = Path()..moveTo(x0(winter), skyH + 4);
+    for (var i = 0; i <= 8; i++) {
+      final x = x0(winter) + (x1(winter) - x0(winter)) * i / 8;
+      peaks.lineTo(x, skyH - (i.isEven ? 20 : 70 + 20 * math.sin(i * 1.7)));
+    }
+    peaks
+      ..lineTo(x1(winter), skyH + 4)
+      ..close();
+    canvas.drawPath(peaks, Paint()..color = const Color(0xFFB8C7D9));
+    canvas.save();
+    canvas.clipPath(peaks);
+    canvas.drawRect(Rect.fromLTRB(x0(winter), 0, x1(winter), skyH - 40), Paint()..color = Colors.white);
+    canvas.restore();
+
+    // The ground blends from one season into the next.
+    final grounds = [
+      const Color(0xFF93D16F), const Color(0xFFC7D46A), const Color(0xFFC79A55), const Color(0xFFEFF4F9),
+    ];
+    final stops = [for (final z in [spring, summer, autumn, winter]) z.x];
+    canvas.drawRect(Rect.fromLTRB(0, skyH, w, h),
+        Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(w, 0), grounds, stops));
+    canvas.drawRect(Rect.fromLTRB(0, skyH, w, h),
+        Paint()
+          ..shader = ui.Gradient.linear(Offset(0, skyH), Offset(0, h),
+              [Colors.transparent, Colors.black.withValues(alpha: 0.12)]));
+
+    // Spring: wild flowers and drifting petals.
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 11, 70).indexed) {
+      final o = Offset(x0(spring) + x * (x1(spring) - x0(spring)), skyH + 20 + y * (h - skyH - 20));
+      final col = [const Color(0xFFFFFFFF), const Color(0xFFF48FB1), const Color(0xFFFFE082), const Color(0xFFCE93D8)][i % 4];
+      canvas.drawCircle(o, 3 + s * 3, Paint()..color = col);
+    }
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 12, 14).indexed) {
+      final k = (t * (0.03 + s * 0.02) + y) % 1;
+      final o = Offset(x0(spring) + ((x + k * 0.3) % 1) * (x1(spring) - x0(spring)), h * (0.1 + k * 0.7));
+      canvas.drawOval(Rect.fromCenter(center: o, width: 9, height: 6),
+          Paint()..color = (i.isEven ? const Color(0xFFF8BBD0) : Colors.white).withValues(alpha: 0.9));
+    }
+    // Summer: sunflowers and ripe wheat.
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 21, 50).indexed) {
+      final o = Offset(x0(summer) + x * (x1(summer) - x0(summer)), skyH + 30 + y * (h - skyH - 30));
+      if (i % 3 == 0) {
+        canvas.drawLine(o, o - Offset(0, 18 + s * 10), Paint()..color = const Color(0xFF558B2F)..strokeWidth = 3);
+        canvas.drawCircle(o - Offset(0, 20 + s * 10), 7 + s * 3, Paint()..color = const Color(0xFFFFC107));
+        canvas.drawCircle(o - Offset(0, 20 + s * 10), 3 + s, Paint()..color = const Color(0xFF6D4C41));
+      } else {
+        for (var k = -1; k <= 1; k++) {
+          canvas.drawLine(o + Offset(k * 3.0, 0), o + Offset(k * 5.0, -14 - s * 8),
+              Paint()
+                ..color = const Color(0xFFD4B455)
+                ..strokeWidth = 2
+                ..strokeCap = StrokeCap.round);
+        }
+      }
+    }
+    // Autumn: fallen leaves and a few pumpkins.
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 31, 90).indexed) {
+      final o = Offset(x0(autumn) + x * (x1(autumn) - x0(autumn)), skyH + 20 + y * (h - skyH - 20));
+      final col = [const Color(0xFFD84315), const Color(0xFFF9A825), const Color(0xFF8D6E63), const Color(0xFFBF360C)][i % 4];
+      canvas.drawOval(Rect.fromCenter(center: o, width: 8 + s * 6, height: 5 + s * 3), Paint()..color = col);
+    }
+    for (final (x, y, s) in Motion.scatter(spec.seed + 32, 6)) {
+      final o = Offset(x0(autumn) + (0.1 + x * 0.8) * (x1(autumn) - x0(autumn)), h * (0.7 + y * 0.25));
+      canvas.drawOval(Rect.fromCenter(center: o, width: 26 + s * 10, height: 18 + s * 6), Paint()..color = const Color(0xFFEF6C00));
+      canvas.drawLine(o - Offset(0, 9 + s * 3), o - Offset(-3, 15 + s * 3), Paint()..color = const Color(0xFF4E342E)..strokeWidth = 3);
+    }
+    // Winter: soft drifts, tufts of grass through the snow, falling snow.
+    for (final (i, (x, y, s)) in Motion.scatter(spec.seed + 41, 18).indexed) {
+      final k = (t * (0.04 + s * 0.03) + y) % 1;
+      final o = Offset(x0(winter) + ((x + math.sin(k * 6 + i) * 0.02) % 1) * (x1(winter) - x0(winter)), h * k);
+      canvas.drawCircle(o, 2.5 + s * 2, Paint()..color = Colors.white.withValues(alpha: 0.9));
+    }
+    {
+      final tx1 = x1(winter) - x0(winter);
       for (final (x, y, s) in Motion.scatter(spec.seed + 40, 40)) {
         // Soft blue drifts and a few tufts of grass poking through the snow.
-        final o = Offset(x * tx1, skyH + y * (h - skyH));
+        final o = Offset(x0(winter) + x * tx1, skyH + y * (h - skyH));
         canvas.drawOval(Rect.fromCenter(center: o, width: 60 + s * 80, height: 14 + s * 12),
             Paint()
               ..color = const Color(0xFFBFD3E6).withValues(alpha: 0.55)
@@ -153,38 +242,8 @@ class OrchardRenderer extends FreeRenderer {
         }
       }
     }
-    final mx1 = (med.x + med.rx) * w;
-    canvas.drawRect(Rect.fromLTRB(tx1, skyH, mx1, h), Paint()..color = c('terrace', 0xFFE4C383));
-    for (var i = 0; i < 6; i++) {
-      final y = skyH + 40 + i * (h - skyH) / 6;
-      canvas.drawLine(Offset(tx1, y), Offset(mx1, y + 10),
-          Paint()
-            ..color = const Color(0xFFB08850)
-            ..strokeWidth = 6);
-    }
-    canvas.drawRect(Rect.fromLTRB(mx1, skyH, w, h), Paint()..color = c('sand', 0xFFF3E2B3));
-    // Tropical surf at the top of the beach.
-    final surf = Path()..moveTo(mx1, skyH);
-    for (var x = mx1; x <= w; x += 16) {
-      surf.lineTo(x, skyH + 34 + 8 * math.sin(x / 40 + t * 1.6));
-    }
-    surf
-      ..lineTo(w, skyH)
-      ..close();
-    canvas.drawPath(surf, Paint()..color = seaColor);
-    final foam = Path()..moveTo(mx1, skyH + 34);
-    for (var x = mx1; x <= w; x += 16) {
-      foam.lineTo(x, skyH + 34 + 8 * math.sin(x / 40 + t * 1.6));
-    }
-    canvas.drawPath(
-        foam,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5
-          ..color = Colors.white.withValues(alpha: 0.85));
-
-    // A little sailboat crosses the Mediterranean horizon.
-    final bx = (med.x - med.rx + ((t * 0.004) % 1) * (1 - med.x + med.rx)) * w;
+    // A little sailboat crosses the summer sea.
+    final bx = x0(summer) + ((t * 0.004) % 1) * (x1(summer) - x0(summer));
     final by = skyH - 14;
     canvas.drawPath(
         Path()
@@ -489,8 +548,7 @@ class OrchardRenderer extends FreeRenderer {
   bool _ripe(OrchardTree t, SceneFrame f) =>
       t.stage == null &&
       !t.wilted &&
-      (t.maturity == Maturity.full || t.maturity == Maturity.grand || t.isGrove) &&
-      _seasonOf(scene.plotFor(t.levelId)!.level.place!.region ?? '', f) != Season.winter;
+      (t.maturity == Maturity.full || t.maturity == Maturity.grand || t.isGrove);
 
   bool _hasFruit(OrchardTree t, SceneFrame f) {
     final when = _harvested[_key(t)];
@@ -634,12 +692,21 @@ class OrchardRenderer extends FreeRenderer {
       return;
     }
     // A rendered tree for this fruit and season, when the app has one.
+    // Grown trees bear their fruit in their own season: blossom while young
+    // in spring, autumn leaves with fruit, citrus glowing in the snow.
+    final ripe = fruit && t.maturity != Maturity.young;
     final img = sprites['tree_$kind${switch (season) {
-      Season.spring => '_spring',
-      Season.autumn => '_autumn',
-      Season.winter => '_winter',
-      Season.summer => fruit && t.maturity != Maturity.young ? '' : '_leaf',
-    }}'];
+          Season.spring => ripe ? '' : '_spring',
+          Season.autumn => ripe ? '_harvest' : '_autumn',
+          Season.winter => ripe ? '' : '_winter',
+          Season.summer => ripe ? '' : '_leaf',
+        }}'] ??
+        sprites['tree_$kind${switch (season) {
+          Season.spring => '_spring',
+          Season.autumn => '_autumn',
+          Season.winter => '_winter',
+          Season.summer => '',
+        }}'];
     if (img != null) {
       final h = r * 3.8;
       drawSprite(canvas, img, base.dx, base.dy + r * 0.05, h * img.width / img.height);

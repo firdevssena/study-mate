@@ -33,18 +33,23 @@ void main() {
       );
 
   group('catalog', () {
-    test('three climate zones, fruits where the brief puts them', () {
+    test('four season zones, each with its own fruits', () {
       expect(garden.sceneType, SceneType.orchard);
       String zone(String k) => garden.levelById('fruit_garden.$k')!.place!.region!;
-      for (final k in ['apple', 'cherry', 'pear', 'peach']) {
-        expect(zone(k), 'temperate');
+      const zones = {
+        'spring': ['apricot', 'plum', 'cherry'],
+        'summer': ['peach', 'fig', 'mango', 'coconut'],
+        'autumn': ['apple', 'pear', 'pomegranate'],
+        'winter': ['orange', 'mandarin', 'lemon'],
+      };
+      for (final MapEntry(key: z, value: fruits) in zones.entries) {
+        for (final k in fruits) {
+          expect(zone(k), z, reason: k);
+        }
       }
-      expect(zone('orange'), 'mediterranean');
-      expect(zone('lemon'), 'mediterranean');
-      expect(zone('mango'), 'tropical');
-      expect(zone('coconut'), 'tropical');
+      expect(garden.levels, hasLength(13));
       // Zones run left to right.
-      final xs = [for (final id in ['temperate', 'mediterranean', 'tropical']) garden.freeScene!.region(id)!.x];
+      final xs = [for (final id in zones.keys) garden.freeScene!.region(id)!.x];
       expect(xs, orderedEquals([...xs]..sort()));
     });
 
@@ -131,10 +136,10 @@ void main() {
 
   group('zones, seasons, light', () {
     test('a zone opens with its first fruit', () {
-      expect(OrchardRules.openZones(scene()), {'temperate'});
-      expect(OrchardRules.openZones(scene(minutes: 60)), {'temperate', 'mediterranean'});
-      expect(OrchardRules.openZones(scene(minutes: 1500)),
-          {'temperate', 'mediterranean', 'tropical'});
+      expect(OrchardRules.openZones(scene()), {'autumn'});
+      expect(OrchardRules.openZones(scene(minutes: 60)), {'autumn', 'winter'});
+      expect(OrchardRules.openZones(scene(minutes: 600)),
+          {'autumn', 'winter', 'spring', 'summer'});
     });
 
     test('seasons by month, flipped south of the equator', () {

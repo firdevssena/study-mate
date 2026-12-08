@@ -38,8 +38,13 @@ KINDS = {
     'lemon': ('tree_small_02', 300, (0.9, 0.75), (0.02, 1.2, 0.95), 'lemon', True),
     'mango': ('tree_small_02', 30, (1.25, 0.9), (0.04, 1.3, 0.7), 'mango', False),
     'coconut': ('island_tree_01', 0, (1.0, 1.0), (0.0, 1.0, 1.0), 'coconut', False),
+    'apricot': ('tree_small_02', 90, (1.05, 0.95), (0.01, 1.1, 1.05), 'apricot', False),
+    'plum': ('tree_small_02', 210, (0.95, 1.05), (-0.01, 1.0, 0.95), 'plum', False),
+    'fig': ('tree_small_02', 150, (1.25, 0.85), (0.03, 1.2, 0.85), 'fig', False),
+    'pomegranate': ('tree_small_02', 330, (1.0, 0.9), (0.02, 1.15, 0.9), 'pomegranate', False),
+    'mandarin': ('tree_small_02', 270, (1.1, 0.85), (0.02, 1.2, 0.85), 'mandarin', True),
 }
-SEASONS = ['', '_leaf', '_spring', '_autumn', '_winter']
+SEASONS = ['', '_leaf', '_spring', '_autumn', '_winter', '_harvest']
 
 
 def lin(h):
@@ -258,6 +263,33 @@ def fruit_proto(kind):
         o = sphere(0.1, mat('mango', '', rough=0.4, ramp=('#4f9a2c', '#e4572e')), scale=(0.85, 0.75, 1.25))
         o.location.z = -0.15
         objs.append(o)
+    elif kind == 'apricot':
+        o = sphere(0.075, mat('apricot', '', rough=0.65, coat=0, ramp=('#f9b233', '#ee7a2c')))
+        o.location.z = -0.08
+        objs.append(o)
+    elif kind == 'plum':
+        o = sphere(0.075, mat('plum', '#4b1f5c', rough=0.35, coat=0.4), scale=(1.0, 0.95, 1.1))
+        o.location.z = -0.09
+        objs.append(o)
+    elif kind == 'fig':
+        def figify(v, r):
+            k = min(max((v.z / r + 1) / 2, 0.0), 1.0)
+            return Vector((v.x * (1 - 0.45 * k ** 2), v.y * (1 - 0.45 * k ** 2), v.z * 1.15))
+        o = sphere(0.08, mat('fig', '', rough=0.6, coat=0, ramp=('#5b2d4a', '#7a4a6e')), shape=figify)
+        o.location.z = -0.1
+        objs.append(o)
+    elif kind == 'pomegranate':
+        o = sphere(0.11, mat('pomegranate', '', rough=0.45, coat=0.2, ramp=('#9e1b1b', '#d9442e')))
+        o.location.z = -0.11
+        objs.append(o)
+        bpy.ops.mesh.primitive_cone_add(radius1=0.035, radius2=0.015, depth=0.05, vertices=6, location=(0, 0, -0.0))
+        objs.append(bpy.context.object)
+        objs[-1].data.materials.append(mat('crown', '#7d1717', rough=0.6, coat=0))
+    elif kind == 'mandarin':
+        o = sphere(0.08, mat('mandarin', '#f77f00', rough=0.55), scale=(1.1, 1.1, 0.85),
+                   shape=lambda v, r: v * (1 + 0.015 * math.sin(v.x * 160) * math.sin(v.y * 160)))
+        o.location.z = -0.08
+        objs.append(o)
     elif kind == 'coconut':
         o = sphere(0.18, mat('coconut', '#6a4a24', rough=0.8, coat=0))
         o.location.z = -0.18
@@ -341,16 +373,16 @@ def main():
         bloom_objs = blossoms(bloom) if bloom else []
 
         for suffix in SEASONS:
-            if kind == 'coconut' and suffix in ('_spring', '_autumn', '_winter'):
+            if kind == 'coconut' and suffix in ('_spring', '_autumn', '_winter', '_harvest'):
                 continue  # a palm stays the same all year
             leafy = suffix != '_winter'
             hide_leaves(leaves, not leafy)
-            if suffix == '_autumn':
+            if suffix in ('_autumn', '_harvest'):
                 tint(leaves, -0.2 + hue, 1.9, 1.35 * val)
             else:
                 tint(leaves, hue, sat * 1.45, val * 1.12)
             for o in fruit_objs:
-                o.hide_render = suffix != ''
+                o.hide_render = suffix not in ('', '_harvest')
             for o in bloom_objs:
                 o.hide_render = suffix != '_spring'
             render(f'tree_{kind}{suffix}')

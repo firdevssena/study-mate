@@ -186,13 +186,13 @@ void main() {
     expect(snap.coins, 275);
     expect(snap.isUnlocked(snap.theme.levels[1]), isTrue,
         reason: '75 min already opened the 60-min level by time');
-    final cherry = snap.theme.levels[2]; // 180 min or 150 coins
+    final cherry = snap.theme.levelById('fruit_garden.cherry')!; // 180 min or 150 coins
     expect(snap.isUnlocked(cherry), isFalse);
     expect(await service.buyLevel(cherry), isTrue);
     snap = (await service.snapshot())!;
     expect(snap.coins, 125);
     expect(snap.isUnlocked(cherry), isTrue);
-    expect(await service.buyLevel(snap.theme.levels[3]), isFalse,
+    expect(await service.buyLevel(snap.theme.levelById('fruit_garden.pear')!), isFalse,
         reason: '300 coins needed');
   });
 }

@@ -336,7 +336,176 @@ def asteroid(seed):
     return make
 
 
+def jupiter():
+    o = ball(3.0, planet_mat('jupiterbands', '#9a6a45', '#efdcc0', scale=0.9, bump=0, bands=True))
+    o.scale.z = 0.94
+    # the Great Red Spot
+    sphere((1.2, -2.55, -0.9), 0.55, plain('redspot', '#b4553a', 0.8), (1.6, 0.35, 0.9))
+
+
+def earth():
+    o = ball(3.0, planet_mat('earthland', '#1d4f9c', '#3f8f3a', scale=1.6, bump=0.15, cap=2.88))
+    m = o.data.materials[0]
+    nt = m.node_tree
+    ramp = [n for n in nt.nodes if n.type == 'VALTORGB'][0]
+    ramp.color_ramp.elements[0].position = 0.52
+    ramp.color_ramp.elements[1].position = 0.56
+    # thin clouds and a blue atmosphere shell
+    clouds = T._new('clouds')
+    cm, cnt, cb = clouds
+    n = cnt.nodes.new('ShaderNodeTexNoise')
+    n.inputs['Scale'].default_value = 3.5
+    n.inputs['Detail'].default_value = 10
+    r = cnt.nodes.new('ShaderNodeValToRGB')
+    r.color_ramp.elements[0].position = 0.55
+    r.color_ramp.elements[1].position = 0.7
+    cnt.links.new(n.outputs['Fac'], r.inputs['Fac'])
+    cb.inputs['Base Color'].default_value = (1, 1, 1, 1)
+    cnt.links.new(r.outputs['Color'], cb.inputs['Alpha'])
+    try:
+        cm.surface_render_method = 'BLENDED'
+    except AttributeError:
+        pass
+    ball(3.05, cm)
+
+
+def neptune():
+    ball(2.6, planet_mat('neptuneblue', '#1f3fa8', '#5b8ef0', scale=1.2, bump=0))
+
+
+def telescope():
+    silver = plain('tube', '#c9ccd2', 0.25, 0.9)
+    tube((0, 0, -2.6), (0, 0, 2.4), 1.0, foil('tfoil'))
+    tube((0, 0, 2.4), (0, 0, 3.6), 1.05, silver)
+    cyl((0, 0, 3.6), 1.05, 0.05, plain('aperture', '#111318', 0.4), 48)
+    for k in range(4):
+        z = -2.4 + k * 1.5
+        tube((0, 0, z - 0.05), (0, 0, z + 0.05), 1.04, silver)
+    for sx in (-1, 1):
+        tube((sx * 1.0, 0, 0), (sx * 1.5, 0, 0), 0.06, silver, 8)
+        box((sx * 2.6, 0, 0.2), (2.2, 0.05, 4.6), panel_cells(), 0.01)
+    box((0, -1.05, 1.4), (0.8, 0.1, 1.4), plain('door', '#e9e9e4', 0.4), 0.03)
+
+
+def shuttle():
+    white = plain('orb', '#f1f1ee', 0.45)
+    black = plain('tiles', '#1f2125', 0.6)
+    # fuselage along z, nose up
+    tube((0, 0, -2.6), (0, 0, 3.0), 0.9, white)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.9, segments=48, ring_count=24, location=(0, 0, 3.0))
+    o = bpy.context.object
+    o.scale = (1, 1, 1.6)
+    o.data.materials.append(black)
+    sphere((0, -0.72, 3.4), 0.42, plain('cockpit', '#2a3442', 0.1, 0.5), (1.1, 0.4, 0.5))
+    # delta wings
+    me = bpy.data.meshes.new('wing')
+    me.from_pydata([(-3.4, 0, -2.6), (3.4, 0, -2.6), (0.9, 0, 1.6), (-0.9, 0, 1.6)], [], [(0, 1, 2, 3)])
+    w = bpy.data.objects.new('wing', me)
+    bpy.context.collection.objects.link(w)
+    w.modifiers.new('t', 'SOLIDIFY').thickness = 0.25
+    w.data.materials.append(white)
+    # tail fin and engines
+    me = bpy.data.meshes.new('tail')
+    me.from_pydata([(0, 0.4, -2.6), (0, 2.6, -2.9), (0, 2.4, -1.8), (0, 0.4, -0.6)], [], [(0, 1, 2, 3)])
+    t = bpy.data.objects.new('tail', me)
+    bpy.context.collection.objects.link(t)
+    t.modifiers.new('t', 'SOLIDIFY').thickness = 0.18
+    t.data.materials.append(white)
+    metal = plain('bell', '#8d9097', 0.3, 1.0)
+    for x, y in [(0, 0.35), (-0.4, -0.25), (0.4, -0.25)]:
+        cyl((x, y, -3.2), 0.18, 0.6, metal, 24, r2=0.32)
+    flame = plain('flame', '#ffb347', 0.5, emit=6)
+    for x, y in [(0, 0.35), (-0.4, -0.25), (0.4, -0.25)]:
+        cyl((x, y, -4.2), 0.3, 1.0, flame, 24, r2=0.05)
+
+
+def probe():
+    gold = foil('pfoil')
+    box((0, 0, 0), (1.0, 1.0, 0.5), gold, 0.04)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=2.0, segments=64, ring_count=32, location=(0, 0, 0))
+    d = bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='DESELECT')
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for v in d.data.vertices:
+        v.select = v.co.z < 1.2
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.delete(type='VERT')
+    bpy.ops.object.mode_set(mode='OBJECT')
+    d.location.z = -1.1
+    d.modifiers.new('t', 'SOLIDIFY').thickness = 0.05
+    d.data.materials.append(plain('pdish', '#f4f4f0', 0.3))
+    for p in d.data.polygons:
+        p.use_smooth = True
+    rod = plain('boom', '#9a9ea6', 0.4, 0.9)
+    tube((0, 0, 0), (3.5, 0, -0.3), 0.05, rod, 8)
+    tube((0, 0, 0), (-2.4, 0, -0.5), 0.05, rod, 8)
+    cyl((-2.4, 0, -0.9), 0.3, 0.8, plain('rtg', '#5a5e66', 0.5, 0.8), 16)
+    sphere((3.5, 0, -0.3), 0.15, rod)
+    tube((0, 0, 0.9), (0, 0, 1.6), 0.03, rod, 8)
+
+
+def lander():
+    gold = foil('lfoil')
+    grey = plain('ascent', '#c9ccd2', 0.4, 0.7)
+    box((0, 0, 0.9), (2.2, 2.2, 1.2), gold, 0.05)
+    box((0, 0, 2.1), (1.7, 1.5, 1.2), grey, 0.2)
+    sphere((0, -0.75, 2.3), 0.3, plain('lwin', '#1d2430', 0.1, 0.6), (1, 0.4, 1.3))
+    leg = plain('leg', '#9a9ea6', 0.4, 0.9)
+    for sx, sy in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
+        tube((sx * 1.0, sy * 1.0, 0.6), (sx * 1.9, sy * 1.9, -0.6), 0.07, leg, 10)
+        cyl((sx * 1.9, sy * 1.9, -0.66), 0.35, 0.08, leg, 24)
+    tube((0, 0, 2.7), (0.6, 0, 3.4), 0.03, leg, 8)
+    cyl((0, 0, 0.0), 0.45, 0.6, plain('lbell', '#6f7278', 0.3, 1.0), 24, r2=0.25)
+
+
+def black_hole():
+    ball(1.6, plain('horizon', '#000000', 1.0))
+    # glowing accretion disc, hot inside, cooling outwards
+    bpy.ops.mesh.primitive_circle_add(vertices=160, radius=5.2, fill_type='NOTHING')
+    disc = bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.extrude_region_shrink_fatten(TRANSFORM_OT_shrink_fatten={'value': 3.2})
+    bpy.ops.object.mode_set(mode='OBJECT')
+    m, nt, bsdf = T._new('accretion')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    grad = nt.nodes.new('ShaderNodeTexGradient')
+    grad.gradient_type = 'SPHERICAL'
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (0.19, 0.19, 0.19)
+    nt.links.new(tc.outputs['Object'], mp.inputs[0])
+    nt.links.new(mp.outputs[0], grad.inputs[0])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = lin('#c43a00')
+    ramp.color_ramp.elements[1].color = lin('#fff2c0')
+    ramp.color_ramp.elements[1].position = 0.75
+    nt.links.new(grad.outputs['Fac'], ramp.inputs['Fac'])
+    wave = nt.nodes.new('ShaderNodeTexWave')
+    wave.wave_type = 'RINGS'
+    wave.rings_direction = 'SPHERICAL'
+    wave.inputs['Scale'].default_value = 2.5
+    wave.inputs['Distortion'].default_value = 6
+    nt.links.new(tc.outputs['Object'], wave.inputs['Vector'])
+    mul = nt.nodes.new('ShaderNodeMix')
+    mul.data_type = 'RGBA'
+    mul.blend_type = 'MULTIPLY'
+    mul.inputs[0].default_value = 0.45
+    nt.links.new(ramp.outputs['Color'], mul.inputs[6])
+    nt.links.new(wave.outputs['Color'], mul.inputs[7])
+    nt.links.new(ramp.outputs['Color'], bsdf.inputs['Emission Color'])
+    bsdf.inputs['Emission Strength'].default_value = 4.0
+    bsdf.inputs['Base Color'].default_value = (0, 0, 0, 1)
+    disc.data.materials.append(m)
+    disc.rotation_euler = (math.radians(14), 0, math.radians(-8))
+    # photon ring
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.75, minor_radius=0.06, location=(0, 0, 0), rotation=(math.radians(90), 0, 0))
+    bpy.context.object.data.materials.append(plain('photon', '#ffe7a8', 0.5, emit=8))
+
+
 THINGS = {
+    'jupiter': jupiter, 'earth': earth, 'neptune': neptune, 'telescope': telescope,
+    'shuttle': shuttle, 'probe': probe, 'lander': lander, 'black_hole': black_hole,
     'module': module, 'rocket': rocket, 'moon': moon, 'mars': mars, 'saturn': saturn,
     'astronaut': astronaut, 'satellite': satellite,
     'asteroid_1': asteroid(1), 'asteroid_2': asteroid(2), 'asteroid_3': asteroid(3),
@@ -364,7 +533,7 @@ def camera_and_light(name, view=None):
     bpy.context.view_layer.update()
     pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
     centre = sum(pts, Vector()) / len(pts)
-    planet = name in ('moon', 'mars', 'saturn')
+    planet = name in ('moon', 'mars', 'saturn', 'jupiter', 'earth', 'neptune', 'black_hole')
     d = Vector(view).normalized() if view else Vector((0.0, -1.0, 0.0)) if planet else Vector((0.45, -1.0, 0.35)).normalized()
     cam_data = bpy.data.cameras.new('cam')
     cam_data.type = 'ORTHO'

@@ -2420,7 +2420,7 @@
             "motion": "station",
             "x": 0.5,
             "y": 0.47,
-            "size": 0.2
+            "size": 0.1111
           },
           "sprite": "module"
         },
@@ -2449,15 +2449,46 @@
           "adUnlockable": true,
           "place": {
             "motion": "docked",
-            "x": 0.66,
-            "y": 0.41,
-            "size": 0.09
+            "x": 0.5889,
+            "y": 0.4312,
+            "size": 0.05
           },
           "sprite": "rocket"
         },
         {
-          "id": "space_station.moon",
+          "id": "space_station.telescope",
           "order": 2,
+          "emoji": "🔭",
+          "name": {
+            "tr": "Uzay Teleskobu",
+            "en": "Space Telescope",
+            "de": "Weltraumteleskop",
+            "es": "Telescopio espacial",
+            "fr": "Télescope spatial",
+            "it": "Telescopio spaziale",
+            "pt": "Telescópio espacial",
+            "ru": "Космический телескоп",
+            "ar": "تلسكوب فضائي",
+            "hi": "अंतरिक्ष दूरबीन",
+            "ja": "宇宙望遠鏡",
+            "ko": "우주 망원경",
+            "zh": "太空望远镜",
+            "id": "Teleskop luar angkasa"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "place": {
+            "motion": "float",
+            "x": 0.13,
+            "y": 0.4,
+            "size": 0.055
+          },
+          "sprite": "telescope"
+        },
+        {
+          "id": "space_station.moon",
+          "order": 3,
           "emoji": "🌙",
           "name": {
             "tr": "Ay",
@@ -2480,14 +2511,14 @@
           "adUnlockable": true,
           "place": {
             "motion": "orbit",
-            "size": 0.07,
+            "size": 0.0389,
             "orbit": {
               "center": [
                 0.5,
                 0.47
               ],
               "rx": 0.3,
-              "ry": 0.1,
+              "ry": 0.0932,
               "period": 70,
               "phase": 0.12
             }
@@ -2495,8 +2526,47 @@
           "sprite": "moon"
         },
         {
+          "id": "space_station.earth",
+          "order": 4,
+          "emoji": "🌍",
+          "name": {
+            "tr": "Dünya",
+            "en": "Earth",
+            "de": "Erde",
+            "es": "Tierra",
+            "fr": "Terre",
+            "it": "Terra",
+            "pt": "Terra",
+            "ru": "Земля",
+            "ar": "الأرض",
+            "hi": "पृथ्वी",
+            "ja": "地球",
+            "ko": "지구",
+            "zh": "地球",
+            "id": "Bumi"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.065,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.3,
+              "ry": 0.2,
+              "period": 120,
+              "phase": 0.4
+            }
+          },
+          "sprite": "earth"
+        },
+        {
           "id": "space_station.mars",
-          "order": 3,
+          "order": 5,
           "emoji": "🔴",
           "name": {
             "tr": "Mars",
@@ -2519,14 +2589,14 @@
           "adUnlockable": true,
           "place": {
             "motion": "orbit",
-            "size": 0.085,
+            "size": 0.0472,
             "orbit": {
               "center": [
                 0.5,
                 0.47
               ],
               "rx": 0.38,
-              "ry": 0.19,
+              "ry": 0.177,
               "period": 100,
               "phase": 0.62
             }
@@ -2534,8 +2604,39 @@
           "sprite": "mars"
         },
         {
+          "id": "space_station.probe",
+          "order": 6,
+          "emoji": "📡",
+          "name": {
+            "tr": "Uzay Sondası",
+            "en": "Space Probe",
+            "de": "Raumsonde",
+            "es": "Sonda espacial",
+            "fr": "Sonde spatiale",
+            "it": "Sonda spaziale",
+            "pt": "Sonda espacial",
+            "ru": "Космический зонд",
+            "ar": "مسبار فضائي",
+            "hi": "अंतरिक्ष यान",
+            "ja": "宇宙探査機",
+            "ko": "우주 탐사선",
+            "zh": "太空探测器",
+            "id": "Wahana antariksa"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "float",
+            "x": 0.88,
+            "y": 0.62,
+            "size": 0.05
+          },
+          "sprite": "probe"
+        },
+        {
           "id": "space_station.saturn",
-          "order": 4,
+          "order": 7,
           "emoji": "🪐",
           "name": {
             "tr": "Satürn",
@@ -2558,14 +2659,14 @@
           "adUnlockable": true,
           "place": {
             "motion": "orbit",
-            "size": 0.15,
+            "size": 0.0833,
             "orbit": {
               "center": [
                 0.5,
                 0.47
               ],
               "rx": 0.42,
-              "ry": 0.31,
+              "ry": 0.2888,
               "period": 150,
               "phase": 0.86
             }
@@ -2573,8 +2674,47 @@
           "sprite": "saturn"
         },
         {
+          "id": "space_station.jupiter",
+          "order": 8,
+          "emoji": "🪐",
+          "name": {
+            "tr": "Jüpiter",
+            "en": "Jupiter",
+            "de": "Jupiter",
+            "es": "Júpiter",
+            "fr": "Jupiter",
+            "it": "Giove",
+            "pt": "Júpiter",
+            "ru": "Юпитер",
+            "ar": "المشتري",
+            "hi": "बृहस्पति",
+            "ja": "木星",
+            "ko": "목성",
+            "zh": "木星",
+            "id": "Jupiter"
+          },
+          "requiredMinutes": 750,
+          "coinPrice": 620,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.11,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.44,
+              "ry": 0.33,
+              "period": 190,
+              "phase": 0.3
+            }
+          },
+          "sprite": "jupiter"
+        },
+        {
           "id": "space_station.comet",
-          "order": 5,
+          "order": 9,
           "emoji": "☄️",
           "name": {
             "tr": "Kuyruklu Yıldız",
@@ -2599,7 +2739,7 @@
             "motion": "pass",
             "x": 0.14,
             "y": 0.34,
-            "size": 0.08,
+            "size": 0.0444,
             "zone": [
               0,
               1,
@@ -2613,8 +2753,70 @@
           "sprite": "comet"
         },
         {
+          "id": "space_station.shuttle",
+          "order": 10,
+          "emoji": "🚀",
+          "name": {
+            "tr": "Uzay Mekiği",
+            "en": "Space Shuttle",
+            "de": "Raumfähre",
+            "es": "Transbordador",
+            "fr": "Navette spatiale",
+            "it": "Space Shuttle",
+            "pt": "Ônibus espacial",
+            "ru": "Шаттл",
+            "ar": "مكوك فضائي",
+            "hi": "अंतरिक्ष शटल",
+            "ja": "スペースシャトル",
+            "ko": "우주 왕복선",
+            "zh": "航天飞机",
+            "id": "Pesawat ulang-alik"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "place": {
+            "motion": "float",
+            "x": 0.3,
+            "y": 0.22,
+            "size": 0.05
+          },
+          "sprite": "shuttle"
+        },
+        {
+          "id": "space_station.lander",
+          "order": 11,
+          "emoji": "🛸",
+          "name": {
+            "tr": "Ay Modülü",
+            "en": "Lunar Lander",
+            "de": "Mondlandefähre",
+            "es": "Módulo lunar",
+            "fr": "Module lunaire",
+            "it": "Modulo lunare",
+            "pt": "Módulo lunar",
+            "ru": "Лунный модуль",
+            "ar": "مركبة هبوط قمرية",
+            "hi": "चंद्र लैंडर",
+            "ja": "月着陸船",
+            "ko": "달 착륙선",
+            "zh": "登月舱",
+            "id": "Pendarat bulan"
+          },
+          "requiredMinutes": 1200,
+          "coinPrice": 950,
+          "adUnlockable": true,
+          "place": {
+            "motion": "float",
+            "x": 0.16,
+            "y": 0.86,
+            "size": 0.045
+          },
+          "sprite": "lander"
+        },
+        {
           "id": "space_station.star",
-          "order": 6,
+          "order": 12,
           "emoji": "⭐",
           "name": {
             "tr": "Yıldız",
@@ -2639,14 +2841,53 @@
             "motion": "pulse",
             "x": 0.84,
             "y": 0.12,
-            "size": 0.13,
+            "size": 0.0722,
             "period": 4
           },
           "sprite": "star"
         },
         {
+          "id": "space_station.neptune",
+          "order": 13,
+          "emoji": "🔵",
+          "name": {
+            "tr": "Neptün",
+            "en": "Neptune",
+            "de": "Neptun",
+            "es": "Neptuno",
+            "fr": "Neptune",
+            "it": "Nettuno",
+            "pt": "Netuno",
+            "ru": "Нептун",
+            "ar": "نبتون",
+            "hi": "वरुण",
+            "ja": "海王星",
+            "ko": "해왕성",
+            "zh": "海王星",
+            "id": "Neptunus"
+          },
+          "requiredMinutes": 1800,
+          "coinPrice": 1450,
+          "adUnlockable": true,
+          "place": {
+            "motion": "orbit",
+            "size": 0.06,
+            "orbit": {
+              "center": [
+                0.5,
+                0.47
+              ],
+              "rx": 0.47,
+              "ry": 0.4,
+              "period": 240,
+              "phase": 0.58
+            }
+          },
+          "sprite": "neptune"
+        },
+        {
           "id": "space_station.galaxy",
-          "order": 7,
+          "order": 14,
           "emoji": "🌌",
           "name": {
             "tr": "Galaksi",
@@ -2671,18 +2912,49 @@
             "motion": "spin",
             "x": 0.2,
             "y": 0.13,
-            "size": 0.24,
+            "size": 0.1333,
             "period": 90
           },
           "sprite": "galaxy"
+        },
+        {
+          "id": "space_station.black_hole",
+          "order": 15,
+          "emoji": "🕳️",
+          "name": {
+            "tr": "Kara Delik",
+            "en": "Black Hole",
+            "de": "Schwarzes Loch",
+            "es": "Agujero negro",
+            "fr": "Trou noir",
+            "it": "Buco nero",
+            "pt": "Buraco negro",
+            "ru": "Чёрная дыра",
+            "ar": "ثقب أسود",
+            "hi": "ब्लैक होल",
+            "ja": "ブラックホール",
+            "ko": "블랙홀",
+            "zh": "黑洞",
+            "id": "Lubang hitam"
+          },
+          "requiredMinutes": 3000,
+          "coinPrice": 2400,
+          "adUnlockable": true,
+          "place": {
+            "motion": "float",
+            "x": 0.72,
+            "y": 0.9,
+            "size": 0.12
+          },
+          "sprite": "black_hole"
         }
       ],
       "sceneType": "space",
       "ambientSound": "assets/audio/space_hum.mp3",
       "scene": {
         "size": {
-          "w": 1000,
-          "h": 1100
+          "w": 1800,
+          "h": 1700
         },
         "assetDir": "assets/worlds/space_station",
         "seed": 7,
@@ -2699,24 +2971,24 @@
             "type": "orbit",
             "x": 0.5,
             "y": 0.47,
-            "rx": 0.16,
-            "ry": 0.06
+            "rx": 0.0889,
+            "ry": 0.0388
           },
           {
             "id": "near_orbit",
             "type": "orbit",
             "x": 0.5,
             "y": 0.47,
-            "rx": 0.26,
-            "ry": 0.05
+            "rx": 0.1444,
+            "ry": 0.0324
           },
           {
             "id": "far_orbit",
             "type": "orbit",
             "x": 0.5,
             "y": 0.47,
-            "rx": 0.22,
-            "ry": 0.06
+            "rx": 0.1222,
+            "ry": 0.0388
           },
           {
             "id": "belt_high",
@@ -2737,16 +3009,16 @@
         ],
         "perches": [
           [
-            0.45,
-            0.445
+            0.4722,
+            0.4538
           ],
           [
-            0.55,
-            0.445
+            0.5278,
+            0.4538
           ],
           [
             0.5,
-            0.5
+            0.4894
           ]
         ]
       },
@@ -2760,7 +3032,7 @@
           "region": "near_orbit",
           "tilt": 0.5,
           "period": 40,
-          "size": 0.045,
+          "size": 0.025,
           "seed": 1,
           "night": "keep",
           "react": "blink"
@@ -2771,8 +3043,8 @@
           "emoji": "🧑‍🚀",
           "sprite": "astronaut",
           "count": 2,
-          "reach": 0.06,
-          "size": 0.05,
+          "reach": 0.0333,
+          "size": 0.0278,
           "seed": 2,
           "night": "hide",
           "react": "flip",
@@ -2786,9 +3058,9 @@
           "region": "station_ring",
           "tilt": 0.15,
           "period": 24,
-          "x": 0.4,
-          "y": 0.51,
-          "size": 0.035,
+          "x": 0.4444,
+          "y": 0.4959,
+          "size": 0.0194,
           "seed": 3,
           "night": "home",
           "react": "beep",
@@ -2804,7 +3076,7 @@
           "region": "far_orbit",
           "tilt": -0.6,
           "period": 55,
-          "size": 0.04,
+          "size": 0.0222,
           "seed": 4,
           "night": "keep",
           "react": "blink"
@@ -2822,7 +3094,7 @@
           "region": "belt_high",
           "layer": "back",
           "speed": 0.006,
-          "size": 0.04,
+          "size": 0.0222,
           "seed": 5,
           "night": "keep",
           "react": "nudge"
@@ -2840,7 +3112,7 @@
           "region": "belt_low",
           "layer": "back",
           "speed": 0.005,
-          "size": 0.035,
+          "size": 0.0194,
           "seed": 6,
           "night": "keep",
           "react": "nudge"
@@ -2853,7 +3125,7 @@
           "every": 240,
           "duration": 10,
           "y": 0.1,
-          "size": 0.07,
+          "size": 0.0389,
           "seed": 7,
           "night": "hide",
           "react": "lights"

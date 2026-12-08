@@ -1408,4 +1408,80 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get seeAll => 'Vedi';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben è in realtà il nome della grande campana dentro la torre dell\'orologio.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'La cattedrale di San Basilio ha nove cappelle, ognuna con la sua cupola.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'Il Burj Khalifa è l\'edificio più alto del mondo, con 828 metri.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'Il marmo bianco del Taj Mahal sembra cambiare colore dall\'alba al tramonto.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'Il Tempio del Cielo è stato costruito senza un solo chiodo.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'La Table Mountain è una delle montagne più antiche della Terra.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'L\'Antartide custodisce circa il 70% dell\'acqua dolce della Terra.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu fu costruita dagli Inca senza usare malta.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'All\'equinozio, un serpente d\'ombra scende lungo le scale di Chichén Itzá.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'Il Golden Gate Bridge è dipinto di un colore chiamato arancione internazionale.';
+
+  @override
+  String get stampAntarctica => 'Antartide';
+
+  @override
+  String get stampAntarcticaHow => 'Studia in Antartide.';
 }

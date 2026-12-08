@@ -1404,4 +1404,80 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get seeAll => 'Ver';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben é na verdade o nome do grande sino dentro da torre do relógio.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'A Catedral de São Basílio tem nove capelas, cada uma com sua própria cúpula.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'O Burj Khalifa é o prédio mais alto do mundo, com 828 metros.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'O mármore branco do Taj Mahal parece mudar de cor do amanhecer ao anoitecer.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'O Templo do Céu foi construído sem um único prego.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'A Montanha da Mesa é uma das montanhas mais antigas da Terra.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'A Antártida guarda cerca de 70% da água doce da Terra.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu foi construída pelos incas sem usar argamassa.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'No equinócio, uma serpente de sombra desce pelas escadas de Chichén Itzá.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'A ponte Golden Gate é pintada com uma cor chamada laranja internacional.';
+
+  @override
+  String get stampAntarctica => 'Antártida';
+
+  @override
+  String get stampAntarcticaHow => 'Estude na Antártida.';
 }

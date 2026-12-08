@@ -1408,4 +1408,79 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get seeAll => 'Lihat';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben sebenarnya adalah nama lonceng besar di dalam menara jam.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'Katedral Santo Basil punya sembilan kapel, masing-masing dengan kubahnya sendiri.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'Burj Khalifa adalah gedung tertinggi di dunia, setinggi 828 meter.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'Marmer putih Taj Mahal seolah berubah warna dari fajar hingga senja.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => 'Kuil Surga dibangun tanpa satu paku pun.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'Table Mountain adalah salah satu gunung tertua di Bumi.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'Antarktika menyimpan sekitar 70% air tawar di Bumi.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu dibangun bangsa Inka tanpa menggunakan semen perekat.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'Saat ekuinoks, ular bayangan meluncur di tangga Chichén Itzá.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'Jembatan Golden Gate dicat dengan warna bernama International Orange.';
+
+  @override
+  String get stampAntarctica => 'Antarktika';
+
+  @override
+  String get stampAntarcticaHow => 'Belajarlah di Antarktika.';
 }

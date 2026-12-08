@@ -890,5 +890,27 @@
       }
     }
   },
-  "seeAll": "See"
+  "seeAll": "See",
+  "greetingLondon": "Hello",
+  "factLondon": "Big Ben is actually the name of the great bell inside the clock tower.",
+  "greetingMoscow": "Privet",
+  "factMoscow": "St Basil's Cathedral has nine chapels, each topped by its own dome.",
+  "greetingDubai": "Marhaba",
+  "factDubai": "The Burj Khalifa is the tallest building in the world, at 828 metres.",
+  "greetingAgra": "Namaste",
+  "factAgra": "The Taj Mahal's white marble seems to change colour from dawn to dusk.",
+  "greetingBeijing": "Nǐ hǎo",
+  "factBeijing": "The Temple of Heaven was built without a single nail.",
+  "greetingCapeTown": "Howzit",
+  "factCapeTown": "Table Mountain is one of the oldest mountains on Earth.",
+  "greetingAntarctica": "Brrr!",
+  "factAntarctica": "Antarctica holds about 70% of all the fresh water on Earth.",
+  "greetingMachuPicchu": "Hola",
+  "factMachuPicchu": "Machu Picchu was built by the Incas without using mortar.",
+  "greetingMexico": "¡Hola!",
+  "factMexico": "At the equinox, a shadow serpent slides down Chichén Itzá's stairs.",
+  "greetingSanFrancisco": "Hey there",
+  "factSanFrancisco": "The Golden Gate Bridge is painted a colour called International Orange.",
+  "stampAntarctica": "Antarctica",
+  "stampAntarcticaHow": "Study in Antarctica."
 }

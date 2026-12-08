@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/motion.dart';
 import '../../domain/tour.dart';
 
+part 'city_art_world.dart';
+
 /// Hand-drawn city views behind the café window: a layered sky, hazy far
 /// hills, shaded landmarks lit from the sun's side, water with reflections
 /// and street life. Everything is vector, so it is sharp on every screen.
@@ -668,9 +670,7 @@ class CityArt {
       case 'sydney':
         _sydney();
       default:
-        ridge(horizon, 50, const Color(0xFF7D9A8A), 0.4);
-        skyline(1, 0.2);
-        water(const Color(0xFF3E8FB8));
+        paintMore();
     }
   }
 

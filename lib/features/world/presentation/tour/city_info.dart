@@ -21,6 +21,16 @@ class CityInfo {
         'new_york' => l.greetingNewYork,
         'rio' => l.greetingRio,
         'sydney' => l.greetingSydney,
+        'london' => l.greetingLondon,
+        'moscow' => l.greetingMoscow,
+        'dubai' => l.greetingDubai,
+        'agra' => l.greetingAgra,
+        'beijing' => l.greetingBeijing,
+        'cape_town' => l.greetingCapeTown,
+        'antarctica' => l.greetingAntarctica,
+        'machu_picchu' => l.greetingMachuPicchu,
+        'mexico' => l.greetingMexico,
+        'san_francisco' => l.greetingSanFrancisco,
         _ => '',
       };
 
@@ -34,6 +44,16 @@ class CityInfo {
         'new_york' => l.factNewYork,
         'rio' => l.factRio,
         'sydney' => l.factSydney,
+        'london' => l.factLondon,
+        'moscow' => l.factMoscow,
+        'dubai' => l.factDubai,
+        'agra' => l.factAgra,
+        'beijing' => l.factBeijing,
+        'cape_town' => l.factCapeTown,
+        'antarctica' => l.factAntarctica,
+        'machu_picchu' => l.factMachuPicchu,
+        'mexico' => l.factMexico,
+        'san_francisco' => l.factSanFrancisco,
         _ => '',
       };
 
@@ -49,6 +69,31 @@ class CityInfo {
   ];
 
   static Color ink(int order) => _ink[order % _ink.length];
+
+  /// Stamp ink per city, so a city keeps its colour when the tour order
+  /// changes; [order] is the fallback for cities without their own.
+  static const _cityInk = {
+    'istanbul': Color(0xFFB5523B),
+    'paris': Color(0xFF2F5D9E),
+    'rome': Color(0xFF8E3B5E),
+    'tokyo': Color(0xFFC0392B),
+    'cairo': Color(0xFFB7862E),
+    'new_york': Color(0xFF2E7D6B),
+    'rio': Color(0xFF1E8449),
+    'sydney': Color(0xFF6C4BA8),
+    'london': Color(0xFF7A2E3B),
+    'moscow': Color(0xFFA33B2E),
+    'dubai': Color(0xFF9C7A2E),
+    'agra': Color(0xFF3E6E8E),
+    'beijing': Color(0xFFB0302A),
+    'cape_town': Color(0xFF2E6F8A),
+    'antarctica': Color(0xFF3B7EA1),
+    'machu_picchu': Color(0xFF4E7A3A),
+    'mexico': Color(0xFFA0562A),
+    'san_francisco': Color(0xFFC2482E),
+  };
+
+  static Color inkFor(String levelId, int order) => _cityInk[key(levelId)] ?? ink(order);
 }
 
 /// A passport stamp: its own outline per city, the landmark in the middle,

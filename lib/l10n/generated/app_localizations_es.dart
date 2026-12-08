@@ -1406,4 +1406,80 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get seeAll => 'Ver';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben es en realidad el nombre de la gran campana de la torre del reloj.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'La catedral de San Basilio tiene nueve capillas, cada una con su propia cúpula.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'El Burj Khalifa es el edificio más alto del mundo, con 828 metros.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'El mármol blanco del Taj Mahal parece cambiar de color del amanecer al anochecer.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'El Templo del Cielo se construyó sin un solo clavo.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'La Montaña de la Mesa es una de las montañas más antiguas de la Tierra.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'La Antártida guarda cerca del 70 % del agua dulce de la Tierra.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu fue construido por los incas sin usar argamasa.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'En el equinoccio, una serpiente de sombra desciende por las escaleras de Chichén Itzá.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'El puente Golden Gate está pintado de un color llamado naranja internacional.';
+
+  @override
+  String get stampAntarctica => 'Antártida';
+
+  @override
+  String get stampAntarcticaHow => 'Estudia en la Antártida.';
 }

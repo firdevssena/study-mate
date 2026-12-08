@@ -19,6 +19,7 @@ class SpecialStampInfo {
     SpecialStamp.northAmerica => l.stampNorthAmerica,
     SpecialStamp.southAmerica => l.stampSouthAmerica,
     SpecialStamp.oceania => l.stampOceania,
+    SpecialStamp.antarctica => l.stampAntarctica,
     SpecialStamp.equator => l.stampEquator,
     SpecialStamp.longHaul => l.stampLongHaul,
     SpecialStamp.nightLanding => l.stampNightLanding,
@@ -38,6 +39,7 @@ class SpecialStampInfo {
     SpecialStamp.northAmerica => l.stampNorthAmericaHow,
     SpecialStamp.southAmerica => l.stampSouthAmericaHow,
     SpecialStamp.oceania => l.stampOceaniaHow,
+    SpecialStamp.antarctica => l.stampAntarcticaHow,
     SpecialStamp.equator => l.stampEquatorHow,
     SpecialStamp.longHaul => l.stampLongHaulHow,
     SpecialStamp.nightLanding => l.stampNightLandingHow,
@@ -55,7 +57,8 @@ class SpecialStampInfo {
     SpecialStamp.africa ||
     SpecialStamp.northAmerica ||
     SpecialStamp.southAmerica ||
-    SpecialStamp.oceania => StampShape.hexagon,
+    SpecialStamp.oceania ||
+    SpecialStamp.antarctica => StampShape.hexagon,
     SpecialStamp.firstFlight ||
     SpecialStamp.longHaul ||
     SpecialStamp.homecoming => StampShape.rounded,
@@ -73,6 +76,7 @@ class SpecialStampInfo {
     SpecialStamp.northAmerica => const Color(0xFF2E7D6B),
     SpecialStamp.southAmerica => const Color(0xFF1E8449),
     SpecialStamp.oceania => const Color(0xFF6C4BA8),
+    SpecialStamp.antarctica => const Color(0xFF3B7EA1),
     SpecialStamp.nightLanding => const Color(0xFF283E7A),
     SpecialStamp.goldFlyer || SpecialStamp.worldTour => const Color(0xFFB08A1E),
     _ => const Color(0xFF8E3B5E),

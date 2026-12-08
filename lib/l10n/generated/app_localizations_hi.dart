@@ -1395,4 +1395,78 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get seeAll => 'देखें';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'बिग बेन असल में घंटाघर के अंदर लगी बड़ी घंटी का नाम है।';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'सेंट बेसिल कैथेड्रल में नौ चैपल हैं, हर एक पर अपना गुंबद है।';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'बुर्ज ख़लीफ़ा 828 मीटर के साथ दुनिया की सबसे ऊँची इमारत है।';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'ताज महल का सफ़ेद संगमरमर सुबह से शाम तक रंग बदलता हुआ लगता है।';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => 'स्वर्ग का मंदिर एक भी कील के बिना बनाया गया था।';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'टेबल माउंटेन धरती के सबसे पुराने पहाड़ों में से एक है।';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica => 'धरती के लगभग 70% मीठे पानी अंटार्कटिका में है।';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'माचू पिच्चू को इंका लोगों ने बिना गारे के बनाया था।';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'विषुव के दिन चिचेन इत्ज़ा की सीढ़ियों पर छाया का एक साँप उतरता है।';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'गोल्डन गेट ब्रिज को \"इंटरनेशनल ऑरेंज\" नाम के रंग से रंगा गया है।';
+
+  @override
+  String get stampAntarctica => 'अंटार्कटिका';
+
+  @override
+  String get stampAntarcticaHow => 'अंटार्कटिका में पढ़ाई करो।';
 }

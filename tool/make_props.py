@@ -152,6 +152,172 @@ def sydney():
             o.scale = (1, 0.6, 1)
 
 
+def london():
+    stone, roof, face = mat('bbStone', 'D8C08E'), mat('bbRoof', '5B6A73'), mat('bbFace', 'F4EEDC')
+    base('B9CFA0')
+    box('parliament', (1.5, 0.45, 0.4), (-0.25, 0.35, 0.32), stone, 0.02)
+    for i in range(6):
+        cone('spire', 0.06, 0.25, (-0.9 + i * 0.26, 0.35, 0.64), roof, verts=4)
+    box('tower', (0.4, 0.4, 1.6), (0.6, -0.2, 0.92), stone, 0.02)
+    for s in (-1, 1):
+        cyl('clock', 0.15, 0.03, (0.6, -0.2 + s * 0.21, 1.45), face, 20, rot=(90, 0, 0))
+        cyl('clockX', 0.15, 0.03, (0.6 + s * 0.21, -0.2, 1.45), face, 20, rot=(0, 90, 0))
+    box('belfry', (0.44, 0.44, 0.25), (0.6, -0.2, 1.85), stone, 0.02)
+    cone('roof', 0.3, 0.6, (0.6, -0.2, 2.28), roof, verts=4, rot=(0, 0, 45))
+    box('redbus', (0.35, 0.16, 0.2), (-0.55, -0.55, 0.24), mat('bus', 'D8342C'), 0.03)
+    box('redbus2', (0.35, 0.16, 0.16), (-0.55, -0.55, 0.42), mat('bus', 'D8342C'), 0.03)
+
+
+def moscow():
+    red, white = mat('svRed', 'C9433A'), mat('svWhite', 'F1E6D2')
+    domes = [mat('d1', '2F8F5B'), mat('d2', 'E0B040'), mat('d3', '3A6EA5'), mat('d4', 'E0703D'), mat('d5', '9B4FB0')]
+    base('D9D2C4')
+    box('church', (1.0, 1.0, 0.5), (0, 0, 0.37), red, 0.03)
+    cyl('centre', 0.22, 1.1, (0, 0, 1.0), red, 12, r2=0.14)
+    ball('cdome', 0.2, (0, 0, 1.62), domes[1], scale=(1, 1, 1.25))
+    cone('ctip', 0.08, 0.3, (0, 0, 1.9), domes[1], verts=8)
+    for i, (x, y) in enumerate(((-0.45, -0.45), (0.45, -0.45), (-0.45, 0.45), (0.45, 0.45))):
+        cyl('tower', 0.14, 0.6, (x, y, 0.85), white if i % 2 else red, 12)
+        o = ball('onion', 0.17, (x, y, 1.25), domes[(i + 2) % 5], scale=(1, 1, 1.2))
+        cone('tip', 0.07, 0.25, (x, y, 1.48), domes[(i + 2) % 5], verts=8)
+        torus('ridge', 0.15, 0.02, (x, y, 1.22), white)
+
+
+def dubai():
+    glass, steel = mat('bkGlass', '8FB6CF'), mat('bkSteel', 'C8D3DC')
+    cyl('base', 1.1, 0.1, (0, 0, 0.05), mat('dsand', 'E8D2A0'), 24)
+    z = 0.1
+    for i, (r, h) in enumerate(((0.42, 0.6), (0.34, 0.55), (0.27, 0.55), (0.2, 0.5), (0.14, 0.45), (0.09, 0.4))):
+        for a in range(3):
+            ang = math.radians(a * 120 + i * 10)
+            cyl('wing', r * 0.55, h, (math.cos(ang) * r * 0.5, math.sin(ang) * r * 0.5, z + h / 2),
+                glass if a % 2 else steel, 8)
+        cyl('core', r * 0.6, h, (0, 0, z + h / 2), steel, 12)
+        z += h
+    cyl('spire', 0.04, 0.8, (0, 0, z + 0.4), steel, 8, r2=0.005)
+    ball('palm', 0.12, (0.7, -0.5, 0.45), mat('dpalm', '4E9A4A'), scale=(1.4, 1.4, 0.5))
+    cyl('palmT', 0.025, 0.35, (0.7, -0.5, 0.28), mat('dtrunk', '9A7045'), 6)
+
+
+def agra():
+    marble, shade = mat('tajMarble', 'F7F3EC'), mat('tajShade', 'DCD3C6')
+    base('B9D19A')
+    box('plinth', (1.6, 1.6, 0.12), (0, 0, 0.18), shade, 0.02)
+    box('hall', (0.9, 0.9, 0.6), (0, 0, 0.54), marble, 0.04)
+    for (x, y) in ((0, -0.46), (0, 0.46), (-0.46, 0), (0.46, 0)):
+        box('iwan', (0.3 if y else 0.04, 0.04 if y else 0.3, 0.4), (x, y, 0.5), shade, 0.01)
+    cyl('drum', 0.28, 0.2, (0, 0, 0.94), marble, 24)
+    ball('dome', 0.36, (0, 0, 1.2), marble, scale=(1, 1, 1.15))
+    cone('finial', 0.04, 0.3, (0, 0, 1.68), mat('tajGold', 'E0B040'), verts=8)
+    for (x, y) in ((-0.32, -0.32), (0.32, -0.32), (-0.32, 0.32), (0.32, 0.32)):
+        ball('chhatri', 0.1, (x, y, 0.92), marble)
+    for (x, y) in ((-0.72, -0.72), (0.72, -0.72), (-0.72, 0.72), (0.72, 0.72)):
+        cyl('minaret', 0.06, 1.2, (x, y, 0.84), marble, 12)
+        ball('mtop', 0.08, (x, y, 1.48), marble)
+    box('pool', (0.18, 0.7, 0.02), (0, -0.85, 0.13), mat('tajPool', '6EC3E0'), 0.01)
+
+
+def beijing():
+    red, blue, gold = mat('thRed', 'B8372E'), mat('thBlue', '2E5C9E'), mat('thGold', 'E0B040')
+    white = mat('thWhite', 'EEE8DC')
+    base('C9C3B3')
+    for i, r in enumerate((0.95, 0.8, 0.65)):
+        cyl('terrace', r, 0.1, (0, 0, 0.17 + i * 0.1), white, 24)
+    z = 0.42
+    for i, (r, h) in enumerate(((0.45, 0.32), (0.36, 0.25), (0.26, 0.22))):
+        cyl('hall', r * 0.75, h, (0, 0, z + h / 2), red, 16)
+        cyl('roof', r, 0.14, (0, 0, z + h + 0.07), blue, 24, r2=r * 0.55)
+        z += h + 0.14
+    ball('knob', 0.07, (0, 0, z + 0.05), gold)
+
+
+def cape_town():
+    rock, green = mat('tmRock', '8C7D6A'), mat('tmGreen', '7FA35E')
+    cyl('base', 1.1, 0.1, (0, 0, 0.05), mat('ctSea', '5FB4C2'), 24)
+    box('mesa', (1.5, 0.7, 0.75), (0, 0.2, 0.45), rock, 0.15)
+    box('slope', (1.7, 0.9, 0.3), (0, 0.15, 0.2), green, 0.15)
+    box('cloud', (1.3, 0.5, 0.08), (0, 0.2, 0.86), mat('tmCloud', 'F7F7F5'), 0.04)
+    for i, c in enumerate(('E0533D', 'F2C23D', '3A6EA5', '6CBF62')):
+        box('house', (0.16, 0.16, 0.16), (-0.6 + i * 0.22, -0.55, 0.18), mat(f'bokaap{i}', c), 0.02)
+    cyl('light', 0.06, 0.5, (0.8, -0.6, 0.35), mat('ctLight', 'F2F0EA'), 10)
+    cyl('lightTop', 0.07, 0.08, (0.8, -0.6, 0.64), mat('ctLightR', 'D8342C'), 10)
+
+
+def antarctica():
+    ice, snow = mat('anIce', 'CFE6F2'), mat('anSnow', 'F6FAFC')
+    cyl('base', 1.1, 0.1, (0, 0, 0.05), mat('anSea', '5E9EC2'), 24)
+    ball('floe', 0.95, (0, 0, 0.0), snow, scale=(1, 1, 0.22))
+    cyl('berg', 0.35, 0.7, (-0.5, 0.35, 0.4), ice, 5, r2=0.12)
+    cyl('berg2', 0.22, 0.45, (0.55, 0.5, 0.3), ice, 5, r2=0.06)
+    box('station', (0.7, 0.36, 0.28), (0.15, -0.1, 0.38), mat('anOrange', 'E8743B'), 0.04)
+    for s in (-1, 1):
+        box('leg', (0.05, 0.05, 0.2), (0.15 + s * 0.28, -0.1, 0.18), mat('anGrey', '8D99A3'), 0)
+    box('window', (0.5, 0.02, 0.07), (0.15, -0.29, 0.42), mat('anGlass', '355A7A'), 0)
+    cyl('dish', 0.12, 0.03, (0.35, -0.05, 0.62), mat('anGrey', '8D99A3'), 16, rot=(30, 0, 0))
+    cyl('pole', 0.015, 0.5, (-0.25, -0.5, 0.35), mat('anGrey', '8D99A3'), 6)
+    box('flag', (0.18, 0.01, 0.1), (-0.16, -0.5, 0.55), mat('anFlag', '3A6EA5'), 0)
+    black, white, beak = mat('pgBlack', '22262C'), mat('pgWhite', 'F4F4F2'), mat('pgBeak', 'F2A03D')
+    for (x, y) in ((-0.55, -0.35), (-0.4, -0.5), (-0.7, -0.15)):
+        ball('pbody', 0.09, (x, y, 0.28), black, scale=(1, 0.9, 1.5))
+        ball('pbelly', 0.07, (x, y - 0.03, 0.27), white, scale=(1, 0.8, 1.4))
+        ball('phead', 0.06, (x, y, 0.44), black)
+        cone('pbeak', 0.02, 0.06, (x, y - 0.06, 0.44), beak, rot=(90, 0, 0), verts=6)
+
+
+def machu_picchu():
+    stone, grass, peak = mat('mpStone', 'A9A08E'), mat('mpGrass', '7DAA56'), mat('mpPeak', '5E7F48')
+    base('8FB36A')
+    for i in range(4):
+        box('terrace', (1.6 - i * 0.25, 1.2 - i * 0.18, 0.12), (0.1 * i, 0.1 * i, 0.16 + i * 0.12), grass, 0.03)
+    for (x, y) in ((-0.3, -0.2), (0.0, -0.3), (0.25, -0.1), (-0.1, 0.1)):
+        box('ruin', (0.22, 0.16, 0.14), (x, y, 0.6), stone, 0.01)
+    cone('huayna', 0.55, 1.6, (0.45, 0.45, 0.85), peak, verts=7)
+    cone('huaynaTop', 0.18, 0.4, (0.45, 0.45, 1.55), stone, verts=7)
+    ball('llama', 0.06, (-0.55, -0.45, 0.32), mat('llama', 'F2EDE4'), scale=(1.6, 1, 1))
+    box('llamaNeck', (0.04, 0.04, 0.14), (-0.62, -0.45, 0.42), mat('llama', 'F2EDE4'), 0.01)
+
+
+def mexico():
+    stone, temple = mat('ccStone', 'C8B48A'), mat('ccTemple', 'A8946C')
+    base('9CC27A')
+    for i in range(6):
+        s = 1.3 - i * 0.18
+        box('step', (s, s, 0.16), (0, 0, 0.2 + i * 0.16), stone, 0.01)
+    box('stair', (0.24, 0.6, 0.9), (0, -0.4, 0.55), temple, 0.01, rot=(-38, 0, 0))
+    box('temple', (0.38, 0.38, 0.28), (0, 0, 1.24), temple, 0.02)
+    box('door', (0.12, 0.02, 0.16), (0, -0.2, 1.2), mat('ccDark', '3D3226'), 0)
+    for (x, y) in ((-0.8, 0.7), (0.85, 0.6), (0.8, -0.7)):
+        cyl('trunk', 0.03, 0.3, (x, y, 0.25), mat('ccTrunk', '7A5E40'), 6)
+        ball('crown', 0.14, (x, y, 0.44), mat('ccLeaf', '4E8F3E'))
+
+
+def san_francisco():
+    red, sea = mat('ggRed', 'D2553A'), mat('ggSea', '5FB4C2')
+    cyl('base', 1.1, 0.1, (0, 0, 0.05), sea, 24)
+    for x in (-0.45, 0.45):
+        for y in (-0.06, 0.06):
+            box('pylon', (0.07, 0.07, 1.3), (x, y, 0.75), red, 0.01)
+        for z in (0.7, 1.05, 1.35):
+            box('brace', (0.08, 0.16, 0.05), (x, 0, z), red, 0.01)
+    box('deck', (2.1, 0.18, 0.06), (0, 0, 0.5), red, 0.01)
+    for y in (-0.08, 0.08):
+        pts = []
+        for i in range(21):
+            t = i / 20
+            x = -1.05 + 2.1 * t
+            if abs(x) <= 0.45:
+                z = 0.55 + 0.85 * (x / 0.45) ** 2
+            else:
+                z = 1.4 - 0.85 * (abs(x) - 0.45) / 0.6
+            pts.append((x, y, z))
+        for (a, b) in zip(pts, pts[1:]):
+            mid = ((a[0] + b[0]) / 2, y, (a[2] + b[2]) / 2)
+            ln = math.dist(a, b)
+            ang = math.degrees(math.atan2(b[2] - a[2], b[0] - a[0]))
+            box('cable', (ln, 0.02, 0.02), mid, red, 0, rot=(0, -ang, 0))
+    box('hill', (0.5, 0.6, 0.25), (-0.95, 0.5, 0.15), mat('ggHill', '8FAF6A'), 0.1)
+
+
 # ---------------------------------------------------------------- plane & orchard
 
 def plane():
@@ -187,6 +353,9 @@ def basket():
 BUILDS = {
     'landmark_istanbul': istanbul, 'landmark_paris': paris, 'landmark_rome': rome, 'landmark_tokyo': tokyo,
     'landmark_cairo': cairo, 'landmark_new_york': new_york, 'landmark_rio': rio, 'landmark_sydney': sydney,
+    'landmark_london': london, 'landmark_moscow': moscow, 'landmark_dubai': dubai, 'landmark_agra': agra,
+    'landmark_beijing': beijing, 'landmark_cape_town': cape_town, 'landmark_antarctica': antarctica,
+    'landmark_machu_picchu': machu_picchu, 'landmark_mexico': mexico, 'landmark_san_francisco': san_francisco,
     'plane': plane, 'bucket': bucket, 'basket': basket,
 }
 

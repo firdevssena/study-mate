@@ -51,11 +51,14 @@ void main() {
       );
 
   group('catalog', () {
-    test('World Tour: eight cities, each with a time zone and a pin on the map', () {
+    test('World Tour: eighteen cities on all seven continents, each with a time zone and a pin', () {
       expect(tour.name.of('tr'), 'Dünya Turu');
       expect(tour.sceneType, SceneType.worldTour);
-      expect(tour.levels.map((l) => l.id.split('.').last),
-          ['istanbul', 'paris', 'rome', 'tokyo', 'cairo', 'new_york', 'rio', 'sydney']);
+      expect(tour.levels.map((l) => l.id.split('.').last), [
+        'istanbul', 'paris', 'london', 'rome', 'moscow', 'tokyo', 'beijing', 'cairo', 'dubai', 'agra', //
+        'new_york', 'san_francisco', 'mexico', 'rio', 'machu_picchu', 'cape_town', 'sydney', 'antarctica',
+      ]);
+      expect({for (final l in tour.levels) l.place!.continent}, hasLength(7));
       for (final l in tour.levels) {
         final p = l.place!;
         expect(p.tz, isNotNull, reason: l.id);
@@ -81,7 +84,7 @@ void main() {
     });
 
     test('every city has its own stamp design', () {
-      final shapes = {for (final l in tour.levels) TourRules.stampFor(l)};
+      final shapes = {for (final l in tour.levels) (TourRules.stampFor(l), CityInfo.inkFor(l.id, l.order))};
       expect(shapes, hasLength(tour.levels.length));
     });
   });
@@ -191,7 +194,7 @@ void main() {
     await settle(3);
     expect(find.text('Pasaport'), findsWidgets);
     expect(find.textContaining('Ziyaret:'), findsOneWidget);
-    expect(find.text('Henüz gidilmedi'), findsNWidgets(7));
+    expect(find.text('Henüz gidilmedi'), findsNWidgets(17));
     expect(find.text('Burada 25 dk çalıştın'), findsOneWidget);
 
     expect(tester.takeException(), isNull);

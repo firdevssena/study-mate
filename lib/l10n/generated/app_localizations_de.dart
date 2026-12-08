@@ -1413,4 +1413,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get seeAll => 'Ansehen';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben ist eigentlich der Name der großen Glocke im Uhrturm.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'Die Basilius-Kathedrale hat neun Kapellen, jede mit eigener Kuppel.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'Der Burj Khalifa ist mit 828 Metern das höchste Gebäude der Welt.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'Der weiße Marmor des Taj Mahal scheint von morgens bis abends die Farbe zu wechseln.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'Der Himmelstempel wurde ohne einen einzigen Nagel gebaut.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'Der Tafelberg ist einer der ältesten Berge der Erde.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'In der Antarktis lagern etwa 70 % des Süßwassers der Erde.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu wurde von den Inka ganz ohne Mörtel erbaut.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'Zur Tagundnachtgleiche gleitet eine Schattenschlange die Treppe von Chichén Itzá hinab.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'Die Golden Gate Bridge ist in einer Farbe namens „International Orange“ gestrichen.';
+
+  @override
+  String get stampAntarctica => 'Antarktis';
+
+  @override
+  String get stampAntarcticaHow => 'Lerne in der Antarktis.';
 }

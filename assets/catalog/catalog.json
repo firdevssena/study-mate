@@ -618,8 +618,43 @@
           }
         },
         {
-          "id": "countries.rome",
+          "id": "countries.london",
           "order": 2,
+          "emoji": "💂",
+          "name": {
+            "tr": "Londra",
+            "en": "London",
+            "de": "London",
+            "es": "Londres",
+            "fr": "Londres",
+            "it": "Londra",
+            "pt": "Londres",
+            "ru": "Лондон",
+            "ar": "لندن",
+            "hi": "लंदन",
+            "ja": "ロンドン",
+            "ko": "런던",
+            "zh": "伦敦",
+            "id": "London"
+          },
+          "requiredMinutes": 120,
+          "coinPrice": 100,
+          "adUnlockable": true,
+          "sprite": "london",
+          "place": {
+            "motion": "pin",
+            "x": 0.4996,
+            "y": 0.2867,
+            "size": 0.03,
+            "tz": "Europe/London",
+            "lat": 51.51,
+            "lon": -0.13,
+            "continent": "europe"
+          }
+        },
+        {
+          "id": "countries.rome",
+          "order": 3,
           "emoji": "🏛️",
           "name": {
             "tr": "Roma",
@@ -653,8 +688,43 @@
           }
         },
         {
+          "id": "countries.moscow",
+          "order": 4,
+          "emoji": "🪆",
+          "name": {
+            "tr": "Moskova",
+            "en": "Moscow",
+            "de": "Moskau",
+            "es": "Moscú",
+            "fr": "Moscou",
+            "it": "Mosca",
+            "pt": "Moscou",
+            "ru": "Москва",
+            "ar": "موسكو",
+            "hi": "मॉस्को",
+            "ja": "モスクワ",
+            "ko": "모스크바",
+            "zh": "莫斯科",
+            "id": "Moskwa"
+          },
+          "requiredMinutes": 270,
+          "coinPrice": 220,
+          "adUnlockable": true,
+          "sprite": "moscow",
+          "place": {
+            "motion": "pin",
+            "x": 0.6045,
+            "y": 0.2581,
+            "size": 0.03,
+            "tz": "Europe/Moscow",
+            "lat": 55.75,
+            "lon": 37.62,
+            "continent": "europe"
+          }
+        },
+        {
           "id": "countries.tokyo",
-          "order": 3,
+          "order": 5,
           "emoji": "🗼",
           "name": {
             "tr": "Tokyo",
@@ -688,8 +758,43 @@
           }
         },
         {
+          "id": "countries.beijing",
+          "order": 6,
+          "emoji": "🏮",
+          "name": {
+            "tr": "Pekin",
+            "en": "Beijing",
+            "de": "Peking",
+            "es": "Pekín",
+            "fr": "Pékin",
+            "it": "Pechino",
+            "pt": "Pequim",
+            "ru": "Пекин",
+            "ar": "بكين",
+            "hi": "बीजिंग",
+            "ja": "北京",
+            "ko": "베이징",
+            "zh": "北京",
+            "id": "Beijing"
+          },
+          "requiredMinutes": 480,
+          "coinPrice": 400,
+          "adUnlockable": true,
+          "sprite": "beijing",
+          "place": {
+            "motion": "pin",
+            "x": 0.8233,
+            "y": 0.3582,
+            "size": 0.03,
+            "tz": "Asia/Shanghai",
+            "lat": 39.9,
+            "lon": 116.4,
+            "continent": "asia"
+          }
+        },
+        {
           "id": "countries.cairo",
-          "order": 4,
+          "order": 7,
           "emoji": "🐫",
           "name": {
             "tr": "Kahire",
@@ -723,8 +828,78 @@
           }
         },
         {
+          "id": "countries.dubai",
+          "order": 8,
+          "emoji": "🏙️",
+          "name": {
+            "tr": "Dubai",
+            "en": "Dubai",
+            "de": "Dubai",
+            "es": "Dubái",
+            "fr": "Dubaï",
+            "it": "Dubai",
+            "pt": "Dubai",
+            "ru": "Дубай",
+            "ar": "دبي",
+            "hi": "दुबई",
+            "ja": "ドバイ",
+            "ko": "두바이",
+            "zh": "迪拜",
+            "id": "Dubai"
+          },
+          "requiredMinutes": 700,
+          "coinPrice": 580,
+          "adUnlockable": true,
+          "sprite": "dubai",
+          "place": {
+            "motion": "pin",
+            "x": 0.6535,
+            "y": 0.4392,
+            "size": 0.03,
+            "tz": "Asia/Dubai",
+            "lat": 25.2,
+            "lon": 55.27,
+            "continent": "asia"
+          }
+        },
+        {
+          "id": "countries.agra",
+          "order": 9,
+          "emoji": "🪷",
+          "name": {
+            "tr": "Agra",
+            "en": "Agra",
+            "de": "Agra",
+            "es": "Agra",
+            "fr": "Agra",
+            "it": "Agra",
+            "pt": "Agra",
+            "ru": "Агра",
+            "ar": "أغرا",
+            "hi": "आगरा",
+            "ja": "アーグラ",
+            "ko": "아그라",
+            "zh": "阿格拉",
+            "id": "Agra"
+          },
+          "requiredMinutes": 800,
+          "coinPrice": 650,
+          "adUnlockable": true,
+          "sprite": "agra",
+          "place": {
+            "motion": "pin",
+            "x": 0.7168,
+            "y": 0.4288,
+            "size": 0.03,
+            "tz": "Asia/Kolkata",
+            "lat": 27.18,
+            "lon": 78.04,
+            "continent": "asia"
+          }
+        },
+        {
           "id": "countries.new_york",
-          "order": 5,
+          "order": 10,
           "emoji": "🗽",
           "name": {
             "tr": "New York",
@@ -758,8 +933,78 @@
           }
         },
         {
+          "id": "countries.san_francisco",
+          "order": 11,
+          "emoji": "🌉",
+          "name": {
+            "tr": "San Francisco",
+            "en": "San Francisco",
+            "de": "San Francisco",
+            "es": "San Francisco",
+            "fr": "San Francisco",
+            "it": "San Francisco",
+            "pt": "San Francisco",
+            "ru": "Сан-Франциско",
+            "ar": "سان فرانسيسكو",
+            "hi": "सैन फ़्रांसिस्को",
+            "ja": "サンフランシスコ",
+            "ko": "샌프란시스코",
+            "zh": "旧金山",
+            "id": "San Francisco"
+          },
+          "requiredMinutes": 1050,
+          "coinPrice": 850,
+          "adUnlockable": true,
+          "sprite": "san_francisco",
+          "place": {
+            "motion": "pin",
+            "x": 0.1599,
+            "y": 0.3705,
+            "size": 0.03,
+            "tz": "America/Los_Angeles",
+            "lat": 37.77,
+            "lon": -122.42,
+            "continent": "northAmerica"
+          }
+        },
+        {
+          "id": "countries.mexico",
+          "order": 12,
+          "emoji": "🌮",
+          "name": {
+            "tr": "Chichén Itzá",
+            "en": "Chichén Itzá",
+            "de": "Chichén Itzá",
+            "es": "Chichén Itzá",
+            "fr": "Chichén Itzá",
+            "it": "Chichén Itzá",
+            "pt": "Chichén Itzá",
+            "ru": "Чичен-Ица",
+            "ar": "تشيتشن إيتزا",
+            "hi": "चिचेन इत्ज़ा",
+            "ja": "チチェン・イッツァ",
+            "ko": "치첸이트사",
+            "zh": "奇琴伊察",
+            "id": "Chichén Itzá"
+          },
+          "requiredMinutes": 1200,
+          "coinPrice": 950,
+          "adUnlockable": true,
+          "sprite": "mexico",
+          "place": {
+            "motion": "pin",
+            "x": 0.254,
+            "y": 0.4628,
+            "size": 0.03,
+            "tz": "America/Merida",
+            "lat": 20.68,
+            "lon": -88.57,
+            "continent": "northAmerica"
+          }
+        },
+        {
           "id": "countries.rio",
-          "order": 6,
+          "order": 13,
           "emoji": "🏖️",
           "name": {
             "tr": "Rio de Janeiro",
@@ -793,8 +1038,78 @@
           }
         },
         {
+          "id": "countries.machu_picchu",
+          "order": 14,
+          "emoji": "🦙",
+          "name": {
+            "tr": "Machu Picchu",
+            "en": "Machu Picchu",
+            "de": "Machu Picchu",
+            "es": "Machu Picchu",
+            "fr": "Machu Picchu",
+            "it": "Machu Picchu",
+            "pt": "Machu Picchu",
+            "ru": "Мачу-Пикчу",
+            "ar": "ماتشو بيتشو",
+            "hi": "माचू पिच्चू",
+            "ja": "マチュ・ピチュ",
+            "ko": "마추픽추",
+            "zh": "马丘比丘",
+            "id": "Machu Picchu"
+          },
+          "requiredMinutes": 1800,
+          "coinPrice": 1450,
+          "adUnlockable": true,
+          "sprite": "machu_picchu",
+          "place": {
+            "motion": "pin",
+            "x": 0.2985,
+            "y": 0.6317,
+            "size": 0.03,
+            "tz": "America/Lima",
+            "lat": -13.16,
+            "lon": -72.55,
+            "continent": "southAmerica"
+          }
+        },
+        {
+          "id": "countries.cape_town",
+          "order": 15,
+          "emoji": "🌊",
+          "name": {
+            "tr": "Cape Town",
+            "en": "Cape Town",
+            "de": "Kapstadt",
+            "es": "Ciudad del Cabo",
+            "fr": "Le Cap",
+            "it": "Città del Capo",
+            "pt": "Cidade do Cabo",
+            "ru": "Кейптаун",
+            "ar": "كيب تاون",
+            "hi": "केप टाउन",
+            "ja": "ケープタウン",
+            "ko": "케이프타운",
+            "zh": "开普敦",
+            "id": "Cape Town"
+          },
+          "requiredMinutes": 2100,
+          "coinPrice": 1650,
+          "adUnlockable": true,
+          "sprite": "cape_town",
+          "place": {
+            "motion": "pin",
+            "x": 0.5512,
+            "y": 0.7405,
+            "size": 0.03,
+            "tz": "Africa/Johannesburg",
+            "lat": -33.92,
+            "lon": 18.42,
+            "continent": "africa"
+          }
+        },
+        {
           "id": "countries.sydney",
-          "order": 7,
+          "order": 16,
           "emoji": "🦘",
           "name": {
             "tr": "Sidney",
@@ -825,6 +1140,41 @@
             "lat": -33.87,
             "lon": 151.2,
             "continent": "oceania"
+          }
+        },
+        {
+          "id": "countries.antarctica",
+          "order": 17,
+          "emoji": "🐧",
+          "name": {
+            "tr": "Antarktika",
+            "en": "Antarctica",
+            "de": "Antarktis",
+            "es": "Antártida",
+            "fr": "Antarctique",
+            "it": "Antartide",
+            "pt": "Antártida",
+            "ru": "Антарктида",
+            "ar": "القارة القطبية الجنوبية",
+            "hi": "अंटार्कटिका",
+            "ja": "南極",
+            "ko": "남극",
+            "zh": "南极洲",
+            "id": "Antarktika"
+          },
+          "requiredMinutes": 3000,
+          "coinPrice": 2400,
+          "adUnlockable": true,
+          "sprite": "antarctica",
+          "place": {
+            "motion": "pin",
+            "x": 0.3417,
+            "y": 0.9308,
+            "size": 0.03,
+            "tz": "Antarctica/Palmer",
+            "lat": -63.4,
+            "lon": -57.0,
+            "continent": "antarctica"
           }
         }
       ],

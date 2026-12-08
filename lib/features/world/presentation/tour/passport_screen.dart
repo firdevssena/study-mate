@@ -250,7 +250,7 @@ class _StampCard extends StatelessWidget {
                         size: Size.infinite,
                         painter: StampPainter(
                           shape: TourRules.stampFor(plot.level),
-                          ink: CityInfo.ink(plot.level.order),
+                          ink: CityInfo.inkFor(plot.level.id, plot.level.order),
                           icon: visited == null ? '?' : plot.level.emoji,
                           name: name,
                           date: date,

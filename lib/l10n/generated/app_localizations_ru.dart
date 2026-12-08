@@ -1403,4 +1403,78 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get seeAll => 'Смотреть';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Биг-Бен — это на самом деле название большого колокола в часовой башне.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'В храме Василия Блаженного девять церквей, и у каждой свой купол.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'Бурдж-Халифа — самое высокое здание в мире: 828 метров.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'Белый мрамор Тадж-Махала будто меняет цвет от рассвета до заката.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => 'Храм Неба построен без единого гвоздя.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown => 'Столовая гора — одна из старейших гор на Земле.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'В Антарктиде хранится около 70 % пресной воды Земли.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Мачу-Пикчу построили инки без всякого раствора.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'В дни равноденствия по лестнице Чичен-Ицы ползёт змея из тени.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'Мост Золотые Ворота окрашен в цвет «международный оранжевый».';
+
+  @override
+  String get stampAntarctica => 'Антарктида';
+
+  @override
+  String get stampAntarcticaHow => 'Позанимайся в Антарктиде.';
 }

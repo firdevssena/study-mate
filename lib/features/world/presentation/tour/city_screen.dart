@@ -269,7 +269,7 @@ class _CityScreenState extends ConsumerState<CityScreen>
                               child: CustomPaint(
                                 painter: StampPainter(
                                   shape: TourRules.stampFor(level),
-                                  ink: CityInfo.ink(level.order),
+                                  ink: CityInfo.inkFor(level.id, level.order),
                                   icon: level.emoji,
                                   name: name,
                                   date: DateFormat.yMMMd(context.lang)

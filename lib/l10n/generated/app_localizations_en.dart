@@ -1399,4 +1399,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeAll => 'See';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben is actually the name of the great bell inside the clock tower.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'St Basil\'s Cathedral has nine chapels, each topped by its own dome.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'The Burj Khalifa is the tallest building in the world, at 828 metres.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'The Taj Mahal\'s white marble seems to change colour from dawn to dusk.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'The Temple of Heaven was built without a single nail.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'Table Mountain is one of the oldest mountains on Earth.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'Antarctica holds about 70% of all the fresh water on Earth.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu was built by the Incas without using mortar.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'At the equinox, a shadow serpent slides down Chichén Itzá\'s stairs.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'The Golden Gate Bridge is painted a colour called International Orange.';
+
+  @override
+  String get stampAntarctica => 'Antarctica';
+
+  @override
+  String get stampAntarcticaHow => 'Study in Antarctica.';
 }

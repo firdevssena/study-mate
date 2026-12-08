@@ -37,6 +37,7 @@ enum SpecialStamp {
   frequentFlyer,
   goldFlyer,
   worldTour,
+  antarctica,
 }
 
 class PassportRules {
@@ -57,6 +58,7 @@ class PassportRules {
     'northAmerica': SpecialStamp.northAmerica,
     'southAmerica': SpecialStamp.southAmerica,
     'oceania': SpecialStamp.oceania,
+    'antarctica': SpecialStamp.antarctica,
   };
 
   static String emoji(SpecialStamp s) => switch (s) {
@@ -67,6 +69,7 @@ class PassportRules {
         SpecialStamp.northAmerica => '🦅',
         SpecialStamp.southAmerica => '🦜',
         SpecialStamp.oceania => '🐨',
+        SpecialStamp.antarctica => '🐧',
         SpecialStamp.equator => '🧭',
         SpecialStamp.longHaul => '🌏',
         SpecialStamp.nightLanding => '🌙',

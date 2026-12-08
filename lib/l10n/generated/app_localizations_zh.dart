@@ -1362,4 +1362,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get seeAll => '查看';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon => '大本钟其实是钟楼里那口大钟的名字。';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow => '圣瓦西里大教堂有九座小教堂，每座都有自己的圆顶。';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai => '哈利法塔高828米，是世界上最高的建筑。';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra => '泰姬陵的白色大理石从黎明到黄昏仿佛会变换颜色。';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => '天坛的建造没有用一根钉子。';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown => '桌山是地球上最古老的山脉之一。';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica => '南极洲储存着地球上约70%的淡水。';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu => '马丘比丘是印加人不用砂浆建成的。';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico => '每逢春分秋分，奇琴伊察的台阶上会出现一条影子巨蛇。';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco => '金门大桥漆成了一种叫“国际橙”的颜色。';
+
+  @override
+  String get stampAntarctica => '南极洲';
+
+  @override
+  String get stampAntarcticaHow => '在南极洲学习。';
 }

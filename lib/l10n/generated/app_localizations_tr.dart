@@ -1392,4 +1392,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get seeAll => 'Gör';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'Big Ben aslında saat kulesinin içindeki büyük çanın adıdır.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'Aziz Vasil Katedrali\'nin dokuz şapeli var ve her birinin kendi kubbesi bulunur.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai =>
+      'Burj Khalifa 828 metreyle dünyanın en yüksek binasıdır.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'Tac Mahal\'in beyaz mermeri sabahtan akşama renk değiştiriyormuş gibi görünür.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing =>
+      'Cennet Tapınağı tek bir çivi kullanılmadan inşa edilmiştir.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown =>
+      'Masa Dağı, Dünya\'nın en yaşlı dağlarından biridir.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'Antarktika, Dünya\'daki tatlı suyun yaklaşık %70\'ini barındırır.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu =>
+      'Machu Picchu, İnkalar tarafından harç kullanılmadan inşa edildi.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'Ekinokslarda Chichén Itzá\'nın merdivenlerinden bir gölge yılan süzülür.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'Golden Gate Köprüsü \'Uluslararası Turuncu\' adlı bir renge boyanmıştır.';
+
+  @override
+  String get stampAntarctica => 'Antarktika';
+
+  @override
+  String get stampAntarcticaHow => 'Antarktika\'da çalış.';
 }

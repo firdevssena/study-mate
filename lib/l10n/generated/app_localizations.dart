@@ -2551,6 +2551,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get seeAll;
+
+  /// No description provided for @greetingLondon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get greetingLondon;
+
+  /// No description provided for @factLondon.
+  ///
+  /// In en, this message translates to:
+  /// **'Big Ben is actually the name of the great bell inside the clock tower.'**
+  String get factLondon;
+
+  /// No description provided for @greetingMoscow.
+  ///
+  /// In en, this message translates to:
+  /// **'Privet'**
+  String get greetingMoscow;
+
+  /// No description provided for @factMoscow.
+  ///
+  /// In en, this message translates to:
+  /// **'St Basil\'s Cathedral has nine chapels, each topped by its own dome.'**
+  String get factMoscow;
+
+  /// No description provided for @greetingDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Marhaba'**
+  String get greetingDubai;
+
+  /// No description provided for @factDubai.
+  ///
+  /// In en, this message translates to:
+  /// **'The Burj Khalifa is the tallest building in the world, at 828 metres.'**
+  String get factDubai;
+
+  /// No description provided for @greetingAgra.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste'**
+  String get greetingAgra;
+
+  /// No description provided for @factAgra.
+  ///
+  /// In en, this message translates to:
+  /// **'The Taj Mahal\'s white marble seems to change colour from dawn to dusk.'**
+  String get factAgra;
+
+  /// No description provided for @greetingBeijing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nǐ hǎo'**
+  String get greetingBeijing;
+
+  /// No description provided for @factBeijing.
+  ///
+  /// In en, this message translates to:
+  /// **'The Temple of Heaven was built without a single nail.'**
+  String get factBeijing;
+
+  /// No description provided for @greetingCapeTown.
+  ///
+  /// In en, this message translates to:
+  /// **'Howzit'**
+  String get greetingCapeTown;
+
+  /// No description provided for @factCapeTown.
+  ///
+  /// In en, this message translates to:
+  /// **'Table Mountain is one of the oldest mountains on Earth.'**
+  String get factCapeTown;
+
+  /// No description provided for @greetingAntarctica.
+  ///
+  /// In en, this message translates to:
+  /// **'Brrr!'**
+  String get greetingAntarctica;
+
+  /// No description provided for @factAntarctica.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica holds about 70% of all the fresh water on Earth.'**
+  String get factAntarctica;
+
+  /// No description provided for @greetingMachuPicchu.
+  ///
+  /// In en, this message translates to:
+  /// **'Hola'**
+  String get greetingMachuPicchu;
+
+  /// No description provided for @factMachuPicchu.
+  ///
+  /// In en, this message translates to:
+  /// **'Machu Picchu was built by the Incas without using mortar.'**
+  String get factMachuPicchu;
+
+  /// No description provided for @greetingMexico.
+  ///
+  /// In en, this message translates to:
+  /// **'¡Hola!'**
+  String get greetingMexico;
+
+  /// No description provided for @factMexico.
+  ///
+  /// In en, this message translates to:
+  /// **'At the equinox, a shadow serpent slides down Chichén Itzá\'s stairs.'**
+  String get factMexico;
+
+  /// No description provided for @greetingSanFrancisco.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey there'**
+  String get greetingSanFrancisco;
+
+  /// No description provided for @factSanFrancisco.
+  ///
+  /// In en, this message translates to:
+  /// **'The Golden Gate Bridge is painted a colour called International Orange.'**
+  String get factSanFrancisco;
+
+  /// No description provided for @stampAntarctica.
+  ///
+  /// In en, this message translates to:
+  /// **'Antarctica'**
+  String get stampAntarctica;
+
+  /// No description provided for @stampAntarcticaHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Study in Antarctica.'**
+  String get stampAntarcticaHow;
 }
 
 class _AppLocalizationsDelegate

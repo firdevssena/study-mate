@@ -1363,4 +1363,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get seeAll => '見る';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon => 'ビッグ・ベンは、実は時計塔の中にある大きな鐘の名前です。';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow => '聖ワシリイ大聖堂には9つの礼拝堂があり、それぞれに丸屋根があります。';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai => 'ブルジュ・ハリファは高さ828メートルで、世界一高い建物です。';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra => 'タージ・マハルの白い大理石は、夜明けから夕暮れまで色が変わって見えます。';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => '天壇は釘を一本も使わずに建てられました。';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown => 'テーブルマウンテンは地球で最も古い山のひとつです。';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica => '南極には地球の淡水の約70%があります。';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu => 'マチュ・ピチュはインカの人々がモルタルを使わずに築きました。';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico => '春分と秋分の日、チチェン・イッツァの階段を影の蛇が下ります。';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco => 'ゴールデン・ゲート・ブリッジは「インターナショナル・オレンジ」という色で塗られています。';
+
+  @override
+  String get stampAntarctica => '南極';
+
+  @override
+  String get stampAntarcticaHow => '南極で勉強しよう。';
 }

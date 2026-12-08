@@ -1388,4 +1388,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeAll => 'عرض';
+
+  @override
+  String get greetingLondon => 'Hello';
+
+  @override
+  String get factLondon =>
+      'بيغ بن هو في الحقيقة اسم الجرس الكبير داخل برج الساعة.';
+
+  @override
+  String get greetingMoscow => 'Privet';
+
+  @override
+  String get factMoscow =>
+      'لكاتدرائية القديس باسيل تسع كنائس صغيرة، لكل منها قبتها الخاصة.';
+
+  @override
+  String get greetingDubai => 'Marhaba';
+
+  @override
+  String get factDubai => 'برج خليفة هو أطول مبنى في العالم بارتفاع 828 مترًا.';
+
+  @override
+  String get greetingAgra => 'Namaste';
+
+  @override
+  String get factAgra =>
+      'يبدو أن رخام تاج محل الأبيض يتغير لونه من الفجر حتى الغسق.';
+
+  @override
+  String get greetingBeijing => 'Nǐ hǎo';
+
+  @override
+  String get factBeijing => 'بُني معبد السماء دون مسمار واحد.';
+
+  @override
+  String get greetingCapeTown => 'Howzit';
+
+  @override
+  String get factCapeTown => 'جبل الطاولة هو من أقدم الجبال على وجه الأرض.';
+
+  @override
+  String get greetingAntarctica => 'Brrr!';
+
+  @override
+  String get factAntarctica =>
+      'تحتوي القارة القطبية الجنوبية على نحو 70٪ من المياه العذبة على الأرض.';
+
+  @override
+  String get greetingMachuPicchu => 'Hola';
+
+  @override
+  String get factMachuPicchu => 'بنى الإنكا ماتشو بيتشو دون استخدام الملاط.';
+
+  @override
+  String get greetingMexico => '¡Hola!';
+
+  @override
+  String get factMexico =>
+      'في الاعتدال، تنزلق أفعى من الظل على درجات تشيتشن إيتزا.';
+
+  @override
+  String get greetingSanFrancisco => 'Hey there';
+
+  @override
+  String get factSanFrancisco =>
+      'جسر البوابة الذهبية مطلي بلون يُسمى البرتقالي الدولي.';
+
+  @override
+  String get stampAntarctica => 'القارة القطبية الجنوبية';
+
+  @override
+  String get stampAntarcticaHow => 'ادرس في القارة القطبية الجنوبية.';
 }

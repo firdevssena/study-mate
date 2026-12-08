@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'dart:ui' show ImageFilter;
+import '../application/scene_sprites.dart';
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,7 +9,7 @@ import '../../progress/application/progress_service.dart';
 import '../../timer/application/timer_controller.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../catalog/domain/catalog.dart' show SceneType;
+import '../../catalog/domain/catalog.dart' show Level, SceneType;
 import '../domain/world_scene.dart';
 
 /// Details of one building: name, opening date, minutes, and the actions
@@ -114,25 +114,9 @@ class _BuildingSheet extends ConsumerWidget {
           children: [
             Row(
               children: [
-                ExcludeSemantics(
-                  child: Opacity(
-                    opacity: unlocked ? 1 : 0.45,
-                    child: unlocked
-                        ? Text(level.emoji, style: const TextStyle(fontSize: 52))
-                        : ImageFiltered(
-                            imageFilter: ImageFilter.blur(sigmaX: 1.2, sigmaY: 1.2),
-                            child: ColorFiltered(
-                              colorFilter: const ColorFilter.matrix([
-                                0.2126, 0.7152, 0.0722, 0, 0, //
-                                0.2126, 0.7152, 0.0722, 0, 0,
-                                0.2126, 0.7152, 0.0722, 0, 0,
-                                0, 0, 0, 1, 0,
-                              ]),
-                              child: Text(level.emoji, style: const TextStyle(fontSize: 52)),
-                            ),
-                          ),
-                  ),
-                ),
+                // Exactly what the scene shows once it is unlocked: the
+                // finished 3D model (or the emoji where there is no art).
+                ExcludeSemantics(child: _ItemArt(level: level, themeId: themeId)),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -194,4 +178,29 @@ class _Line extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// The item's finished look, as drawn in the scene once unlocked.
+class _ItemArt extends ConsumerWidget {
+  const _ItemArt({required this.level, required this.themeId});
+  final Level level;
+  final String themeId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sprites = ref.watch(sceneSpritesProvider(themeId)).value ?? const {};
+    final id = level.id;
+    final sprite = level.sprite;
+    final img = [
+      sprites['landmark_${id.split('.').last}'],
+      if (sprite != null) sprites['tree_$sprite'],
+      if (sprite != null) sprites[sprite],
+    ].nonNulls.firstOrNull;
+    if (img == null) return Text(level.emoji, style: const TextStyle(fontSize: 52));
+    return SizedBox(
+      width: 84,
+      height: 84,
+      child: RawImage(image: img, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
+    );
+  }
 }

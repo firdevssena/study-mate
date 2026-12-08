@@ -390,6 +390,7 @@ class TourRenderer extends FreeRenderer {
       canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0E1A3A).withValues(alpha: 0.45 * e));
     }
 
+    final pills = <(String, Offset)>[];
     for (final p in plots) {
       final pl = p.level.place!;
       final o = pt((pl.x, pl.y));
@@ -439,13 +440,26 @@ class TourRenderer extends FreeRenderer {
           ..color = Colors.white);
       }
       canvas.restore();
-      final name = labels['name:${p.level.id}'] ?? p.level.name.of('en');
-      if (p.status == PlotStatus.locked) {
-        final label = labels[p.level.id];
-        if (label != null) drawPill(canvas, emoji, label, o.dx, o.dy + 30, fontSize: 18);
-      } else {
-        drawPill(canvas, emoji, name, o.dx, o.dy + 30, fontSize: 18);
+      final text = p.status == PlotStatus.locked
+          ? labels[p.level.id]
+          : labels['name:${p.level.id}'] ?? p.level.name.of('en');
+      if (text != null) pills.add((text, o));
+    }
+
+    // Labels last, above every landmark; one that would overlap a label
+    // already placed slides down below it.
+    final placed = <Rect>[];
+    pills.sort((a, b) => a.$2.dy.compareTo(b.$2.dy));
+    for (final (text, o) in pills) {
+      final tp = emoji.get(text, 18, color: const Color(0xFF3B3326), weight: FontWeight.w700);
+      var r = Rect.fromCenter(center: o + const Offset(0, 30), width: tp.width + 14, height: tp.height + 8);
+      for (var guard = 0; guard < 6; guard++) {
+        final hit = placed.where((q) => q.inflate(3).overlaps(r)).firstOrNull;
+        if (hit == null) break;
+        r = r.shift(Offset(0, hit.bottom + 4 - r.top));
       }
+      placed.add(r);
+      drawPill(canvas, emoji, text, r.center.dx, r.center.dy, fontSize: 18);
     }
 
     // The plane, flying the current leg while a session runs.

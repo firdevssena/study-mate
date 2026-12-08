@@ -401,16 +401,35 @@ class TourRenderer extends FreeRenderer {
         canvas.scale(s, s);
         canvas.translate(-o.dx, -o.dy);
       }
+      final mark = sprites['landmark_${p.level.id.split('.').last}'];
       if (visited) {
         final glow = 0.6 + 0.4 * math.sin(t * 2 + pl.x * 10);
-        canvas.drawCircle(o, 34, Paint()
-          ..shader = ui.Gradient.radial(o, 34, [const Color(0xFFFFE08A).withValues(alpha: 0.8 * glow), const Color(0x00FFE08A)]));
-        final mark = sprites['landmark_${p.level.id.split('.').last}'];
-        if (mark != null) {
-          drawSprite(canvas, mark, o.dx, o.dy - 18, 64);
-        } else {
-          emoji.paintCentered(canvas, p.level.emoji, o.dx, o.dy - 46, 40);
-        }
+        canvas.drawCircle(o + const Offset(0, -30), 62, Paint()
+          ..shader = ui.Gradient.radial(o + const Offset(0, -30), 62,
+              [const Color(0xFFFFE08A).withValues(alpha: 0.7 * glow), const Color(0x00FFE08A)]));
+      }
+      if (mark != null) {
+        // The city's 3D landmark on a soft shadow: full colour once visited,
+        // a faded grey model still to discover.
+        final base = o + const Offset(0, -16);
+        canvas.drawOval(Rect.fromCenter(center: base + const Offset(6, -2), width: 92, height: 26),
+            Paint()
+              ..color = Colors.black.withValues(alpha: visited ? 0.28 : 0.16)
+              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7));
+        final bob = visited ? math.sin(t * 1.6 + pl.x * 7) * 2 : 0.0;
+        drawSprite(canvas, mark, base.dx, base.dy + bob, visited ? 104 : 84,
+            paint: visited
+                ? (Paint()..filterQuality = FilterQuality.medium)
+                : (Paint()
+                  ..filterQuality = FilterQuality.medium
+                  ..colorFilter = ColorFilter.matrix(<double>[
+                    0.25, 0.6, 0.15, 0, 40, //
+                    0.25, 0.6, 0.15, 0, 40,
+                    0.25, 0.6, 0.15, 0, 50,
+                    0, 0, 0, p.status == PlotStatus.locked ? 0.45 : 0.7, 0,
+                  ])));
+      } else if (visited) {
+        emoji.paintCentered(canvas, p.level.emoji, o.dx, o.dy - 46, 40);
       }
       _pin(canvas, o, faded: p.status == PlotStatus.locked, color: visited ? c('route', 0xFFB5523B) : const Color(0xFF7D8A96));
       if (p.isSelected && p.status != PlotStatus.locked) {

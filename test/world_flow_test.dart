@@ -123,7 +123,7 @@ void main() {
     await settle(2);
     await tester.tap(find.text('Vazgeç').last); // confirm in the dialog
     await settle(3);
-    expect(find.text('Fidanın biraz soldu'), findsOneWidget);
+    expect(find.text('Son eklediğin biraz yıprandı'), findsOneWidget);
     await tester.tap(find.text('Tamam'));
     await settle(2);
 

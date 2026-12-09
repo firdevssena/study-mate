@@ -147,7 +147,20 @@ class OrchardRenderer extends FreeRenderer {
       canvas.drawCircle(Offset(x * x1(spring), skyH - 6 - y * 30), 3 + s * 4,
           Paint()..color = (s > 0.5 ? const Color(0xFFF6C1D6) : Colors.white).withValues(alpha: 0.85));
     }
-    canvas.drawRect(Rect.fromLTRB(x0(summer), skyH - 24, x1(summer), skyH + 4), Paint()..color = seaColor);
+    // The summer sea: a calm band whose ends slope into the shores, so no
+    // hard corner shows next to the hills.
+    final sa = x0(summer) - 40, sb = x1(summer) + 40, shore = (sb - sa) * 0.12;
+    canvas.drawPath(
+      Path()
+        ..moveTo(sa, skyH + 4)
+        ..quadraticBezierTo(sa + shore * 0.5, skyH - 22, sa + shore, skyH - 22)
+        ..lineTo(sb - shore, skyH - 22)
+        ..quadraticBezierTo(sb - shore * 0.5, skyH - 22, sb, skyH + 4)
+        ..close(),
+      Paint()
+        ..shader = ui.Gradient.linear(Offset(0, skyH - 22), Offset(0, skyH + 4),
+            [Color.lerp(seaColor, Colors.white, 0.25)!, seaColor]),
+    );
     hills(x0(autumn), x1(autumn), const Color(0xFFC9874A), 28, 8);
     hills(x0(autumn), x1(autumn), const Color(0xFFAD5F35), 14, 0);
     final peaks = Path()..moveTo(x0(winter), skyH + 4);

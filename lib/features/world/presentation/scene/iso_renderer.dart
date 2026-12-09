@@ -37,7 +37,7 @@ class IsoRenderer extends SceneRenderer {
   (double, double) get focus => (0.5, 0.6);
 
   @override
-  List<Color> get backdrop => const [Color(0xFFCDEBF7), Color(0xFFEAF4DF)];
+  List<Color> get backdrop => const [Color(0xFF7DB85E), Color(0xFF7DB85E)];
 
   @override
   List<Color> get eveningTint => const [Color(0x4DFF8A50), Color(0x523A2C6E)];
@@ -85,27 +85,13 @@ class IsoRenderer extends SceneRenderer {
   // ---------------------------------------------------------------- ground
 
   void _paintGround(Canvas canvas, Size size) {
-    // Sky is part of the canvas, so it pans with the island (no fixed strip).
-    canvas.drawRect(
-        Offset.zero & size,
-        Paint()
-          ..shader = ui.Gradient.linear(Offset.zero, Offset(0, size.height), backdrop));
     final s = g.spec;
     final ground = hexColor(s.groundColor, const Color(0xFF8BC86A));
     final edge = hexColor(s.edgeColor, const Color(0xFF6FAE52));
 
-    // Island cliff under the front edges.
-    final (lx, ly) = g.center(0, s.gridH - 1.0);
-    final (bx, by) = g.center(s.gridW - 1.0, s.gridH - 1.0);
-    final (rx, ry) = g.center(s.gridW - 1.0, 0);
-    final left = Offset(lx - g.tileW / 2, ly);
-    final bottom = Offset(bx, by + g.tileH / 2);
-    final right = Offset(rx + g.tileW / 2, ry);
-    final down = Offset(0, g.cliff);
-    canvas.drawPath(Path()..addPolygon([left, bottom, bottom + down, left + down], true),
-        Paint()..color = const Color(0xFF9C7A54));
-    canvas.drawPath(Path()..addPolygon([bottom, right, right + down, bottom + down], true),
-        Paint()..color = const Color(0xFF7E5F3F));
+    // Meadow to every edge of the canvas: zoomed all the way out the town
+    // still fills the screen, with no island rim or sky strip showing.
+    canvas.drawRect(Offset.zero & size, Paint()..color = Color.lerp(ground, edge, 0.3)!);
 
     final groundSprite = sprites[s.groundSprite];
     for (var y = 0; y < s.gridH; y++) {

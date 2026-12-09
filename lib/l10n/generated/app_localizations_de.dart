@@ -1489,4 +1489,70 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Lerne in der Antarktis.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Im Fokus · heute $minutes Min.';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'Online · heute $minutes Min.';
+  }
+
+  @override
+  String get socialSignInTitle => 'Lerne mit deinen Freunden';
+
+  @override
+  String get socialSignInBody =>
+      'Melde dich an, um Freunde hinzuzufügen, sie anzustupsen und zu sehen, wer gerade fokussiert. Der Rest der App funktioniert ohne Konto.';
+
+  @override
+  String get signInWithApple => 'Mit Apple anmelden';
+
+  @override
+  String get signInFailed =>
+      'Anmeldung fehlgeschlagen. Bitte versuche es erneut.';
+
+  @override
+  String get nicknameTitle => 'Wie sollen Freunde dich sehen?';
+
+  @override
+  String get nicknameHint => 'Spitzname';
+
+  @override
+  String get nicknameSave => 'Speichern';
+
+  @override
+  String get accountMenu => 'Konto';
+
+  @override
+  String get signOut => 'Abmelden';
+
+  @override
+  String get deleteAccount => 'Konto löschen';
+
+  @override
+  String get deleteAccountBody =>
+      'Dein Konto, deine Freundesliste und alles, was du gesendet hast, werden endgültig gelöscht. Dein Garten und deine Statistiken bleiben auf diesem Handy.';
+
+  @override
+  String get deleteAccountDone => 'Dein Konto wurde gelöscht.';
+
+  @override
+  String get actionFailed =>
+      'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get blockFriend => 'Blockieren';
+
+  @override
+  String get blockFriendBody =>
+      'Die Person wird entfernt und kann dich nicht mehr hinzufügen oder dir etwas senden.';
+
+  @override
+  String get reportFriend => 'Melden';
+
+  @override
+  String get reportSent => 'Danke, wir sehen uns das an.';
 }

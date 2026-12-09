@@ -1487,4 +1487,68 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Étudie en Antarctique.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Concentré · $minutes min aujourd’hui';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'En ligne · $minutes min aujourd’hui';
+  }
+
+  @override
+  String get socialSignInTitle => 'Étudie avec tes amis';
+
+  @override
+  String get socialSignInBody =>
+      'Connecte-toi pour ajouter des amis, leur faire un coucou et voir qui se concentre. Le reste de l’app fonctionne sans compte.';
+
+  @override
+  String get signInWithApple => 'Se connecter avec Apple';
+
+  @override
+  String get signInFailed => 'Connexion impossible. Réessaie.';
+
+  @override
+  String get nicknameTitle => 'Comment tes amis te verront-ils ?';
+
+  @override
+  String get nicknameHint => 'Pseudo';
+
+  @override
+  String get nicknameSave => 'Enregistrer';
+
+  @override
+  String get accountMenu => 'Compte';
+
+  @override
+  String get signOut => 'Se déconnecter';
+
+  @override
+  String get deleteAccount => 'Supprimer le compte';
+
+  @override
+  String get deleteAccountBody =>
+      'Ton compte, ta liste d’amis et tout ce que tu as envoyé seront supprimés définitivement. Ton jardin et tes statistiques restent sur ce téléphone.';
+
+  @override
+  String get deleteAccountDone => 'Ton compte a été supprimé.';
+
+  @override
+  String get actionFailed => 'Un problème est survenu. Réessaie.';
+
+  @override
+  String get blockFriend => 'Bloquer';
+
+  @override
+  String get blockFriendBody =>
+      'Cette personne sera retirée et ne pourra plus t’ajouter ni t’envoyer quoi que ce soit.';
+
+  @override
+  String get reportFriend => 'Signaler';
+
+  @override
+  String get reportSent => 'Merci, nous allons vérifier.';
 }

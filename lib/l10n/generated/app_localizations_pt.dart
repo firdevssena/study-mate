@@ -1480,4 +1480,68 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Estude na Antártida.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Focado · $minutes min hoje';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'Online · $minutes min hoje';
+  }
+
+  @override
+  String get socialSignInTitle => 'Estude com seus amigos';
+
+  @override
+  String get socialSignInBody =>
+      'Entre para adicionar amigos, cutucá-los e ver quem está focado. O resto do app funciona sem conta.';
+
+  @override
+  String get signInWithApple => 'Entrar com a Apple';
+
+  @override
+  String get signInFailed => 'Não foi possível entrar. Tente novamente.';
+
+  @override
+  String get nicknameTitle => 'Como seus amigos vão te ver?';
+
+  @override
+  String get nicknameHint => 'Apelido';
+
+  @override
+  String get nicknameSave => 'Salvar';
+
+  @override
+  String get accountMenu => 'Conta';
+
+  @override
+  String get signOut => 'Sair';
+
+  @override
+  String get deleteAccount => 'Excluir conta';
+
+  @override
+  String get deleteAccountBody =>
+      'Sua conta, sua lista de amigos e tudo o que você enviou serão excluídos para sempre. Seu jardim e suas estatísticas ficam neste telefone.';
+
+  @override
+  String get deleteAccountDone => 'Sua conta foi excluída.';
+
+  @override
+  String get actionFailed => 'Algo deu errado. Tente novamente.';
+
+  @override
+  String get blockFriend => 'Bloquear';
+
+  @override
+  String get blockFriendBody =>
+      'A pessoa será removida e não poderá mais te adicionar nem te enviar nada.';
+
+  @override
+  String get reportFriend => 'Denunciar';
+
+  @override
+  String get reportSent => 'Obrigado, vamos verificar.';
 }

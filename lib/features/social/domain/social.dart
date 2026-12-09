@@ -2,7 +2,9 @@
 /// "I'm in a room, come join". Pure data; the service decides who is real.
 library;
 
-enum Presence { offline, online, inRoom }
+/// Sorted by this order (later first): someone focusing or in a room tops
+/// the list.
+enum Presence { offline, online, focusing, inRoom }
 
 class Friend {
   const Friend({
@@ -13,8 +15,16 @@ class Friend {
     this.presence = Presence.offline,
     this.roomCode,
     this.roomTitle,
+    this.today,
+    this.week,
+    this.month,
+    this.total,
   });
   final String id, nickname, avatar, code;
+
+  /// Focus minutes a real friend shared: today, this week, this month, ever.
+  /// Null for the sample friends, whose numbers are made up from their id.
+  final int? today, week, month, total;
   final Presence presence;
 
   /// Set while [presence] is [Presence.inRoom].
@@ -33,6 +43,10 @@ class Friend {
     presence: presence ?? this.presence,
     roomCode: clearRoom ? null : (roomCode ?? this.roomCode),
     roomTitle: clearRoom ? null : (roomTitle ?? this.roomTitle),
+    today: today,
+    week: week,
+    month: month,
+    total: total,
   );
 }
 
@@ -82,14 +96,18 @@ class ChatMessage {
     required this.mine,
     this.text,
     this.reply,
+    this.quick,
     this.read = false,
-  }) : assert((text == null) != (reply == null));
+  }) : assert((text != null ? 1 : 0) + (reply != null ? 1 : 0) + (quick != null ? 1 : 0) == 1);
   final int id;
   final String friendId;
   final DateTime at;
   final bool mine;
   final String? text;
   final int? reply;
+
+  /// One of the ready-made lines (1–4), shown in the reader's language.
+  final int? quick;
   final bool read;
 
   ChatMessage markRead() => ChatMessage(
@@ -99,9 +117,13 @@ class ChatMessage {
     mine: mine,
     text: text,
     reply: reply,
+    quick: quick,
     read: true,
   );
 }
+
+/// samples: tests and previews. signedOut/needsName/signedIn: the real thing.
+enum Account { samples, signedOut, needsName, signedIn }
 
 class SocialState {
   const SocialState({
@@ -110,8 +132,16 @@ class SocialState {
     this.events = const [],
     this.messages = const [],
     this.hearted = const {},
+    this.account = Account.samples,
+    this.nickname,
   });
   final String myCode;
+
+  /// Whether friends are real (signed in) or the built-in samples.
+  final Account account;
+
+  /// My name as friends see it, once signed in.
+  final String? nickname;
 
   /// Friends whose world you left a heart in.
   final Set<String> hearted;
@@ -138,8 +168,13 @@ class SocialState {
     List<SocialEvent>? events,
     List<ChatMessage>? messages,
     Set<String>? hearted,
+    String? myCode,
+    Account? account,
+    String? nickname,
   }) => SocialState(
-    myCode: myCode,
+    myCode: myCode ?? this.myCode,
+    account: account ?? this.account,
+    nickname: nickname ?? this.nickname,
     hearted: hearted ?? this.hearted,
     friends: friends ?? this.friends,
     events: events ?? this.events,

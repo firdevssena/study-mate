@@ -1483,4 +1483,68 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Belajarlah di Antarktika.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Sedang fokus · $minutes mnt hari ini';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'Online · $minutes mnt hari ini';
+  }
+
+  @override
+  String get socialSignInTitle => 'Belajar bersama teman';
+
+  @override
+  String get socialSignInBody =>
+      'Masuk untuk menambah teman, mencolek mereka, dan melihat siapa yang sedang fokus. Bagian lain aplikasi berfungsi tanpa akun.';
+
+  @override
+  String get signInWithApple => 'Masuk dengan Apple';
+
+  @override
+  String get signInFailed => 'Gagal masuk. Coba lagi.';
+
+  @override
+  String get nicknameTitle => 'Bagaimana teman melihatmu?';
+
+  @override
+  String get nicknameHint => 'Nama panggilan';
+
+  @override
+  String get nicknameSave => 'Simpan';
+
+  @override
+  String get accountMenu => 'Akun';
+
+  @override
+  String get signOut => 'Keluar';
+
+  @override
+  String get deleteAccount => 'Hapus akun';
+
+  @override
+  String get deleteAccountBody =>
+      'Akunmu, daftar teman, dan semua yang kamu kirim akan dihapus permanen. Taman dan statistikmu tetap ada di ponsel ini.';
+
+  @override
+  String get deleteAccountDone => 'Akunmu telah dihapus.';
+
+  @override
+  String get actionFailed => 'Terjadi kesalahan. Coba lagi.';
+
+  @override
+  String get blockFriend => 'Blokir';
+
+  @override
+  String get blockFriendBody =>
+      'Dia akan dihapus dan tidak bisa menambahkanmu atau mengirim apa pun lagi.';
+
+  @override
+  String get reportFriend => 'Laporkan';
+
+  @override
+  String get reportSent => 'Terima kasih, kami akan memeriksanya.';
 }

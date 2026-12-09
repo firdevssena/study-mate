@@ -126,8 +126,10 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
     final lv = PlayerLevel.of(0);
     final board = rankBoard([
       RankEntry(id: 'me', isMe: true, minutes: mine, level: lv),
+      // Last week's minutes are only known for the samples.
       for (final f in friends)
-        RankEntry(id: f.id, minutes: RankRules.sampleMinutesBetween(f.id, lastStart, thisStart), level: lv),
+        if (f.total == null)
+          RankEntry(id: f.id, minutes: RankRules.sampleMinutesBetween(f.id, lastStart, thisStart), level: lv),
     ]);
     final place = board.indexWhere((e) => e.isMe) + 1;
     final prize = RankRules.weeklyPrize(place);

@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Friends only: a profile, a unique friend code, a mutual friend list and an
+// inbox of ready-made signals (poke, coffee, a quick line, an emoji). There is
+// no free text anywhere, so nothing needs moderating.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function friends(a, b) {
+      return exists(/databases/$(db)/documents/users/$(a)/friends/$(b));
+    }
+    function blocked(owner, other) {
+      return exists(/databases/$(db)/documents/users/$(owner)/blocked/$(other));
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if me(uid)
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() > 0
+        && request.resource.data.nickname.size() <= 20
+        && request.resource.data.code is string
+        && request.resource.data.code.size() == 6;
+      allow delete: if me(uid);
+
+      // A friendship is written on both sides; either side may end it.
+      match /friends/{fid} {
+        allow read: if me(uid);
+        allow create: if me(uid)
+          || (me(fid) && !blocked(uid, fid));
+        allow delete: if me(uid) || me(fid);
+      }
+
+      match /blocked/{other} {
+        allow read, write: if me(uid);
+      }
+
+      // What friends sent me. Only a friend who is not blocked may write,
+      // and only ready-made kinds.
+      match /inbox/{id} {
+        allow read, delete: if me(uid);
+        allow create: if signedIn()
+          && request.resource.data.from == request.auth.uid
+          && friends(uid, request.auth.uid)
+          && !blocked(uid, request.auth.uid)
+          && request.resource.data.kind in ['poke', 'coffee', 'line', 'emoji', 'added']
+          && request.resource.data.at == request.time
+          && (request.resource.data.kind != 'line'
+              || (request.resource.data.quick is int
+                  && request.resource.data.quick >= 1
+                  && request.resource.data.quick <= 4))
+          && (request.resource.data.kind != 'emoji'
+              || request.resource.data.emoji in ['❤️', '🔥', '👏']);
+      }
+
+      // My own copy of what I sent, so a chat shows both sides.
+      match /sent/{id} {
+        allow read, write: if me(uid);
+      }
+    }
+
+    // Friend code -> uid. Codes are claimed once and never reused by others.
+    match /codes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid;
+    }
+  }
+}

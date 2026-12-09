@@ -11,6 +11,13 @@ import 'social_widgets.dart';
 /// What a message says, in the reader's language.
 String messageText(AppLocalizations l, ChatMessage m) =>
     m.text ??
+    switch (m.quick) {
+      1 => l.quick1,
+      2 => l.quick2,
+      3 => l.quick3,
+      4 => l.quick4,
+      _ => null,
+    } ??
     switch (m.reply) {
       1 => l.reply1,
       2 => l.reply2,
@@ -44,10 +51,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
-  void _send(String text) {
-    if (_social.sendMessage(widget.friendId, text)) {
-      HapticFeedback.selectionClick();
-    }
+  void _quick(int i) {
+    HapticFeedback.selectionClick();
+    _social.sendQuick(widget.friendId, i);
+  }
+
+  void _emoji(String e) {
+    HapticFeedback.selectionClick();
+    _social.sendEmoji(widget.friendId, e);
   }
 
   @override
@@ -64,9 +75,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
     final chat = state.chatWith(f.id).reversed.toList();
     final status = switch (f.presence) {
-      Presence.inRoom => l.friendInRoom(f.roomTitle ?? ''),
-      Presence.online => l.friendOnline,
-      Presence.offline => l.friendOffline,
+      _ => friendStatus(l, f),
     };
     return Scaffold(
       appBar: AppBar(
@@ -122,8 +131,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 runSpacing: 6,
                 alignment: WrapAlignment.center,
                 children: [
-                  for (final q in [l.quick1, l.quick2, l.quick3, l.quick4, '❤️', '🔥', '👏'])
-                    ActionChip(label: Text(q), onPressed: () => _send(q)),
+                  for (final (i, q) in [l.quick1, l.quick2, l.quick3, l.quick4].indexed)
+                    ActionChip(label: Text(q), onPressed: () => _quick(i + 1)),
+                  for (final e in quickEmoji)
+                    ActionChip(label: Text(e), onPressed: () => _emoji(e)),
                 ],
               ),
             ),

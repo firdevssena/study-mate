@@ -2683,6 +2683,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Study in Antarctica.'**
   String get stampAntarcticaHow;
+
+  /// No description provided for @friendFocusing.
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing · {minutes} min today'**
+  String friendFocusing(int minutes);
+
+  /// No description provided for @friendOnlineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Online · {minutes} min today'**
+  String friendOnlineToday(int minutes);
+
+  /// No description provided for @socialSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study with your friends'**
+  String get socialSignInTitle;
+
+  /// No description provided for @socialSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to add friends, poke them and see who is focusing. The rest of the app works without an account.'**
+  String get socialSignInBody;
+
+  /// No description provided for @signInWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get signInWithApple;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Please try again.'**
+  String get signInFailed;
+
+  /// No description provided for @nicknameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How should friends see you?'**
+  String get nicknameTitle;
+
+  /// No description provided for @nicknameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get nicknameHint;
+
+  /// No description provided for @nicknameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get nicknameSave;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountMenu;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, friend list and everything you sent will be deleted for good. Your garden and stats stay on this phone.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get deleteAccountDone;
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get actionFailed;
+
+  /// No description provided for @blockFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockFriend;
+
+  /// No description provided for @blockFriendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They will be removed and can no longer add you or send you anything.'**
+  String get blockFriendBody;
+
+  /// No description provided for @reportFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportFriend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, we will look into it.'**
+  String get reportSent;
 }
 
 class _AppLocalizationsDelegate

@@ -1475,4 +1475,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Study in Antarctica.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Focusing · $minutes min today';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'Online · $minutes min today';
+  }
+
+  @override
+  String get socialSignInTitle => 'Study with your friends';
+
+  @override
+  String get socialSignInBody =>
+      'Sign in to add friends, poke them and see who is focusing. The rest of the app works without an account.';
+
+  @override
+  String get signInWithApple => 'Sign in with Apple';
+
+  @override
+  String get signInFailed => 'Could not sign in. Please try again.';
+
+  @override
+  String get nicknameTitle => 'How should friends see you?';
+
+  @override
+  String get nicknameHint => 'Nickname';
+
+  @override
+  String get nicknameSave => 'Save';
+
+  @override
+  String get accountMenu => 'Account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account, friend list and everything you sent will be deleted for good. Your garden and stats stay on this phone.';
+
+  @override
+  String get deleteAccountDone => 'Your account was deleted.';
+
+  @override
+  String get actionFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get blockFriend => 'Block';
+
+  @override
+  String get blockFriendBody =>
+      'They will be removed and can no longer add you or send you anything.';
+
+  @override
+  String get reportFriend => 'Report';
+
+  @override
+  String get reportSent => 'Thanks, we will look into it.';
 }

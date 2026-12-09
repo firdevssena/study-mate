@@ -1429,4 +1429,67 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => '남극에서 공부해 보세요.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return '집중 중 · 오늘 $minutes분';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return '온라인 · 오늘 $minutes분';
+  }
+
+  @override
+  String get socialSignInTitle => '친구와 함께 공부해요';
+
+  @override
+  String get socialSignInBody =>
+      '로그인하면 친구를 추가하고, 콕 찌르고, 누가 집중 중인지 볼 수 있어요. 나머지 기능은 계정 없이 사용할 수 있어요.';
+
+  @override
+  String get signInWithApple => 'Apple로 로그인';
+
+  @override
+  String get signInFailed => '로그인하지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get nicknameTitle => '친구들에게 어떻게 보일까요?';
+
+  @override
+  String get nicknameHint => '닉네임';
+
+  @override
+  String get nicknameSave => '저장';
+
+  @override
+  String get accountMenu => '계정';
+
+  @override
+  String get signOut => '로그아웃';
+
+  @override
+  String get deleteAccount => '계정 삭제';
+
+  @override
+  String get deleteAccountBody =>
+      '계정, 친구 목록, 보낸 모든 것이 영구적으로 삭제돼요. 정원과 통계는 이 휴대폰에 남아요.';
+
+  @override
+  String get deleteAccountDone => '계정이 삭제되었어요.';
+
+  @override
+  String get actionFailed => '문제가 생겼어요. 다시 시도해 주세요.';
+
+  @override
+  String get blockFriend => '차단';
+
+  @override
+  String get blockFriendBody => '친구 목록에서 제거되고 더 이상 나를 추가하거나 무언가를 보낼 수 없어요.';
+
+  @override
+  String get reportFriend => '신고';
+
+  @override
+  String get reportSent => '감사합니다. 확인해 볼게요.';
 }

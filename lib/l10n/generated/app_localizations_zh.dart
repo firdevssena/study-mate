@@ -1428,4 +1428,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => '在南极洲学习。';
+
+  @override
+  String friendFocusing(int minutes) {
+    return '专注中 · 今天 $minutes 分钟';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return '在线 · 今天 $minutes 分钟';
+  }
+
+  @override
+  String get socialSignInTitle => '和朋友一起学习';
+
+  @override
+  String get socialSignInBody => '登录后可以添加好友、戳一戳他们，并查看谁正在专注。应用的其他部分无需账号即可使用。';
+
+  @override
+  String get signInWithApple => '通过 Apple 登录';
+
+  @override
+  String get signInFailed => '登录失败，请重试。';
+
+  @override
+  String get nicknameTitle => '朋友会怎样看到你？';
+
+  @override
+  String get nicknameHint => '昵称';
+
+  @override
+  String get nicknameSave => '保存';
+
+  @override
+  String get accountMenu => '账号';
+
+  @override
+  String get signOut => '退出登录';
+
+  @override
+  String get deleteAccount => '删除账号';
+
+  @override
+  String get deleteAccountBody =>
+      '你的账号、好友列表和你发送的所有内容将被永久删除。你的花园和统计数据会保留在这部手机上。';
+
+  @override
+  String get deleteAccountDone => '你的账号已删除。';
+
+  @override
+  String get actionFailed => '出了点问题，请重试。';
+
+  @override
+  String get blockFriend => '屏蔽';
+
+  @override
+  String get blockFriendBody => '对方将被移除，并且无法再添加你或向你发送任何内容。';
+
+  @override
+  String get reportFriend => '举报';
+
+  @override
+  String get reportSent => '谢谢，我们会处理。';
 }

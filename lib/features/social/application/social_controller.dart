@@ -1,15 +1,30 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/providers.dart';
+import '../../avatar/application/character_controller.dart';
 import '../../rooms/data/room_service.dart';
 import '../../rooms/domain/room.dart';
+import '../../timer/application/timer_controller.dart';
+import '../../timer/domain/pomodoro.dart';
+import '../data/firebase_social.dart';
+import '../domain/ranking.dart';
 import '../domain/social.dart';
+import '../presentation/leaderboard_screen.dart' show mySessionsProvider;
 
-/// Friends, pokes and coffees. Until accounts exist (Phase 3, Firebase) the
-/// friends are friendly samples who poke back; the screens and rules stay
-/// the same when real people replace them.
+/// Firebase, when the app set it up; null in tests and previews, which then
+/// get the sample friends.
+final socialBackendProvider = Provider<FirebaseSocial?>((ref) => null);
+
+/// The ready-made emoji a friend can send.
+const quickEmoji = ['❤️', '🔥', '👏'];
+
+/// Friends, pokes and coffees. With Firebase these are real people behind an
+/// Apple sign-in; without it (tests, previews) friendly samples poke back.
+/// The screens and rules are the same either way.
 class SocialController extends Notifier<SocialState> {
   final _timers = <Timer>[];
   var _nextId = 1;
@@ -28,16 +43,37 @@ class SocialController extends Notifier<SocialState> {
     ('Efe', 'char:male_adventurer'),
   ];
 
+  FirebaseSocial? _remote;
+  final _subs = <StreamSubscription<Object?>>[];
+  List<Signal> _in = const [], _out = const [];
+  AppLifecycleListener? _life;
+  var _foreground = true;
+
+  /// The name Apple shared at sign-in, offered as the nickname.
+  String? suggestedName;
+
+  bool get isRemote => _remote != null;
+
   @override
   SocialState build() {
     _rnd = math.Random();
+    _remote = ref.read(socialBackendProvider);
     ref.onDispose(() {
       for (final t in _timers) {
         t.cancel();
       }
       _timers.clear();
+      _stopLive();
+      for (final s in _subs) {
+        s.cancel();
+      }
+      _life?.dispose();
       _started = false;
     });
+    if (_remote != null) {
+      _subs.add(_remote!.authChanges().listen(_onAuth));
+      return const SocialState(myCode: '', account: Account.signedOut);
+    }
     return SocialState(
       myCode: RoomRules.newCode(_rnd),
       friends: [
@@ -95,6 +131,10 @@ class SocialController extends Notifier<SocialState> {
   void start() {
     if (_started) return;
     _started = true;
+    if (_remote != null) {
+      _startPresence();
+      return;
+    }
     _later(const Duration(seconds: 25), () => _push(_event(EventKind.poke, 'f2')));
     _later(const Duration(seconds: 60), () {
       final code = RoomRules.newCode(_rnd);
@@ -124,12 +164,21 @@ class SocialController extends Notifier<SocialState> {
   /// Sends a poke (false while the cooldown runs).
   bool poke(String friendId) {
     if (!canPoke(friendId)) return false;
+    if (_remote != null) {
+      _push(_event(EventKind.poke, friendId, incoming: false));
+      unawaited(_remote!.send(friendId, 'poke').catchError((_) {}));
+      return true;
+    }
     _push(_event(EventKind.poke, friendId, incoming: false));
     _maybeAnswer(friendId);
     return true;
   }
 
   void sendCoffee(String friendId) {
+    if (_remote != null) {
+      unawaited(_remote!.send(friendId, 'coffee').catchError((_) {}));
+      return;
+    }
     _push(_event(EventKind.coffee, friendId, incoming: false));
     _maybeAnswer(friendId);
   }
@@ -168,12 +217,45 @@ class SocialController extends Notifier<SocialState> {
     return true;
   }
 
+  /// Sends one of the ready-made lines (1–4).
+  void sendQuick(String friendId, int quick) {
+    if (state.friend(friendId) == null) return;
+    if (_remote != null) {
+      unawaited(_remote!.send(friendId, 'line', quick: quick).catchError((_) {}));
+      return;
+    }
+    _addMessage(ChatMessage(
+      id: _nextMsg++,
+      friendId: friendId,
+      at: DateTime.now(),
+      mine: true,
+      quick: quick,
+      read: true,
+    ));
+    _sampleReply(friendId);
+  }
+
+  /// Sends one of [quickEmoji].
+  void sendEmoji(String friendId, String emoji) {
+    if (!quickEmoji.contains(emoji) || state.friend(friendId) == null) return;
+    if (_remote != null) {
+      unawaited(_remote!.send(friendId, 'emoji', emoji: emoji).catchError((_) {}));
+      return;
+    }
+    sendMessage(friendId, emoji);
+  }
+
+  void _sampleReply(String friendId) {
+    if (state.friend(friendId)?.presence == Presence.offline) return;
+    _later(Duration(seconds: 3 + _rnd.nextInt(4)), () => _receive(friendId, 1 + _rnd.nextInt(4)));
+  }
+
   /// Leaves a heart in a friend's world (once); it also lands in your chat
   /// with them. False when already given.
   bool sendHeart(String friendId) {
     if (state.hearted.contains(friendId) || state.friend(friendId) == null) return false;
     state = state.copyWith(hearted: {...state.hearted, friendId});
-    sendMessage(friendId, '❤️');
+    sendEmoji(friendId, '❤️');
     return true;
   }
 
@@ -200,6 +282,11 @@ class SocialController extends Notifier<SocialState> {
 
   /// Marks a friend's messages, and the events announcing them, as read.
   void markChatRead(String friendId) {
+    if (_remote != null) {
+      _setSeen('social.chatSeen.$friendId');
+      _rebuild();
+      return;
+    }
     if (state.unreadFrom(friendId) == 0) return;
     state = state.copyWith(
       messages: [
@@ -231,13 +318,244 @@ class SocialController extends Notifier<SocialState> {
     return f;
   }
 
-  void removeFriend(String id) => state = state.copyWith(
+  /// Adds a friend by code, on the server when signed in.
+  Future<Friend?> addFriendByCode(String raw) async {
+    final r = _remote;
+    if (r == null) return addFriend(raw);
+    final code = RoomRules.normalizeCode(raw);
+    if (!RoomRules.isValidCode(code) || code == state.myCode) return null;
+    if (state.friends.any((f) => f.code == code)) return null;
+    try {
+      return await r.addByCode(code);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Ends the friendship and stops them adding me again.
+  Future<void> block(String id) async {
+    if (_remote == null) return removeFriend(id);
+    await _remote!.block(id);
+  }
+
+  Future<void> report(String id, String reason) async {
+    await _remote?.report(id, reason);
+  }
+
+  void removeFriend(String id) {
+    if (_remote != null) {
+      unawaited(_remote!.removeFriend(id).catchError((_) {}));
+      return;
+    }
+    _removeLocal(id);
+  }
+
+  void _removeLocal(String id) => state = state.copyWith(
     friends: state.friends.where((f) => f.id != id).toList(),
     messages: state.messages.where((m) => m.friendId != id).toList(),
   );
 
-  void markAllRead() =>
-      state = state.copyWith(events: [for (final e in state.events) e.read ? e : e.markRead()]);
+  void markAllRead() {
+    if (_remote != null) _setSeen('social.seen');
+    state = state.copyWith(events: [for (final e in state.events) e.read ? e : e.markRead()]);
+  }
+
+  // ---- Account -------------------------------------------------------------
+
+  /// Signs in with Apple. False when cancelled or it failed.
+  Future<bool> signIn() async {
+    final r = _remote;
+    if (r == null) return false;
+    try {
+      suggestedName = await r.signInWithApple();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Sets (or changes) my nickname; creates my profile the first time.
+  Future<bool> saveNickname(String raw) async {
+    final r = _remote;
+    final name = raw.trim();
+    if (r == null || name.isEmpty || name.length > 20) return false;
+    try {
+      final p = await r.saveProfile(nickname: name, avatar: ref.read(myAvatarProvider));
+      _goLive(p);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> signOut() async {
+    final r = _remote;
+    if (r == null) return;
+    try {
+      await r.setPresence(presence: 'offline');
+    } catch (_) {}
+    await r.signOut();
+  }
+
+  /// Deletes my profile, friends and signals, then the account. False when
+  /// it failed (e.g. Apple's confirmation was cancelled).
+  Future<bool> deleteAccount() async {
+    final r = _remote;
+    if (r == null) return false;
+    try {
+      _stopLive();
+      await r.deleteAccount();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // ---- Live (Firebase) -----------------------------------------------------
+
+  Future<void> _onAuth(Object? user) async {
+    _stopLive();
+    final r = _remote!;
+    if (user == null || r.uid == null) {
+      state = const SocialState(myCode: '', account: Account.signedOut);
+      return;
+    }
+    try {
+      final p = await r.myProfile();
+      if (p == null) {
+        state = const SocialState(myCode: '', account: Account.needsName);
+      } else {
+        // Keep the avatar in step with my character.
+        _goLive(await r.saveProfile(nickname: p.nickname, avatar: ref.read(myAvatarProvider)));
+      }
+    } catch (_) {
+      state = const SocialState(myCode: '', account: Account.needsName);
+    }
+  }
+
+  final _live = <StreamSubscription<Object?>>[];
+
+  void _stopLive() {
+    for (final s in _live) {
+      s.cancel();
+    }
+    _live.clear();
+    _in = const [];
+    _out = const [];
+  }
+
+  void _goLive(Profile p) {
+    _stopLive();
+    final r = _remote!;
+    state = SocialState(myCode: p.code, account: Account.signedIn, nickname: p.nickname);
+    _live
+      ..add(r.friends().listen((fs) => state = state.copyWith(friends: fs), onError: (_) {}))
+      ..add(r.inbox().listen((s) {
+        _in = s;
+        _rebuild();
+      }, onError: (_) {}))
+      ..add(r.sent().listen((s) {
+        _out = s;
+        _rebuild();
+      }, onError: (_) {}));
+    _pushPresence();
+  }
+
+  DateTime _seen(String key) =>
+      DateTime.fromMillisecondsSinceEpoch(ref.read(sharedPreferencesProvider).getInt(key) ?? 0);
+
+  void _setSeen(String key) =>
+      ref.read(sharedPreferencesProvider).setInt(key, DateTime.now().millisecondsSinceEpoch);
+
+  /// Turns the stored signals into the events and chats the screens show.
+  void _rebuild() {
+    final seen = _seen('social.seen');
+    final events = <SocialEvent>[];
+    final chat = <ChatMessage>[];
+    var n = 0;
+    for (final s in [..._in, ..._out]..sort((a, b) => b.at.compareTo(a.at))) {
+      final kind = switch (s.kind) {
+        'poke' => EventKind.poke,
+        'coffee' => EventKind.coffee,
+        'added' => EventKind.friendAdded,
+        _ => EventKind.message,
+      };
+      final isChat = s.kind == 'line' || s.kind == 'emoji';
+      final chatSeen = _seen('social.chatSeen.${s.friendId}');
+      final read = !s.incoming ||
+          (isChat ? !s.at.isAfter(chatSeen) || openChat == s.friendId : !s.at.isAfter(seen));
+      if (isChat) {
+        chat.add(ChatMessage(
+          id: ++n,
+          friendId: s.friendId,
+          at: s.at,
+          mine: !s.incoming,
+          quick: s.kind == 'line' ? (s.quick ?? 1) : null,
+          text: s.kind == 'emoji' ? (s.emoji ?? '❤️') : null,
+          read: read,
+        ));
+        if (!s.incoming) continue;
+      } else if (!s.incoming && kind == EventKind.friendAdded) {
+        continue;
+      }
+      events.add(SocialEvent(
+        id: ++n,
+        kind: kind,
+        friendId: s.friendId,
+        at: s.at,
+        incoming: s.incoming,
+        read: read,
+      ));
+    }
+    state = state.copyWith(
+      events: events.take(50).toList(),
+      messages: chat.reversed.toList(),
+    );
+  }
+
+  /// Keeps my presence and minutes fresh while the app is open.
+  void _startPresence() {
+    _life ??= AppLifecycleListener(
+      onResume: () {
+        _foreground = true;
+        _pushPresence();
+      },
+      onPause: () {
+        _foreground = false;
+        _pushPresence();
+      },
+    );
+    ref.listen(timerControllerProvider.select((t) => t.active?.phase == Phase.focus), (_, _) {
+      _pushPresence();
+    });
+    ref.listen(mySessionsProvider, (_, _) => _pushPresence());
+    _timers.add(Timer.periodic(const Duration(minutes: 4), (_) {
+      if (_foreground) _pushPresence();
+    }));
+  }
+
+  void _pushPresence() {
+    final r = _remote;
+    if (r == null || state.account != Account.signedIn) return;
+    final focusing = ref.read(timerControllerProvider).active?.phase == Phase.focus;
+    final sessions = ref.read(mySessionsProvider).value;
+    final now = DateTime.now();
+    int? minutes(RankPeriod p) => sessions == null ? null : RankRules.minutesIn(sessions, p, now);
+    int? today;
+    if (sessions != null) {
+      final start = DateTime(now.year, now.month, now.day);
+      today = sessions.where((s) => !s.endedAt.isBefore(start)).fold<int>(0, (a, s) => a + s.minutes);
+    }
+    unawaited(r
+        .setPresence(
+          presence: focusing ? 'focusing' : (_foreground ? 'online' : 'offline'),
+          today: today,
+          week: minutes(RankPeriod.week),
+          month: minutes(RankPeriod.month),
+          total: minutes(RankPeriod.all),
+        )
+        .catchError((_) {}));
+  }
 
   /// Opens the room a friend is studying in and takes my seat there.
   Future<Room?> joinFriend(Friend f, {required String nickname, required String avatar}) async {

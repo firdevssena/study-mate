@@ -1468,4 +1468,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Antarktika\'da çalış.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'Odakta · bugün $minutes dk';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'Çevrimiçi · bugün $minutes dk';
+  }
+
+  @override
+  String get socialSignInTitle => 'Arkadaşlarınla birlikte çalış';
+
+  @override
+  String get socialSignInBody =>
+      'Arkadaş eklemek, dürtmek ve kimin odakta olduğunu görmek için giriş yap. Uygulamanın geri kalanı hesapsız çalışır.';
+
+  @override
+  String get signInWithApple => 'Apple ile giriş yap';
+
+  @override
+  String get signInFailed => 'Giriş yapılamadı. Tekrar dene.';
+
+  @override
+  String get nicknameTitle => 'Arkadaşların seni nasıl görsün?';
+
+  @override
+  String get nicknameHint => 'Takma ad';
+
+  @override
+  String get nicknameSave => 'Kaydet';
+
+  @override
+  String get accountMenu => 'Hesap';
+
+  @override
+  String get signOut => 'Çıkış yap';
+
+  @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountBody =>
+      'Hesabın, arkadaş listen ve gönderdiğin her şey kalıcı olarak silinir. Bahçen ve istatistiklerin bu telefonda kalır.';
+
+  @override
+  String get deleteAccountDone => 'Hesabın silindi.';
+
+  @override
+  String get actionFailed => 'Bir şeyler ters gitti. Tekrar dene.';
+
+  @override
+  String get blockFriend => 'Engelle';
+
+  @override
+  String get blockFriendBody =>
+      'Listenden çıkar; seni bir daha ekleyemez ve sana bir şey gönderemez.';
+
+  @override
+  String get reportFriend => 'Bildir';
+
+  @override
+  String get reportSent => 'Teşekkürler, inceleyeceğiz.';
 }

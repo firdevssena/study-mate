@@ -26,6 +26,14 @@ String eventText(AppLocalizations l, SocialEvent e, String name) => switch (e.ki
   EventKind.message => l.eventMessage(name),
 };
 
+/// "Online", "Focusing · 25 min today", "Studying · Room"...
+String friendStatus(AppLocalizations l, Friend f) => switch (f.presence) {
+  Presence.inRoom => l.friendInRoom(f.roomTitle ?? ''),
+  Presence.focusing => l.friendFocusing(f.today ?? 0),
+  Presence.online => (f.today ?? 0) > 0 ? l.friendOnlineToday(f.today!) : l.friendOnline,
+  Presence.offline => l.friendOffline,
+};
+
 void openChat(BuildContext context, Friend f) => context.push('/chat/${f.id}');
 
 /// Shares my friend code through the system share sheet.
@@ -236,7 +244,7 @@ class FriendFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dot = switch (friend.presence) {
-      Presence.inRoom => const Color(0xFFE0A33A),
+      Presence.inRoom || Presence.focusing => const Color(0xFFE0A33A),
       Presence.online => _sage,
       Presence.offline => const Color(0xFFBDB6AA),
     };
@@ -280,6 +288,9 @@ class FriendsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final t = Theme.of(context);
+    final account = ref.watch(socialProvider.select((s) => s.account));
+    if (account == Account.signedOut) return const SignInCard();
+    if (account == Account.needsName) return const NicknameCard();
     final friends = SocialRules.sorted(ref.watch(socialProvider).friends);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -302,6 +313,7 @@ class FriendsSection extends ConsumerWidget {
               icon: const Icon(Icons.person_add_alt_1, size: 18),
               label: Text(l.addFriend),
             ),
+            if (account == Account.signedIn) const AccountMenu(),
           ],
         ),
         const SizedBox(height: 4),
@@ -326,16 +338,14 @@ class _FriendTile extends ConsumerWidget {
     final t = Theme.of(context);
     final f = friend;
     final unread = ref.watch(socialProvider.select((s) => s.unreadFrom(f.id)));
-    final status = switch (f.presence) {
-      Presence.inRoom => l.friendInRoom(f.roomTitle ?? ''),
-      Presence.online => l.friendOnline,
-      Presence.offline => l.friendOffline,
-    };
+    final status = friendStatus(l, f);
+    // Real friends' worlds are not shared yet; only the samples can be visited.
+    final real = f.total != null || ref.read(socialProvider.notifier).isRemote;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
       decoration: BoxDecoration(
-        color: f.presence == Presence.inRoom
+        color: f.presence == Presence.inRoom || f.presence == Presence.focusing
             ? t.colorScheme.primary.withValues(alpha: 0.14)
             : t.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(18),
@@ -391,11 +401,12 @@ class _FriendTile extends ConsumerWidget {
                 ),
               ),
             ),
-          IconButton(
-            tooltip: l.visitWorld,
-            onPressed: () => visitFriend(context, f.id),
-            icon: const Text('🏡', style: TextStyle(fontSize: 20)),
-          ),
+          if (!real)
+            IconButton(
+              tooltip: l.visitWorld,
+              onPressed: () => visitFriend(context, f.id),
+              icon: const Text('🏡', style: TextStyle(fontSize: 20)),
+            ),
           IconButton(
             tooltip: l.poke,
             onPressed: () => pokeFriend(context, ref, f),
@@ -417,20 +428,37 @@ class _FriendTile extends ConsumerWidget {
 
   Future<void> _confirmRemove(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
-    final ok = await showDialog<bool>(
+    final social = ref.read(socialProvider.notifier);
+    final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(friend.nickname),
+        content: social.isRemote ? Text(l.blockFriendBody) : null,
+        actionsOverflowDirection: VerticalDirection.up,
+        actionsOverflowButtonSpacing: 4,
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.removeFriend)),
+          TextButton(onPressed: () => Navigator.pop(ctx, 'remove'), child: Text(l.removeFriend)),
+          if (social.isRemote) ...[
+            TextButton(onPressed: () => Navigator.pop(ctx, 'report'), child: Text(l.reportFriend)),
+            TextButton(onPressed: () => Navigator.pop(ctx, 'block'), child: Text(l.blockFriend)),
+          ],
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, false),
+            onPressed: () => Navigator.pop(ctx),
             child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
           ),
         ],
       ),
     );
-    if (ok ?? false) ref.read(socialProvider.notifier).removeFriend(friend.id);
+    switch (choice) {
+      case 'remove':
+        social.removeFriend(friend.id);
+      case 'block':
+        await social.block(friend.id);
+      case 'report':
+        await social.report(friend.id, 'user_report');
+        await social.block(friend.id);
+        if (context.mounted) _toast(context, l.reportSent);
+    }
   }
 }
 
@@ -458,9 +486,15 @@ class _AddFriendSheetState extends ConsumerState<_AddFriendSheet> {
     super.dispose();
   }
 
-  void _add() {
+  var _busy = false;
+
+  Future<void> _add() async {
     final l = context.l10n;
-    final f = ref.read(socialProvider.notifier).addFriend(_code.text);
+    if (_busy) return;
+    setState(() => _busy = true);
+    final f = await ref.read(socialProvider.notifier).addFriendByCode(_code.text);
+    if (!mounted) return;
+    setState(() => _busy = false);
     if (f == null) {
       setState(() => _error = l.friendNotFound);
       return;
@@ -542,11 +576,211 @@ class _AddFriendSheetState extends ConsumerState<_AddFriendSheet> {
                 ),
               ),
               const SizedBox(width: 10),
-              FilledButton(onPressed: _add, child: Text(l.addFriend)),
+              FilledButton(onPressed: _busy ? null : _add, child: Text(l.addFriend)),
             ],
           ),
         ],
       ),
     );
+  }
+}
+
+/// Shown on the Together tab before signing in: friends need an account,
+/// the rest of the app does not.
+class SignInCard extends ConsumerStatefulWidget {
+  const SignInCard({super.key});
+
+  @override
+  ConsumerState<SignInCard> createState() => _SignInCardState();
+}
+
+class _SignInCardState extends ConsumerState<SignInCard> {
+  var _busy = false;
+
+  Future<void> _signIn() async {
+    setState(() => _busy = true);
+    final ok = await ref.read(socialProvider.notifier).signIn();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) _toast(context, context.l10n.signInFailed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final t = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: _sage.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('👋', style: TextStyle(fontSize: 32), textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Text(
+            l.socialSignInTitle,
+            textAlign: TextAlign.center,
+            style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 6),
+          Text(l.socialSignInBody, textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: _busy ? null : _signIn,
+            icon: const Icon(Icons.apple, size: 22),
+            label: Text(l.signInWithApple),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// After the first sign-in: pick the name friends will see.
+class NicknameCard extends ConsumerStatefulWidget {
+  const NicknameCard({super.key});
+
+  @override
+  ConsumerState<NicknameCard> createState() => _NicknameCardState();
+}
+
+class _NicknameCardState extends ConsumerState<NicknameCard> {
+  late final _name = TextEditingController(
+    text: ref.read(socialProvider.notifier).suggestedName?.split(' ').first ?? '',
+  );
+  var _busy = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    setState(() => _busy = true);
+    final ok = await ref.read(socialProvider.notifier).saveNickname(_name.text);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (!ok) _toast(context, context.l10n.actionFailed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final t = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: _sage.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.nicknameTitle, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _name,
+            maxLength: 20,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              hintText: l.nicknameHint,
+              border: const OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _save(),
+          ),
+          FilledButton(onPressed: _busy ? null : _save, child: Text(l.nicknameSave)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Nickname, sign out and delete account.
+class AccountMenu extends ConsumerWidget {
+  const AccountMenu({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final social = ref.read(socialProvider.notifier);
+    return PopupMenuButton<String>(
+      tooltip: l.accountMenu,
+      icon: const Icon(Icons.more_vert),
+      onSelected: (v) async {
+        switch (v) {
+          case 'name':
+            await _rename(context, ref);
+          case 'out':
+            await social.signOut();
+          case 'delete':
+            final ok = await showDialog<bool>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text(l.deleteAccount),
+                content: Text(l.deleteAccountBody),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(ctx, false),
+                    child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+                  ),
+                  FilledButton(
+                    style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
+                    onPressed: () => Navigator.pop(ctx, true),
+                    child: Text(l.deleteAccount),
+                  ),
+                ],
+              ),
+            );
+            if (ok != true) return;
+            final done = await social.deleteAccount();
+            if (context.mounted) _toast(context, done ? l.deleteAccountDone : l.actionFailed);
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(value: 'name', child: Text(l.nicknameTitle)),
+        PopupMenuItem(value: 'out', child: Text(l.signOut)),
+        PopupMenuItem(
+          value: 'delete',
+          child: Text(l.deleteAccount, style: TextStyle(color: Colors.red.shade700)),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _rename(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
+    final c = TextEditingController(text: ref.read(socialProvider).nickname ?? '');
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.nicknameTitle),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          maxLength: 20,
+          decoration: InputDecoration(hintText: l.nicknameHint),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(l.nicknameSave)),
+        ],
+      ),
+    );
+    c.dispose();
+    if (name == null) return;
+    final ok = await ref.read(socialProvider.notifier).saveNickname(name);
+    if (!ok && context.mounted) _toast(context, l.actionFailed);
   }
 }

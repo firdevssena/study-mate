@@ -912,5 +912,38 @@
   "greetingSanFrancisco": "Hey there",
   "factSanFrancisco": "The Golden Gate Bridge is painted a colour called International Orange.",
   "stampAntarctica": "Antarctica",
-  "stampAntarcticaHow": "Study in Antarctica."
+  "stampAntarcticaHow": "Study in Antarctica.",
+  "friendFocusing": "Focusing · {minutes} min today",
+  "@friendFocusing": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "friendOnlineToday": "Online · {minutes} min today",
+  "@friendOnlineToday": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "socialSignInTitle": "Study with your friends",
+  "socialSignInBody": "Sign in to add friends, poke them and see who is focusing. The rest of the app works without an account.",
+  "signInWithApple": "Sign in with Apple",
+  "signInFailed": "Could not sign in. Please try again.",
+  "nicknameTitle": "How should friends see you?",
+  "nicknameHint": "Nickname",
+  "nicknameSave": "Save",
+  "accountMenu": "Account",
+  "signOut": "Sign out",
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "Your account, friend list and everything you sent will be deleted for good. Your garden and stats stay on this phone.",
+  "deleteAccountDone": "Your account was deleted.",
+  "actionFailed": "Something went wrong. Please try again.",
+  "blockFriend": "Block",
+  "blockFriendBody": "They will be removed and can no longer add you or send you anything.",
+  "reportFriend": "Report",
+  "reportSent": "Thanks, we will look into it."
 }

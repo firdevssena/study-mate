@@ -39,11 +39,17 @@ final leaderboardProvider = Provider.family<List<RankEntry>?, RankPeriod>((ref, 
       minutes: RankRules.minutesIn(mine, period, now),
       level: PlayerLevel.of(RankRules.minutesIn(mine, RankPeriod.all, now)),
     ),
+    // Real friends share their own minutes; samples get made-up ones.
     for (final f in friends)
       RankEntry(
         id: f.id,
-        minutes: RankRules.sampleMinutes(f.id, period, now),
-        level: PlayerLevel.of(RankRules.sampleMinutes(f.id, RankPeriod.all, now)),
+        minutes: (switch (period) {
+              RankPeriod.week => f.week,
+              RankPeriod.month => f.month,
+              RankPeriod.all => f.total,
+            }) ??
+            RankRules.sampleMinutes(f.id, period, now),
+        level: PlayerLevel.of(f.total ?? RankRules.sampleMinutes(f.id, RankPeriod.all, now)),
       ),
   ]);
 });

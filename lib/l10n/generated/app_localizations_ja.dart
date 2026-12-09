@@ -1429,4 +1429,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => '南極で勉強しよう。';
+
+  @override
+  String friendFocusing(int minutes) {
+    return '集中中・今日 $minutes 分';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'オンライン・今日 $minutes 分';
+  }
+
+  @override
+  String get socialSignInTitle => '友だちと一緒に勉強しよう';
+
+  @override
+  String get socialSignInBody =>
+      'サインインすると、友だちを追加したり、つついたり、誰が集中しているか見たりできます。ほかの機能はアカウントなしで使えます。';
+
+  @override
+  String get signInWithApple => 'Appleでサインイン';
+
+  @override
+  String get signInFailed => 'サインインできませんでした。もう一度お試しください。';
+
+  @override
+  String get nicknameTitle => '友だちにどう表示しますか？';
+
+  @override
+  String get nicknameHint => 'ニックネーム';
+
+  @override
+  String get nicknameSave => '保存';
+
+  @override
+  String get accountMenu => 'アカウント';
+
+  @override
+  String get signOut => 'サインアウト';
+
+  @override
+  String get deleteAccount => 'アカウントを削除';
+
+  @override
+  String get deleteAccountBody =>
+      'アカウント、友だちリスト、送ったものはすべて完全に削除されます。庭と統計はこの端末に残ります。';
+
+  @override
+  String get deleteAccountDone => 'アカウントを削除しました。';
+
+  @override
+  String get actionFailed => '問題が発生しました。もう一度お試しください。';
+
+  @override
+  String get blockFriend => 'ブロック';
+
+  @override
+  String get blockFriendBody => '友だちから外れ、あなたを追加したり何かを送ったりできなくなります。';
+
+  @override
+  String get reportFriend => '報告';
+
+  @override
+  String get reportSent => 'ありがとうございます。確認します。';
 }

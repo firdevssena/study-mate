@@ -1460,4 +1460,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'ادرس في القارة القطبية الجنوبية.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'في وضع التركيز · $minutes د اليوم';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'متصل · $minutes د اليوم';
+  }
+
+  @override
+  String get socialSignInTitle => 'ادرس مع أصدقائك';
+
+  @override
+  String get socialSignInBody =>
+      'سجّل الدخول لإضافة الأصدقاء ونكزهم ومعرفة من يركّز الآن. باقي التطبيق يعمل بدون حساب.';
+
+  @override
+  String get signInWithApple => 'تسجيل الدخول باستخدام Apple';
+
+  @override
+  String get signInFailed => 'تعذّر تسجيل الدخول. حاول مرة أخرى.';
+
+  @override
+  String get nicknameTitle => 'كيف تريد أن يراك أصدقاؤك؟';
+
+  @override
+  String get nicknameHint => 'الاسم المستعار';
+
+  @override
+  String get nicknameSave => 'حفظ';
+
+  @override
+  String get accountMenu => 'الحساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountBody =>
+      'سيُحذف حسابك وقائمة أصدقائك وكل ما أرسلته نهائيًا. تبقى حديقتك وإحصاءاتك على هذا الهاتف.';
+
+  @override
+  String get deleteAccountDone => 'تم حذف حسابك.';
+
+  @override
+  String get actionFailed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get blockFriend => 'حظر';
+
+  @override
+  String get blockFriendBody =>
+      'ستتم إزالته ولن يتمكن من إضافتك أو إرسال أي شيء إليك.';
+
+  @override
+  String get reportFriend => 'إبلاغ';
+
+  @override
+  String get reportSent => 'شكرًا، سنراجع الأمر.';
 }

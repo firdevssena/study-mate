@@ -1469,4 +1469,68 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'अंटार्कटिका में पढ़ाई करो।';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'फ़ोकस में · आज $minutes मिनट';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'ऑनलाइन · आज $minutes मिनट';
+  }
+
+  @override
+  String get socialSignInTitle => 'दोस्तों के साथ पढ़ाई करो';
+
+  @override
+  String get socialSignInBody =>
+      'दोस्त जोड़ने, उन्हें पोक करने और यह देखने के लिए कि कौन फ़ोकस कर रहा है, साइन इन करो। बाकी ऐप बिना खाते के चलता है।';
+
+  @override
+  String get signInWithApple => 'Apple से साइन इन करें';
+
+  @override
+  String get signInFailed => 'साइन इन नहीं हो सका। फिर से कोशिश करो।';
+
+  @override
+  String get nicknameTitle => 'दोस्त तुम्हें किस नाम से देखें?';
+
+  @override
+  String get nicknameHint => 'उपनाम';
+
+  @override
+  String get nicknameSave => 'सेव करें';
+
+  @override
+  String get accountMenu => 'खाता';
+
+  @override
+  String get signOut => 'साइन आउट';
+
+  @override
+  String get deleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get deleteAccountBody =>
+      'तुम्हारा खाता, दोस्तों की सूची और तुमने जो कुछ भी भेजा, वह हमेशा के लिए हट जाएगा। तुम्हारा बगीचा और आँकड़े इसी फ़ोन पर रहेंगे।';
+
+  @override
+  String get deleteAccountDone => 'तुम्हारा खाता हटा दिया गया।';
+
+  @override
+  String get actionFailed => 'कुछ गलत हो गया। फिर से कोशिश करो।';
+
+  @override
+  String get blockFriend => 'ब्लॉक करें';
+
+  @override
+  String get blockFriendBody =>
+      'उन्हें हटा दिया जाएगा और वे तुम्हें फिर से जोड़ या कुछ भेज नहीं पाएँगे।';
+
+  @override
+  String get reportFriend => 'रिपोर्ट करें';
+
+  @override
+  String get reportSent => 'धन्यवाद, हम इसे देखेंगे।';
 }

@@ -1477,4 +1477,68 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stampAntarcticaHow => 'Позанимайся в Антарктиде.';
+
+  @override
+  String friendFocusing(int minutes) {
+    return 'В фокусе · сегодня $minutes мин';
+  }
+
+  @override
+  String friendOnlineToday(int minutes) {
+    return 'В сети · сегодня $minutes мин';
+  }
+
+  @override
+  String get socialSignInTitle => 'Учись вместе с друзьями';
+
+  @override
+  String get socialSignInBody =>
+      'Войди, чтобы добавлять друзей, подталкивать их и видеть, кто сейчас в фокусе. Остальная часть приложения работает без аккаунта.';
+
+  @override
+  String get signInWithApple => 'Войти через Apple';
+
+  @override
+  String get signInFailed => 'Не удалось войти. Попробуй ещё раз.';
+
+  @override
+  String get nicknameTitle => 'Как тебя будут видеть друзья?';
+
+  @override
+  String get nicknameHint => 'Никнейм';
+
+  @override
+  String get nicknameSave => 'Сохранить';
+
+  @override
+  String get accountMenu => 'Аккаунт';
+
+  @override
+  String get signOut => 'Выйти';
+
+  @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountBody =>
+      'Твой аккаунт, список друзей и всё, что ты отправлял, будут удалены навсегда. Сад и статистика останутся на этом телефоне.';
+
+  @override
+  String get deleteAccountDone => 'Аккаунт удалён.';
+
+  @override
+  String get actionFailed => 'Что-то пошло не так. Попробуй ещё раз.';
+
+  @override
+  String get blockFriend => 'Заблокировать';
+
+  @override
+  String get blockFriendBody =>
+      'Человек будет удалён и больше не сможет добавить тебя или что-то отправить.';
+
+  @override
+  String get reportFriend => 'Пожаловаться';
+
+  @override
+  String get reportSent => 'Спасибо, мы проверим.';
 }

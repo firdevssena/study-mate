@@ -1,0 +1,91 @@
+/// "Renovate": the player rearranges their world by moving each item to
+/// another item's spot. A layout maps a level id to the id of the level
+/// whose spot it now takes; unlisted levels stay home. Moves are swaps,
+/// so every spot always holds exactly one item and nothing overlaps.
+library;
+
+import 'dart:convert';
+
+import '../../catalog/domain/catalog.dart';
+
+typedef WorldLayout = Map<String, String>;
+
+class LayoutRules {
+  const LayoutRules._();
+
+  /// Worlds that can be renovated. The World Tour follows real geography.
+  static bool canRenovate(StudyTheme t) => t.sceneType != SceneType.worldTour;
+
+  /// Which items may trade places: anything on a town grid, any animal in
+  /// the zoo; in the free worlds only items that move the same way (a crab
+  /// stays on the sea floor, a planet keeps orbiting).
+  static String _family(Level l) => switch (l.place?.motion) {
+        null => 'tile',
+        'crawl' || 'sidestep' || 'perch' => 'floor',
+        'cruise' || 'dash' || 'pass' || 'school' => 'water',
+        'float' || 'pulse' || 'spin' || 'docked' || 'station' => 'space',
+        final m => m,
+      };
+
+  static bool compatible(Level a, Level b) => _family(a) == _family(b);
+
+  /// The spot [levelId] stands on under [layout].
+  static String spotOf(WorldLayout layout, String levelId) => layout[levelId] ?? levelId;
+
+  /// Moves [a] to [b]'s spot and [b] to [a]'s. Entries that end up home
+  /// are dropped, so a layout that is back to normal is empty.
+  static WorldLayout swap(WorldLayout layout, String a, String b) {
+    if (a == b) return layout;
+    final next = {...layout};
+    final sa = spotOf(layout, a), sb = spotOf(layout, b);
+    next[a] = sb;
+    next[b] = sa;
+    next.removeWhere((k, v) => k == v);
+    return next;
+  }
+
+  /// [theme] with every level moved to its spot. Only the position moves:
+  /// how an item looks and moves stays its own.
+  static StudyTheme apply(StudyTheme theme, WorldLayout layout) {
+    if (layout.isEmpty || !canRenovate(theme)) return theme;
+    final byId = {for (final l in theme.levels) l.id: l};
+    // Ignore anything stale (a removed level, a spot taken twice).
+    final used = <String>{};
+    final moves = <String, Level>{};
+    for (final e in layout.entries) {
+      final item = byId[e.key], spot = byId[e.value];
+      if (item == null || spot == null || !used.add(e.value) || !compatible(item, spot)) {
+        return theme;
+      }
+      moves[e.key] = spot;
+    }
+    return StudyTheme(
+      id: theme.id,
+      order: theme.order,
+      name: theme.name,
+      description: theme.description,
+      emoji: theme.emoji,
+      levels: [
+        for (final l in theme.levels)
+          if (moves[l.id] case final spot?) l.movedTo(spot) else l,
+      ],
+      sceneType: theme.sceneType,
+      scene: theme.scene,
+      freeScene: theme.freeScene,
+      ambientSound: theme.ambientSound,
+      hidden: theme.hidden,
+      ambient: theme.ambient,
+    );
+  }
+
+  static String encode(WorldLayout l) => jsonEncode(l);
+
+  static WorldLayout decode(String? raw) {
+    if (raw == null || raw.isEmpty) return const {};
+    try {
+      return Map<String, String>.from(jsonDecode(raw) as Map);
+    } catch (_) {
+      return const {};
+    }
+  }
+}

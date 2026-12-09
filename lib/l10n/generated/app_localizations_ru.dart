@@ -1541,4 +1541,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get reportSent => 'Спасибо, мы проверим.';
+
+  @override
+  String get renovate => 'Обустроить';
+
+  @override
+  String get renovatePick => 'Нажми на то, что хочешь переставить';
+
+  @override
+  String renovatePlace(String name) {
+    return 'Теперь нажми, куда поставить: $name';
+  }
+
+  @override
+  String get renovateCantGo => 'Сюда это поставить нельзя';
+
+  @override
+  String get renovateUnlockFirst => 'Сначала открой это';
+
+  @override
+  String get renovateDone => 'Готово';
+
+  @override
+  String get renovateReset => 'Сбросить';
 }

@@ -2797,6 +2797,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thanks, we will look into it.'**
   String get reportSent;
+
+  /// No description provided for @renovate.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange'**
+  String get renovate;
+
+  /// No description provided for @renovatePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap something to move it'**
+  String get renovatePick;
+
+  /// No description provided for @renovatePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Now tap where {name} should go'**
+  String renovatePlace(String name);
+
+  /// No description provided for @renovateCantGo.
+  ///
+  /// In en, this message translates to:
+  /// **'That can\'t go there'**
+  String get renovateCantGo;
+
+  /// No description provided for @renovateUnlockFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock it first'**
+  String get renovateUnlockFirst;
+
+  /// No description provided for @renovateDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get renovateDone;
+
+  /// No description provided for @renovateReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get renovateReset;
 }
 
 class _AppLocalizationsDelegate

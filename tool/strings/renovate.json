@@ -1,0 +1,49 @@
+{
+  "renovate": {
+    "en": "Arrange", "tr": "Düzenle", "de": "Anordnen", "es": "Organizar", "fr": "Aménager",
+    "it": "Sistema", "pt": "Organizar", "ru": "Обустроить", "ar": "ترتيب", "hi": "सजाओ",
+    "id": "Atur", "ja": "配置", "ko": "꾸미기", "zh": "布置"
+  },
+  "renovatePick": {
+    "en": "Tap something to move it", "tr": "Taşımak istediğin şeye dokun",
+    "de": "Tippe auf etwas, um es zu verschieben", "es": "Toca algo para moverlo",
+    "fr": "Touche un élément pour le déplacer", "it": "Tocca qualcosa per spostarlo",
+    "pt": "Toque em algo para movê-lo", "ru": "Нажми на то, что хочешь переставить",
+    "ar": "المس شيئًا لنقله", "hi": "जिसे हटाना है उसे छुओ", "id": "Ketuk sesuatu untuk memindahkannya",
+    "ja": "動かしたいものをタップ", "ko": "옮길 것을 탭하세요", "zh": "点按要移动的东西"
+  },
+  "renovatePlace": {
+    "en": "Now tap where {name} should go", "tr": "{name} için yeni yere dokun",
+    "de": "Tippe jetzt, wohin {name} soll", "es": "Ahora toca dónde va {name}",
+    "fr": "Touche maintenant l’endroit pour {name}", "it": "Ora tocca dove mettere {name}",
+    "pt": "Agora toque onde {name} deve ficar", "ru": "Теперь нажми, куда поставить: {name}",
+    "ar": "الآن المس المكان الجديد لـ {name}", "hi": "अब {name} की नई जगह छुओ",
+    "id": "Sekarang ketuk tempat baru untuk {name}", "ja": "{name}の置き場所をタップ",
+    "ko": "이제 {name}을(를) 둘 곳을 탭하세요", "zh": "现在点按{name}的新位置",
+    "@": {"name": {"type": "String"}}
+  },
+  "renovateCantGo": {
+    "en": "That can't go there", "tr": "Bu oraya konamaz", "de": "Das passt dort nicht hin",
+    "es": "Eso no puede ir ahí", "fr": "Ça ne peut pas aller là", "it": "Non può andare lì",
+    "pt": "Isso não pode ficar ali", "ru": "Сюда это поставить нельзя", "ar": "لا يمكن وضعه هناك",
+    "hi": "यह वहाँ नहीं जा सकता", "id": "Itu tidak bisa ditaruh di sana", "ja": "そこには置けません",
+    "ko": "거기에는 둘 수 없어요", "zh": "不能放在那里"
+  },
+  "renovateUnlockFirst": {
+    "en": "Unlock it first", "tr": "Önce kilidini aç", "de": "Schalte es zuerst frei",
+    "es": "Desbloquéalo primero", "fr": "Débloque-le d’abord", "it": "Prima sbloccalo",
+    "pt": "Desbloqueie primeiro", "ru": "Сначала открой это", "ar": "افتحه أولًا",
+    "hi": "पहले इसे अनलॉक करो", "id": "Buka dulu", "ja": "先にロックを解除しよう",
+    "ko": "먼저 잠금을 해제하세요", "zh": "先解锁它"
+  },
+  "renovateDone": {
+    "en": "Done", "tr": "Bitti", "de": "Fertig", "es": "Listo", "fr": "Terminé", "it": "Fatto",
+    "pt": "Pronto", "ru": "Готово", "ar": "تم", "hi": "हो गया", "id": "Selesai", "ja": "完了",
+    "ko": "완료", "zh": "完成"
+  },
+  "renovateReset": {
+    "en": "Reset", "tr": "Sıfırla", "de": "Zurücksetzen", "es": "Restablecer", "fr": "Réinitialiser",
+    "it": "Ripristina", "pt": "Redefinir", "ru": "Сбросить", "ar": "إعادة تعيين", "hi": "रीसेट",
+    "id": "Atur ulang", "ja": "リセット", "ko": "초기화", "zh": "重置"
+  }
+}

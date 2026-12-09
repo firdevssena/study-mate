@@ -445,5 +445,12 @@
   "blockFriend": "ブロック",
   "blockFriendBody": "友だちから外れ、あなたを追加したり何かを送ったりできなくなります。",
   "reportFriend": "報告",
-  "reportSent": "ありがとうございます。確認します。"
+  "reportSent": "ありがとうございます。確認します。",
+  "renovate": "配置",
+  "renovatePick": "動かしたいものをタップ",
+  "renovatePlace": "{name}の置き場所をタップ",
+  "renovateCantGo": "そこには置けません",
+  "renovateUnlockFirst": "先にロックを解除しよう",
+  "renovateDone": "完了",
+  "renovateReset": "リセット"
 }

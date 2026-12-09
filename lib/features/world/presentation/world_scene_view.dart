@@ -26,12 +26,13 @@ export 'scene/scene_kit.dart' show SceneCelebration;
 WorldScene sceneFromSnapshot(
   ProgressSnapshot s, {
   double? constructionFraction,
+  String? highlight,
 }) => WorldSceneRules.build(
   theme: s.theme,
   themeMinutes: s.themeMinutes,
   unlockedIds: s.unlockedIds,
   items: s.placedItems,
-  selectedLevelId: s.selectedLevel.id,
+  selectedLevelId: highlight ?? s.selectedLevel.id,
   constructionFraction: constructionFraction,
   history: [
     for (final p in s.plants) (levelId: p.levelId, wilted: p.wilted, at: p.createdAt),

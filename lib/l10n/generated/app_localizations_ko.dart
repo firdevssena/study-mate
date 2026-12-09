@@ -1492,4 +1492,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reportSent => '감사합니다. 확인해 볼게요.';
+
+  @override
+  String get renovate => '꾸미기';
+
+  @override
+  String get renovatePick => '옮길 것을 탭하세요';
+
+  @override
+  String renovatePlace(String name) {
+    return '이제 $name을(를) 둘 곳을 탭하세요';
+  }
+
+  @override
+  String get renovateCantGo => '거기에는 둘 수 없어요';
+
+  @override
+  String get renovateUnlockFirst => '먼저 잠금을 해제하세요';
+
+  @override
+  String get renovateDone => '완료';
+
+  @override
+  String get renovateReset => '초기화';
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../../progress/presentation/account_badge.dart';
 
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +16,10 @@ import '../../timer/domain/pomodoro.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../catalog/domain/catalog.dart' show SceneType;
+import '../domain/layout.dart';
+import '../domain/world_scene.dart';
 import 'building_sheet.dart';
+import 'renovate_panel.dart';
 import 'world_scene_view.dart';
 
 /// "My World": the selected world full screen (no timer). The tabs on top
@@ -30,6 +34,44 @@ class WorldScreen extends ConsumerStatefulWidget {
 class _WorldScreenState extends ConsumerState<WorldScreen> {
   String? _viewing;
   Timer? _tick;
+
+  /// Arranging the world: the item picked to move, if any.
+  var _renovating = false;
+  String? _picked;
+
+  void _toast(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(text),
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 2),
+    ));
+
+  /// A tap while arranging: pick an unlocked item, then tap where it goes.
+  Future<void> _renovateTap(ProgressSnapshot s, PlotView p) async {
+    final l = context.l10n;
+    final picked = _picked == null ? null : s.theme.levelById(_picked!);
+    if (picked == null) {
+      if (p.status == PlotStatus.locked) {
+        _toast(l.renovateUnlockFirst);
+        return;
+      }
+      HapticFeedback.selectionClick();
+      setState(() => _picked = p.level.id);
+      return;
+    }
+    if (p.level.id == picked.id) {
+      setState(() => _picked = null);
+      return;
+    }
+    if (!LayoutRules.compatible(picked, p.level)) {
+      _toast(l.renovateCantGo);
+      return;
+    }
+    HapticFeedback.mediumImpact();
+    setState(() => _picked = null);
+    await ref.read(progressServiceProvider).swapSpots(s.theme.id, picked.id, p.level.id);
+  }
 
   @override
   void dispose() {
@@ -58,7 +100,11 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
     // Follow a world switch made elsewhere (e.g. the focus tab's picker).
     ref.listen(
       settingsProvider.select((s) => s.selectedThemeId),
-      (_, _) => setState(() => _viewing = null),
+      (_, _) => setState(() {
+        _viewing = null;
+        _renovating = false;
+        _picked = null;
+      }),
     );
     final viewing = _viewing ?? selected;
     if (viewing == null) return const SizedBox.shrink();
@@ -84,14 +130,17 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       scene: sceneFromSnapshot(
                         s,
                         constructionFraction: building ? active.progress(DateTime.now()) : null,
+                        highlight: _renovating ? (_picked ?? '') : null,
                       ),
                       evening: phase == Phase.focus ? 0 : 1,
-                      onPlotTap: (p, plantedAt) => showBuildingSheet(
-                        context,
-                        plot: p,
-                        themeId: s.theme.id,
-                        plantedAt: plantedAt,
-                      ),
+                      onPlotTap: (p, plantedAt) => _renovating
+                          ? _renovateTap(s, p)
+                          : showBuildingSheet(
+                              context,
+                              plot: p,
+                              themeId: s.theme.id,
+                              plantedAt: plantedAt,
+                            ),
                     ),
             ),
           ),
@@ -115,7 +164,11 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                                   label: Text('${t.emoji} ${t.name.of(context.lang)}'),
                                   selected: t.id == viewing,
                                   backgroundColor: cs.surface.withValues(alpha: 0.9),
-                                  onSelected: (_) => setState(() => _viewing = t.id),
+                                  onSelected: (_) => setState(() {
+                                    _viewing = t.id;
+                                    _renovating = false;
+                                    _picked = null;
+                                  }),
                                 ),
                               ),
                           ],
@@ -132,6 +185,15 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       spacing: 6,
                       children: [
                         _Stat('⏱️ ${l.themeMinutes(s.themeMinutes)}'),
+                        if (LayoutRules.canRenovate(s.theme) && !_renovating)
+                          ActionChip(
+                            avatar: const Icon(Icons.open_with_rounded, size: 18),
+                            label: Text(l.renovate),
+                            onPressed: () => setState(() {
+                              _renovating = true;
+                              _picked = null;
+                            }),
+                          ),
                         if (s.theme.sceneType == SceneType.worldTour)
                           ActionChip(
                             avatar: const Icon(Icons.menu_book, size: 18),
@@ -144,7 +206,27 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               ],
             ),
           ),
-          if (viewing != selected)
+          if (_renovating && snap.value != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: RenovatePanel(
+                snapshot: snap.value!,
+                picked: _picked,
+                onPick: (id) => setState(() => _picked = _picked == id ? null : id),
+                onLocked: (p) => showBuildingSheet(context, plot: p, themeId: snap.value!.theme.id),
+                onReset: () {
+                  setState(() => _picked = null);
+                  ref.read(progressServiceProvider).resetLayout(snap.value!.theme.id);
+                },
+                onDone: () => setState(() {
+                  _renovating = false;
+                  _picked = null;
+                }),
+              ),
+            )
+          else if (viewing != selected)
             Positioned(
               left: 24,
               right: 24,

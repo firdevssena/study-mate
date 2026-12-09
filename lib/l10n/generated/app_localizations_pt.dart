@@ -1544,4 +1544,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reportSent => 'Obrigado, vamos verificar.';
+
+  @override
+  String get renovate => 'Organizar';
+
+  @override
+  String get renovatePick => 'Toque em algo para movê-lo';
+
+  @override
+  String renovatePlace(String name) {
+    return 'Agora toque onde $name deve ficar';
+  }
+
+  @override
+  String get renovateCantGo => 'Isso não pode ficar ali';
+
+  @override
+  String get renovateUnlockFirst => 'Desbloqueie primeiro';
+
+  @override
+  String get renovateDone => 'Pronto';
+
+  @override
+  String get renovateReset => 'Redefinir';
 }

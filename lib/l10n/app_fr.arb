@@ -445,5 +445,12 @@
   "blockFriend": "Bloquer",
   "blockFriendBody": "Cette personne sera retirée et ne pourra plus t’ajouter ni t’envoyer quoi que ce soit.",
   "reportFriend": "Signaler",
-  "reportSent": "Merci, nous allons vérifier."
+  "reportSent": "Merci, nous allons vérifier.",
+  "renovate": "Aménager",
+  "renovatePick": "Touche un élément pour le déplacer",
+  "renovatePlace": "Touche maintenant l’endroit pour {name}",
+  "renovateCantGo": "Ça ne peut pas aller là",
+  "renovateUnlockFirst": "Débloque-le d’abord",
+  "renovateDone": "Terminé",
+  "renovateReset": "Réinitialiser"
 }

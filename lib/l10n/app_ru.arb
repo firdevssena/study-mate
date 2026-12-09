@@ -445,5 +445,12 @@
   "blockFriend": "Заблокировать",
   "blockFriendBody": "Человек будет удалён и больше не сможет добавить тебя или что-то отправить.",
   "reportFriend": "Пожаловаться",
-  "reportSent": "Спасибо, мы проверим."
+  "reportSent": "Спасибо, мы проверим.",
+  "renovate": "Обустроить",
+  "renovatePick": "Нажми на то, что хочешь переставить",
+  "renovatePlace": "Теперь нажми, куда поставить: {name}",
+  "renovateCantGo": "Сюда это поставить нельзя",
+  "renovateUnlockFirst": "Сначала открой это",
+  "renovateDone": "Готово",
+  "renovateReset": "Сбросить"
 }

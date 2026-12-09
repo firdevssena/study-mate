@@ -6,6 +6,7 @@ import '../../../data/app_database.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/domain/catalog.dart';
 import '../../settings/application/settings_controller.dart';
+import '../../world/domain/layout.dart';
 import '../../world/domain/world_scene.dart';
 import '../domain/progress_rules.dart';
 
@@ -93,7 +94,8 @@ class ProgressService {
     themeId ??= _ref.read(settingsProvider).selectedThemeId;
     if (themeId == null) return null;
     final catalog = await _ref.read(catalogProvider.future);
-    final theme = catalog.themeById(themeId) ?? catalog.themes.first;
+    final base = catalog.themeById(themeId) ?? catalog.themes.first;
+    final theme = LayoutRules.apply(base, layoutOf(base.id));
     final minutes = await _db.themeMinutes(theme.id);
     final unlocked = await _db.unlockedIds();
     final storedLevel = _ref
@@ -120,6 +122,25 @@ class ProgressService {
   void _changed() {
     _ref.invalidate(progressProvider);
     _ref.invalidate(worldSnapshotProvider);
+  }
+
+  String _layoutKey(String themeId) => 'world.layout.$themeId';
+
+  /// How the player arranged [themeId] (empty: as designed).
+  WorldLayout layoutOf(String themeId) =>
+      LayoutRules.decode(_ref.read(sharedPreferencesProvider).getString(_layoutKey(themeId)));
+
+  /// Swaps two items' spots in [themeId].
+  Future<void> swapSpots(String themeId, String a, String b) async {
+    final next = LayoutRules.swap(layoutOf(themeId), a, b);
+    await _ref.read(sharedPreferencesProvider).setString(_layoutKey(themeId), LayoutRules.encode(next));
+    _changed();
+  }
+
+  /// Puts every item of [themeId] back where it was designed to be.
+  Future<void> resetLayout(String themeId) async {
+    await _ref.read(sharedPreferencesProvider).remove(_layoutKey(themeId));
+    _changed();
   }
 
   Future<void> selectLevel(String themeId, String levelId) async {

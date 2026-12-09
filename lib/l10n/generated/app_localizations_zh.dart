@@ -1490,4 +1490,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reportSent => '谢谢，我们会处理。';
+
+  @override
+  String get renovate => '布置';
+
+  @override
+  String get renovatePick => '点按要移动的东西';
+
+  @override
+  String renovatePlace(String name) {
+    return '现在点按$name的新位置';
+  }
+
+  @override
+  String get renovateCantGo => '不能放在那里';
+
+  @override
+  String get renovateUnlockFirst => '先解锁它';
+
+  @override
+  String get renovateDone => '完成';
+
+  @override
+  String get renovateReset => '重置';
 }

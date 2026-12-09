@@ -237,6 +237,26 @@ class Level {
   final int requiredMinutes;
   final int coinPrice;
   final bool adUnlockable;
+
+  /// This item standing on [spot]'s place (renovation): its grid tile or
+  /// home position, nothing else.
+  Level movedTo(Level spot) => Level(
+    id: id,
+    order: order,
+    name: name,
+    emoji: emoji,
+    requiredMinutes: requiredMinutes,
+    coinPrice: coinPrice,
+    adUnlockable: adUnlockable,
+    tile: spot.tile ?? tile,
+    sprite: sprite,
+    focusSprite: focusSprite,
+    effects: effects,
+    place: switch ((place, spot.place)) {
+      (final mine?, final there?) => mine.movedTo(there),
+      _ => place,
+    },
+  );
 }
 
 class StudyTheme {
@@ -676,6 +696,28 @@ class Placement {
   /// Normalised units per second for walkers.
   final double speed;
   final int seed;
+
+  /// The same motion and look, at [spot]'s position, area and habitat.
+  Placement movedTo(Placement spot) => Placement(
+    motion: motion,
+    x: spot.x,
+    y: spot.y,
+    size: size,
+    orbit: spot.orbit ?? orbit,
+    zone: spot.zone,
+    period: period,
+    duration: duration,
+    speed: speed,
+    seed: seed,
+    region: spot.region,
+    herd: herd,
+    special: special,
+    grid: spot.grid,
+    tz: tz,
+    lat: lat,
+    lon: lon,
+    continent: continent,
+  );
 }
 
 /// Scenery of a free scene (rocks, coral, seaweed, …).

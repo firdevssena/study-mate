@@ -445,5 +445,12 @@
   "blockFriend": "حظر",
   "blockFriendBody": "ستتم إزالته ولن يتمكن من إضافتك أو إرسال أي شيء إليك.",
   "reportFriend": "إبلاغ",
-  "reportSent": "شكرًا، سنراجع الأمر."
+  "reportSent": "شكرًا، سنراجع الأمر.",
+  "renovate": "ترتيب",
+  "renovatePick": "المس شيئًا لنقله",
+  "renovatePlace": "الآن المس المكان الجديد لـ {name}",
+  "renovateCantGo": "لا يمكن وضعه هناك",
+  "renovateUnlockFirst": "افتحه أولًا",
+  "renovateDone": "تم",
+  "renovateReset": "إعادة تعيين"
 }

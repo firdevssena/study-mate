@@ -445,5 +445,12 @@
   "blockFriend": "Blockieren",
   "blockFriendBody": "Die Person wird entfernt und kann dich nicht mehr hinzufügen oder dir etwas senden.",
   "reportFriend": "Melden",
-  "reportSent": "Danke, wir sehen uns das an."
+  "reportSent": "Danke, wir sehen uns das an.",
+  "renovate": "Anordnen",
+  "renovatePick": "Tippe auf etwas, um es zu verschieben",
+  "renovatePlace": "Tippe jetzt, wohin {name} soll",
+  "renovateCantGo": "Das passt dort nicht hin",
+  "renovateUnlockFirst": "Schalte es zuerst frei",
+  "renovateDone": "Fertig",
+  "renovateReset": "Zurücksetzen"
 }

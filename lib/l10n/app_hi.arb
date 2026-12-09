@@ -445,5 +445,12 @@
   "blockFriend": "ब्लॉक करें",
   "blockFriendBody": "उन्हें हटा दिया जाएगा और वे तुम्हें फिर से जोड़ या कुछ भेज नहीं पाएँगे।",
   "reportFriend": "रिपोर्ट करें",
-  "reportSent": "धन्यवाद, हम इसे देखेंगे।"
+  "reportSent": "धन्यवाद, हम इसे देखेंगे।",
+  "renovate": "सजाओ",
+  "renovatePick": "जिसे हटाना है उसे छुओ",
+  "renovatePlace": "अब {name} की नई जगह छुओ",
+  "renovateCantGo": "यह वहाँ नहीं जा सकता",
+  "renovateUnlockFirst": "पहले इसे अनलॉक करो",
+  "renovateDone": "हो गया",
+  "renovateReset": "रीसेट"
 }

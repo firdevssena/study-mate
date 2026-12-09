@@ -445,5 +445,12 @@
   "blockFriend": "Engelle",
   "blockFriendBody": "Listenden çıkar; seni bir daha ekleyemez ve sana bir şey gönderemez.",
   "reportFriend": "Bildir",
-  "reportSent": "Teşekkürler, inceleyeceğiz."
+  "reportSent": "Teşekkürler, inceleyeceğiz.",
+  "renovate": "Düzenle",
+  "renovatePick": "Taşımak istediğin şeye dokun",
+  "renovatePlace": "{name} için yeni yere dokun",
+  "renovateCantGo": "Bu oraya konamaz",
+  "renovateUnlockFirst": "Önce kilidini aç",
+  "renovateDone": "Bitti",
+  "renovateReset": "Sıfırla"
 }

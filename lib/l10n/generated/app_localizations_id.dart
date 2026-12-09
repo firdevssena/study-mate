@@ -1547,4 +1547,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reportSent => 'Terima kasih, kami akan memeriksanya.';
+
+  @override
+  String get renovate => 'Atur';
+
+  @override
+  String get renovatePick => 'Ketuk sesuatu untuk memindahkannya';
+
+  @override
+  String renovatePlace(String name) {
+    return 'Sekarang ketuk tempat baru untuk $name';
+  }
+
+  @override
+  String get renovateCantGo => 'Itu tidak bisa ditaruh di sana';
+
+  @override
+  String get renovateUnlockFirst => 'Buka dulu';
+
+  @override
+  String get renovateDone => 'Selesai';
+
+  @override
+  String get renovateReset => 'Atur ulang';
 }

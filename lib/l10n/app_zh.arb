@@ -445,5 +445,12 @@
   "blockFriend": "屏蔽",
   "blockFriendBody": "对方将被移除，并且无法再添加你或向你发送任何内容。",
   "reportFriend": "举报",
-  "reportSent": "谢谢，我们会处理。"
+  "reportSent": "谢谢，我们会处理。",
+  "renovate": "布置",
+  "renovatePick": "点按要移动的东西",
+  "renovatePlace": "现在点按{name}的新位置",
+  "renovateCantGo": "不能放在那里",
+  "renovateUnlockFirst": "先解锁它",
+  "renovateDone": "完成",
+  "renovateReset": "重置"
 }

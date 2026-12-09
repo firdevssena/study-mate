@@ -945,5 +945,19 @@
   "blockFriend": "Block",
   "blockFriendBody": "They will be removed and can no longer add you or send you anything.",
   "reportFriend": "Report",
-  "reportSent": "Thanks, we will look into it."
+  "reportSent": "Thanks, we will look into it.",
+  "renovate": "Arrange",
+  "renovatePick": "Tap something to move it",
+  "renovatePlace": "Now tap where {name} should go",
+  "@renovatePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renovateCantGo": "That can't go there",
+  "renovateUnlockFirst": "Unlock it first",
+  "renovateDone": "Done",
+  "renovateReset": "Reset"
 }

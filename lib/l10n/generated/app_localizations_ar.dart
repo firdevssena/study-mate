@@ -1524,4 +1524,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportSent => 'شكرًا، سنراجع الأمر.';
+
+  @override
+  String get renovate => 'ترتيب';
+
+  @override
+  String get renovatePick => 'المس شيئًا لنقله';
+
+  @override
+  String renovatePlace(String name) {
+    return 'الآن المس المكان الجديد لـ $name';
+  }
+
+  @override
+  String get renovateCantGo => 'لا يمكن وضعه هناك';
+
+  @override
+  String get renovateUnlockFirst => 'افتحه أولًا';
+
+  @override
+  String get renovateDone => 'تم';
+
+  @override
+  String get renovateReset => 'إعادة تعيين';
 }

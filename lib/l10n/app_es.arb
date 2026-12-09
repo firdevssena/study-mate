@@ -445,5 +445,12 @@
   "blockFriend": "Bloquear",
   "blockFriendBody": "Se eliminará y ya no podrá añadirte ni enviarte nada.",
   "reportFriend": "Denunciar",
-  "reportSent": "Gracias, lo revisaremos."
+  "reportSent": "Gracias, lo revisaremos.",
+  "renovate": "Organizar",
+  "renovatePick": "Toca algo para moverlo",
+  "renovatePlace": "Ahora toca dónde va {name}",
+  "renovateCantGo": "Eso no puede ir ahí",
+  "renovateUnlockFirst": "Desbloquéalo primero",
+  "renovateDone": "Listo",
+  "renovateReset": "Restablecer"
 }

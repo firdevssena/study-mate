@@ -1532,4 +1532,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportSent => 'Teşekkürler, inceleyeceğiz.';
+
+  @override
+  String get renovate => 'Düzenle';
+
+  @override
+  String get renovatePick => 'Taşımak istediğin şeye dokun';
+
+  @override
+  String renovatePlace(String name) {
+    return '$name için yeni yere dokun';
+  }
+
+  @override
+  String get renovateCantGo => 'Bu oraya konamaz';
+
+  @override
+  String get renovateUnlockFirst => 'Önce kilidini aç';
+
+  @override
+  String get renovateDone => 'Bitti';
+
+  @override
+  String get renovateReset => 'Sıfırla';
 }

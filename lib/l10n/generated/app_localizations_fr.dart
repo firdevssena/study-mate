@@ -1551,4 +1551,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportSent => 'Merci, nous allons vérifier.';
+
+  @override
+  String get renovate => 'Aménager';
+
+  @override
+  String get renovatePick => 'Touche un élément pour le déplacer';
+
+  @override
+  String renovatePlace(String name) {
+    return 'Touche maintenant l’endroit pour $name';
+  }
+
+  @override
+  String get renovateCantGo => 'Ça ne peut pas aller là';
+
+  @override
+  String get renovateUnlockFirst => 'Débloque-le d’abord';
+
+  @override
+  String get renovateDone => 'Terminé';
+
+  @override
+  String get renovateReset => 'Réinitialiser';
 }

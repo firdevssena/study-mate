@@ -445,5 +445,12 @@
   "blockFriend": "Blokir",
   "blockFriendBody": "Dia akan dihapus dan tidak bisa menambahkanmu atau mengirim apa pun lagi.",
   "reportFriend": "Laporkan",
-  "reportSent": "Terima kasih, kami akan memeriksanya."
+  "reportSent": "Terima kasih, kami akan memeriksanya.",
+  "renovate": "Atur",
+  "renovatePick": "Ketuk sesuatu untuk memindahkannya",
+  "renovatePlace": "Sekarang ketuk tempat baru untuk {name}",
+  "renovateCantGo": "Itu tidak bisa ditaruh di sana",
+  "renovateUnlockFirst": "Buka dulu",
+  "renovateDone": "Selesai",
+  "renovateReset": "Atur ulang"
 }

@@ -445,5 +445,12 @@
   "blockFriend": "차단",
   "blockFriendBody": "친구 목록에서 제거되고 더 이상 나를 추가하거나 무언가를 보낼 수 없어요.",
   "reportFriend": "신고",
-  "reportSent": "감사합니다. 확인해 볼게요."
+  "reportSent": "감사합니다. 확인해 볼게요.",
+  "renovate": "꾸미기",
+  "renovatePick": "옮길 것을 탭하세요",
+  "renovatePlace": "이제 {name}을(를) 둘 곳을 탭하세요",
+  "renovateCantGo": "거기에는 둘 수 없어요",
+  "renovateUnlockFirst": "먼저 잠금을 해제하세요",
+  "renovateDone": "완료",
+  "renovateReset": "초기화"
 }

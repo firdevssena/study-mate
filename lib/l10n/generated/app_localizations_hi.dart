@@ -1533,4 +1533,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reportSent => 'धन्यवाद, हम इसे देखेंगे।';
+
+  @override
+  String get renovate => 'सजाओ';
+
+  @override
+  String get renovatePick => 'जिसे हटाना है उसे छुओ';
+
+  @override
+  String renovatePlace(String name) {
+    return 'अब $name की नई जगह छुओ';
+  }
+
+  @override
+  String get renovateCantGo => 'यह वहाँ नहीं जा सकता';
+
+  @override
+  String get renovateUnlockFirst => 'पहले इसे अनलॉक करो';
+
+  @override
+  String get renovateDone => 'हो गया';
+
+  @override
+  String get renovateReset => 'रीसेट';
 }

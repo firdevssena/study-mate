@@ -1492,4 +1492,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reportSent => 'ありがとうございます。確認します。';
+
+  @override
+  String get renovate => '配置';
+
+  @override
+  String get renovatePick => '動かしたいものをタップ';
+
+  @override
+  String renovatePlace(String name) {
+    return '$nameの置き場所をタップ';
+  }
+
+  @override
+  String get renovateCantGo => 'そこには置けません';
+
+  @override
+  String get renovateUnlockFirst => '先にロックを解除しよう';
+
+  @override
+  String get renovateDone => '完了';
+
+  @override
+  String get renovateReset => 'リセット';
 }

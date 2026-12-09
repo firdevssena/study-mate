@@ -1548,4 +1548,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportSent => 'Grazie, controlleremo.';
+
+  @override
+  String get renovate => 'Sistema';
+
+  @override
+  String get renovatePick => 'Tocca qualcosa per spostarlo';
+
+  @override
+  String renovatePlace(String name) {
+    return 'Ora tocca dove mettere $name';
+  }
+
+  @override
+  String get renovateCantGo => 'Non può andare lì';
+
+  @override
+  String get renovateUnlockFirst => 'Prima sbloccalo';
+
+  @override
+  String get renovateDone => 'Fatto';
+
+  @override
+  String get renovateReset => 'Ripristina';
 }

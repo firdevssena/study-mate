@@ -18,7 +18,7 @@ String messageText(AppLocalizations l, ChatMessage m) =>
       _ => l.reply4,
     };
 
-/// A chat with one friend: bubbles, quick lines and a text field.
+/// A chat with one friend: bubbles and ready-made lines (no free text).
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key, required this.friendId});
   final String friendId;
@@ -28,7 +28,6 @@ class ChatScreen extends ConsumerStatefulWidget {
 }
 
 class _ChatScreenState extends ConsumerState<ChatScreen> {
-  final _text = TextEditingController();
   late final SocialController _social;
 
   @override
@@ -42,14 +41,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void dispose() {
     if (_social.openChat == widget.friendId) _social.openChat = null;
-    _text.dispose();
     super.dispose();
   }
 
   void _send(String text) {
     if (_social.sendMessage(widget.friendId, text)) {
       HapticFeedback.selectionClick();
-      _text.clear();
     }
   }
 
@@ -114,53 +111,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     itemBuilder: (_, i) => _Bubble(message: chat[i]),
                   ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              children: [
-                for (final q in [l.quick1, l.quick2, l.quick3, l.quick4])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ActionChip(label: Text(q), onPressed: () => _send(q)),
-                  ),
-              ],
-            ),
-          ),
+          // No free text: friends talk in ready-made, friendly lines only,
+          // so there is nothing to moderate.
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 8, 8),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                alignment: WrapAlignment.center,
                 children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _text,
-                      minLines: 1,
-                      maxLines: 4,
-                      maxLength: SocialRules.maxMessage,
-                      textCapitalization: TextCapitalization.sentences,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: _send,
-                      decoration: InputDecoration(
-                        hintText: l.chatHint,
-                        counterText: '',
-                        filled: true,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  IconButton.filled(
-                    tooltip: l.chatSend,
-                    onPressed: () => _send(_text.text),
-                    icon: const Icon(Icons.send_rounded),
-                  ),
+                  for (final q in [l.quick1, l.quick2, l.quick3, l.quick4, '❤️', '🔥', '👏'])
+                    ActionChip(label: Text(q), onPressed: () => _send(q)),
                 ],
               ),
             ),

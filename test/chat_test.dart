@@ -84,10 +84,8 @@ void main() {
     await tester.pump();
     expect(find.text('Deniz ile selamlaş 👋'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), '  Merhaba  ');
-    await tester.tap(find.byTooltip('Gönder'));
-    await tester.pump();
-    expect(find.text('Merhaba'), findsOneWidget);
+    // Ready-made lines only: there is no free-text field to moderate.
+    expect(find.byType(TextField), findsNothing);
 
     await tester.tap(find.text('Mola mı? ☕'));
     await tester.pump();

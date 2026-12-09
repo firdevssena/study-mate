@@ -197,9 +197,9 @@
   "togetherTitle": "一起学习",
   "togetherSubtitle": "和朋友同时专注。房间只能通过邀请码进入。",
   "cafeCardTitle": "在咖啡馆学习",
-  "cafeCardBody": "开一张桌子邀请朋友：4 轮 25 分钟专注 + 5 分钟休息。",
+  "cafeCardBody": "4轮 · 专注25分钟，休息5分钟",
   "flightCardTitle": "一起飞行",
-  "flightCardBody": "选择航线，时长由距离决定：100 公里 = 1 分钟专注。",
+  "flightCardBody": "选一条航线，一起飞",
   "joinWithCode": "用邀请码加入",
   "codeHint": "例如 K7P2QM",
   "join": "加入",
@@ -452,5 +452,10 @@
   "renovateCantGo": "不能放在那里",
   "renovateUnlockFirst": "先解锁它",
   "renovateDone": "完成",
-  "renovateReset": "重置"
+  "renovateReset": "重置",
+  "deskLaptop": "笔记本电脑",
+  "deskNotebook": "笔记本",
+  "deskTablet": "平板",
+  "deskBook": "书",
+  "pickSeat": "点按空椅子坐下"
 }

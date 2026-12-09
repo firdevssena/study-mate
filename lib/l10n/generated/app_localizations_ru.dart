@@ -691,15 +691,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cafeCardTitle => 'Учиться в кафе';
 
   @override
-  String get cafeCardBody =>
-      'Открой столик и позови друзей: 4 раунда по 25 мин фокуса + 5 мин перерыва.';
+  String get cafeCardBody => '4 раунда · 25 мин фокуса, 5 мин перерыва';
 
   @override
   String get flightCardTitle => 'Лететь вместе';
 
   @override
-  String get flightCardBody =>
-      'Выбери маршрут; время зависит от расстояния: 100 км = 1 мин фокуса.';
+  String get flightCardBody => 'Выбери маршрут и летите вместе';
 
   @override
   String get joinWithCode => 'Войти по коду приглашения';
@@ -1564,4 +1562,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get renovateReset => 'Сбросить';
+
+  @override
+  String get deskLaptop => 'Ноутбук';
+
+  @override
+  String get deskNotebook => 'Тетрадь';
+
+  @override
+  String get deskTablet => 'Планшет';
+
+  @override
+  String get deskBook => 'Книга';
+
+  @override
+  String get pickSeat => 'Нажми на свободный стул, чтобы сесть';
 }

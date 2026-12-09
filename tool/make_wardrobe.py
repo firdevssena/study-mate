@@ -162,7 +162,7 @@ def face_acc(kind, x, y, f, hz):
     return []
 
 
-def render_seat(s, cam, scenery, key, x, y, f, table=True):
+def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=()):
     """Every layer of one seat, as <key>_<layer>.png."""
     parts, hz = person_parts(x, y, f, table)
     body = [o for g in parts.values() for o in g]
@@ -186,6 +186,13 @@ def render_seat(s, cam, scenery, key, x, y, f, table=True):
             shoot(f'{group}_{k}', set(made), made)
             for o in made:
                 bpy.data.objects.remove(o, do_unlink=True)
+    # What lies on the table in front of the seat, cut where the person
+    # and the room hide it (drawn after the person).
+    for k in desks:
+        made = cafe.desk(k, x, y, f)
+        shoot(f'desk_{k}', set(made), made)
+        for o in made:
+            bpy.data.objects.remove(o, do_unlink=True)
     for o in body:
         bpy.data.objects.remove(o, do_unlink=True)
     head = world_to_camera_view(s, cam, Vector((x, y + f * 0.03, hz + 0.16)))
@@ -204,12 +211,14 @@ def fresh():
 def do_cafe():
     s, cam = fresh()
     cafe.room()
-    cafe.long_table()
+    cafe.tables()
     for (x, y, f) in cafe.SEATS:
         cafe.chair(x, y, f)
     scenery = meshes(s)
-    seats = [render_seat(s, cam, scenery, f'cafe{i}', x, y, f) for i, (x, y, f) in enumerate(cafe.SEATS)]
-    order = [i for i, st in enumerate(cafe.SEATS) if st[2] < 0] + [i for i, st in enumerate(cafe.SEATS) if st[2] > 0]
+    seats = [render_seat(s, cam, scenery, f'cafe{i}', x, y, f, desks=cafe.DESKS)
+             for i, (x, y, f) in enumerate(cafe.SEATS)]
+    # Back to front: farther from the camera (larger y - x) first.
+    order = sorted(range(len(cafe.SEATS)), key=lambda i: -(cafe.SEATS[i][1] - cafe.SEATS[i][0]))
     return {'width': cafe.W, 'height': cafe.H, 'seats': seats, 'order': order}
 
 
@@ -246,11 +255,14 @@ def do_portrait():
 
 def main():
     os.makedirs(os.path.join(OUT, 'raw'), exist_ok=True)
-    meta = {'portrait': do_portrait()}
-    if 'portrait-only' not in sys.argv and 'cabin-only' not in sys.argv:
-        meta['cafe'] = do_cafe()
-    if 'portrait-only' not in sys.argv:
-        meta['cabin'] = do_cabin()
+    if 'cafe-only' in sys.argv:
+        meta = {'cafe': do_cafe()}
+    else:
+        meta = {'portrait': do_portrait()}
+        if 'portrait-only' not in sys.argv and 'cabin-only' not in sys.argv:
+            meta['cafe'] = do_cafe()
+        if 'portrait-only' not in sys.argv:
+            meta['cabin'] = do_cabin()
     with open(os.path.join(OUT, 'raw', 'meta.json'), 'w') as fh:
         json.dump(meta, fh, indent=1)
     print('WARDROBE DONE')

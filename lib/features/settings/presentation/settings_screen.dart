@@ -99,13 +99,6 @@ class SettingsScreen extends ConsumerWidget {
             1,
             (v) => t.copyWith(longBreakEvery: v),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              l.settingsAppliesNext,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
           _Header(l.settingsFocusMode),
           SwitchListTile(
             secondary: const Icon(Icons.fullscreen_rounded),

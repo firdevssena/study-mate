@@ -197,9 +197,9 @@
   "togetherTitle": "Étudier ensemble",
   "togetherSubtitle": "Concentre-toi en même temps que tes amis. Les salles ne s'ouvrent qu'avec un code d'invitation.",
   "cafeCardTitle": "Étudier au café",
-  "cafeCardBody": "Ouvre une table et invite des amis : 4 tours de 25 min de concentration + 5 min de pause.",
+  "cafeCardBody": "4 tours · 25 min de concentration, 5 min de pause",
   "flightCardTitle": "Voler ensemble",
-  "flightCardBody": "Choisis l'itinéraire ; la durée vient de la distance : 100 km = 1 min de concentration.",
+  "flightCardBody": "Choisis un trajet et volez ensemble",
   "joinWithCode": "Rejoindre avec un code",
   "codeHint": "ex. K7P2QM",
   "join": "Rejoindre",
@@ -452,5 +452,10 @@
   "renovateCantGo": "Ça ne peut pas aller là",
   "renovateUnlockFirst": "Débloque-le d’abord",
   "renovateDone": "Terminé",
-  "renovateReset": "Réinitialiser"
+  "renovateReset": "Réinitialiser",
+  "deskLaptop": "Ordinateur",
+  "deskNotebook": "Cahier",
+  "deskTablet": "Tablette",
+  "deskBook": "Livre",
+  "pickSeat": "Touche une chaise libre pour t’y asseoir"
 }

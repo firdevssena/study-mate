@@ -681,15 +681,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cafeCardTitle => 'Kafede çalış';
 
   @override
-  String get cafeCardBody =>
-      'Bir masa aç, arkadaşlarını davet et: 4 tur, 25 dk odak + 5 dk mola.';
+  String get cafeCardBody => '4 tur · 25 dk odak, 5 dk mola';
 
   @override
   String get flightCardTitle => 'Birlikte uç';
 
   @override
-  String get flightCardBody =>
-      'Rotayı sen seç; süre mesafeden gelir: 100 km = 1 dk odak.';
+  String get flightCardBody => 'Rotanı seç, birlikte uç';
 
   @override
   String get joinWithCode => 'Davet koduyla katıl';
@@ -1484,7 +1482,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get socialSignInBody =>
-      'Arkadaş eklemek, dürtmek ve kimin odakta olduğunu görmek için giriş yap. Uygulamanın geri kalanı hesapsız çalışır.';
+      'Arkadaş eklemek ve kimin odakta olduğunu görmek için giriş yap.';
 
   @override
   String get signInWithApple => 'Apple ile giriş yap';
@@ -1555,4 +1553,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get renovateReset => 'Sıfırla';
+
+  @override
+  String get deskLaptop => 'Laptop';
+
+  @override
+  String get deskNotebook => 'Defter';
+
+  @override
+  String get deskTablet => 'Tablet';
+
+  @override
+  String get deskBook => 'Kitap';
+
+  @override
+  String get pickSeat => 'Oturmak için boş bir sandalyeye dokun';
 }

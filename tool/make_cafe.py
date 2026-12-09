@@ -1,5 +1,6 @@
-"""The study café: an isometric cut-away room with a long shared table,
-and a seated figure for every seat and every avatar.
+"""The study café: a large isometric cut-away room with three tables (a
+long shared one and two tables for four), and a seated figure for every
+seat and every avatar.
 
 Usage (Blender 4.x, background):
     Blender -b -P tool/make_cafe.py -- <kenney-dir> <repo-root>
@@ -28,7 +29,7 @@ from mathutils import Vector
 KENNEY, ROOT = sys.argv[sys.argv.index('--') + 1:][:2]
 FURN = os.path.join(KENNEY, 'kenney_furniture-kit/Models/GLTF format/')
 OUT = os.path.join(ROOT, 'assets/cafe')
-W, H = 1200, 1050
+W, H = 1700, 1488
 
 _mats = {}
 
@@ -105,29 +106,48 @@ def kit(name, at, rot=0, scale=1.0):
 
 # ------------------------------------------------------------------ room
 
-ROOM = 3.4      # floor is ROOM x ROOM, from (-ROOM/2, -ROOM/2)
+ROOM = 5.0      # floor is ROOM x ROOM, from (-ROOM/2, -ROOM/2)
 WALL_H = 1.9
 SEAT_Z = 0.24   # seat height
 TABLE_Z = 0.42
 
 H2 = ROOM / 2
+# Tables: (centre x, centre y, seat x offsets). Seats sit 0.47 in front of
+# and behind each table; near ones have their backs to us.
+TABLES = [
+    (0.5, 0.6, (-0.45, 0.0, 0.45)),   # the long shared table
+    (-0.6, -1.3, (-0.225, 0.225)),    # a table for four
+    (1.45, -1.3, (-0.225, 0.225)),    # another table for four
+]
 SEATS = []      # (x, y, facing +1 = towards +y)
-for i, x in enumerate((-0.45, 0.0, 0.45)):
-    SEATS.append((x + 0.25, -0.77, +1))   # near side, backs to us
-for i, x in enumerate((-0.45, 0.0, 0.45)):
-    SEATS.append((x + 0.25, 0.17, -1))    # far side, facing us
+for cx, cy, xs in TABLES:
+    for dx in xs:
+        SEATS.append((cx + dx, cy - 0.47, +1))
+    for dx in xs:
+        SEATS.append((cx + dx, cy + 0.47, -1))
+# Where the pendant lamps hang (and warm light pools).
+LAMPS = [(0.15, 0.6), (0.85, 0.6), (-0.6, -1.3), (1.45, -1.3)]
+# What can be on the table in front of a seat (rendered as layers).
+DESKS = ['laptop', 'notebook', 'tablet', 'book']
 
 
 def room():
     plaster, pink, cream = mat('plaster', 'EDE3D8'), mat('pinkWall', 'E5CBBF'), mat('cream', 'F6EEE2')
     terrazzo, wood = mat('terrazzo', 'EFE6DA'), mat('oak', 'D8B98E')
-    # Floor slab with a thick cut edge, like a diorama.
+    # Floor slab with a thick cut edge, like a diorama, laid with oak planks.
     box((ROOM, ROOM, 0.12), (0, 0, -0.06), terrazzo, 0.004)
-    box((ROOM + 0.02, ROOM + 0.02, 0.1), (0, 0, -0.17), mat('slabEdge', 'C9BBAA'), 0.004)
-    for i in range(70):  # terrazzo chips
-        x = ((i * 37) % 100) / 100 * ROOM - H2
-        y = ((i * 61) % 100) / 100 * ROOM - H2
-        box((0.03, 0.02, 0.004), (x, y, 0.001), mat('chip', ['C9A38A', 'A9B5A0', 'D8C6B8'][i % 3]), 0, rot=(0, 0, i * 23))
+    box((ROOM + 0.02, ROOM + 0.02, 0.1), (0, 0, -0.17), mat('slabEdge', 'B59A7C'), 0.004)
+    planks = [mat('plank%d' % k, c) for k, c in enumerate(('C9A27A', 'BF9670', 'D1AC84', 'C49C74'))]
+    n = int(ROOM / 0.2)
+    for i in range(n):
+        x = -H2 + 0.1 + i * 0.2
+        y0 = -H2
+        k = 0
+        while y0 < H2 - 0.01:
+            length = min(H2 - y0, 0.9 + ((i * 7 + k * 3) % 5) * 0.25)
+            box((0.195, length - 0.006, 0.006), (x, y0 + length / 2, 0.003), planks[(i + k) % 4], 0.002)
+            y0 += length
+            k += 1
     # Back walls (left = -x, back = +y), thick so the cut reads.
     box((0.12, ROOM, WALL_H), (-H2 - 0.06, 0, WALL_H / 2 - 0.12), plaster, 0.004)
     box((ROOM + 0.12, 0.12, WALL_H), (-0.06, H2 + 0.06, WALL_H / 2 - 0.12), pink, 0.004)
@@ -174,6 +194,25 @@ def room():
     kit('pottedPlant', (H2 - 0.25, 0.1, 0), scale=1.3)
     kit('pottedPlant', (-H2 + 0.3, H2 - 0.3, 0), scale=1.9)
     kit('bookcaseOpen', (-H2 + 0.1, 0.85, 0), rot=-90, scale=1.0)
+    kit('bookcaseOpen', (-H2 + 0.1, 1.45, 0), rot=-90, scale=1.0)
+    # Tall windows on the back wall, with daylight.
+    frame, sky = mat('frame', '5B4636'), mat('daylight', 'DDEFF7', emit=1.4)
+    for x in (-1.6, -0.9):
+        box((0.5, 0.02, 1.0), (x, H2 - 0.005, 0.95), sky, 0)
+        box((0.56, 0.04, 0.04), (x, H2 - 0.02, 1.47), frame, 0.004)
+        box((0.56, 0.04, 0.04), (x, H2 - 0.02, 0.43), frame, 0.004)
+        for dx in (-0.27, 0.0, 0.27):
+            box((0.03, 0.04, 1.06), (x + dx, H2 - 0.02, 0.95), frame, 0.004)
+        box((0.6, 0.12, 0.03), (x, H2 - 0.07, 0.42), frame, 0.006)
+        kit('plantSmall2', (x + 0.15, H2 - 0.08, 0.44), scale=1.3)
+    # Framed prints on the left wall.
+    for y, col in ((1.1, '7FA38C'), (1.7, 'D9A27A')):
+        box((0.02, 0.36, 0.46), (-H2 + 0.01, y, 1.15), mat('artFrame', '3A3330'), 0.004)
+        box((0.01, 0.3, 0.4), (-H2 + 0.022, y, 1.15), mat('art' + col, col), 0.002)
+    # More greenery in the corners and between the tables.
+    kit('pottedPlant', (H2 - 0.3, -H2 + 1.2, 0), scale=1.7)
+    kit('pottedPlant', (0.45, -H2 + 0.35, 0), scale=1.5)
+    kit('pottedPlant', (-H2 + 0.35, -H2 + 0.35, 0), scale=1.4)
 
 
 def candle(x, y, z):
@@ -181,29 +220,63 @@ def candle(x, y, z):
     ball(0.016, (x, y, z + 0.065), mat('candle', 'FFE2A0', emit=4.0))
 
 
-def long_table():
+def tables():
     oak, steel = mat('oakTop', 'E3C9A0'), mat('steel', '4A4440')
-    box((1.6, 0.6, 0.04), (0.25, -0.3, TABLE_Z), oak, 0.01)
-    box((2.1, 1.5, 0.008), (0.25, -0.3, 0.004), mat('rug', 'CDB79A'), 0.02)
-    for x in (-0.45, 0.95):
-        cyl(0.05, TABLE_Z - 0.02, (x, -0.3, (TABLE_Z - 0.02) / 2), mat('stone', 'CFC6BA'), r2=0.03)
-    for x in (-0.1, 0.6):
-        candle(x, -0.3, TABLE_Z + 0.02)
-    # A pendant lamp over each end.
-    for x in (-0.1, 0.6):
-        box((0.005, 0.005, 0.7), (x, -0.3, 1.55), steel, 0)
-        ball(0.1, (x, -0.3, 1.18), mat('lampShade', 'D9DED8'), scale=(1, 1, 0.8))
-        ball(0.08, (x, -0.3, 1.1), mat('bulb', 'FFF1CC', emit=3.0), scale=(1, 1, 0.5))
-    # Study things on the table, one set per seat.
-    for i, (x, y, f) in enumerate(SEATS):
+    rugs = ['CDB79A', 'B7A48E', 'C2A58C']
+    for k, (cx, cy, xs) in enumerate(TABLES):
+        length = (max(xs) - min(xs)) + 0.7
+        box((length, 0.6, 0.04), (cx, cy, TABLE_Z), oak, 0.01)
+        box((length + 0.55, 1.5, 0.008), (cx, cy, 0.004), mat('rug%d' % k, rugs[k]), 0.02)
+        for x in (cx - length / 2 + 0.15, cx + length / 2 - 0.15):
+            cyl(0.05, TABLE_Z - 0.02, (x, cy, (TABLE_Z - 0.02) / 2), mat('stone', 'CFC6BA'), r2=0.03)
+        candle(cx, cy, TABLE_Z + 0.02)
+    for (x, y) in LAMPS:
+        box((0.005, 0.005, 0.7), (x, y, 1.55), steel, 0)
+        ball(0.1, (x, y, 1.18), mat('lampShade', 'D9DED8'), scale=(1, 1, 0.8))
+        ball(0.08, (x, y, 1.1), mat('bulb', 'FFF1CC', emit=3.0), scale=(1, 1, 0.5))
+    # A mug at every seat; the rest of the desk is the player's choice.
+    for (x, y, f) in SEATS:
         ty = y + f * 0.2
-        if i % 2 == 0:
-            box((0.16, 0.12, 0.012), (x, ty, TABLE_Z + 0.026), mat('book', ['B8613A', '4A7559', '3A6EA5'][i % 3]), 0.003)
-            box((0.15, 0.11, 0.01), (x + 0.01, ty, TABLE_Z + 0.036), mat('paper', 'FBF8F2'), 0.002)
-        else:
-            box((0.18, 0.12, 0.01), (x, ty, TABLE_Z + 0.025), mat('laptop', 'B9C0C6'), 0.004)
-            box((0.18, 0.01, 0.12), (x, ty + f * 0.06, TABLE_Z + 0.085), mat('laptop', 'B9C0C6'), 0.004)
-        cyl(0.03, 0.06, (x + 0.13, ty - f * 0.03, TABLE_Z + 0.05), mat('mug', 'F2EDE4'))
+        cyl(0.03, 0.06, (x + 0.15, ty - f * 0.03, TABLE_Z + 0.05), mat('mug', 'F2EDE4'))
+
+
+def long_table():
+    tables()
+
+
+def desk(kind, x, y, f):
+    """The study things in front of one seat: a laptop, a notebook with a
+    pen, a tablet or an open book."""
+    ty, z = y + f * 0.2, TABLE_Z + 0.02
+    if kind == 'laptop':
+        alu = mat('laptop', 'B9C0C6', rough=0.35)
+        return [
+            box((0.2, 0.14, 0.012), (x, ty, z + 0.006), alu, 0.004),
+            box((0.2, 0.012, 0.13), (x, ty + f * 0.07, z + 0.07), alu, 0.004, rot=(-f * 12, 0, 0)),
+            box((0.18, 0.004, 0.11), (x, ty + f * 0.063, z + 0.07), mat('screenGlow', 'BFD9F2', emit=0.6), 0.002,
+                rot=(-f * 12, 0, 0)),
+        ]
+    if kind == 'notebook':
+        return [
+            box((0.17, 0.12, 0.01), (x - 0.02, ty, z + 0.005), mat('notebook', 'F7F3EA'), 0.003),
+            box((0.17, 0.004, 0.012), (x - 0.02, ty, z + 0.006), mat('ring', '8A8F96'), 0.001),
+            box((0.012, 0.13, 0.012), (x + 0.08, ty, z + 0.012), mat('pen', '2F5D9E'), 0.004, rot=(0, 0, 18)),
+        ]
+    if kind == 'tablet':
+        return [
+            box((0.16, 0.12, 0.01), (x, ty, z + 0.005), mat('tabletBody', '2B2D31', rough=0.3), 0.006),
+            box((0.145, 0.105, 0.003), (x, ty, z + 0.011), mat('tabletScreen', 'A9C9E8', emit=0.5), 0.002),
+            box((0.01, 0.11, 0.01), (x + 0.1, ty, z + 0.006), mat('stylus', 'F1F1F1'), 0.003),
+        ]
+    if kind == 'book':
+        cover = mat('bookCover', 'A8513A')
+        return [
+            box((0.11, 0.15, 0.012), (x - 0.055, ty, z + 0.006), cover, 0.003, rot=(0, -6, 0)),
+            box((0.11, 0.15, 0.012), (x + 0.055, ty, z + 0.006), cover, 0.003, rot=(0, 6, 0)),
+            box((0.1, 0.14, 0.006), (x - 0.052, ty, z + 0.016), mat('page', 'FBF6EA'), 0.002, rot=(0, -6, 0)),
+            box((0.1, 0.14, 0.006), (x + 0.052, ty, z + 0.016), mat('page', 'FBF6EA'), 0.002, rot=(0, 6, 0)),
+        ]
+    return []
 
 
 def chair(x, y, f):
@@ -298,12 +371,12 @@ def setup():
         o.rotation_euler = [math.radians(a) for a in rot]
         s.collection.objects.link(o)
     # Warm light pooling under the pendants.
-    for x in (-0.1, 0.6):
+    for (x, y) in LAMPS:
         ld = bpy.data.lights.new('pool', 'POINT')
-        ld.energy = 18
+        ld.energy = 10
         ld.color = (1, 0.85, 0.6)
         o = bpy.data.objects.new('pool', ld)
-        o.location = (x, -0.3, 1.0)
+        o.location = (x, y, 1.0)
         s.collection.objects.link(o)
     cam_data = bpy.data.cameras.new('cam')
     cam_data.type = 'ORTHO'
@@ -330,6 +403,9 @@ def main():
 
     s.render.filepath = os.path.join(OUT, 'room.png')
     bpy.ops.render.render(write_still=True)
+    if 'room-only' in sys.argv:
+        print('CAFE DONE')
+        return
 
     for o in scenery:
         o.is_holdout = True

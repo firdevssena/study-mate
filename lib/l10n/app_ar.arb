@@ -197,9 +197,9 @@
   "togetherTitle": "ادرسوا معًا",
   "togetherSubtitle": "ركّز في الوقت نفسه مع أصدقائك. لا تُفتح الغرف إلا برمز دعوة.",
   "cafeCardTitle": "الدراسة في المقهى",
-  "cafeCardBody": "افتح طاولة وادعُ أصدقاءك: 4 جولات من 25 دقيقة تركيز + 5 دقائق استراحة.",
+  "cafeCardBody": "٤ جولات · ٢٥ د تركيز، ٥ د استراحة",
   "flightCardTitle": "سافروا معًا",
-  "flightCardBody": "اختر المسار؛ تُحسب المدة من المسافة: 100 كم = دقيقة تركيز واحدة.",
+  "flightCardBody": "اختر مسارًا وحلّقوا معًا",
   "joinWithCode": "انضم برمز دعوة",
   "codeHint": "مثال: K7P2QM",
   "join": "انضمام",
@@ -452,5 +452,10 @@
   "renovateCantGo": "لا يمكن وضعه هناك",
   "renovateUnlockFirst": "افتحه أولًا",
   "renovateDone": "تم",
-  "renovateReset": "إعادة تعيين"
+  "renovateReset": "إعادة تعيين",
+  "deskLaptop": "حاسوب",
+  "deskNotebook": "دفتر",
+  "deskTablet": "جهاز لوحي",
+  "deskBook": "كتاب",
+  "pickSeat": "المس كرسيًا فارغًا للجلوس"
 }

@@ -30,6 +30,12 @@ abstract class RoomService {
   Future<void> start(String code);
   Future<void> react(String code, String emoji);
   Future<void> leave(String code);
+
+  /// Moves me to a free seat (false when it is taken).
+  Future<bool> sit(String code, int seat);
+
+  /// Puts a laptop, notebook, tablet or book in front of me.
+  Future<void> setDesk(String code, String desk);
 }
 
 const myId = 'me';
@@ -60,6 +66,12 @@ class LocalRoomService implements RoomService {
     isMe: true,
     seat: seat,
   );
+
+  /// A free seat, spread around the room rather than filled in order.
+  int _freeSeat(Room r) {
+    final free = RoomRules.freeSeats(r);
+    return free.isEmpty ? r.members.length : free[_rnd.nextInt(free.length)];
+  }
 
   String _code() {
     var c = RoomRules.newCode(_rnd);
@@ -93,7 +105,8 @@ class LocalRoomService implements RoomService {
                   id: f.$1,
                   nickname: f.$2,
                   avatar: f.$3,
-                  seat: r.members.length,
+                  seat: _freeSeat(r),
+                  desk: RoomRules.desks[_rnd.nextInt(RoomRules.desks.length)],
                 ),
               ],
             ),
@@ -209,7 +222,7 @@ class LocalRoomService implements RoomService {
         title: title,
         members: [
           for (final (i, f) in [host, ...others].indexed)
-            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i),
+            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i * 5 % 14, desk: RoomRules.desks[i % 4]),
         ],
       ),
     );
@@ -237,7 +250,7 @@ class LocalRoomService implements RoomService {
         title: 'Ela',
         members: [
           for (final (i, f) in _friends.take(3).indexed)
-            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i),
+            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i * 5 % 14, desk: RoomRules.desks[(i + 1) % 4]),
         ],
       );
       _put(r);
@@ -247,14 +260,13 @@ class LocalRoomService implements RoomService {
     if (r.seatsLeft <= 0) return null;
     return _put(
       r.copyWith(
-        members: [...r.members, _me(nickname, avatar, r.members.length)],
+        members: [...r.members, _me(nickname, avatar, _freeSeat(r))],
       ),
     );
   }
 
   @override
-  Stream<Room> watch(String code) {
-    // Subscribe right away and buffer, so no update is missed between the
+  Stream<Room> watch(String code) {    // Subscribe right away and buffer, so no update is missed between the
     // call and the first listen.
     final out = StreamController<Room>();
     final sub = (_streams[code] ??= StreamController<Room>.broadcast()).stream
@@ -275,6 +287,21 @@ class LocalRoomService implements RoomService {
   @override
   Future<void> react(String code, String emoji) async =>
       _react(code, myId, emoji);
+
+  @override
+  Future<bool> sit(String code, int seat) async {
+    final r = _rooms[code];
+    if (r == null || !RoomRules.freeSeats(r).contains(seat)) return false;
+    _put(r.copyWith(members: [for (final m in r.members) m.isMe ? m.copyWith(seat: seat) : m]));
+    return true;
+  }
+
+  @override
+  Future<void> setDesk(String code, String desk) async {
+    final r = _rooms[code];
+    if (r == null || !RoomRules.desks.contains(desk)) return;
+    _put(r.copyWith(members: [for (final m in r.members) m.isMe ? m.copyWith(desk: desk) : m]));
+  }
 
   @override
   Future<void> leave(String code) async {

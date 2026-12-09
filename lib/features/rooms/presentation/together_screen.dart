@@ -89,9 +89,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                 const ActivityBell(),
               ],
             ),
-            const SizedBox(height: 6),
-            Text(l.togetherSubtitle, style: t.textTheme.bodyMedium),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             _ModeCard(
               emoji: '☕',
               title: l.cafeCardTitle,

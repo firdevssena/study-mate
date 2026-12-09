@@ -197,9 +197,9 @@
   "togetherTitle": "साथ पढ़ें",
   "togetherSubtitle": "दोस्तों के साथ एक ही समय पर फ़ोकस करें। कमरे सिर्फ़ आमंत्रण कोड से खुलते हैं।",
   "cafeCardTitle": "कैफ़े में पढ़ें",
-  "cafeCardBody": "एक टेबल खोलें और दोस्तों को बुलाएँ: 25 मिनट फ़ोकस + 5 मिनट ब्रेक के 4 दौर।",
+  "cafeCardBody": "4 राउंड · 25 मिनट फ़ोकस, 5 मिनट ब्रेक",
   "flightCardTitle": "साथ उड़ें",
-  "flightCardBody": "रास्ता चुनें; समय दूरी से तय होता है: 100 किमी = 1 मिनट फ़ोकस।",
+  "flightCardBody": "रूट चुनो और साथ उड़ो",
   "joinWithCode": "आमंत्रण कोड से जुड़ें",
   "codeHint": "जैसे K7P2QM",
   "join": "जुड़ें",
@@ -452,5 +452,10 @@
   "renovateCantGo": "यह वहाँ नहीं जा सकता",
   "renovateUnlockFirst": "पहले इसे अनलॉक करो",
   "renovateDone": "हो गया",
-  "renovateReset": "रीसेट"
+  "renovateReset": "रीसेट",
+  "deskLaptop": "लैपटॉप",
+  "deskNotebook": "कॉपी",
+  "deskTablet": "टैबलेट",
+  "deskBook": "किताब",
+  "pickSeat": "बैठने के लिए खाली कुर्सी छुओ"
 }

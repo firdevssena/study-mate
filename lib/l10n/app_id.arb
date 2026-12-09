@@ -197,9 +197,9 @@
   "togetherTitle": "Belajar bersama",
   "togetherSubtitle": "Fokus bersamaan dengan teman. Ruang hanya terbuka dengan kode undangan.",
   "cafeCardTitle": "Belajar di kafe",
-  "cafeCardBody": "Buka meja dan undang teman: 4 putaran 25 menit fokus + 5 menit istirahat.",
+  "cafeCardBody": "4 putaran · 25 mnt fokus, 5 mnt istirahat",
   "flightCardTitle": "Terbang bersama",
-  "flightCardBody": "Pilih rute; waktu dihitung dari jarak: 100 km = 1 menit fokus.",
+  "flightCardBody": "Pilih rute dan terbang bersama",
   "joinWithCode": "Gabung dengan kode undangan",
   "codeHint": "mis. K7P2QM",
   "join": "Gabung",
@@ -452,5 +452,10 @@
   "renovateCantGo": "Itu tidak bisa ditaruh di sana",
   "renovateUnlockFirst": "Buka dulu",
   "renovateDone": "Selesai",
-  "renovateReset": "Atur ulang"
+  "renovateReset": "Atur ulang",
+  "deskLaptop": "Laptop",
+  "deskNotebook": "Buku catatan",
+  "deskTablet": "Tablet",
+  "deskBook": "Buku",
+  "pickSeat": "Ketuk kursi kosong untuk duduk"
 }

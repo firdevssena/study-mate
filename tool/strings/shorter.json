@@ -1,0 +1,24 @@
+{
+  "cafeCardBody": {
+    "tr": "4 tur · 25 dk odak, 5 dk mola", "en": "4 rounds · 25 min focus, 5 min break",
+    "de": "4 Runden · 25 Min. Fokus, 5 Min. Pause", "es": "4 rondas · 25 min de foco, 5 de pausa",
+    "fr": "4 tours · 25 min de concentration, 5 min de pause", "it": "4 turni · 25 min di studio, 5 di pausa",
+    "pt": "4 rodadas · 25 min de foco, 5 de pausa", "ru": "4 раунда · 25 мин фокуса, 5 мин перерыва",
+    "ar": "٤ جولات · ٢٥ د تركيز، ٥ د استراحة", "hi": "4 राउंड · 25 मिनट फ़ोकस, 5 मिनट ब्रेक",
+    "id": "4 putaran · 25 mnt fokus, 5 mnt istirahat", "ja": "4ラウンド・集中25分、休憩5分",
+    "ko": "4라운드 · 집중 25분, 휴식 5분", "zh": "4轮 · 专注25分钟，休息5分钟"
+  },
+  "flightCardBody": {
+    "tr": "Rotanı seç, birlikte uç", "en": "Pick a route and fly together",
+    "de": "Wähle eine Route und fliegt zusammen", "es": "Elige una ruta y volad juntos",
+    "fr": "Choisis un trajet et volez ensemble", "it": "Scegli una rotta e volate insieme",
+    "pt": "Escolha uma rota e voem juntos", "ru": "Выбери маршрут и летите вместе",
+    "ar": "اختر مسارًا وحلّقوا معًا", "hi": "रूट चुनो और साथ उड़ो",
+    "id": "Pilih rute dan terbang bersama", "ja": "ルートを選んで一緒に飛ぼう",
+    "ko": "경로를 골라 함께 날아요", "zh": "选一条航线，一起飞"
+  },
+  "socialSignInBody": {
+    "tr": "Arkadaş eklemek ve kimin odakta olduğunu görmek için giriş yap.",
+    "en": "Sign in to add friends and see who is focusing."
+  }
+}

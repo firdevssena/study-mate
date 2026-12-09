@@ -197,9 +197,9 @@
   "togetherTitle": "いっしょに勉強",
   "togetherSubtitle": "友だちと同じ時間に集中しよう。ルームは招待コードでのみ開きます。",
   "cafeCardTitle": "カフェで勉強",
-  "cafeCardBody": "テーブルを開いて友だちを招待：25分集中＋5分休憩を4ラウンド。",
+  "cafeCardBody": "4ラウンド・集中25分、休憩5分",
   "flightCardTitle": "いっしょに飛ぶ",
-  "flightCardBody": "ルートを選ぶと距離で時間が決まります：100km＝集中1分。",
+  "flightCardBody": "ルートを選んで一緒に飛ぼう",
   "joinWithCode": "招待コードで参加",
   "codeHint": "例：K7P2QM",
   "join": "参加",
@@ -452,5 +452,10 @@
   "renovateCantGo": "そこには置けません",
   "renovateUnlockFirst": "先にロックを解除しよう",
   "renovateDone": "完了",
-  "renovateReset": "リセット"
+  "renovateReset": "リセット",
+  "deskLaptop": "ノートPC",
+  "deskNotebook": "ノート",
+  "deskTablet": "タブレット",
+  "deskBook": "本",
+  "pickSeat": "空いている椅子をタップして座ろう"
 }

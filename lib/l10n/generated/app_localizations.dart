@@ -1313,7 +1313,7 @@ abstract class AppLocalizations {
   /// No description provided for @cafeCardBody.
   ///
   /// In en, this message translates to:
-  /// **'Open a table and invite friends: 4 rounds of 25 min focus + 5 min break.'**
+  /// **'4 rounds · 25 min focus, 5 min break'**
   String get cafeCardBody;
 
   /// No description provided for @flightCardTitle.
@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @flightCardBody.
   ///
   /// In en, this message translates to:
-  /// **'Pick the route; time comes from distance: 100 km = 1 min of focus.'**
+  /// **'Pick a route and fly together'**
   String get flightCardBody;
 
   /// No description provided for @joinWithCode.
@@ -2705,7 +2705,7 @@ abstract class AppLocalizations {
   /// No description provided for @socialSignInBody.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to add friends, poke them and see who is focusing. The rest of the app works without an account.'**
+  /// **'Sign in to add friends and see who is focusing.'**
   String get socialSignInBody;
 
   /// No description provided for @signInWithApple.
@@ -2839,6 +2839,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset'**
   String get renovateReset;
+
+  /// No description provided for @deskLaptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop'**
+  String get deskLaptop;
+
+  /// No description provided for @deskNotebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get deskNotebook;
+
+  /// No description provided for @deskTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet'**
+  String get deskTablet;
+
+  /// No description provided for @deskBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get deskBook;
+
+  /// No description provided for @pickSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an empty chair to sit there'**
+  String get pickSeat;
 }
 
 class _AppLocalizationsDelegate

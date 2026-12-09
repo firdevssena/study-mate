@@ -693,15 +693,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get cafeCardTitle => 'Belajar di kafe';
 
   @override
-  String get cafeCardBody =>
-      'Buka meja dan undang teman: 4 putaran 25 menit fokus + 5 menit istirahat.';
+  String get cafeCardBody => '4 putaran · 25 mnt fokus, 5 mnt istirahat';
 
   @override
   String get flightCardTitle => 'Terbang bersama';
 
   @override
-  String get flightCardBody =>
-      'Pilih rute; waktu dihitung dari jarak: 100 km = 1 menit fokus.';
+  String get flightCardBody => 'Pilih rute dan terbang bersama';
 
   @override
   String get joinWithCode => 'Gabung dengan kode undangan';
@@ -1570,4 +1568,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get renovateReset => 'Atur ulang';
+
+  @override
+  String get deskLaptop => 'Laptop';
+
+  @override
+  String get deskNotebook => 'Buku catatan';
+
+  @override
+  String get deskTablet => 'Tablet';
+
+  @override
+  String get deskBook => 'Buku';
+
+  @override
+  String get pickSeat => 'Ketuk kursi kosong untuk duduk';
 }

@@ -197,9 +197,9 @@
   "togetherTitle": "Zusammen lernen",
   "togetherSubtitle": "Konzentriert euch gleichzeitig mit Freunden. Räume öffnen sich nur mit einem Einladungscode.",
   "cafeCardTitle": "Im Café lernen",
-  "cafeCardBody": "Öffne einen Tisch und lade Freunde ein: 4 Runden à 25 Min. Fokus + 5 Min. Pause.",
+  "cafeCardBody": "4 Runden · 25 Min. Fokus, 5 Min. Pause",
   "flightCardTitle": "Zusammen fliegen",
-  "flightCardBody": "Wähle die Route; die Zeit ergibt sich aus der Entfernung: 100 km = 1 Min. Fokus.",
+  "flightCardBody": "Wähle eine Route und fliegt zusammen",
   "joinWithCode": "Mit Einladungscode beitreten",
   "codeHint": "z. B. K7P2QM",
   "join": "Beitreten",
@@ -452,5 +452,10 @@
   "renovateCantGo": "Das passt dort nicht hin",
   "renovateUnlockFirst": "Schalte es zuerst frei",
   "renovateDone": "Fertig",
-  "renovateReset": "Zurücksetzen"
+  "renovateReset": "Zurücksetzen",
+  "deskLaptop": "Laptop",
+  "deskNotebook": "Heft",
+  "deskTablet": "Tablet",
+  "deskBook": "Buch",
+  "pickSeat": "Tippe auf einen freien Stuhl, um dich zu setzen"
 }

@@ -64,7 +64,7 @@ void main() {
           jsonDecode(File('assets/wardrobe/$scene.json').readAsStringSync())
               as Map<String, Object?>;
       final seats = (j['seats']! as List).cast<Map<String, Object?>>();
-      expect(seats.length, {'portrait': 1, 'cafe': 6, 'cabin': 12}[scene]);
+      expect(seats.length, {'portrait': 1, 'cafe': 14, 'cabin': 12}[scene]);
       // The portrait shows everything; seated people may have parts fully
       // hidden by the table, but never the head.
       for (final s in seats) {

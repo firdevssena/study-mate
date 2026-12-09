@@ -669,13 +669,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cafeCardTitle => '在咖啡馆学习';
 
   @override
-  String get cafeCardBody => '开一张桌子邀请朋友：4 轮 25 分钟专注 + 5 分钟休息。';
+  String get cafeCardBody => '4轮 · 专注25分钟，休息5分钟';
 
   @override
   String get flightCardTitle => '一起飞行';
 
   @override
-  String get flightCardBody => '选择航线，时长由距离决定：100 公里 = 1 分钟专注。';
+  String get flightCardBody => '选一条航线，一起飞';
 
   @override
   String get joinWithCode => '用邀请码加入';
@@ -1513,4 +1513,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get renovateReset => '重置';
+
+  @override
+  String get deskLaptop => '笔记本电脑';
+
+  @override
+  String get deskNotebook => '笔记本';
+
+  @override
+  String get deskTablet => '平板';
+
+  @override
+  String get deskBook => '书';
+
+  @override
+  String get pickSeat => '点按空椅子坐下';
 }

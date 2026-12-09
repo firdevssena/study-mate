@@ -423,9 +423,9 @@
   "togetherTitle": "Study together",
   "togetherSubtitle": "Focus at the same time as your friends. Rooms open only with an invite code.",
   "cafeCardTitle": "Study at the café",
-  "cafeCardBody": "Open a table and invite friends: 4 rounds of 25 min focus + 5 min break.",
+  "cafeCardBody": "4 rounds · 25 min focus, 5 min break",
   "flightCardTitle": "Fly together",
-  "flightCardBody": "Pick the route; time comes from distance: 100 km = 1 min of focus.",
+  "flightCardBody": "Pick a route and fly together",
   "joinWithCode": "Join with an invite code",
   "codeHint": "e.g. K7P2QM",
   "join": "Join",
@@ -930,7 +930,7 @@
     }
   },
   "socialSignInTitle": "Study with your friends",
-  "socialSignInBody": "Sign in to add friends, poke them and see who is focusing. The rest of the app works without an account.",
+  "socialSignInBody": "Sign in to add friends and see who is focusing.",
   "signInWithApple": "Sign in with Apple",
   "signInFailed": "Could not sign in. Please try again.",
   "nicknameTitle": "How should friends see you?",
@@ -959,5 +959,10 @@
   "renovateCantGo": "That can't go there",
   "renovateUnlockFirst": "Unlock it first",
   "renovateDone": "Done",
-  "renovateReset": "Reset"
+  "renovateReset": "Reset",
+  "deskLaptop": "Laptop",
+  "deskNotebook": "Notebook",
+  "deskTablet": "Tablet",
+  "deskBook": "Book",
+  "pickSeat": "Tap an empty chair to sit there"
 }

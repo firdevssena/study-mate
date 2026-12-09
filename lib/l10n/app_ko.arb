@@ -197,9 +197,9 @@
   "togetherTitle": "함께 공부하기",
   "togetherSubtitle": "친구들과 같은 시간에 집중해요. 방은 초대 코드로만 열려요.",
   "cafeCardTitle": "카페에서 공부하기",
-  "cafeCardBody": "테이블을 열고 친구를 초대하세요: 25분 집중 + 5분 휴식 4라운드.",
+  "cafeCardBody": "4라운드 · 집중 25분, 휴식 5분",
   "flightCardTitle": "함께 비행하기",
-  "flightCardBody": "경로를 고르면 거리로 시간이 정해져요: 100km = 집중 1분.",
+  "flightCardBody": "경로를 골라 함께 날아요",
   "joinWithCode": "초대 코드로 참여",
   "codeHint": "예: K7P2QM",
   "join": "참여",
@@ -452,5 +452,10 @@
   "renovateCantGo": "거기에는 둘 수 없어요",
   "renovateUnlockFirst": "먼저 잠금을 해제하세요",
   "renovateDone": "완료",
-  "renovateReset": "초기화"
+  "renovateReset": "초기화",
+  "deskLaptop": "노트북",
+  "deskNotebook": "공책",
+  "deskTablet": "태블릿",
+  "deskBook": "책",
+  "pickSeat": "빈 의자를 탭해서 앉으세요"
 }

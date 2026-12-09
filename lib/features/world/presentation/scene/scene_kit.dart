@@ -162,10 +162,43 @@ void drawPill(Canvas canvas, EmojiCache emoji, String text, double cx, double cy
   tp.paint(canvas, Offset(cx - tp.width / 2, cy - tp.height / 2));
 }
 
-/// The tag over a locked item: a dark glass capsule with a gold padlock
-/// badge, the focus time, and a minted coin with the price. [label] is
-/// "time|price" (see world_scene_view).
+/// The mark over a locked item: just a small gold padlock, so a world full
+/// of things still to earn stays calm. What it costs shows on tap.
+/// [label] ("time|price") is kept for callers but not drawn.
 void drawLockTag(Canvas canvas, EmojiCache emoji, String label, double cx, double cy, {double fontSize = 16}) {
+  final badge = fontSize * 1.7;
+  final bc = Offset(cx, cy);
+  canvas.drawCircle(bc + Offset(0, badge * 0.08), badge / 2,
+      Paint()
+        ..color = Colors.black.withValues(alpha: 0.25)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, badge * 0.12));
+  canvas.drawCircle(
+      bc,
+      badge / 2,
+      Paint()
+        ..shader = ui.Gradient.linear(bc - Offset(0, badge / 2), bc + Offset(0, badge / 2),
+            [const Color(0xFFFFD978), const Color(0xFFE09B2D)]));
+  canvas.drawCircle(bc, badge / 2 - 0.75,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = Colors.white.withValues(alpha: 0.5));
+  final lw = badge * 0.38, lh = badge * 0.3;
+  final body = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: bc + Offset(0, badge * 0.09), width: lw, height: lh), Radius.circular(lw * 0.18));
+  canvas.drawArc(Rect.fromCenter(center: bc + Offset(0, -badge * 0.06), width: lw * 0.66, height: lw * 0.8), math.pi,
+      math.pi, false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = badge * 0.08
+        ..color = const Color(0xFF5A3A0E));
+  canvas.drawRRect(body, Paint()..color = const Color(0xFF5A3A0E));
+  canvas.drawCircle(body.center, badge * 0.035, Paint()..color = const Color(0xFFFFD978));
+}
+
+/// The full tag: a dark glass capsule with a gold padlock badge, the focus
+/// time and a coin with the price. [label] is "time|price".
+void drawLockTagDetailed(Canvas canvas, EmojiCache emoji, String label, double cx, double cy, {double fontSize = 16}) {
   final parts = label.split('|');
   final time = parts.first;
   final price = parts.length > 1 ? parts[1] : null;

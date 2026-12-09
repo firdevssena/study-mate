@@ -197,9 +197,9 @@
   "togetherTitle": "Studiare insieme",
   "togetherSubtitle": "Concentrati insieme ai tuoi amici. Le stanze si aprono solo con un codice di invito.",
   "cafeCardTitle": "Studiare al bar",
-  "cafeCardBody": "Apri un tavolo e invita gli amici: 4 turni da 25 min di focus + 5 min di pausa.",
+  "cafeCardBody": "4 turni · 25 min di studio, 5 di pausa",
   "flightCardTitle": "Volare insieme",
-  "flightCardBody": "Scegli la rotta; il tempo deriva dalla distanza: 100 km = 1 min di focus.",
+  "flightCardBody": "Scegli una rotta e volate insieme",
   "joinWithCode": "Entra con un codice di invito",
   "codeHint": "es. K7P2QM",
   "join": "Entra",
@@ -452,5 +452,10 @@
   "renovateCantGo": "Non può andare lì",
   "renovateUnlockFirst": "Prima sbloccalo",
   "renovateDone": "Fatto",
-  "renovateReset": "Ripristina"
+  "renovateReset": "Ripristina",
+  "deskLaptop": "Portatile",
+  "deskNotebook": "Quaderno",
+  "deskTablet": "Tablet",
+  "deskBook": "Libro",
+  "pickSeat": "Tocca una sedia libera per sederti"
 }

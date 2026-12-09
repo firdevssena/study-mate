@@ -699,15 +699,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cafeCardTitle => 'Im Café lernen';
 
   @override
-  String get cafeCardBody =>
-      'Öffne einen Tisch und lade Freunde ein: 4 Runden à 25 Min. Fokus + 5 Min. Pause.';
+  String get cafeCardBody => '4 Runden · 25 Min. Fokus, 5 Min. Pause';
 
   @override
   String get flightCardTitle => 'Zusammen fliegen';
 
   @override
-  String get flightCardBody =>
-      'Wähle die Route; die Zeit ergibt sich aus der Entfernung: 100 km = 1 Min. Fokus.';
+  String get flightCardBody => 'Wähle eine Route und fliegt zusammen';
 
   @override
   String get joinWithCode => 'Mit Einladungscode beitreten';
@@ -1578,4 +1576,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get renovateReset => 'Zurücksetzen';
+
+  @override
+  String get deskLaptop => 'Laptop';
+
+  @override
+  String get deskNotebook => 'Heft';
+
+  @override
+  String get deskTablet => 'Tablet';
+
+  @override
+  String get deskBook => 'Buch';
+
+  @override
+  String get pickSeat => 'Tippe auf einen freien Stuhl, um dich zu setzen';
 }

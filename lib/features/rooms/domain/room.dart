@@ -248,8 +248,23 @@ class RoomRules {
     return c.length == 6 && c.split('').every(codeAlphabet.contains);
   }
 
-  /// Seats: café tables hold 6, a plane cabin 12.
-  static int capacity(RoomKind k) => k == RoomKind.cafe ? 6 : 12;
+  /// Seats: the café's three tables hold 14, a plane cabin 12.
+  static int capacity(RoomKind k) => k == RoomKind.cafe ? 14 : 12;
+
+  /// What can lie on the café table in front of you.
+  static const desks = ['laptop', 'notebook', 'tablet', 'book'];
+
+  /// The free seats of [room], in seat order.
+  static List<int> freeSeats(Room room) {
+    final taken = {
+      for (final m in room.members)
+        if (m.status != MemberStatus.left) m.seat,
+    };
+    return [
+      for (var i = 0; i < capacity(room.kind); i++)
+        if (!taken.contains(i)) i,
+    ];
+  }
 }
 
 class RoomMember {
@@ -261,6 +276,7 @@ class RoomMember {
     this.reaction,
     this.isMe = false,
     this.seat = 0,
+    this.desk = 'laptop',
   });
   final String id, nickname, avatar;
   final MemberStatus status;
@@ -268,10 +284,15 @@ class RoomMember {
   final bool isMe;
   final int seat;
 
+  /// What is on the table in front of them (one of [RoomRules.desks]).
+  final String desk;
+
   RoomMember copyWith({
     MemberStatus? status,
     String? reaction,
     bool clearReaction = false,
+    int? seat,
+    String? desk,
   }) => RoomMember(
     id: id,
     nickname: nickname,
@@ -279,7 +300,8 @@ class RoomMember {
     status: status ?? this.status,
     reaction: clearReaction ? null : (reaction ?? this.reaction),
     isMe: isMe,
-    seat: seat,
+    seat: seat ?? this.seat,
+    desk: desk ?? this.desk,
   );
 }
 

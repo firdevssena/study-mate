@@ -1,0 +1,7 @@
+{
+  "deskLaptop": {"en": "Laptop", "tr": "Laptop", "de": "Laptop", "es": "Portátil", "fr": "Ordinateur", "it": "Portatile", "pt": "Notebook", "ru": "Ноутбук", "ar": "حاسوب", "hi": "लैपटॉप", "id": "Laptop", "ja": "ノートPC", "ko": "노트북", "zh": "笔记本电脑"},
+  "deskNotebook": {"en": "Notebook", "tr": "Defter", "de": "Heft", "es": "Cuaderno", "fr": "Cahier", "it": "Quaderno", "pt": "Caderno", "ru": "Тетрадь", "ar": "دفتر", "hi": "कॉपी", "id": "Buku catatan", "ja": "ノート", "ko": "공책", "zh": "笔记本"},
+  "deskTablet": {"en": "Tablet", "tr": "Tablet", "de": "Tablet", "es": "Tableta", "fr": "Tablette", "it": "Tablet", "pt": "Tablet", "ru": "Планшет", "ar": "جهاز لوحي", "hi": "टैबलेट", "id": "Tablet", "ja": "タブレット", "ko": "태블릿", "zh": "平板"},
+  "deskBook": {"en": "Book", "tr": "Kitap", "de": "Buch", "es": "Libro", "fr": "Livre", "it": "Libro", "pt": "Livro", "ru": "Книга", "ar": "كتاب", "hi": "किताब", "id": "Buku", "ja": "本", "ko": "책", "zh": "书"},
+  "pickSeat": {"en": "Tap an empty chair to sit there", "tr": "Oturmak için boş bir sandalyeye dokun", "de": "Tippe auf einen freien Stuhl, um dich zu setzen", "es": "Toca una silla libre para sentarte", "fr": "Touche une chaise libre pour t’y asseoir", "it": "Tocca una sedia libera per sederti", "pt": "Toque numa cadeira vazia para sentar", "ru": "Нажми на свободный стул, чтобы сесть", "ar": "المس كرسيًا فارغًا للجلوس", "hi": "बैठने के लिए खाली कुर्सी छुओ", "id": "Ketuk kursi kosong untuk duduk", "ja": "空いている椅子をタップして座ろう", "ko": "빈 의자를 탭해서 앉으세요", "zh": "点按空椅子坐下"}
+}

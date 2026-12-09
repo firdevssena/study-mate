@@ -683,15 +683,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cafeCardTitle => 'कैफ़े में पढ़ें';
 
   @override
-  String get cafeCardBody =>
-      'एक टेबल खोलें और दोस्तों को बुलाएँ: 25 मिनट फ़ोकस + 5 मिनट ब्रेक के 4 दौर।';
+  String get cafeCardBody => '4 राउंड · 25 मिनट फ़ोकस, 5 मिनट ब्रेक';
 
   @override
   String get flightCardTitle => 'साथ उड़ें';
 
   @override
-  String get flightCardBody =>
-      'रास्ता चुनें; समय दूरी से तय होता है: 100 किमी = 1 मिनट फ़ोकस।';
+  String get flightCardBody => 'रूट चुनो और साथ उड़ो';
 
   @override
   String get joinWithCode => 'आमंत्रण कोड से जुड़ें';
@@ -1556,4 +1554,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get renovateReset => 'रीसेट';
+
+  @override
+  String get deskLaptop => 'लैपटॉप';
+
+  @override
+  String get deskNotebook => 'कॉपी';
+
+  @override
+  String get deskTablet => 'टैबलेट';
+
+  @override
+  String get deskBook => 'किताब';
+
+  @override
+  String get pickSeat => 'बैठने के लिए खाली कुर्सी छुओ';
 }

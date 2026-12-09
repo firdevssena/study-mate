@@ -682,15 +682,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cafeCardTitle => 'الدراسة في المقهى';
 
   @override
-  String get cafeCardBody =>
-      'افتح طاولة وادعُ أصدقاءك: 4 جولات من 25 دقيقة تركيز + 5 دقائق استراحة.';
+  String get cafeCardBody => '٤ جولات · ٢٥ د تركيز، ٥ د استراحة';
 
   @override
   String get flightCardTitle => 'سافروا معًا';
 
   @override
-  String get flightCardBody =>
-      'اختر المسار؛ تُحسب المدة من المسافة: 100 كم = دقيقة تركيز واحدة.';
+  String get flightCardBody => 'اختر مسارًا وحلّقوا معًا';
 
   @override
   String get joinWithCode => 'انضم برمز دعوة';
@@ -1547,4 +1545,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get renovateReset => 'إعادة تعيين';
+
+  @override
+  String get deskLaptop => 'حاسوب';
+
+  @override
+  String get deskNotebook => 'دفتر';
+
+  @override
+  String get deskTablet => 'جهاز لوحي';
+
+  @override
+  String get deskBook => 'كتاب';
+
+  @override
+  String get pickSeat => 'المس كرسيًا فارغًا للجلوس';
 }

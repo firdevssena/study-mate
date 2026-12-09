@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
+import '../../../core/providers.dart';
 import '../../progress/application/progress_service.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
@@ -49,6 +50,17 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   }
 
   RoomService get _service => ref.read(roomServiceProvider);
+
+  static const _deskKey = 'cafe.desk';
+  var _deskApplied = false;
+
+  /// Brings my usual desk things into every café I sit in.
+  void _applyDesk(Room room) {
+    if (_deskApplied || room.kind != RoomKind.cafe || room.me == null) return;
+    _deskApplied = true;
+    final d = ref.read(sharedPreferencesProvider).getString(_deskKey);
+    if (d != null && d != room.me!.desk) _service.setDesk(room.code, d);
+  }
 
   Future<void> _finish(Room room) async {
     if (_done) return;
@@ -176,6 +188,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         body: const Center(child: CircularProgressIndicator()),
       );
     }
+    _applyDesk(room);
     final now = DateTime.now();
     final clock = RoomRules.clock(room.plan, room.startedAt, now);
     if (clock.finished && room.me?.status != MemberStatus.left) {
@@ -227,8 +240,26 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                               ref.watch(tourMapProvider).value ??
                               const TourMap(),
                         )
-                      : _CafeRoom(room: room, focusing: focusing),
+                      : _CafeRoom(
+                          room: room,
+                          focusing: focusing,
+                          onSit: room.me == null || room.me!.status == MemberStatus.left
+                              ? null
+                              : (seat) {
+                                  HapticFeedback.selectionClick();
+                                  _service.sit(room.code, seat);
+                                },
+                        ),
                 ),
+                if (!flight && room.me != null)
+                  _DeskPicker(
+                    desk: room.me!.desk,
+                    onPick: (d) {
+                      HapticFeedback.selectionClick();
+                      ref.read(sharedPreferencesProvider).setString(_deskKey, d);
+                      _service.setDesk(room.code, d);
+                    },
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   child: room.startedAt == null
@@ -371,10 +402,14 @@ class _CafeRoom extends StatelessWidget {
     required this.focusing,
     this.dir = 'cafe',
     this.progress = 0,
+    this.onSit,
   });
   final Room room;
   final bool focusing;
   final String dir;
+
+  /// Tapping a free chair moves me there (café only).
+  final ValueChanged<int>? onSit;
 
   /// Flight progress (0–1): tints the sky outside the cabin windows.
   final double progress;
@@ -399,7 +434,7 @@ class _CafeRoom extends StatelessWidget {
       }
       final order = layout.order;
       return _ZoomedCafe(
-        startZoom: dir == 'cabin' ? 1.3 : 1.8,
+        startZoom: dir == 'cabin' ? 1.3 : 1.35,
         focus: _tableCentre(layout),
         aspect: layout.aspect,
         child: AspectRatio(
@@ -408,10 +443,28 @@ class _CafeRoom extends StatelessWidget {
             builder: (context, box) {
               final w = box.maxWidth, h = box.maxHeight;
               final people = <Widget>[], tags = <Widget>[];
+              final free = onSit == null ? const <int>[] : RoomRules.freeSeats(room);
               for (final i in order) {
-                final m = room.members.where((m) => m.seat == i).firstOrNull;
-                if (m == null) continue;
+                if (i >= layout.seats.length) continue;
+                final m = room.members
+                    .where((m) => m.seat == i && m.status != MemberStatus.left)
+                    .firstOrNull;
                 final seat = layout.seats[i];
+                if (m == null) {
+                  if (free.contains(i)) {
+                    tags.add(
+                      Positioned(
+                        left: seat.head.dx * w - 16,
+                        top: seat.head.dy * h + 6,
+                        width: 32,
+                        height: 32,
+                        child: _FreeChair(onTap: () => onSit!(i)),
+                      ),
+                    );
+                  }
+                  continue;
+                }
+                final deskLayer = seat.layers['desk_${m.desk}'];
                 final left = m.status == MemberStatus.left;
                 people.add(
                   Positioned.fill(
@@ -423,10 +476,19 @@ class _CafeRoom extends StatelessWidget {
                         active: focusing && !left,
                         seed: i,
                         child: Stack(
-                          children: seat.build(
-                            Character.fromAvatar(m.avatar),
-                            Size(w, h),
-                          ),
+                          children: [
+                            ...seat.build(Character.fromAvatar(m.avatar), Size(w, h)),
+                            // The desk lies in front of their arms; it was
+                            // rendered cut where the body hides it.
+                            if (deskLayer != null)
+                              Positioned(
+                                left: deskLayer.rect.left * w,
+                                top: deskLayer.rect.top * h,
+                                width: deskLayer.rect.width * w,
+                                height: deskLayer.rect.height * h,
+                                child: Image.asset(deskLayer.asset, fit: BoxFit.fill),
+                              ),
+                          ],
                         ),
                       ),
                     ),
@@ -997,5 +1059,66 @@ class Avatar extends StatelessWidget {
       );
     }
     return Text(value, style: TextStyle(fontSize: size * 0.55));
+  }
+}
+
+/// A free chair: a soft pulsing ring you can tap to sit down.
+class _FreeChair extends StatelessWidget {
+  const _FreeChair({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: context.l10n.pickSeat,
+    child: GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Center(
+        child: Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white.withValues(alpha: 0.85),
+            border: Border.all(color: const Color(0xFF8A6A4A), width: 1.5),
+            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 4)],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// What I put on the table: laptop, notebook, tablet or book.
+class _DeskPicker extends StatelessWidget {
+  const _DeskPicker({required this.desk, required this.onPick});
+  final String desk;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final items = {
+      'laptop': ('💻', l.deskLaptop),
+      'notebook': ('📓', l.deskNotebook),
+      'tablet': ('📱', l.deskTablet),
+      'book': ('📖', l.deskBook),
+    };
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 6,
+        children: [
+          for (final e in items.entries)
+            ChoiceChip(
+              label: Text('${e.value.$1} ${e.value.$2}'),
+              selected: e.key == desk,
+              onSelected: (_) => onPick(e.key),
+            ),
+        ],
+      ),
+    );
   }
 }

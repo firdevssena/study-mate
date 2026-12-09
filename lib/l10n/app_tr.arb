@@ -198,9 +198,9 @@
   "togetherTitle": "Birlikte çalış",
   "togetherSubtitle": "Arkadaşlarınla aynı anda odaklan. Odalara sadece davet koduyla girilir.",
   "cafeCardTitle": "Kafede çalış",
-  "cafeCardBody": "Bir masa aç, arkadaşlarını davet et: 4 tur, 25 dk odak + 5 dk mola.",
+  "cafeCardBody": "4 tur · 25 dk odak, 5 dk mola",
   "flightCardTitle": "Birlikte uç",
-  "flightCardBody": "Rotayı sen seç; süre mesafeden gelir: 100 km = 1 dk odak.",
+  "flightCardBody": "Rotanı seç, birlikte uç",
   "joinWithCode": "Davet koduyla katıl",
   "codeHint": "Örn. K7P2QM",
   "join": "Katıl",
@@ -430,7 +430,7 @@
   "friendFocusing": "Odakta · bugün {minutes} dk",
   "friendOnlineToday": "Çevrimiçi · bugün {minutes} dk",
   "socialSignInTitle": "Arkadaşlarınla birlikte çalış",
-  "socialSignInBody": "Arkadaş eklemek, dürtmek ve kimin odakta olduğunu görmek için giriş yap. Uygulamanın geri kalanı hesapsız çalışır.",
+  "socialSignInBody": "Arkadaş eklemek ve kimin odakta olduğunu görmek için giriş yap.",
   "signInWithApple": "Apple ile giriş yap",
   "signInFailed": "Giriş yapılamadı. Tekrar dene.",
   "nicknameTitle": "Arkadaşların seni nasıl görsün?",
@@ -452,5 +452,10 @@
   "renovateCantGo": "Bu oraya konamaz",
   "renovateUnlockFirst": "Önce kilidini aç",
   "renovateDone": "Bitti",
-  "renovateReset": "Sıfırla"
+  "renovateReset": "Sıfırla",
+  "deskLaptop": "Laptop",
+  "deskNotebook": "Defter",
+  "deskTablet": "Tablet",
+  "deskBook": "Kitap",
+  "pickSeat": "Oturmak için boş bir sandalyeye dokun"
 }

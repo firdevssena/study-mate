@@ -669,13 +669,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cafeCardTitle => 'カフェで勉強';
 
   @override
-  String get cafeCardBody => 'テーブルを開いて友だちを招待：25分集中＋5分休憩を4ラウンド。';
+  String get cafeCardBody => '4ラウンド・集中25分、休憩5分';
 
   @override
   String get flightCardTitle => 'いっしょに飛ぶ';
 
   @override
-  String get flightCardBody => 'ルートを選ぶと距離で時間が決まります：100km＝集中1分。';
+  String get flightCardBody => 'ルートを選んで一緒に飛ぼう';
 
   @override
   String get joinWithCode => '招待コードで参加';
@@ -1515,4 +1515,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get renovateReset => 'リセット';
+
+  @override
+  String get deskLaptop => 'ノートPC';
+
+  @override
+  String get deskNotebook => 'ノート';
+
+  @override
+  String get deskTablet => 'タブレット';
+
+  @override
+  String get deskBook => '本';
+
+  @override
+  String get pickSeat => '空いている椅子をタップして座ろう';
 }

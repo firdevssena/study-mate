@@ -17,7 +17,11 @@ Uygulamadaki hazır içeriklerin hepsi ticari kullanıma açıktır.
 | `assets/wardrobe/*` (giydirilebilir karakter katmanları: ten, saç, kıyafet, aksesuar) | Kendi modelimiz (`tool/make_wardrobe.py`, `tool/pack_wardrobe.py`) | Bizim |
 | `assets/audio/rooms/*` (kabin ve kafe ortam sesleri) | Kendi üretimimiz (`tool/make_ambience.py`; sentezlenmiş gürültü, macOS `say` sesleri) | Bizim |
 | `assets/audio/rooms/announce/*` (kabin anonsları, kurgusal havayolu) | Kendi üretimimiz (`tool/make_announcements.py`; sentezlenmiş gong, Google AI Studio Gemini 3.8 Flash TTS ile üretilen ses, "Sulafat") | Bizim |
-| `assets/audio/focus/*` (odak sesleri: yağmur, orman, okyanus, piyano, lo-fi…) | Kendi üretimimiz (`tool/make_focus_sounds.py`; numpy ile sentezlenmiş döngüler) | Bizim |
+| `assets/audio/focus/*` (piyano, lo-fi, uzay, su altı, kahverengi gürültü…) | Kendi üretimimiz (`tool/make_focus_sounds.py`; numpy ile sentezlenmiş döngüler) | Bizim |
+| `assets/audio/focus/rain.m4a` | "Falling Rain SFX 1 2016-11-19" — valvalion, Wikimedia Commons (kırpılıp döngü yapıldı) | CC BY 3.0 |
+| `assets/audio/focus/fire.m4a` | "Campfire sound ambience" — Glaneur de sons, Wikimedia Commons (kırpılıp döngü yapıldı) | CC BY 3.0 |
+| `assets/audio/focus/ocean.m4a` | "Oceanwavescrushing" — Luftrum, Wikimedia Commons (döngü yapıldı) | CC BY 3.0 |
+| `assets/audio/focus/forest.m4a` | "Réveil des oiseaux" — Joseph Sardin, Wikimedia Commons (döngü yapıldı) | CC0 |
 | `assets/branding/*`, uygulama ikonu ve açılış logosu | Kendi tasarımımız: yapraklı kronometre (`tool/make_icon.py`) | Bizim |
 | `assets/worlds/fruit_garden/{sign,sprout}.png` | Kendi modelimiz (`tool/make_critters.py`) | Bizim |
 | `assets/worlds/aquarium/{goldfish,tropical}{,_swim}.png`, `aquarium/ambient/` balıkları (palyaço, cerrah, melek, Mağribi idolü, mandarin, beta, disk, neon tetra, aslan, kelebek, papağan, koi, sardalya) | Kendi üretimimiz (`tool/make_fish.py` Blender ile, `tool/pack_fish.py`) | Bizim |

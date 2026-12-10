@@ -1,0 +1,108 @@
+# App Store bilgileri — Study Mate
+
+App Store Connect'e kopyala-yapıştır için. Karakter sınırları parantez içinde.
+
+## Genel
+
+- **Uygulama adı** (30): Study Mate
+- **Birincil kategori:** Verimlilik (Productivity)
+- **İkincil kategori:** Eğitim (Education)
+- **Yaş sınırı:** 4+ — anketin tüm sorularına "Hayır / Yok". Tek istisna: "Kullanıcılar arası iletişim" sorusu varsa **Evet** (arkadaşlara dürtme/kısa mesaj). Engelleme ve şikâyet uygulamada var.
+- **Fiyat:** Ücretsiz
+- **Gizlilik politikası URL'si:** https://studymate-focus-app.web.app/privacy
+- **Destek URL'si:** https://studymate-focus-app.web.app/support
+
+## Türkçe
+
+**Alt başlık** (30)
+Odaklan, dünyanı büyüt
+
+**Tanıtım metni** (170)
+Her odak seansı dünyana yeni bir parça ekler. Arkadaşlarınla sanal kafede birlikte çalış, dünyayı dolaş, şehirleri topla.
+
+**Anahtar kelimeler** (100)
+odak,pomodoro,ders,çalışma,zamanlayıcı,verimlilik,sayaç,konsantrasyon,öğrenci,sınav,arkadaş,kafe
+
+**Açıklama**
+Study Mate, odaklanmayı keyifli hale getiren bir çalışma arkadaşı.
+
+Sayacı başlat ve telefonu bırak: her odak seansı kendi dünyana yeni bir şey katar. Seansı yarıda bırakırsan büyüyen şey solar.
+
+DÜNYALARINI BÜYÜT
+• Meyve bahçesi, kasaba, akvaryum, hayvanat bahçesi ve uzay istasyonu
+• Odaklandıkça yeni binalar, hayvanlar ve süsler aç
+• Düzenle modu ile her şeyi istediğin yere taşı
+
+DÜNYA TURU
+• Odaklandıkça şehirden şehre uç, 7 kıtayı dolaş
+• Pasaportunu damgalarla doldur
+
+BİRLİKTE ÇALIŞ
+• Arkadaşlarınla sanal kafede aynı masada çalış
+• Masana laptop, defter, tablet ya da kitap koy
+• Birlikte uçuşa çık, kabinde yan yana odaklan
+• Arkadaşlarını dürt, birbirinizi cesaretlendirin
+
+ODAK İÇİN
+• Pomodoro sayacı ve özel süreler
+• Yağmur, orman, okyanus, şömine ve daha fazla ortam sesi
+• Seri, günlük ve haftalık istatistikler
+• Kendi karakterini tasarla
+
+Reklam yok. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
+
+## English
+
+**Subtitle** (30)
+Focus and grow your world
+
+**Promotional text** (170)
+Every focus session adds something to your world. Study with friends in a virtual café, travel the globe and collect cities.
+
+**Keywords** (100)
+focus,pomodoro,study,timer,productivity,concentration,student,exam,homework,friends,cafe,habit
+
+**Description**
+Study Mate is a study companion that makes focus feel rewarding.
+
+Start the timer and put your phone down: every focus session adds something new to your own world. Give up halfway and what you were growing withers.
+
+GROW YOUR WORLDS
+• An orchard, a town, an aquarium, a zoo and a space station
+• Unlock new buildings, animals and decorations as you focus
+• Arrange mode lets you move everything where you like
+
+WORLD TOUR
+• Fly from city to city as you focus, across all 7 continents
+• Fill your passport with stamps
+
+STUDY TOGETHER
+• Sit at the same table with friends in a virtual café
+• Put a laptop, notebook, tablet or book on your desk
+• Take a flight together and focus side by side in the cabin
+• Nudge your friends and keep each other going
+
+BUILT FOR FOCUS
+• Pomodoro timer and custom lengths
+• Rain, forest, ocean, fireplace and more ambient sounds
+• Streaks, daily and weekly stats
+• Design your own character
+
+No ads. Use it without an account; friend features only need Sign in with Apple.
+
+## Uygulama Gizliliği (App Privacy) cevapları
+
+"Veri topluyor musunuz?" → **Evet**. Aşağıdakileri işaretle; her biri için:
+amaç **Uygulama İşlevselliği**, **kimliğe bağlı: Evet**, **izleme (tracking): Hayır**.
+
+| Kategori | Tür | Neden |
+|---|---|---|
+| Tanımlayıcılar | Kullanıcı Kimliği (User ID) | Apple ile giriş hesabı |
+| Kullanıcı İçeriği | Diğer Kullanıcı İçeriği | Takma ad, avatar, arkadaş listesi |
+| Kullanıcı İçeriği | E-postalar veya Metin Mesajları | Arkadaşlara dürtme/kısa mesaj |
+
+İşaretleme: e-posta adresi, ad, konum, kullanım verisi, tanılama, reklam verisi. Odak geçmişi yalnızca cihazda tutuluyor.
+
+## İnceleme notu (App Review Information → Notes)
+
+The app works fully without an account. Friend features (adding friends, nudges, studying together in the café) require Sign in with Apple. Users can block and report other users from a friend's profile. The café and flight rooms show sample companions when no friends are online.

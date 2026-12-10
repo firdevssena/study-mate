@@ -2,7 +2,7 @@
 # Dev only: screenshots app routes in the simulator.
 #   tool/dev_tabs.sh / /together /stats /settings  -> /tmp/th2/tab_<n>.png and /tmp/th2/tabs.png
 cd "$(dirname "$0")/.." || exit 1
-SIM=80FF9BE4-9B20-4DD0-9CBD-199320D87AD9
+SIM=${SIM:-80FF9BE4-9B20-4DD0-9CBD-199320D87AD9}
 mkdir -p /tmp/th2
 n=0
 for route in "$@"; do

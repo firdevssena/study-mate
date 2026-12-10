@@ -2,7 +2,7 @@
 # Dev only: screenshots the World screen of each theme in the simulator.
 #   tool/dev_shots.sh town aquarium ...   -> /tmp/th2/shot_<theme>.png and /tmp/th2/shots.png
 cd "$(dirname "$0")/.." || exit 1
-SIM=80FF9BE4-9B20-4DD0-9CBD-199320D87AD9
+SIM=${SIM:-80FF9BE4-9B20-4DD0-9CBD-199320D87AD9}
 F=lib/features/world/presentation/world_screen.dart
 mkdir -p /tmp/th2
 cp $F /tmp/th2/world_screen.bak

@@ -25,7 +25,7 @@ class ProgressRules {
   }) =>
       level.order == 0 ||
       unlockedIds.contains(level.id) ||
-      themeMinutes >= level.requiredMinutes;
+      (level.timeUnlock && themeMinutes >= level.requiredMinutes);
 
   bool canBuy({
     required Level level,
@@ -46,13 +46,13 @@ class ProgressRules {
     required int before,
     required int after,
     required Set<String> unlockedIds,
-  }) =>
-      [
-        for (final l in theme.levels)
-          if (l.order != 0 &&
-              !unlockedIds.contains(l.id) &&
-              l.requiredMinutes > before &&
-              l.requiredMinutes <= after)
-            l,
-      ];
+  }) => [
+    for (final l in theme.levels)
+      if (l.order != 0 &&
+          l.timeUnlock &&
+          !unlockedIds.contains(l.id) &&
+          l.requiredMinutes > before &&
+          l.requiredMinutes <= after)
+        l,
+  ];
 }

@@ -15,8 +15,10 @@ import '../../timer/domain/pomodoro.dart';
 
 import 'package:go_router/go_router.dart';
 
-import '../../catalog/domain/catalog.dart' show SceneType;
+import '../../catalog/domain/catalog.dart' show SceneType, TilePos;
 import '../domain/layout.dart';
+import '../domain/town_plan.dart';
+import 'town_builder_panel.dart';
 import '../domain/world_scene.dart';
 import 'building_sheet.dart';
 import 'renovate_panel.dart';
@@ -41,11 +43,13 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
 
   void _toast(String text) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(text),
-      behavior: SnackBarBehavior.floating,
-      duration: const Duration(seconds: 2),
-    ));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+      ),
+    );
 
   /// A tap while arranging: pick an unlocked item, then tap where it goes.
   Future<void> _renovateTap(ProgressSnapshot s, PlotView p) async {
@@ -70,7 +74,78 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
     }
     HapticFeedback.mediumImpact();
     setState(() => _picked = null);
-    await ref.read(progressServiceProvider).swapSpots(s.theme.id, picked.id, p.level.id);
+    await ref
+        .read(progressServiceProvider)
+        .swapSpots(s.theme.id, picked.id, p.level.id);
+  }
+
+  /// Building the town: what a tap does, and the chosen square.
+  var _building = false;
+  TownTool? _tool;
+  TilePos? _cursor;
+
+  void _stopBuilding() => setState(() {
+    _building = false;
+    _tool = null;
+    _cursor = null;
+  });
+
+  Future<void> _savePlan(ProgressSnapshot s, TownPlan next) async {
+    HapticFeedback.selectionClick();
+    await ref.read(progressServiceProvider).savePlan(s.theme.id, next);
+  }
+
+  /// A tap on a square while building the town.
+  Future<void> _buildTap(ProgressSnapshot s, TilePos t) async {
+    final plan = s.plan;
+    if (plan == null) return;
+    switch (_tool) {
+      case PlaceItemTool(:final levelId):
+        setState(() {
+          _tool = null;
+          _cursor = t;
+        });
+        await _savePlan(s, plan.place(levelId, t));
+        // Nothing on the map to build yet: build this one next.
+        if (s.selectedLevel.offMap ||
+            !plan.items.containsKey(s.selectedLevel.id)) {
+          await ref
+              .read(progressServiceProvider)
+              .selectLevel(s.theme.id, levelId);
+        }
+      case DecorTool(:final kind):
+        await _savePlan(s, plan.putDecor(kind, t));
+      case GroundTool(:final kind):
+        await _savePlan(s, plan.paint(kind, t));
+      case EraseTool():
+        await _savePlan(s, plan.erase(t));
+      case null:
+        final here = plan.thingAt(t);
+        final c = _cursor;
+        final chosen = c == null ? null : plan.thingAt(c);
+        final canMove =
+            c != null &&
+            c != t &&
+            switch ((chosen, here)) {
+              (ItemThing(), null || GroundThing() || ItemThing()) => true,
+              (DecorThing(), null || GroundThing()) => true,
+              _ => false,
+            };
+        if (canMove) {
+          setState(() => _cursor = t);
+          if (chosen is ItemThing) {
+            await _savePlan(s, plan.place(chosen.levelId, t));
+          } else if (plan.decorAt(c) case final d?) {
+            var next = plan.erase(c).putDecor(d.kind, t);
+            if (d.flip) next = next.turn(t);
+            await _savePlan(s, next);
+          }
+        } else if (here is ItemThing || here is DecorThing) {
+          setState(() => _cursor = c == t ? null : t);
+        } else {
+          setState(() => _cursor = null);
+        }
+    }
   }
 
   @override
@@ -94,7 +169,9 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final selected = ref.watch(settingsProvider.select((s) => s.selectedThemeId));
+    final selected = ref.watch(
+      settingsProvider.select((s) => s.selectedThemeId),
+    );
     final themes = ref.watch(catalogProvider).value?.visibleThemes ?? const [];
     final timer = ref.watch(timerControllerProvider);
     // Follow a world switch made elsewhere (e.g. the focus tab's picker).
@@ -104,6 +181,9 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
         _viewing = null;
         _renovating = false;
         _picked = null;
+        _building = false;
+        _tool = null;
+        _cursor = null;
       }),
     );
     final viewing = _viewing ?? selected;
@@ -112,7 +192,8 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
     final snap = ref.watch(worldSnapshotProvider(viewing));
     final active = timer.active;
     final phase = active?.phase ?? timer.nextPhase;
-    final building = active != null && phase == Phase.focus && viewing == selected;
+    final building =
+        active != null && phase == Phase.focus && viewing == selected;
     _syncTick(building);
     final cs = Theme.of(context).colorScheme;
 
@@ -129,10 +210,15 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       key: ValueKey(s.theme.id),
                       scene: sceneFromSnapshot(
                         s,
-                        constructionFraction: building ? active.progress(DateTime.now()) : null,
+                        constructionFraction: building
+                            ? active.progress(DateTime.now())
+                            : null,
                         highlight: _renovating ? (_picked ?? '') : null,
+                        editing: _building,
+                        cursor: _building ? _cursor : null,
                       ),
                       evening: phase == Phase.focus ? 0 : 1,
+                      onTileTap: _building ? (t) => _buildTap(s, t) : null,
                       onPlotTap: (p, plantedAt) => _renovating
                           ? _renovateTap(s, p)
                           : showBuildingSheet(
@@ -155,19 +241,29 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                         height: 48,
                         child: ListView(
                           scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
                           children: [
                             for (final t in themes)
                               Padding(
                                 padding: const EdgeInsets.only(right: 6),
                                 child: ChoiceChip(
-                                  label: Text('${t.emoji} ${t.name.of(context.lang)}'),
+                                  label: Text(
+                                    '${t.emoji} ${t.name.of(context.lang)}',
+                                  ),
                                   selected: t.id == viewing,
-                                  backgroundColor: cs.surface.withValues(alpha: 0.9),
+                                  backgroundColor: cs.surface.withValues(
+                                    alpha: 0.9,
+                                  ),
                                   onSelected: (_) => setState(() {
                                     _viewing = t.id;
                                     _renovating = false;
                                     _picked = null;
+                                    _building = false;
+                                    _tool = null;
+                                    _cursor = null;
                                   }),
                                 ),
                               ),
@@ -175,7 +271,10 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                         ),
                       ),
                     ),
-                    const Padding(padding: EdgeInsets.only(right: 12), child: AccountBadge()),
+                    const Padding(
+                      padding: EdgeInsets.only(right: 12),
+                      child: AccountBadge(),
+                    ),
                   ],
                 ),
                 if (snap.value case final s?)
@@ -187,11 +286,24 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                         _Stat('⏱️ ${l.themeMinutes(s.themeMinutes)}'),
                         if (LayoutRules.canRenovate(s.theme) && !_renovating)
                           ActionChip(
-                            avatar: const Icon(Icons.open_with_rounded, size: 18),
+                            avatar: const Icon(
+                              Icons.open_with_rounded,
+                              size: 18,
+                            ),
                             label: Text(l.renovate),
                             onPressed: () => setState(() {
                               _renovating = true;
                               _picked = null;
+                            }),
+                          ),
+                        if (s.theme.freeBuild && s.plan != null && !_building)
+                          ActionChip(
+                            avatar: const Icon(Icons.construction, size: 18),
+                            label: Text(l.townBuild),
+                            onPressed: () => setState(() {
+                              _building = true;
+                              _tool = null;
+                              _cursor = null;
                             }),
                           ),
                         if (s.theme.sceneType == SceneType.worldTour)
@@ -206,7 +318,48 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               ],
             ),
           ),
-          if (_renovating && snap.value != null)
+          if (_building && snap.value != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: TownBuilderPanel(
+                snapshot: snap.value!,
+                tool: _tool,
+                cursorThing: _cursor == null
+                    ? null
+                    : snap.value!.plan?.thingAt(_cursor!),
+                onTool: (t) => setState(() {
+                  _tool = t;
+                  _cursor = null;
+                }),
+                onLocked: (level) {
+                  final plot = sceneFromSnapshot(snap.value!).plotFor(level.id);
+                  if (plot != null) {
+                    showBuildingSheet(
+                      context,
+                      plot: plot,
+                      themeId: snap.value!.theme.id,
+                    );
+                  }
+                },
+                onTurn: () {
+                  final s = snap.value!;
+                  if (_cursor case final c? when s.plan != null) {
+                    _savePlan(s, s.plan!.turn(c));
+                  }
+                },
+                onRemove: () {
+                  final s = snap.value!;
+                  final c = _cursor;
+                  if (c == null || s.plan == null) return;
+                  setState(() => _cursor = null);
+                  _savePlan(s, s.plan!.erase(c));
+                },
+                onDone: _stopBuilding,
+              ),
+            )
+          else if (_renovating && snap.value != null)
             Positioned(
               left: 0,
               right: 0,
@@ -214,11 +367,18 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               child: RenovatePanel(
                 snapshot: snap.value!,
                 picked: _picked,
-                onPick: (id) => setState(() => _picked = _picked == id ? null : id),
-                onLocked: (p) => showBuildingSheet(context, plot: p, themeId: snap.value!.theme.id),
+                onPick: (id) =>
+                    setState(() => _picked = _picked == id ? null : id),
+                onLocked: (p) => showBuildingSheet(
+                  context,
+                  plot: p,
+                  themeId: snap.value!.theme.id,
+                ),
                 onReset: () {
                   setState(() => _picked = null);
-                  ref.read(progressServiceProvider).resetLayout(snap.value!.theme.id);
+                  ref
+                      .read(progressServiceProvider)
+                      .resetLayout(snap.value!.theme.id);
                 },
                 onDone: () => setState(() {
                   _renovating = false;
@@ -234,9 +394,13 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               child: FilledButton.icon(
                 onPressed: active != null
                     ? null
-                    : () => ref.read(settingsProvider.notifier).selectTheme(viewing),
+                    : () => ref
+                          .read(settingsProvider.notifier)
+                          .selectTheme(viewing),
                 icon: const Icon(Icons.swap_horiz),
-                label: Text(active != null ? l.lockedDuringSession : l.studyInThisWorld),
+                label: Text(
+                  active != null ? l.lockedDuringSession : l.studyInThisWorld,
+                ),
               ),
             ),
         ],

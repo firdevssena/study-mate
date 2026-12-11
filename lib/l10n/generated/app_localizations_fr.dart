@@ -1661,4 +1661,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Écharpe';
+
+  @override
+  String get townBuild => 'Construire';
+
+  @override
+  String get townHintPick => 'Choisis un objet, puis touche une case';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'Touche où placer $name';
+  }
+
+  @override
+  String get townHintPaint =>
+      'Touche les cases pour peindre, encore pour effacer';
+
+  @override
+  String get townHintSelected =>
+      'Tourne-le, retire-le ou touche une autre case';
+
+  @override
+  String get townTabBuildings => 'Bâtiments';
+
+  @override
+  String get townTabDecor => 'Nature';
+
+  @override
+  String get townTabGround => 'Sol';
+
+  @override
+  String get townRoad => 'Route';
+
+  @override
+  String get townWater => 'Étang';
+
+  @override
+  String get townErase => 'Gomme';
+
+  @override
+  String get townTurn => 'Tourner';
+
+  @override
+  String get townRemove => 'Retirer';
+
+  @override
+  String get townOnMap => 'Sur la carte';
+
+  @override
+  String get townToPlace => 'À placer';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Choisis-le pour l\'ouvrir : $coins pièces';
+  }
+
+  @override
+  String get decorTree => 'Arbre';
+
+  @override
+  String get decorPine => 'Sapin';
+
+  @override
+  String get decorFlowers => 'Fleurs';
+
+  @override
+  String get decorFence => 'Clôture';
+
+  @override
+  String get decorRock => 'Rocher';
+
+  @override
+  String get decorKennel => 'Niche';
+
+  @override
+  String get decorDock => 'Ponton';
 }

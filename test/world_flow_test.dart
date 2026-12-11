@@ -93,17 +93,27 @@ void main() {
     await tester.binding.handlePopRoute(); // close the sheet
     await settle(2);
 
-    // A locked plot offers the coin unlock.
-    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Fırın'));
+    // The town starts as a meadow: the bakery is not on the map until it
+    // is chosen; the builder offers it for coins.
+    expect(find.bySemanticsLabel('Fırın'), findsNothing);
+    await tester.tap(find.text('Kasabayı kur'));
     await settle(2);
-    expect(find.text('60 dk çalışınca ya da 50 coin ile açılır'), findsOneWidget);
-    expect(find.text('50 🪙'), findsOneWidget);
+    expect(find.text('Bir şey seç, sonra bir kareye dokun'), findsOneWidget);
+    await tester.tap(find.text('🪙 50'));
+    await settle(2);
+    expect(find.text('Açmak için seç: 50 coin'), findsOneWidget);
     await tester.binding.handlePopRoute();
+    await settle(2);
+    await tester.tap(find.text('Bitti'));
     await settle(2);
 
     // Giving up after the grace period ruins the house.
     await tester.tap(find.text('Odak').last);
     await settle(2);
+    for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+      m.removeCurrentSnackBar();
+    }
+    await settle(1);
     await tester.tap(find.text('Odaklanmaya başla').evaluate().isEmpty
         ? find.text('Başlat')
         : find.text('Odaklanmaya başla'));
@@ -142,19 +152,18 @@ void main() {
     await tester.binding.handlePopRoute();
     await settle(2);
 
-    // Arrange: the house moves onto the bakery's plot (and the plot to the
-    // house's), and it stays that way.
-    await tester.tap(find.text('Düzenle'));
+    // Building: lay a road with the ground tool; it is saved in the plan.
+    await tester.tap(find.text('Kasabayı kur'));
     await settle(2);
-    expect(find.text('Taşımak istediğin şeye dokun'), findsOneWidget);
-    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev').first);
+    await tester.tap(find.text('Zemin'));
     await settle(1);
-    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Fırın').first);
-    await settle(2);
-    expect(jsonDecode(prefs.getString('world.layout.town')!),
-        {'town.house': 'town.bakery', 'town.bakery': 'town.house'});
+    await tester.tap(find.text('Yol'));
+    await settle(1);
+    expect(find.text('Karelere dokunarak boya, tekrar dokununca silinir'), findsOneWidget);
     await tester.tap(find.text('Bitti'));
     await settle(2);
+    final plan = jsonDecode(prefs.getString('world.plan.town')!) as Map;
+    expect((plan['items'] as Map).keys, contains('town.house'));
 
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

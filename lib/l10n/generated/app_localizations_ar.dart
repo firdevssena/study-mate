@@ -1633,4 +1633,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get outfitScarf => 'وشاح';
+
+  @override
+  String get townBuild => 'ابنِ';
+
+  @override
+  String get townHintPick => 'اختر شيئًا ثم المس مربعًا';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'المس مكان $name';
+  }
+
+  @override
+  String get townHintPaint => 'المس المربعات للرسم ومرة أخرى للمسح';
+
+  @override
+  String get townHintSelected => 'أدره أو أزله أو المس مربعًا جديدًا لنقله';
+
+  @override
+  String get townTabBuildings => 'مبانٍ';
+
+  @override
+  String get townTabDecor => 'طبيعة';
+
+  @override
+  String get townTabGround => 'أرض';
+
+  @override
+  String get townRoad => 'طريق';
+
+  @override
+  String get townWater => 'بركة';
+
+  @override
+  String get townErase => 'ممحاة';
+
+  @override
+  String get townTurn => 'تدوير';
+
+  @override
+  String get townRemove => 'إزالة';
+
+  @override
+  String get townOnMap => 'على الخريطة';
+
+  @override
+  String get townToPlace => 'ضعه';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'اختره لفتحه: $coins عملة';
+  }
+
+  @override
+  String get decorTree => 'شجرة';
+
+  @override
+  String get decorPine => 'صنوبر';
+
+  @override
+  String get decorFlowers => 'زهور';
+
+  @override
+  String get decorFence => 'سياج';
+
+  @override
+  String get decorRock => 'صخرة';
+
+  @override
+  String get decorKennel => 'بيت كلب';
+
+  @override
+  String get decorDock => 'رصيف';
 }

@@ -82,7 +82,13 @@ class WorldScene {
     required this.plots,
     this.history = const [],
     this.progress,
+    this.editing = false,
+    this.cursor,
   });
+
+  /// Building mode: the grid shows, and [cursor] marks the chosen tile.
+  final bool editing;
+  final TilePos? cursor;
 
   /// The running focus session's progress (0–1) while something is being
   /// built, else null.
@@ -116,6 +122,8 @@ class WorldScene {
   bool operator ==(Object other) =>
       other is WorldScene &&
       other.theme.id == theme.id &&
+      other.editing == editing &&
+      other.cursor == cursor &&
       _listEquals(other.plots, plots);
 
   @override
@@ -143,12 +151,12 @@ class IsoProjection {
   });
 
   factory IsoProjection.of(SceneSpec s, {double top = 0}) => IsoProjection(
-        tileW: s.tileW.toDouble(),
-        tileH: s.tileH.toDouble(),
-        gridW: s.gridW,
-        gridH: s.gridH,
-        top: top,
-      );
+    tileW: s.tileW.toDouble(),
+    tileH: s.tileH.toDouble(),
+    gridW: s.gridW,
+    gridH: s.gridH,
+    top: top,
+  );
 
   final double tileW, tileH, top;
   final int gridW, gridH;
@@ -158,10 +166,8 @@ class IsoProjection {
   double get height => top + (gridW + gridH) * tileH / 2;
 
   /// Centre of tile (x, y); fractional values work for moving things.
-  (double, double) toScene(double x, double y) => (
-        originX + (x - y) * tileW / 2,
-        top + (x + y + 1) * tileH / 2,
-      );
+  (double, double) toScene(double x, double y) =>
+      (originX + (x - y) * tileW / 2, top + (x + y + 1) * tileH / 2);
 
   /// Inverse of [toScene] (fractional tile coordinates).
   (double, double) toTile(double sx, double sy) {
@@ -181,8 +187,8 @@ class WorldSceneRules {
   static BuildStage stageFor(double fraction) => fraction < 1 / 3
       ? BuildStage.foundation
       : fraction < 2 / 3
-          ? BuildStage.half
-          : BuildStage.full;
+      ? BuildStage.half
+      : BuildStage.full;
 
   /// Draw back-to-front: larger x + y is closer to the viewer.
   static double depth(double x, double y) => x + y + x * 0.001;
@@ -199,7 +205,10 @@ class WorldSceneRules {
       decorations: [
         for (var r = 0; r < rows - 1; r++)
           SceneDecoration(
-              type: 'path', rect: TileRect(0, r * 2 + 2, size, 1), color: '#C9A66B'),
+            type: 'path',
+            rect: TileRect(0, r * 2 + 2, size, 1),
+            color: '#C9A66B',
+          ),
       ],
     );
   }
@@ -211,7 +220,8 @@ class WorldSceneRules {
 
   static int _autoCols(int n) => math.max(1, math.sqrt(n).ceil());
 
-  static SceneSpec? specFor(StudyTheme theme) => theme.sceneType != SceneType.isoGrid
+  static SceneSpec? specFor(StudyTheme theme) =>
+      theme.sceneType != SceneType.isoGrid
       ? null
       : theme.scene ?? autoSpec(theme.levels.length);
 
@@ -232,6 +242,8 @@ class WorldSceneRules {
     double? constructionFraction,
     ProgressRules rules = const ProgressRules(),
     List<({String levelId, bool wilted, DateTime at})> history = const [],
+    bool editing = false,
+    TilePos? cursor,
   }) {
     final byLevel = <String, List<PlacedItem>>{};
     for (final i in items) {
@@ -243,7 +255,10 @@ class WorldSceneRules {
       final mine = byLevel[level.id] ?? const <PlacedItem>[];
       final selected = level.id == selectedLevelId;
       final unlocked = rules.isUnlocked(
-          level: level, themeMinutes: themeMinutes, unlockedIds: unlockedIds);
+        level: level,
+        themeMinutes: themeMinutes,
+        unlockedIds: unlockedIds,
+      );
 
       PlotStatus status;
       BuildStage? stage;
@@ -258,21 +273,27 @@ class WorldSceneRules {
         status = unlocked ? PlotStatus.empty : PlotStatus.locked;
       }
 
-      plots.add(PlotView(
-        level: level,
-        tile: tileFor(theme, level),
-        status: status,
-        stars: previewAll && mine.isEmpty ? 1 : mine.length,
-        isSelected: selected,
-        stage: stage,
-      ));
+      plots.add(
+        PlotView(
+          level: level,
+          tile: tileFor(theme, level),
+          status: status,
+          stars: previewAll && mine.isEmpty ? 1 : mine.length,
+          isSelected: selected,
+          stage: stage,
+        ),
+      );
     }
     return WorldScene(
       theme: theme,
       spec: specFor(theme),
       plots: plots,
       history: history,
-      progress: plots.any((p) => p.status == PlotStatus.construction) ? constructionFraction : null,
+      editing: editing,
+      cursor: cursor,
+      progress: plots.any((p) => p.status == PlotStatus.construction)
+          ? constructionFraction
+          : null,
     );
   }
 }

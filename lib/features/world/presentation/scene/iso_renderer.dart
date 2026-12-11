@@ -43,7 +43,8 @@ class IsoRenderer extends SceneRenderer {
   List<Color> get eveningTint => const [Color(0x4DFF8A50), Color(0x523A2C6E)];
 
   @override
-  CustomPainter background(SceneFrame f) => FnPainter(_paintGround, key: paintKey);
+  CustomPainter background(SceneFrame f) =>
+      FnPainter(_paintGround, key: paintKey);
 
   @override
   Offset ambientPoint(double x, double y) {
@@ -59,12 +60,38 @@ class IsoRenderer extends SceneRenderer {
   bool ambientFacesRight(AmbientPose a) => a.dx - a.dy > 0;
 
   @override
-  CustomPainter foreground(SceneFrame f) =>
-      FnPainter((c, s) => _paintObjects(c, f), key: paintKey, repaint: f.repaint);
+  CustomPainter foreground(SceneFrame f) => FnPainter(
+    (c, s) => _paintObjects(c, f),
+    key: paintKey,
+    repaint: f.repaint,
+  );
 
-  List<PlotView> get _byDepth => [...scene.plots]..sort((a, b) => WorldSceneRules
-      .depth(a.tile!.x.toDouble(), a.tile!.y.toDouble())
-      .compareTo(WorldSceneRules.depth(b.tile!.x.toDouble(), b.tile!.y.toDouble())));
+  /// Plots on the map (a free-build town keeps unplaced items off it).
+  late final List<PlotView> _placed = [
+    for (final p in scene.plots)
+      if (!p.level.offMap) p,
+  ];
+
+  /// The grid tile under a point, or null outside the map.
+  TilePos? tileAt(Offset p) {
+    final (x, y) = g.proj.toTile(p.dx, p.dy);
+    final tx = (x + 0.5).floor(), ty = (y + 0.5).floor();
+    if (tx < 0 || ty < 0 || tx >= g.spec.gridW || ty >= g.spec.gridH) {
+      return null;
+    }
+    return TilePos(tx, ty);
+  }
+
+  List<PlotView> get _byDepth => [..._placed]
+    ..sort(
+      (a, b) =>
+          WorldSceneRules.depth(
+            a.tile!.x.toDouble(),
+            a.tile!.y.toDouble(),
+          ).compareTo(
+            WorldSceneRules.depth(b.tile!.x.toDouble(), b.tile!.y.toDouble()),
+          ),
+    );
 
   @override
   Rect homeRect(PlotView p) {
@@ -91,7 +118,10 @@ class IsoRenderer extends SceneRenderer {
 
     // Meadow to every edge of the canvas: zoomed all the way out the town
     // still fills the screen, with no island rim or sky strip showing.
-    canvas.drawRect(Offset.zero & size, Paint()..color = Color.lerp(ground, edge, 0.3)!);
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()..color = Color.lerp(ground, edge, 0.3)!,
+    );
 
     final groundSprite = sprites[s.groundSprite];
     for (var y = 0; y < s.gridH; y++) {
@@ -100,7 +130,9 @@ class IsoRenderer extends SceneRenderer {
         if (groundSprite != null) {
           _tileSprite(canvas, groundSprite, cx, cy);
         } else {
-          final shade = (x + y).isEven ? ground : Color.lerp(ground, edge, 0.25)!;
+          final shade = (x + y).isEven
+              ? ground
+              : Color.lerp(ground, edge, 0.25)!;
           canvas.drawPath(g.diamond(cx, cy), Paint()..color = shade);
         }
       }
@@ -118,39 +150,44 @@ class IsoRenderer extends SceneRenderer {
         canvas.drawPath(g.diamond(cx, cy), Paint()..color = color);
         if (d.type == 'water') {
           canvas.drawPath(
-              g.diamond(cx, cy, 0.7), Paint()..color = Color.lerp(color, Colors.white, 0.18)!);
+            g.diamond(cx, cy, 0.7),
+            Paint()..color = Color.lerp(color, Colors.white, 0.18)!,
+          );
         }
       }
     }
 
-    for (final p in scene.plots) {
+    for (final p in _placed) {
       final (cx, cy) = g.center(p.tile!.x.toDouble(), p.tile!.y.toDouble());
       final pad = g.diamond(cx, cy, 0.86);
       if (p.status == PlotStatus.locked) {
         canvas.drawPath(pad, Paint()..color = const Color(0x1F000000));
         _dashed(
-            canvas,
-            pad,
-            Paint()
-              ..color = Colors.white.withValues(alpha: 0.7)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2);
+          canvas,
+          pad,
+          Paint()
+            ..color = Colors.white.withValues(alpha: 0.7)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
       } else {
         canvas.drawPath(pad, Paint()..color = const Color(0xFFD9BE8F));
         canvas.drawPath(
-            pad,
-            Paint()
-              ..color = const Color(0xFFB89A6A)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 2);
+          pad,
+          Paint()
+            ..color = const Color(0xFFB89A6A)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
       }
       if (p.isSelected && p.status != PlotStatus.locked) {
         canvas.drawPath(
-            g.diamond(cx, cy, 0.95),
-            Paint()
-              ..color = const Color(0xFFFFC94D)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 4);
+          g.diamond(cx, cy, 0.95),
+          Paint()
+            ..color = const Color(0xFFFFC94D)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 4,
+        );
       }
     }
   }
@@ -193,8 +230,13 @@ class IsoRenderer extends SceneRenderer {
           final (cx, cy) = g.center(tile.x.toDouble(), tile.y.toDouble());
           final a = (math.sin(t * 2.2 + tile.x * 1.3 + tile.y * 0.7) + 1) / 2;
           canvas.drawOval(
-              Rect.fromCenter(center: Offset(cx + math.sin(t + tile.y) * 10, cy - 4), width: 18, height: 5),
-              Paint()..color = Colors.white.withValues(alpha: 0.15 + 0.5 * a));
+            Rect.fromCenter(
+              center: Offset(cx + math.sin(t + tile.y) * 10, cy - 4),
+              width: 18,
+              height: 5,
+            ),
+            Paint()..color = Colors.white.withValues(alpha: 0.15 + 0.5 * a),
+          );
         }
       }
     }
@@ -203,18 +245,26 @@ class IsoRenderer extends SceneRenderer {
       final at = d.at;
       if (d.isGround || at == null) continue;
       final (cx, cy) = g.center(at.x.toDouble(), at.y.toDouble());
-      items.add((WorldSceneRules.depth(at.x.toDouble(), at.y.toDouble()), () {
-        final s = g.tileW * (_decoSize[d.type] ?? 0.4);
-        final sway = d.anim == 'sway' ? math.sin(t * 1.4 + at.x + at.y * 0.6) * 0.04 : 0.0;
-        canvas.save();
-        canvas.translate(cx, g.baseY(cy));
-        canvas.rotate(sway);
-        _thing(canvas, sprites[d.sprite], d.emoji ?? '•', 0, 0, s);
-        canvas.restore();
-      }));
+      items.add((
+        WorldSceneRules.depth(at.x.toDouble(), at.y.toDouble()),
+        () {
+          final s = g.tileW * (_decoSize[d.type] ?? 0.4);
+          final sway = d.anim == 'sway'
+              ? math.sin(t * 1.4 + at.x + at.y * 0.6) * 0.04
+              : 0.0;
+          canvas.save();
+          canvas.translate(cx, g.baseY(cy));
+          canvas.rotate(sway);
+          if (d.mirror) canvas.scale(-1, 1);
+          _thing(canvas, sprites[d.sprite], d.emoji ?? '•', 0, 0, s);
+          canvas.restore();
+        },
+      ));
     }
 
-    for (final p in scene.plots) {
+    if (scene.editing) _grid(canvas);
+
+    for (final p in _placed) {
       items.add((
         WorldSceneRules.depth(p.tile!.x.toDouble(), p.tile!.y.toDouble()),
         () => _plot(canvas, p, t, f),
@@ -245,8 +295,58 @@ class IsoRenderer extends SceneRenderer {
     }
   }
 
+  /// Thin tile lines and the chosen tile, while building.
+  void _grid(Canvas canvas) {
+    final s = g.spec;
+    final line = Paint()
+      ..color = Colors.white.withValues(alpha: 0.35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    for (var y = 0; y < s.gridH; y++) {
+      for (var x = 0; x < s.gridW; x++) {
+        final (cx, cy) = g.center(x.toDouble(), y.toDouble());
+        canvas.drawPath(g.diamond(cx, cy), line);
+      }
+    }
+    if (scene.cursor case final c?) {
+      final (cx, cy) = g.center(c.x.toDouble(), c.y.toDouble());
+      canvas.drawPath(
+        g.diamond(cx, cy),
+        Paint()..color = const Color(0x55FFE066),
+      );
+      canvas.drawPath(
+        g.diamond(cx, cy),
+        Paint()
+          ..color = const Color(0xFFFFC94D)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4,
+      );
+    }
+  }
+
+  /// Draw the next things mirrored (an item the player turned around).
+  bool _flip = false;
+
   /// A sprite (bottom-centred) or the emoji fallback.
-  void _thing(Canvas canvas, ui.Image? img, String fallback, double cx, double baseY, double size) {
+  void _thing(
+    Canvas canvas,
+    ui.Image? img,
+    String fallback,
+    double cx,
+    double baseY,
+    double size,
+  ) {
+    if (_flip) {
+      canvas.save();
+      canvas.translate(cx, 0);
+      canvas.scale(-1, 1);
+      canvas.translate(-cx, 0);
+      _flip = false;
+      _thing(canvas, img, fallback, cx, baseY, size);
+      _flip = true;
+      canvas.restore();
+      return;
+    }
     if (img != null) {
       drawSprite(canvas, img, cx, baseY, size * 1.6);
       return;
@@ -257,12 +357,17 @@ class IsoRenderer extends SceneRenderer {
 
   void _plot(Canvas canvas, PlotView p, double t, SceneFrame f) {
     final (cx, cy) = g.center(p.tile!.x.toDouble(), p.tile!.y.toDouble());
-    final plotArt = g.spec.plotSprites && p.level.sprite != null && sprites[p.level.sprite] != null;
+    final plotArt =
+        g.spec.plotSprites &&
+        p.level.sprite != null &&
+        sprites[p.level.sprite] != null;
     final base = plotArt ? cy + g.tileH / 2 : g.baseY(cy);
     final size = plotArt ? g.tileW * 0.98 / 1.6 : g.buildingSize;
     final sprite = p.level.sprite;
-    ui.Image? img(String suffix) => sprite == null ? null : sprites['$sprite$suffix'];
+    ui.Image? img(String suffix) =>
+        sprite == null ? null : sprites['$sprite$suffix'];
 
+    _flip = p.level.mirror;
     canvas.save();
     final s = f.popScale(p.level.id);
     if (s != 1) {
@@ -273,9 +378,22 @@ class IsoRenderer extends SceneRenderer {
 
     switch (p.status) {
       case PlotStatus.locked:
-        paintGhost(canvas, null, () => _thing(canvas, img(''), p.level.emoji, cx, base, size));
+        paintGhost(
+          canvas,
+          null,
+          () => _thing(canvas, img(''), p.level.emoji, cx, base, size),
+        );
         final label = labels[p.level.id];
-        if (label != null) drawLockTag(canvas, emoji, label, cx, base - size * 0.62, fontSize: 8);
+        if (label != null) {
+          drawLockTag(
+            canvas,
+            emoji,
+            label,
+            cx,
+            base - size * 0.62,
+            fontSize: 8,
+          );
+        }
 
       case PlotStatus.empty:
         // A faint ghost of what can be built here.
@@ -304,7 +422,14 @@ class IsoRenderer extends SceneRenderer {
               } else {
                 _slab(canvas, cx, base);
                 canvas.save();
-                canvas.clipRect(Rect.fromLTRB(cx - size, base - size * 0.5, cx + size, base + 4));
+                canvas.clipRect(
+                  Rect.fromLTRB(
+                    cx - size,
+                    base - size * 0.5,
+                    cx + size,
+                    base + 4,
+                  ),
+                );
                 _thing(canvas, null, p.level.emoji, cx, base, size);
                 canvas.restore();
                 _scaffold(canvas, cx, base, size, 0.55);
@@ -318,7 +443,16 @@ class IsoRenderer extends SceneRenderer {
       case PlotStatus.built:
         _thing(canvas, img(''), p.level.emoji, cx, base, size);
         if (f.animate) _effects(canvas, p.level, cx, base, size, t);
-        if (p.stars > 1) drawPill(canvas, emoji, '★${p.stars}', cx + size * 0.42, base - size * 0.9);
+        _flip = false;
+        if (p.stars > 1) {
+          drawPill(
+            canvas,
+            emoji,
+            '★${p.stars}',
+            cx + size * 0.42,
+            base - size * 0.9,
+          );
+        }
 
       case PlotStatus.wilted:
         final w = img('_wilted');
@@ -326,21 +460,33 @@ class IsoRenderer extends SceneRenderer {
           _thing(canvas, w, '', cx, base, size);
         } else {
           canvas.saveLayer(
-              null,
-              Paint()
-                ..colorFilter = grayscale
-                ..color = const Color(0xD0000000));
+            null,
+            Paint()
+              ..colorFilter = grayscale
+              ..color = const Color(0xD0000000),
+          );
           _thing(canvas, img(''), p.level.emoji, cx, base, size);
           canvas.restore();
-          _thing(canvas, null, '🕸️', cx + size * 0.28, base - size * 0.45, size * 0.28);
+          _thing(
+            canvas,
+            null,
+            '🕸️',
+            cx + size * 0.28,
+            base - size * 0.45,
+            size * 0.28,
+          );
         }
     }
+    _flip = false;
     canvas.restore();
   }
 
   void _slab(Canvas canvas, double cx, double base) {
     final top = g.diamond(cx, base - 8, 0.62);
-    canvas.drawPath(top.shift(const Offset(0, 6)), Paint()..color = const Color(0xFF8C8C8C));
+    canvas.drawPath(
+      top.shift(const Offset(0, 6)),
+      Paint()..color = const Color(0xFF8C8C8C),
+    );
     canvas.drawPath(top, Paint()..color = const Color(0xFFBDBDBD));
   }
 
@@ -362,12 +508,22 @@ class IsoRenderer extends SceneRenderer {
     canvas.drawLine(Offset(cx, base), Offset(r, top), paint);
   }
 
-  void _effects(Canvas canvas, Level level, double cx, double base, double size, double t) {
+  void _effects(
+    Canvas canvas,
+    Level level,
+    double cx,
+    double base,
+    double size,
+    double t,
+  ) {
     if (level.effects.contains('smoke')) {
       for (var i = 0; i < 3; i++) {
         final k = (t * 0.45 + i / 3) % 1;
         canvas.drawCircle(
-          Offset(cx + size * 0.2 + math.sin(k * 6 + i) * 4, base - size * 0.9 - k * 46),
+          Offset(
+            cx + size * 0.2 + math.sin(k * 6 + i) * 4,
+            base - size * 0.9 - k * 46,
+          ),
           4 + k * 9,
           Paint()..color = Colors.white.withValues(alpha: 0.55 * (1 - k)),
         );
@@ -378,9 +534,13 @@ class IsoRenderer extends SceneRenderer {
         final k = (t * 1.1 + i / 5) % 1;
         final dir = i.isEven ? 1 : -1;
         canvas.drawCircle(
-          Offset(cx + dir * k * 14, base - size * 0.5 - math.sin(k * math.pi) * 20),
+          Offset(
+            cx + dir * k * 14,
+            base - size * 0.5 - math.sin(k * math.pi) * 20,
+          ),
           2.4,
-          Paint()..color = const Color(0xFF7FD3F7).withValues(alpha: 0.9 - 0.5 * k),
+          Paint()
+            ..color = const Color(0xFF7FD3F7).withValues(alpha: 0.9 - 0.5 * k),
         );
       }
     }
@@ -390,9 +550,9 @@ class IsoRenderer extends SceneRenderer {
 /// Scene-unit geometry of an isometric grid.
 class _Geometry {
   _Geometry(this.spec)
-      : tileW = spec.tileW.toDouble(),
-        tileH = spec.tileH.toDouble(),
-        proj = IsoProjection.of(spec, top: spec.tileW * 1.1);
+    : tileW = spec.tileW.toDouble(),
+      tileH = spec.tileH.toDouble(),
+      proj = IsoProjection.of(spec, top: spec.tileW * 1.1);
 
   final SceneSpec spec;
   final double tileW, tileH;

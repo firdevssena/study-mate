@@ -24,15 +24,11 @@ void main() {
     expect(l, isEmpty);
   });
 
-  test('town buildings trade grid tiles and nothing else', () {
+  test('the town is built freely, not rearranged by swaps', () {
     final t = theme('town');
-    final a = t.levels[0], b = t.levels[3];
-    final moved = LayoutRules.apply(t, LayoutRules.swap(const {}, a.id, b.id));
-    final ma = moved.levelById(a.id)!, mb = moved.levelById(b.id)!;
-    expect(ma.tile, b.tile);
-    expect(mb.tile, a.tile);
-    expect(ma.sprite, a.sprite);
-    expect(moved.levels.length, t.levels.length);
+    expect(t.freeBuild, isTrue);
+    expect(LayoutRules.canRenovate(t), isFalse);
+    expect(LayoutRules.startsShuffled(t), isFalse);
   });
 
   test('zoo animals move to each other\'s habitat but keep how they move', () {
@@ -56,18 +52,17 @@ void main() {
     expect(LayoutRules.canRenovate(theme('countries')), isFalse);
   });
 
-  test('every new town starts in a valid layout of its own', () {
-    final t = theme('town');
-    expect(LayoutRules.startsShuffled(t), isTrue);
-    expect(LayoutRules.startsShuffled(theme('zoo')), isFalse);
+  test('a shuffled layout is valid and differs by seed', () {
+    final t = theme('zoo');
+    expect(LayoutRules.startsShuffled(t), isFalse);
     final a = LayoutRules.shuffled(t, math.Random(1)), b = LayoutRules.shuffled(t, math.Random(2));
     expect(a, isNot(equals(b)));
     for (final l in [a, b]) {
       final moved = LayoutRules.apply(t, l);
       expect(moved, isNot(same(t)), reason: 'a valid layout is applied');
-      // Every spot still holds exactly one building.
-      final tiles = {for (final x in moved.levels) '${x.tile?.x},${x.tile?.y}'};
-      expect(tiles, hasLength(t.levels.length));
+      // Every spot still holds exactly one animal.
+      final spots = {for (final x in moved.levels) '${x.place?.region},${x.place?.x},${x.place?.y}'};
+      expect(spots, hasLength({for (final x in t.levels) '${x.place?.region},${x.place?.x},${x.place?.y}'}.length));
     }
   });
 

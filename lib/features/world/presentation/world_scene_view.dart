@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/scheduler.dart' show Ticker;
-import 'package:flutter/services.dart' show HapticFeedback, SystemUiOverlayStyle;
+import 'package:flutter/services.dart'
+    show HapticFeedback, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,7 +10,8 @@ import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../../core/providers.dart';
-import '../../catalog/domain/catalog.dart' show SceneType;
+import '../../catalog/domain/catalog.dart' show SceneType, TilePos;
+import 'scene/iso_renderer.dart';
 import '../application/ambient_sound.dart';
 import '../application/scene_sprites.dart';
 import '../application/tour_map_provider.dart';
@@ -27,7 +29,11 @@ WorldScene sceneFromSnapshot(
   ProgressSnapshot s, {
   double? constructionFraction,
   String? highlight,
+  bool editing = false,
+  TilePos? cursor,
 }) => WorldSceneRules.build(
+  editing: editing,
+  cursor: cursor,
   theme: s.theme,
   themeMinutes: s.themeMinutes,
   unlockedIds: s.unlockedIds,
@@ -35,7 +41,8 @@ WorldScene sceneFromSnapshot(
   selectedLevelId: highlight ?? s.selectedLevel.id,
   constructionFraction: constructionFraction,
   history: [
-    for (final p in s.plants) (levelId: p.levelId, wilted: p.wilted, at: p.createdAt),
+    for (final p in s.plants)
+      (levelId: p.levelId, wilted: p.wilted, at: p.createdAt),
   ],
 );
 
@@ -54,9 +61,13 @@ class WorldSceneView extends ConsumerStatefulWidget {
     this.interactive = true,
     this.animate = true,
     this.onPlotTap,
+    this.onTileTap,
     this.celebration,
     this.obscured = EdgeInsets.zero,
   });
+
+  /// Building a grid world: every tap goes to the tile under it.
+  final void Function(TilePos tile)? onTileTap;
 
   final WorldScene scene;
 
@@ -66,6 +77,7 @@ class WorldSceneView extends ConsumerStatefulWidget {
   /// Pinch-zoom / pan and tappable items. Off for small previews.
   final bool interactive;
   final bool animate;
+
   /// [plantedAt]: date of the tapped item when it has one (a tree).
   final void Function(PlotView plot, DateTime? plantedAt)? onPlotTap;
   final SceneCelebration? celebration;
@@ -110,11 +122,17 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     if ((target - _evening.value).abs() < 0.01) return;
     _evening.animateTo(
       target,
-      duration: _motionAllowed ? const Duration(milliseconds: 1500) : Duration.zero,
+      duration: _motionAllowed
+          ? const Duration(milliseconds: 1500)
+          : Duration.zero,
     );
   }
+
   late final _reveal = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2500), value: 1);
+    vsync: this,
+    duration: const Duration(milliseconds: 2500),
+    value: 1,
+  );
   Set<String> _revealing = const {};
   String? _revealChecked;
   var _offset = 0.0;
@@ -129,7 +147,10 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     super.initState();
     _maybeCelebrate(null);
     _evening.value; // created now: disposing must not read providers
-    _dayTimer = Timer.periodic(const Duration(minutes: 1), (_) => _syncEvening());
+    _dayTimer = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => _syncEvening(),
+    );
   }
 
   @override
@@ -187,7 +208,9 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     _ambientTaps[specId] = _clock.value;
     _lastTap.value = (levelId: 'ambient:$id', at: _clock.value, pos: null);
     for (final a in widget.scene.theme.ambient) {
-      if (a.id == specId && a.sound != null && ref.read(settingsProvider).ambientSound) {
+      if (a.id == specId &&
+          a.sound != null &&
+          ref.read(settingsProvider).ambientSound) {
         unawaited(playAmbientSfx(a.sound!));
       }
     }
@@ -263,7 +286,7 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
         animation: _transform,
         builder: (context, _) => Stack(
           children: [
-            for (final p in scene.plots)
+            for (final p in scene.plots.where((p) => !p.level.offMap))
               () {
                 final r = MatrixUtils.transformRect(
                   _transform.value,
@@ -305,7 +328,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
     final sprites = ref.watch(sceneSpritesProvider(scene.theme.id));
     final isTour = scene.theme.sceneType == SceneType.worldTour;
     final tourMap = isTour ? ref.watch(tourMapProvider) : null;
-    if ((!sprites.hasValue && !sprites.hasError) || (tourMap != null && tourMap.isLoading)) {
+    if ((!sprites.hasValue && !sprites.hasError) ||
+        (tourMap != null && tourMap.isLoading)) {
       return const ColoredBox(
         color: Color(0xFF1B2433),
         child: SizedBox.expand(),
@@ -321,7 +345,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
             p.level.id:
                 '${l.minutesShort(p.level.requiredMinutes)}|${p.level.coinPrice}',
         // Localised names, for renderers that write them on the scene.
-        for (final p in scene.plots) 'name:${p.level.id}': p.level.name.of(context.lang),
+        for (final p in scene.plots)
+          'name:${p.level.id}': p.level.name.of(context.lang),
         if (isTour) ...{
           'map:lang': context.lang,
           'map:pacific': l.mapPacific,
@@ -348,7 +373,8 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       celebration: widget.celebration,
       realSeasons: ref.watch(settingsProvider.select((s) => s.realSeasons)),
       southern: OrchardRules.isSouthern(
-          WidgetsBinding.instance.platformDispatcher.locale.countryCode),
+        WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+      ),
       revealing: _revealing,
       reveal: _reveal,
       view: widget.interactive ? _visibleRect : null,
@@ -379,11 +405,21 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
       world = GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapUp: (d) {
+          if (widget.onTileTap case final onTile?
+              when renderer is IsoRenderer) {
+            final tile = renderer.tileAt(d.localPosition);
+            if (tile != null) onTile(tile);
+            return;
+          }
           final creature = renderer.ambientAt(d.localPosition, frame);
           if (creature != null) return _react(creature);
           final p = renderer.hitTest(d.localPosition, frame);
           if (p != null) {
-            _tap(p, pos: d.localPosition, plantedAt: renderer.itemDateAt(d.localPosition, frame));
+            _tap(
+              p,
+              pos: d.localPosition,
+              plantedAt: renderer.itemDateAt(d.localPosition, frame),
+            );
           }
         },
         child: world,

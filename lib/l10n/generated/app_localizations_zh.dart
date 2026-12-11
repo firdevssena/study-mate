@@ -1600,4 +1600,77 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get outfitScarf => '围巾';
+
+  @override
+  String get townBuild => '建造';
+
+  @override
+  String get townHintPick => '选择一样东西，再点一个格子';
+
+  @override
+  String townHintPlace(Object name) {
+    return '点一个格子放置$name';
+  }
+
+  @override
+  String get townHintPaint => '点格子绘制，再点一次清除';
+
+  @override
+  String get townHintSelected => '旋转、移除，或点新格子移动';
+
+  @override
+  String get townTabBuildings => '建筑';
+
+  @override
+  String get townTabDecor => '自然';
+
+  @override
+  String get townTabGround => '地面';
+
+  @override
+  String get townRoad => '道路';
+
+  @override
+  String get townWater => '池塘';
+
+  @override
+  String get townErase => '橡皮';
+
+  @override
+  String get townTurn => '旋转';
+
+  @override
+  String get townRemove => '移除';
+
+  @override
+  String get townOnMap => '已放置';
+
+  @override
+  String get townToPlace => '放置';
+
+  @override
+  String openWithCoins(Object coins) {
+    return '选择开启：$coins 金币';
+  }
+
+  @override
+  String get decorTree => '树';
+
+  @override
+  String get decorPine => '松树';
+
+  @override
+  String get decorFlowers => '花';
+
+  @override
+  String get decorFence => '栅栏';
+
+  @override
+  String get decorRock => '岩石';
+
+  @override
+  String get decorKennel => '狗屋';
+
+  @override
+  String get decorDock => '码头';
 }

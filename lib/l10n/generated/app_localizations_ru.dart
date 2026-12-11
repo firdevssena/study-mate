@@ -1650,4 +1650,78 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Шарф';
+
+  @override
+  String get townBuild => 'Строить';
+
+  @override
+  String get townHintPick => 'Выбери предмет и нажми на клетку';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'Нажми, где поставить: $name';
+  }
+
+  @override
+  String get townHintPaint => 'Нажимай на клетки, повторно — убрать';
+
+  @override
+  String get townHintSelected =>
+      'Поверни, убери или нажми новую клетку, чтобы перенести';
+
+  @override
+  String get townTabBuildings => 'Здания';
+
+  @override
+  String get townTabDecor => 'Природа';
+
+  @override
+  String get townTabGround => 'Земля';
+
+  @override
+  String get townRoad => 'Дорога';
+
+  @override
+  String get townWater => 'Пруд';
+
+  @override
+  String get townErase => 'Ластик';
+
+  @override
+  String get townTurn => 'Повернуть';
+
+  @override
+  String get townRemove => 'Убрать';
+
+  @override
+  String get townOnMap => 'На карте';
+
+  @override
+  String get townToPlace => 'Поставить';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Открой за $coins монет';
+  }
+
+  @override
+  String get decorTree => 'Дерево';
+
+  @override
+  String get decorPine => 'Сосна';
+
+  @override
+  String get decorFlowers => 'Цветы';
+
+  @override
+  String get decorFence => 'Забор';
+
+  @override
+  String get decorRock => 'Камень';
+
+  @override
+  String get decorKennel => 'Будка';
+
+  @override
+  String get decorDock => 'Причал';
 }

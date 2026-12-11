@@ -3013,6 +3013,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scarf'**
   String get outfitScarf;
+
+  /// No description provided for @townBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get townBuild;
+
+  /// No description provided for @townHintPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something, then tap a square'**
+  String get townHintPick;
+
+  /// No description provided for @townHintPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap where {name} goes'**
+  String townHintPlace(Object name);
+
+  /// No description provided for @townHintPaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap squares to paint, again to clear'**
+  String get townHintPaint;
+
+  /// No description provided for @townHintSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it, remove it, or tap a new square to move it'**
+  String get townHintSelected;
+
+  /// No description provided for @townTabBuildings.
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings'**
+  String get townTabBuildings;
+
+  /// No description provided for @townTabDecor.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get townTabDecor;
+
+  /// No description provided for @townTabGround.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground'**
+  String get townTabGround;
+
+  /// No description provided for @townRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Road'**
+  String get townRoad;
+
+  /// No description provided for @townWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Pond'**
+  String get townWater;
+
+  /// No description provided for @townErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get townErase;
+
+  /// No description provided for @townTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn'**
+  String get townTurn;
+
+  /// No description provided for @townRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get townRemove;
+
+  /// No description provided for @townOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'On the map'**
+  String get townOnMap;
+
+  /// No description provided for @townToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place it'**
+  String get townToPlace;
+
+  /// No description provided for @openWithCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it to open: {coins} coins'**
+  String openWithCoins(Object coins);
+
+  /// No description provided for @decorTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get decorTree;
+
+  /// No description provided for @decorPine.
+  ///
+  /// In en, this message translates to:
+  /// **'Pine'**
+  String get decorPine;
+
+  /// No description provided for @decorFlowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers'**
+  String get decorFlowers;
+
+  /// No description provided for @decorFence.
+  ///
+  /// In en, this message translates to:
+  /// **'Fence'**
+  String get decorFence;
+
+  /// No description provided for @decorRock.
+  ///
+  /// In en, this message translates to:
+  /// **'Rock'**
+  String get decorRock;
+
+  /// No description provided for @decorKennel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kennel'**
+  String get decorKennel;
+
+  /// No description provided for @decorDock.
+  ///
+  /// In en, this message translates to:
+  /// **'Jetty'**
+  String get decorDock;
 }
 
 class _AppLocalizationsDelegate

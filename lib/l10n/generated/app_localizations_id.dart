@@ -1656,4 +1656,79 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Syal';
+
+  @override
+  String get townBuild => 'Bangun';
+
+  @override
+  String get townHintPick => 'Pilih sesuatu, lalu ketuk kotak';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'Ketuk tempat $name';
+  }
+
+  @override
+  String get townHintPaint =>
+      'Ketuk kotak untuk mengecat, sekali lagi untuk hapus';
+
+  @override
+  String get townHintSelected =>
+      'Putar, hapus, atau ketuk kotak baru untuk memindah';
+
+  @override
+  String get townTabBuildings => 'Bangunan';
+
+  @override
+  String get townTabDecor => 'Alam';
+
+  @override
+  String get townTabGround => 'Tanah';
+
+  @override
+  String get townRoad => 'Jalan';
+
+  @override
+  String get townWater => 'Kolam';
+
+  @override
+  String get townErase => 'Hapus';
+
+  @override
+  String get townTurn => 'Putar';
+
+  @override
+  String get townRemove => 'Singkirkan';
+
+  @override
+  String get townOnMap => 'Di peta';
+
+  @override
+  String get townToPlace => 'Taruh';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Pilih untuk membuka: $coins koin';
+  }
+
+  @override
+  String get decorTree => 'Pohon';
+
+  @override
+  String get decorPine => 'Pinus';
+
+  @override
+  String get decorFlowers => 'Bunga';
+
+  @override
+  String get decorFence => 'Pagar';
+
+  @override
+  String get decorRock => 'Batu';
+
+  @override
+  String get decorKennel => 'Kandang';
+
+  @override
+  String get decorDock => 'Dermaga';
 }

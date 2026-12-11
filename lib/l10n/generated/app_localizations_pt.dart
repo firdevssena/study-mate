@@ -1653,4 +1653,78 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Cachecol';
+
+  @override
+  String get townBuild => 'Construir';
+
+  @override
+  String get townHintPick => 'Escolha algo e toque num quadrado';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'Toque onde fica $name';
+  }
+
+  @override
+  String get townHintPaint => 'Toque para pintar, de novo para apagar';
+
+  @override
+  String get townHintSelected =>
+      'Gire, remova ou toque noutro quadrado para mover';
+
+  @override
+  String get townTabBuildings => 'Edifícios';
+
+  @override
+  String get townTabDecor => 'Natureza';
+
+  @override
+  String get townTabGround => 'Chão';
+
+  @override
+  String get townRoad => 'Estrada';
+
+  @override
+  String get townWater => 'Lago';
+
+  @override
+  String get townErase => 'Borracha';
+
+  @override
+  String get townTurn => 'Girar';
+
+  @override
+  String get townRemove => 'Remover';
+
+  @override
+  String get townOnMap => 'No mapa';
+
+  @override
+  String get townToPlace => 'Colocar';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Escolha para abrir: $coins moedas';
+  }
+
+  @override
+  String get decorTree => 'Árvore';
+
+  @override
+  String get decorPine => 'Pinheiro';
+
+  @override
+  String get decorFlowers => 'Flores';
+
+  @override
+  String get decorFence => 'Cerca';
+
+  @override
+  String get decorRock => 'Pedra';
+
+  @override
+  String get decorKennel => 'Casinha';
+
+  @override
+  String get decorDock => 'Cais';
 }

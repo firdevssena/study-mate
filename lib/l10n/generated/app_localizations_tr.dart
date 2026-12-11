@@ -1641,4 +1641,79 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Atkı';
+
+  @override
+  String get townBuild => 'Kasabayı kur';
+
+  @override
+  String get townHintPick => 'Bir şey seç, sonra bir kareye dokun';
+
+  @override
+  String townHintPlace(Object name) {
+    return '$name için bir kareye dokun';
+  }
+
+  @override
+  String get townHintPaint =>
+      'Karelere dokunarak boya, tekrar dokununca silinir';
+
+  @override
+  String get townHintSelected =>
+      'Döndür, kaldır ya da taşımak için yeni bir kareye dokun';
+
+  @override
+  String get townTabBuildings => 'Binalar';
+
+  @override
+  String get townTabDecor => 'Süsler';
+
+  @override
+  String get townTabGround => 'Zemin';
+
+  @override
+  String get townRoad => 'Yol';
+
+  @override
+  String get townWater => 'Gölet';
+
+  @override
+  String get townErase => 'Silgi';
+
+  @override
+  String get townTurn => 'Döndür';
+
+  @override
+  String get townRemove => 'Kaldır';
+
+  @override
+  String get townOnMap => 'Haritada';
+
+  @override
+  String get townToPlace => 'Yerleştir';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Açmak için seç: $coins coin';
+  }
+
+  @override
+  String get decorTree => 'Ağaç';
+
+  @override
+  String get decorPine => 'Çam';
+
+  @override
+  String get decorFlowers => 'Çiçek';
+
+  @override
+  String get decorFence => 'Çit';
+
+  @override
+  String get decorRock => 'Kaya';
+
+  @override
+  String get decorKennel => 'Kulübe';
+
+  @override
+  String get decorDock => 'İskele';
 }

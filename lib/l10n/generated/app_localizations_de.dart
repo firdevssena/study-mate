@@ -1664,4 +1664,78 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get outfitScarf => 'Schal';
+
+  @override
+  String get townBuild => 'Bauen';
+
+  @override
+  String get townHintPick => 'Wähle etwas und tippe auf ein Feld';
+
+  @override
+  String townHintPlace(Object name) {
+    return 'Tippe, wo $name hin soll';
+  }
+
+  @override
+  String get townHintPaint => 'Tippe Felder zum Malen, nochmal zum Löschen';
+
+  @override
+  String get townHintSelected =>
+      'Drehen, entfernen oder auf ein neues Feld tippen';
+
+  @override
+  String get townTabBuildings => 'Gebäude';
+
+  @override
+  String get townTabDecor => 'Natur';
+
+  @override
+  String get townTabGround => 'Boden';
+
+  @override
+  String get townRoad => 'Straße';
+
+  @override
+  String get townWater => 'Teich';
+
+  @override
+  String get townErase => 'Radierer';
+
+  @override
+  String get townTurn => 'Drehen';
+
+  @override
+  String get townRemove => 'Entfernen';
+
+  @override
+  String get townOnMap => 'Auf der Karte';
+
+  @override
+  String get townToPlace => 'Platzieren';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'Zum Öffnen wählen: $coins Münzen';
+  }
+
+  @override
+  String get decorTree => 'Baum';
+
+  @override
+  String get decorPine => 'Kiefer';
+
+  @override
+  String get decorFlowers => 'Blumen';
+
+  @override
+  String get decorFence => 'Zaun';
+
+  @override
+  String get decorRock => 'Fels';
+
+  @override
+  String get decorKennel => 'Hundehütte';
+
+  @override
+  String get decorDock => 'Steg';
 }

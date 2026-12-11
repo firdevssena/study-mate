@@ -1602,4 +1602,77 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get outfitScarf => 'マフラー';
+
+  @override
+  String get townBuild => '町づくり';
+
+  @override
+  String get townHintPick => '何かを選んでマスをタップ';
+
+  @override
+  String townHintPlace(Object name) {
+    return '$nameを置くマスをタップ';
+  }
+
+  @override
+  String get townHintPaint => 'マスをタップで塗る、もう一度で消す';
+
+  @override
+  String get townHintSelected => '回転・撤去、または別のマスをタップで移動';
+
+  @override
+  String get townTabBuildings => '建物';
+
+  @override
+  String get townTabDecor => '自然';
+
+  @override
+  String get townTabGround => '地面';
+
+  @override
+  String get townRoad => '道';
+
+  @override
+  String get townWater => '池';
+
+  @override
+  String get townErase => '消しゴム';
+
+  @override
+  String get townTurn => '回転';
+
+  @override
+  String get townRemove => '撤去';
+
+  @override
+  String get townOnMap => '配置済み';
+
+  @override
+  String get townToPlace => '配置する';
+
+  @override
+  String openWithCoins(Object coins) {
+    return '$coinsコインで開放';
+  }
+
+  @override
+  String get decorTree => '木';
+
+  @override
+  String get decorPine => '松';
+
+  @override
+  String get decorFlowers => '花';
+
+  @override
+  String get decorFence => '柵';
+
+  @override
+  String get decorRock => '岩';
+
+  @override
+  String get decorKennel => '犬小屋';
+
+  @override
+  String get decorDock => '桟橋';
 }

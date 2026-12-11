@@ -1602,4 +1602,77 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get outfitScarf => '목도리';
+
+  @override
+  String get townBuild => '마을 꾸미기';
+
+  @override
+  String get townHintPick => '무언가 고른 뒤 칸을 누르세요';
+
+  @override
+  String townHintPlace(Object name) {
+    return '$name을(를) 놓을 칸을 누르세요';
+  }
+
+  @override
+  String get townHintPaint => '칸을 눌러 칠하고, 다시 누르면 지워요';
+
+  @override
+  String get townHintSelected => '돌리거나 치우거나, 새 칸을 눌러 옮기세요';
+
+  @override
+  String get townTabBuildings => '건물';
+
+  @override
+  String get townTabDecor => '자연';
+
+  @override
+  String get townTabGround => '땅';
+
+  @override
+  String get townRoad => '길';
+
+  @override
+  String get townWater => '연못';
+
+  @override
+  String get townErase => '지우개';
+
+  @override
+  String get townTurn => '돌리기';
+
+  @override
+  String get townRemove => '치우기';
+
+  @override
+  String get townOnMap => '배치됨';
+
+  @override
+  String get townToPlace => '놓기';
+
+  @override
+  String openWithCoins(Object coins) {
+    return '$coins코인으로 열기';
+  }
+
+  @override
+  String get decorTree => '나무';
+
+  @override
+  String get decorPine => '소나무';
+
+  @override
+  String get decorFlowers => '꽃';
+
+  @override
+  String get decorFence => '울타리';
+
+  @override
+  String get decorRock => '바위';
+
+  @override
+  String get decorKennel => '개집';
+
+  @override
+  String get decorDock => '선착장';
 }

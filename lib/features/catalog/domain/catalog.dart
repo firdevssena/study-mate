@@ -74,6 +74,7 @@ class SceneDecoration {
     this.emoji,
     this.anim,
     this.color,
+    this.mirror = false,
   });
 
   factory SceneDecoration.fromJson(Map<String, Object?> j) => SceneDecoration(
@@ -97,6 +98,9 @@ class SceneDecoration {
 
   /// `#RRGGBB`, used for flat ground when there is no sprite.
   final String? color;
+
+  /// Drawn mirrored (facing the other way).
+  final bool mirror;
 
   bool get isGround => rect != null;
 }
@@ -172,9 +176,34 @@ class SceneSpec {
 
   FreeRegion? region(String? id) => _regionIn(regions, id);
 
+  SceneSpec copyWith({
+    List<SceneDecoration>? decorations,
+    List<FreeRegion>? regions,
+    List<List<Pt>>? paths,
+    List<Perch>? perches,
+  }) => SceneSpec(
+    gridW: gridW,
+    gridH: gridH,
+    tileW: tileW,
+    tileH: tileH,
+    assetDir: assetDir,
+    groundType: groundType,
+    groundSprite: groundSprite,
+    groundColor: groundColor,
+    edgeColor: edgeColor,
+    decorations: decorations ?? this.decorations,
+    regions: regions ?? this.regions,
+    paths: paths ?? this.paths,
+    perches: perches ?? this.perches,
+    plotSprites: plotSprites,
+  );
+
   /// Full asset path for a sprite name, or null without an asset folder.
-  String? assetPath(String? sprite) =>
-      sprite == null || assetDir == null ? null : sprite.endsWith('.jpg') ? '$assetDir/$sprite' : '$assetDir/$sprite.png';
+  String? assetPath(String? sprite) => sprite == null || assetDir == null
+      ? null
+      : sprite.endsWith('.jpg')
+      ? '$assetDir/$sprite'
+      : '$assetDir/$sprite.png';
 }
 
 class Level {
@@ -191,6 +220,9 @@ class Level {
     this.focusSprite,
     this.effects = const [],
     this.place,
+    this.timeUnlock = true,
+    this.mirror = false,
+    this.offMap = false,
   });
 
   factory Level.fromJson(Map<String, Object?> j) => Level(
@@ -208,6 +240,35 @@ class Level {
     place: j['place'] == null
         ? null
         : Placement.fromJson(Map<String, Object?>.from(j['place']! as Map)),
+    timeUnlock: (j['timeUnlock'] as bool?) ?? true,
+  );
+
+  /// Opens by itself after [requiredMinutes]; false: only when the player
+  /// chooses it (coins / ad / purchase).
+  final bool timeUnlock;
+
+  /// Drawn mirrored: the player turned it to face the other way.
+  final bool mirror;
+
+  /// Not on the map (a free-build town item not placed yet).
+  final bool offMap;
+
+  Level copyWith({TilePos? tile, bool? mirror, bool? offMap}) => Level(
+    id: id,
+    order: order,
+    name: name,
+    emoji: emoji,
+    requiredMinutes: requiredMinutes,
+    coinPrice: coinPrice,
+    adUnlockable: adUnlockable,
+    tile: tile ?? this.tile,
+    sprite: sprite,
+    focusSprite: focusSprite,
+    effects: effects,
+    place: place,
+    timeUnlock: timeUnlock,
+    mirror: mirror ?? this.mirror,
+    offMap: offMap ?? this.offMap,
   );
 
   /// Where and how it moves in a free (non-grid) scene.
@@ -256,6 +317,7 @@ class Level {
       (final mine?, final there?) => mine.movedTo(there),
       _ => place,
     },
+    timeUnlock: timeUnlock,
   );
 }
 
@@ -273,6 +335,7 @@ class StudyTheme {
     this.ambientSound,
     this.hidden = false,
     this.ambient = const [],
+    this.freeBuild = false,
   });
 
   factory StudyTheme.fromJson(Map<String, Object?> j) {
@@ -304,8 +367,33 @@ class StudyTheme {
         for (final a in (j['ambient'] as List?) ?? const [])
           AmbientSpec.fromJson(Map<String, Object?>.from(a as Map)),
       ],
+      freeBuild: (j['freeBuild'] as bool?) ?? false,
     );
   }
+
+  /// The player builds the world from empty ground: chooses what to open
+  /// and puts everything (and roads, trees, ponds) where they like.
+  final bool freeBuild;
+
+  StudyTheme copyWith({
+    List<Level>? levels,
+    SceneSpec? scene,
+    List<AmbientSpec>? ambient,
+  }) => StudyTheme(
+    id: id,
+    order: order,
+    name: name,
+    description: description,
+    emoji: emoji,
+    levels: levels ?? this.levels,
+    sceneType: sceneType,
+    scene: scene ?? this.scene,
+    freeScene: freeScene,
+    ambientSound: ambientSound,
+    hidden: hidden,
+    ambient: ambient ?? this.ambient,
+    freeBuild: freeBuild,
+  );
 
   final String id;
   final int order;
@@ -362,7 +450,10 @@ class Catalog {
   }
 
   /// Themes the UI offers (retired ones left out).
-  List<StudyTheme> get visibleThemes => [for (final t in themes) if (!t.hidden) t];
+  List<StudyTheme> get visibleThemes => [
+    for (final t in themes)
+      if (!t.hidden) t,
+  ];
 
   /// The theme a user with [selectedId] should move to: null if their own
   /// is still offered, otherwise the first visible one.
@@ -559,8 +650,9 @@ class AmbientSpec {
   };
 
   String emojiOf(int i) => emojis[i < emojis.length ? i : emojis.length - 1];
-  String? spriteOf(int i) =>
-      sprites.isEmpty ? null : sprites[i < sprites.length ? i : sprites.length - 1];
+  String? spriteOf(int i) => sprites.isEmpty
+      ? null
+      : sprites[i < sprites.length ? i : sprites.length - 1];
 }
 
 /// An elliptical orbit in normalised scene coordinates.
@@ -643,7 +735,12 @@ class Placement {
       herd: (j['herd'] as int?) ?? 1,
       special: j['special'] as String?,
       grid: switch (j['grid']) {
-        [final c, final r, final dx, final dy] => ((c as num).toInt(), (r as num).toInt(), _d(dx), _d(dy)),
+        [final c, final r, final dx, final dy] => (
+          (c as num).toInt(),
+          (r as num).toInt(),
+          _d(dx),
+          _d(dy),
+        ),
         _ => const (5, 2, 0.03, 0.08),
       },
       tz: j['tz'] as String?,
@@ -810,8 +907,11 @@ class FreeSceneSpec {
 
   FreeRegion? region(String? id) => _regionIn(regions, id);
 
-  String? assetPath(String? sprite) =>
-      sprite == null || assetDir == null ? null : sprite.endsWith('.jpg') ? '$assetDir/$sprite' : '$assetDir/$sprite.png';
+  String? assetPath(String? sprite) => sprite == null || assetDir == null
+      ? null
+      : sprite.endsWith('.jpg')
+      ? '$assetDir/$sprite'
+      : '$assetDir/$sprite.png';
 }
 
 /// An elliptical habitat in a park (normalised centre and radii).

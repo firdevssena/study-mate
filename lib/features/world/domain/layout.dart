@@ -15,23 +15,25 @@ class LayoutRules {
   const LayoutRules._();
 
   /// Worlds that can be renovated. The World Tour follows real geography.
-  static bool canRenovate(StudyTheme t) => t.sceneType != SceneType.worldTour;
+  static bool canRenovate(StudyTheme t) =>
+      t.sceneType != SceneType.worldTour && !t.freeBuild;
 
   /// Which items may trade places: anything on a town grid, any animal in
   /// the zoo; in the free worlds only items that move the same way (a crab
   /// stays on the sea floor, a planet keeps orbiting).
   static String _family(Level l) => switch (l.place?.motion) {
-        null => 'tile',
-        'crawl' || 'sidestep' || 'perch' => 'floor',
-        'cruise' || 'dash' || 'pass' || 'school' => 'water',
-        'float' || 'pulse' || 'spin' || 'docked' || 'station' => 'space',
-        final m => m,
-      };
+    null => 'tile',
+    'crawl' || 'sidestep' || 'perch' => 'floor',
+    'cruise' || 'dash' || 'pass' || 'school' => 'water',
+    'float' || 'pulse' || 'spin' || 'docked' || 'station' => 'space',
+    final m => m,
+  };
 
   static bool compatible(Level a, Level b) => _family(a) == _family(b);
 
   /// The spot [levelId] stands on under [layout].
-  static String spotOf(WorldLayout layout, String levelId) => layout[levelId] ?? levelId;
+  static String spotOf(WorldLayout layout, String levelId) =>
+      layout[levelId] ?? levelId;
 
   /// Moves [a] to [b]'s spot and [b] to [a]'s. Entries that end up home
   /// are dropped, so a layout that is back to normal is empty.
@@ -55,33 +57,25 @@ class LayoutRules {
     final moves = <String, Level>{};
     for (final e in layout.entries) {
       final item = byId[e.key], spot = byId[e.value];
-      if (item == null || spot == null || !used.add(e.value) || !compatible(item, spot)) {
+      if (item == null ||
+          spot == null ||
+          !used.add(e.value) ||
+          !compatible(item, spot)) {
         return theme;
       }
       moves[e.key] = spot;
     }
-    return StudyTheme(
-      id: theme.id,
-      order: theme.order,
-      name: theme.name,
-      description: theme.description,
-      emoji: theme.emoji,
+    return theme.copyWith(
       levels: [
         for (final l in theme.levels)
           if (moves[l.id] case final spot?) l.movedTo(spot) else l,
       ],
-      sceneType: theme.sceneType,
-      scene: theme.scene,
-      freeScene: theme.freeScene,
-      ambientSound: theme.ambientSound,
-      hidden: theme.hidden,
-      ambient: theme.ambient,
     );
   }
 
   /// Worlds that start in a layout of their own, so no two players' towns
   /// look the same.
-  static bool startsShuffled(StudyTheme t) => t.id == 'town';
+  static bool startsShuffled(StudyTheme t) => t.id == 'town' && !t.freeBuild;
 
   /// A random arrangement of [theme]: items trade spots only with items
   /// that move the same way, as with [swap].

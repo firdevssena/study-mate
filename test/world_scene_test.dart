@@ -81,11 +81,11 @@ void main() {
       expect(s.builtCount, 0);
     });
 
-    test('minutes or a purchase unlock a plot', () {
-      final s = build(minutes: lv('bakery').requiredMinutes,
+    test('in the town only a choice opens a plot, never minutes alone', () {
+      final s = build(minutes: lv('library').requiredMinutes,
           unlocked: {'town.park'});
-      expect(s.plotFor('town.bakery')!.status, PlotStatus.empty);
       expect(s.plotFor('town.park')!.status, PlotStatus.empty);
+      expect(s.plotFor('town.bakery')!.status, PlotStatus.locked);
       expect(s.plotFor('town.library')!.status, PlotStatus.locked);
     });
 
@@ -118,7 +118,7 @@ void main() {
       expect(WorldSceneRules.stageFor(0.67), BuildStage.full);
       expect(WorldSceneRules.stageFor(1), BuildStage.full);
 
-      final s = build(minutes: 60, selected: 'town.bakery', fraction: 0.5);
+      final s = build(unlocked: {'town.bakery'}, selected: 'town.bakery', fraction: 0.5);
       final bakery = s.plotFor('town.bakery')!;
       expect(bakery.status, PlotStatus.construction);
       expect(bakery.stage, BuildStage.half);

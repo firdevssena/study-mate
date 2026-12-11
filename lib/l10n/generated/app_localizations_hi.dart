@@ -1642,4 +1642,77 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get outfitScarf => 'स्कार्फ़';
+
+  @override
+  String get townBuild => 'बनाएँ';
+
+  @override
+  String get townHintPick => 'कुछ चुनें, फिर किसी खाने पर टैप करें';
+
+  @override
+  String townHintPlace(Object name) {
+    return '$name कहाँ रखें, टैप करें';
+  }
+
+  @override
+  String get townHintPaint => 'रंगने के लिए टैप करें, हटाने के लिए फिर से';
+
+  @override
+  String get townHintSelected => 'घुमाएँ, हटाएँ या नए खाने पर टैप करके ले जाएँ';
+
+  @override
+  String get townTabBuildings => 'इमारतें';
+
+  @override
+  String get townTabDecor => 'प्रकृति';
+
+  @override
+  String get townTabGround => 'ज़मीन';
+
+  @override
+  String get townRoad => 'सड़क';
+
+  @override
+  String get townWater => 'तालाब';
+
+  @override
+  String get townErase => 'मिटाएँ';
+
+  @override
+  String get townTurn => 'घुमाएँ';
+
+  @override
+  String get townRemove => 'हटाएँ';
+
+  @override
+  String get townOnMap => 'नक्शे पर';
+
+  @override
+  String get townToPlace => 'रखें';
+
+  @override
+  String openWithCoins(Object coins) {
+    return 'खोलने के लिए चुनें: $coins सिक्के';
+  }
+
+  @override
+  String get decorTree => 'पेड़';
+
+  @override
+  String get decorPine => 'चीड़';
+
+  @override
+  String get decorFlowers => 'फूल';
+
+  @override
+  String get decorFence => 'बाड़';
+
+  @override
+  String get decorRock => 'चट्टान';
+
+  @override
+  String get decorKennel => 'कुत्ता-घर';
+
+  @override
+  String get decorDock => 'घाट';
 }

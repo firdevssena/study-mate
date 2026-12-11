@@ -43,101 +43,131 @@ class _IntroScreenState extends State<IntroScreen> {
       (const _CafeArt(), l.intro3Title, l.intro3Body),
     ];
     final last = _page.round() == pages.length - 1;
+    // Each page has its own colors; they blend while swiping.
+    const tints = [
+      [Color(0xFFBFE6D3), Color(0xFF8FD0B4), Color(0xFFA9CFF2)],
+      [Color(0xFFFFE0A8), Color(0xFFFFB997), Color(0xFFB8E0A0)],
+      [Color(0xFFE3D2FF), Color(0xFFF7B8CF), Color(0xFFFFD3A8)],
+    ];
+    final lo = _page.floor().clamp(0, tints.length - 1);
+    final hi = (lo + 1).clamp(0, tints.length - 1);
+    final k = (_page - lo).clamp(0.0, 1.0);
+    final colors = [
+      for (var j = 0; j < 3; j++) Color.lerp(tints[lo][j], tints[hi][j], k)!,
+    ];
     return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: SafeArea(
-        child: Column(
+      backgroundColor: colors.first,
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: colors,
+          ),
+        ),
+        child: Stack(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: AnimatedOpacity(
-                opacity: last ? 0 : 1,
-                duration: const Duration(milliseconds: 200),
-                child: TextButton(
-                  onPressed: last ? null : _finish,
-                  child: Text(l.introSkip),
-                ),
-              ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                itemCount: pages.length,
-                onPageChanged: (_) => HapticFeedback.selectionClick(),
-                itemBuilder: (context, i) {
-                  final (art, title, body) = pages[i];
-                  // Parallax: the art drifts slower than the text.
-                  final offset = (_page - i).clamp(-1.0, 1.0);
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          flex: 5,
-                          child: Transform.translate(
-                            offset: Offset(offset * 60, 0),
-                            child: Opacity(
-                              opacity: (1 - offset.abs()).clamp(0.0, 1.0),
-                              child: Center(child: art),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.ink,
-                              ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          body,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                color: AppColors.ink.withValues(alpha: 0.75),
-                                height: 1.45,
-                              ),
-                        ),
-                        const Spacer(),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-            _Dots(count: pages.length, page: _page),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
-              child: PressableScale(
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      shape: const StadiumBorder(),
-                      textStyle: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    onPressed: last
-                        ? _finish
-                        : () => _pages.nextPage(
-                            duration: const Duration(milliseconds: 420),
-                            curve: Curves.easeOutCubic,
-                          ),
-                    child: AnimatedSwitcher(
+            Positioned.fill(child: CustomPaint(painter: _Blobs(_page))),
+            SafeArea(
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: AnimatedOpacity(
+                      opacity: last ? 0 : 1,
                       duration: const Duration(milliseconds: 200),
-                      child: Text(
-                        last ? l.introStart : l.introNext,
-                        key: ValueKey(last),
+                      child: TextButton(
+                        onPressed: last ? null : _finish,
+                        child: Text(l.introSkip),
                       ),
                     ),
                   ),
-                ),
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _pages,
+                      itemCount: pages.length,
+                      onPageChanged: (_) => HapticFeedback.selectionClick(),
+                      itemBuilder: (context, i) {
+                        final (art, title, body) = pages[i];
+                        // Parallax: the art drifts slower than the text.
+                        final offset = (_page - i).clamp(-1.0, 1.0);
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 28),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                flex: 5,
+                                child: Transform.translate(
+                                  offset: Offset(offset * 60, 0),
+                                  child: Opacity(
+                                    opacity: (1 - offset.abs()).clamp(0.0, 1.0),
+                                    child: Center(child: art),
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                title,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.ink,
+                                    ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                body,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(
+                                      color: AppColors.ink.withValues(
+                                        alpha: 0.75,
+                                      ),
+                                      height: 1.45,
+                                    ),
+                              ),
+                              const Spacer(),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  _Dots(count: pages.length, page: _page),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+                    child: PressableScale(
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            shape: const StadiumBorder(),
+                            textStyle: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          onPressed: last
+                              ? _finish
+                              : () => _pages.nextPage(
+                                  duration: const Duration(milliseconds: 420),
+                                  curve: Curves.easeOutCubic,
+                                ),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 200),
+                            child: Text(
+                              last ? l.introStart : l.introNext,
+                              key: ValueKey(last),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -145,6 +175,24 @@ class _IntroScreenState extends State<IntroScreen> {
       ),
     );
   }
+}
+
+/// Soft white circles that drift with the pages.
+class _Blobs extends CustomPainter {
+  _Blobs(this.page);
+  final double page;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..color = Colors.white.withValues(alpha: 0.22);
+    final w = size.width, h = size.height;
+    canvas.drawCircle(Offset(w * 0.15 - page * 40, h * 0.12), w * 0.28, p);
+    canvas.drawCircle(Offset(w * 0.95 - page * 25, h * 0.38), w * 0.22, p);
+    canvas.drawCircle(Offset(w * 0.3 + page * 30, h * 0.92), w * 0.35, p);
+  }
+
+  @override
+  bool shouldRepaint(_Blobs old) => old.page != page;
 }
 
 class _Dots extends StatelessWidget {
@@ -165,7 +213,11 @@ class _Dots extends StatelessWidget {
               height: 8,
               margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
-                color: Color.lerp(AppColors.sageLight, AppColors.sage, near),
+                color: Color.lerp(
+                  Colors.white.withValues(alpha: 0.7),
+                  AppColors.ink,
+                  near,
+                ),
                 borderRadius: BorderRadius.circular(4),
               ),
             );

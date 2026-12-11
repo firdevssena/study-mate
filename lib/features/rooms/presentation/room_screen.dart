@@ -263,7 +263,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   child: room.startedAt == null
-                      ? (room.hostId == myId
+                      ? (room.hostId == room.me?.id
                             ? SizedBox(
                                 width: double.infinity,
                                 child: FilledButton.icon(

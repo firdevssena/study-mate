@@ -75,10 +75,12 @@ void main() {
       expect(seen.last.startedAt, isNotNull);
       await sub.cancel();
     });
-    test('join rejects malformed codes', () async {
+    test('join rejects malformed and unknown codes, never fakes a room', () async {
       final s = LocalRoomService();
       expect(await s.join('abc', nickname: 'x', avatar: 'y'), isNull);
-      final r = await s.join('K7P2QM', nickname: 'x', avatar: 'y');
+      expect(await s.join('K7P2QM', nickname: 'x', avatar: 'y'), isNull);
+      final made = await s.createCafe(nickname: 'x', avatar: 'y', title: 't');
+      final r = await s.join(made.code.toLowerCase(), nickname: 'x', avatar: 'y');
       expect(r!.members.where((m) => m.isMe), hasLength(1));
       await s.leave(r.code);
     });

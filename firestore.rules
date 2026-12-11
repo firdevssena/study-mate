@@ -67,6 +67,34 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // Shared study rooms (café tables, group flights), opened by invite code.
+    // Anyone signed in who knows the code may read and join; only the host
+    // creates it, and the only later change is the one-time start.
+    match /rooms/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && code.size() == 6
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.kind in ['cafe', 'flight'];
+      allow update: if signedIn()
+        && resource.data.startedAt == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['startedAt']);
+
+      // Each person writes only their own seat.
+      match /members/{uid} {
+        allow read: if signedIn();
+        allow create, update: if me(uid)
+          && request.resource.data.nickname is string
+          && request.resource.data.nickname.size() <= 20
+          && request.resource.data.seat is int
+          && request.resource.data.seat >= 0
+          && request.resource.data.seat < 14
+          && (request.resource.data.reaction == null
+              || request.resource.data.reaction in ['👏', '🔥', '💪', '☕', '✨', '🌱']);
+        allow delete: if me(uid);
+      }
+    }
+
     match /reports/{id} {
       allow create: if signedIn() && request.resource.data.from == request.auth.uid;
     }

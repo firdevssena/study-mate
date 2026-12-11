@@ -3,7 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../social/application/social_controller.dart' show socialBackendProvider;
 import '../domain/room.dart';
+import 'firestore_rooms.dart';
 
 /// The backend seam. Today [LocalRoomService] plays the other people; the
 /// Firebase version (Phase 3) implements the same calls on Firestore.
@@ -237,25 +239,10 @@ class LocalRoomService implements RoomService {
   }) async {
     final c = RoomRules.normalizeCode(code);
     if (!RoomRules.isValidCode(c)) return null;
-    var r = _rooms[c];
-    if (r == null) {
-      // Demo: any well-formed code opens a friend's café that is already
-      // running, so joining can be tried alone.
-      r = Room(
-        code: c,
-        kind: RoomKind.cafe,
-        hostId: 'f1',
-        plan: RoomRules.cafePlan(),
-        startedAt: DateTime.now().subtract(const Duration(minutes: 3)),
-        title: 'Ela',
-        members: [
-          for (final (i, f) in _friends.take(3).indexed)
-            RoomMember(id: f.$1, nickname: f.$2, avatar: f.$3, seat: i * 5 % 14, desk: RoomRules.desks[(i + 1) % 4]),
-        ],
-      );
-      _put(r);
-      _invite(c, 0);
-    }
+    // Only rooms on this phone exist here: another phone's code needs the
+    // shared (signed-in) service, so it is not found rather than faked.
+    final r = _rooms[c];
+    if (r == null) return null;
     if (r.members.any((m) => m.isMe)) return r;
     if (r.seatsLeft <= 0) return null;
     return _put(
@@ -322,7 +309,20 @@ class LocalRoomService implements RoomService {
   }
 }
 
-final roomServiceProvider = Provider<RoomService>((ref) => LocalRoomService());
+/// Who is signed in, live (null in tests and when signed out).
+final _signedInUidProvider = StreamProvider<String?>((ref) {
+  final social = ref.watch(socialBackendProvider);
+  if (social == null) return Stream.value(null);
+  return social.authChanges().map((u) => u?.uid);
+});
+
+/// Signed in: real shared rooms on Firestore, so an invite code works across
+/// phones. Signed out (or in tests): a solo room with sample companions.
+final roomServiceProvider = Provider<RoomService>((ref) {
+  final social = ref.watch(socialBackendProvider);
+  final uid = social == null ? null : (ref.watch(_signedInUidProvider).value ?? social.uid);
+  return uid == null ? LocalRoomService() : FirestoreRoomService(uid);
+});
 
 final roomProvider = StreamProvider.family<Room, String>(
   (ref, code) => ref.watch(roomServiceProvider).watch(code),

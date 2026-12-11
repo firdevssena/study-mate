@@ -62,10 +62,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/0_brows.png",
      "rect": [
-      0.53059,
-      0.47581,
-      0.00294,
-      0.00269
+      0.53,
+      0.47446,
+      0.00353,
+      0.00403
      ]
     },
     "hair_short": {
@@ -251,9 +251,9 @@
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/0_face_sunglasses.png",
      "rect": [
-      0.53176,
+      0.53118,
       0.47715,
-      0.00353,
+      0.00412,
       0.00874
      ]
     },
@@ -269,9 +269,9 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/0_face_round.png",
      "rect": [
-      0.53176,
+      0.53118,
       0.47715,
-      0.00353,
+      0.00412,
       0.00739
      ]
     },
@@ -421,10 +421,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/1_brows.png",
      "rect": [
-      0.57353,
-      0.50134,
-      0.00235,
-      0.00336
+      0.57235,
+      0.5,
+      0.00353,
+      0.0047
      ]
     },
     "hair_short": {
@@ -780,10 +780,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/2_brows.png",
      "rect": [
-      0.61588,
-      0.52688,
-      0.00235,
-      0.00336
+      0.61471,
+      0.52554,
+      0.00412,
+      0.0047
      ]
     },
     "hair_short": {
@@ -1588,9 +1588,9 @@
     "hair_afro": {
      "asset": "assets/wardrobe/cafe/4_hair_afro.png",
      "rect": [
-      0.63353,
+      0.63294,
       0.43145,
-      0.03294,
+      0.03353,
       0.03898
      ]
     },
@@ -2243,10 +2243,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/6_brows.png",
      "rect": [
-      0.26941,
-      0.53427,
-      0.00294,
-      0.00269
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00403
      ]
     },
     "hair_short": {
@@ -2602,10 +2602,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/7_brows.png",
      "rect": [
-      0.31176,
-      0.55981,
-      0.00294,
-      0.00336
+      0.31059,
+      0.55847,
+      0.00412,
+      0.0047
      ]
     },
     "hair_short": {
@@ -3697,10 +3697,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/10_brows.png",
      "rect": [
-      0.46235,
-      0.65121,
-      0.00294,
-      0.00336
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00403
      ]
     },
     "hair_short": {
@@ -4056,10 +4056,10 @@
     "brows": {
      "asset": "assets/wardrobe/cafe/11_brows.png",
      "rect": [
-      0.50471,
-      0.67675,
-      0.00294,
-      0.00336
+      0.50412,
+      0.6754,
+      0.00353,
+      0.0047
      ]
     },
     "hair_short": {
@@ -4236,9 +4236,9 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/11_face_glasses.png",
      "rect": [
-      0.50588,
+      0.50529,
       0.67809,
-      0.00353,
+      0.00412,
       0.00874
      ]
     },

@@ -927,8 +927,13 @@ def fire_station():
     bpy.context.object.data.materials.append(gold)
     bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.72, depth=0.1, location=(x0 - 0.12, 0.6, 3.9), rotation=(0, math.pi / 2, 0))
     bpy.context.object.data.materials.append(red)
-    box((x0 - 0.18, 0.6, 3.9), (0.04, 0.22, 0.9), gold, 0)
-    box((x0 - 0.18, 0.6, 3.9), (0.04, 0.9, 0.22), gold, 0)
+    # a flame on the badge: an orange teardrop with a yellow heart
+    for r, z, c, k in ((0.32, 3.72, '#ff8a1e', 0), (0.2, 4.08, '#ff8a1e', 1), (0.18, 3.7, '#ffd23a', 2)):
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=r, radius2=0, depth=r * 3.2,
+                                        location=(x0 - 0.2 - k * 0.03, 0.6, z + r * 0.9))
+        bpy.context.object.scale.x = 0.25
+        bpy.context.object.data.materials.append(plain('flame%d' % k, c, 0.4, emit=0.6))
+        sphere((x0 - 0.2 - k * 0.03, 0.6, z), r, plain('flameb%d' % k, c, 0.4, emit=0.6), (0.25, 1, 1))
     box((x0 - 0.15, -0.9, 1.6), (0.2, 1.4, 1.0), plain('hosebox', '#c9ccd2', 0.4, 0.6), 0.05)
     bpy.ops.mesh.primitive_torus_add(major_radius=0.38, minor_radius=0.1, location=(x0 - 0.3, -0.9, 1.6), rotation=(0, math.pi / 2, 0))
     bpy.context.object.data.materials.append(red)

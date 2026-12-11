@@ -72,14 +72,19 @@ def person_parts(x, y, f, table=True):
     eye = mat('eye', '2B2B33')
     for dx in (-0.035, 0.035):
         add('base', ball(0.012, (x + dx, y + f * 0.115, hz + 0.01), eye))
-    add('base', box((0.04, 0.008, 0.008), (x, y + f * 0.113, hz - 0.035), mat('mouth', 'A8564A'), 0.003))
+    # A gentle smile: a short middle with both corners curving up.
+    mouth = mat('mouth', 'A8564A')
+    add('base', box((0.02, 0.008, 0.008), (x, y + f * 0.113, hz - 0.04), mouth, 0.003))
+    for dx in (-1, 1):
+        add('base', box((0.016, 0.008, 0.008), (x + dx * 0.0155, y + f * 0.113, hz - 0.0365), mouth, 0.003,
+                        rot=(0, -dx * 28, 0)))
     # A softer, more lifelike face: nose, ears, cheeks and brows.
     add('skin', box((0.026, 0.022, 0.034), (x, y + f * 0.118, hz - 0.008), w, 0.01))
     for dx in (-1, 1):
         add('skin', box((0.022, 0.04, 0.05), (x + dx * 0.092, y + f * 0.03, hz), w, 0.01))
         add('base', ball(0.012, (x + dx * 0.055, y + f * 0.112, hz - 0.022), mat('cheek', 'E89A8C')))
-        add('brows', box((0.036, 0.008, 0.009), (x + dx * 0.036, y + f * 0.116, hz + 0.038), w, 0.003,
-                         rot=(0, dx * -8, 0)))
+        add('brows', box((0.036, 0.008, 0.009), (x + dx * 0.036, y + f * 0.116, hz + 0.042), w, 0.003,
+                         rot=(0, dx * 7, 0)))  # inner ends low would look cross
     return parts, hz
 
 

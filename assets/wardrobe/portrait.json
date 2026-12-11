@@ -16,7 +16,7 @@
       0.465,
       0.32167,
       0.205,
-      0.105
+      0.11167
      ]
     },
     "skin": {
@@ -50,9 +50,9 @@
      "asset": "assets/wardrobe/portrait/0_brows.png",
      "rect": [
       0.48667,
-      0.285,
+      0.28167,
       0.16667,
-      0.03167
+      0.03333
      ]
     },
     "hair_short": {
@@ -257,9 +257,9 @@
      "asset": "assets/wardrobe/portrait/0_face_round.png",
      "rect": [
       0.475,
-      0.3,
+      0.29833,
       0.19833,
-      0.095
+      0.09667
      ]
     },
     "face_mustache": {

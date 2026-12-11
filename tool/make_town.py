@@ -333,6 +333,7 @@ FRAME = None
 
 
 def window(face, u, z, w=1.0, h=1.3, frame=None, shutters=None, sill=True):
+    REC.append(('window', face, u, z, dict(w=w, h=h, frame=frame, shutters=shutters, sill=sill)))
     """A window on a wall: face is ('front', y) or ('right', x); u is the
     position along the wall, z the sill height."""
     frame = frame or FRAME
@@ -340,9 +341,11 @@ def window(face, u, z, w=1.0, h=1.3, frame=None, shutters=None, sill=True):
     d = 0.12
 
     def put(du, dz, sw, sh, depth, mat, out=0.0):
-        if side == 'front':
-            return box((u + du, at - out, z + dz), (sw, depth, sh), mat, 0.01)
-        return box((at + out, u + du, z + dz), (depth, sw, sh), mat, 0.01)
+        if side in ('front', 'back'):
+            k = -1 if side == 'front' else 1
+            return box((u + du, at + k * out, z + dz), (sw, depth, sh), mat, 0.01)
+        k = 1 if side == 'right' else -1
+        return box((at + k * out, u + du, z + dz), (depth, sw, sh), mat, 0.01)
 
     put(0, h / 2, w + 0.16, h + 0.16, d, frame, 0.02)
     put(0, h / 2, w - 0.04, h - 0.04, d, GLASS, 0.05)
@@ -357,13 +360,16 @@ def window(face, u, z, w=1.0, h=1.3, frame=None, shutters=None, sill=True):
 
 
 def door(face, u, w=1.2, h=2.2, mat=None, z=0.0, glass=False):
+    REC.append(('door', face, u, z, dict(w=w, h=h, mat=mat, glass=glass)))
     side, at = face
     mat = mat or plain('door', '#6b3f22', 0.5)
 
     def put(du, dz, sw, sh, depth, m, out=0.0):
-        if side == 'front':
-            return box((u + du, at - out, z + dz), (sw, depth, sh), m, 0.01)
-        return box((at + out, u + du, z + dz), (depth, sw, sh), m, 0.01)
+        if side in ('front', 'back'):
+            k = -1 if side == 'front' else 1
+            return box((u + du, at + k * out, z + dz), (sw, depth, sh), m, 0.01)
+        k = 1 if side == 'right' else -1
+        return box((at + k * out, u + du, z + dz), (depth, sw, sh), m, 0.01)
 
     put(0, h / 2 + 0.08, w + 0.3, h + 0.2, 0.14, FRAME, 0.02)
     put(0, h / 2, w, h, 0.14, GLASS if glass else mat, 0.05)
@@ -371,6 +377,61 @@ def door(face, u, w=1.2, h=2.2, mat=None, z=0.0, glass=False):
         for k in (0.3, 0.72):
             put(0, h * k, w * 0.7, h * 0.3, 0.05, mat, 0.1)
     put(w * 0.32, h * 0.48, 0.08, 0.08, 0.06, plain('brass', '#d4a84a', 0.3, 1.0), 0.13)
+
+
+REC = []
+
+
+def _wall_at(side, u, z0, z1, w):
+    """Where the far wall is: a ray from behind (side 'back') or from the
+    left, straight at the building. The wall must be flat across the whole
+    opening, or nothing goes there."""
+    sc = bpy.context.scene
+    dg = bpy.context.evaluated_depsgraph_get()
+    hits = []
+    for du in (-w / 2 - 0.1, 0, w / 2 + 0.1):
+        for z in (z0 + 0.05, z1 - 0.05):
+            if side == 'back':
+                o, d = Vector((u + du, 40, z)), Vector((0, -1, 0))
+            else:
+                o, d = Vector((-40, u + du, z)), Vector((1, 0, 0))
+            ok, loc, n, _i, ob, _m = sc.ray_cast(dg, o, d)
+            if not ok or n.dot(d) > -0.9 or min(ob.dimensions) < 0.25 or max(ob.dimensions) < 2.5:
+                return None
+            hits.append(loc.y if side == 'back' else loc.x)
+    if max(hits) - min(hits) > 0.05:
+        return None
+    return hits[0]
+
+
+def back_sides():
+    """Gives the back and left walls the windows and a door like the front
+    and right ones, so a building looks lived-in from every side."""
+    made = list(REC)
+    bpy.context.view_layer.update()
+    plans = []
+    doors = 0
+    for kind, (side, _at), u, z, kw in made:
+        if side not in ('front', 'right'):
+            continue
+        if kind == 'door':
+            if side != 'front' or doors:
+                continue
+            doors += 1
+        far = 'back' if side == 'front' else 'left'
+        w = kw['w']
+        lo = z + (0.6 if kind == 'door' else 0)  # skip the plinth
+        at = _wall_at(far, u, lo, z + kw['h'], w + 0.3)
+        if at is not None:
+            plans.append((kind, (far, at), u, z, kw))
+    for kind, face, u, z, kw in plans:
+        if kind == 'window':
+            window(face, u, z, **kw)
+        else:
+            door(face, u, z=z, **kw)
+            # steps down to the ground in front of it
+            side, at = face
+            box((u, at + 0.45, max(z, 0.3) / 2), (kw['w'] + 0.6, 0.9, max(z, 0.3)), FRAME, 0.02)
 
 
 def plot_base(kind='grass', path=True):
@@ -1067,7 +1128,9 @@ def main():
         _mats.clear()
         GLASS = plain('glass', '#25364a', 0.08, 0.0, coat=1.0)
         FRAME = plain('frame', '#f4f1ea', 0.5)
+        REC.clear()
         build()
+        back_sides()
         if turn:
             from mathutils import Matrix
             rz = Matrix.Rotation(math.radians(-90 * turn), 4, 'Z')

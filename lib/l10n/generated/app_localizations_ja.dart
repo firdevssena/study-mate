@@ -1536,4 +1536,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get factMecca => '毎年何百万人もの巡礼者が、聖なるモスクの中心にあるカアバの周りを巡ります。';
+
+  @override
+  String get charDone => '完了';
+
+  @override
+  String get charCancel => 'キャンセル';
+
+  @override
+  String get customColor => '好きな色';
+
+  @override
+  String get outfitStyle => 'コーデ';
+
+  @override
+  String get hairSpiky => 'ツンツン';
+
+  @override
+  String get hairBraids => '三つ編み';
+
+  @override
+  String get hairAfro => 'アフロ';
+
+  @override
+  String get hairMohawk => 'モヒカン';
+
+  @override
+  String get hairWavy => 'ウェーブ';
+
+  @override
+  String get itemBeret => 'ベレー帽';
+
+  @override
+  String get itemBandana => 'バンダナ';
+
+  @override
+  String get itemFlower => '花';
+
+  @override
+  String get itemCrown => '王冠';
+
+  @override
+  String get itemRoundGlasses => '丸メガネ';
+
+  @override
+  String get itemMustache => '口ひげ';
+
+  @override
+  String get itemEarrings => 'イヤリング';
+
+  @override
+  String get itemFreckles => 'そばかす';
+
+  @override
+  String get outfitHoodie => 'パーカー';
+
+  @override
+  String get outfitCollar => 'シャツ';
+
+  @override
+  String get outfitJacket => 'ジャケット';
+
+  @override
+  String get outfitTie => 'ネクタイ';
+
+  @override
+  String get outfitScarf => 'マフラー';
 }

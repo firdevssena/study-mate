@@ -1534,4 +1534,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get factMecca => '每年都有数百万朝觐者在禁寺中心环绕天房而行。';
+
+  @override
+  String get charDone => '完成';
+
+  @override
+  String get charCancel => '取消';
+
+  @override
+  String get customColor => '自定义颜色';
+
+  @override
+  String get outfitStyle => '服装';
+
+  @override
+  String get hairSpiky => '刺猬头';
+
+  @override
+  String get hairBraids => '辫子';
+
+  @override
+  String get hairAfro => '爆炸头';
+
+  @override
+  String get hairMohawk => '莫西干';
+
+  @override
+  String get hairWavy => '波浪卷';
+
+  @override
+  String get itemBeret => '贝雷帽';
+
+  @override
+  String get itemBandana => '头巾';
+
+  @override
+  String get itemFlower => '花朵';
+
+  @override
+  String get itemCrown => '王冠';
+
+  @override
+  String get itemRoundGlasses => '圆框眼镜';
+
+  @override
+  String get itemMustache => '小胡子';
+
+  @override
+  String get itemEarrings => '耳环';
+
+  @override
+  String get itemFreckles => '雀斑';
+
+  @override
+  String get outfitHoodie => '连帽衫';
+
+  @override
+  String get outfitCollar => '衬衫';
+
+  @override
+  String get outfitJacket => '夹克';
+
+  @override
+  String get outfitTie => '领带';
+
+  @override
+  String get outfitScarf => '围巾';
 }

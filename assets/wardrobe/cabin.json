@@ -24,10 +24,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/0_base.png",
      "rect": [
-      0.24333,
+      0.24083,
       0.48476,
-      0.01583,
-      0.0181
+      0.02083,
+      0.02
      ]
     },
     "skin": {
@@ -46,6 +46,15 @@
       0.50095,
       0.07083,
       0.05429
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/0_brows.png",
+     "rect": [
+      0.2425,
+      0.47905,
+      0.01667,
+      0.01238
      ]
     },
     "hair_short": {
@@ -102,6 +111,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/0_hair_spiky.png",
+     "rect": [
+      0.24167,
+      0.44095,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/0_hair_braids.png",
+     "rect": [
+      0.24167,
+      0.45333,
+      0.05083,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/0_hair_afro.png",
+     "rect": [
+      0.24167,
+      0.44286,
+      0.0525,
+      0.0581
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/0_hair_mohawk.png",
+     "rect": [
+      0.24917,
+      0.45238,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/0_hair_wavy.png",
+     "rect": [
+      0.24167,
+      0.45333,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/0_head_cap.png",
      "rect": [
@@ -138,6 +192,42 @@
       0.01714
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/0_head_beret.png",
+     "rect": [
+      0.24583,
+      0.45238,
+      0.045,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/0_head_bandana.png",
+     "rect": [
+      0.24,
+      0.45143,
+      0.04917,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/0_head_flower.png",
+     "rect": [
+      0.26333,
+      0.46857,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/0_head_crown.png",
+     "rect": [
+      0.24833,
+      0.44381,
+      0.03167,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/0_face_glasses.png",
      "rect": [
@@ -163,6 +253,87 @@
       0.49143,
       0.02667,
       0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/0_face_round.png",
+     "rect": [
+      0.24,
+      0.4819,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/0_face_mustache.png",
+     "rect": [
+      0.24417,
+      0.49333,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/0_face_earrings.png",
+     "rect": [
+      0.2725,
+      0.4981,
+      0.00583,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/0_face_freckles.png",
+     "rect": [
+      0.24083,
+      0.48762,
+      0.01917,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/0_outfit_hoodie.png",
+     "rect": [
+      0.25,
+      0.48952,
+      0.04167,
+      0.05905
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/0_outfit_collar.png",
+     "rect": [
+      0.25,
+      0.50476,
+      0.01833,
+      0.03143
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/0_outfit_jacket.png",
+     "rect": [
+      0.24333,
+      0.4981,
+      0.05,
+      0.05714
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/0_outfit_tie.png",
+     "rect": [
+      0.25583,
+      0.51048,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/0_outfit_scarf.png",
+     "rect": [
+      0.24417,
+      0.49714,
+      0.04583,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -212,10 +383,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/1_base.png",
      "rect": [
-      0.335,
+      0.3325,
       0.54,
-      0.01583,
-      0.0181
+      0.02083,
+      0.02
      ]
     },
     "skin": {
@@ -234,6 +405,15 @@
       0.55619,
       0.07083,
       0.04476
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/1_brows.png",
+     "rect": [
+      0.33417,
+      0.53524,
+      0.01667,
+      0.01143
      ]
     },
     "hair_short": {
@@ -290,6 +470,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/1_hair_spiky.png",
+     "rect": [
+      0.33333,
+      0.49714,
+      0.04833,
+      0.05333
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/1_hair_braids.png",
+     "rect": [
+      0.33333,
+      0.50857,
+      0.05,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/1_hair_afro.png",
+     "rect": [
+      0.33333,
+      0.49905,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/1_hair_mohawk.png",
+     "rect": [
+      0.34083,
+      0.50762,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/1_hair_wavy.png",
+     "rect": [
+      0.33333,
+      0.50857,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/1_head_cap.png",
      "rect": [
@@ -326,6 +551,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/1_head_beret.png",
+     "rect": [
+      0.3375,
+      0.50762,
+      0.045,
+      0.02381
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/1_head_bandana.png",
+     "rect": [
+      0.33167,
+      0.50667,
+      0.04833,
+      0.03143
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/1_head_flower.png",
+     "rect": [
+      0.355,
+      0.52381,
+      0.01333,
+      0.0181
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/1_head_crown.png",
+     "rect": [
+      0.34,
+      0.49905,
+      0.03167,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/1_face_glasses.png",
      "rect": [
@@ -348,9 +609,90 @@
      "asset": "assets/wardrobe/cabin/1_face_beard.png",
      "rect": [
       0.3325,
-      0.54667,
+      0.54762,
       0.02667,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/1_face_round.png",
+     "rect": [
+      0.33167,
+      0.53714,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/1_face_mustache.png",
+     "rect": [
+      0.33583,
+      0.54857,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/1_face_earrings.png",
+     "rect": [
+      0.36333,
+      0.55333,
+      0.00667,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/1_face_freckles.png",
+     "rect": [
+      0.3325,
+      0.54286,
+      0.01917,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/1_outfit_hoodie.png",
+     "rect": [
+      0.34083,
+      0.54476,
+      0.0425,
+      0.05048
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/1_outfit_collar.png",
+     "rect": [
+      0.34167,
+      0.56095,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/1_outfit_jacket.png",
+     "rect": [
+      0.335,
+      0.55333,
+      0.05,
+      0.04476
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/1_outfit_tie.png",
+     "rect": [
+      0.34667,
+      0.56667,
+      0.00667,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/1_outfit_scarf.png",
+     "rect": [
+      0.335,
+      0.55238,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -402,7 +744,7 @@
      "rect": [
       0.3675,
       0.57333,
-      0.03833,
+      0.04167,
       0.14095
      ]
     },
@@ -431,6 +773,15 @@
       0.64381,
       0.055,
       0.04667
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/2_brows.png",
+     "rect": [
+      0.38917,
+      0.56857,
+      0.0175,
+      0.01238
      ]
     },
     "hair_short": {
@@ -487,6 +838,51 @@
       0.04476
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/2_hair_spiky.png",
+     "rect": [
+      0.38917,
+      0.53048,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/2_hair_braids.png",
+     "rect": [
+      0.38917,
+      0.54286,
+      0.05,
+      0.06857
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/2_hair_afro.png",
+     "rect": [
+      0.38917,
+      0.53238,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/2_hair_mohawk.png",
+     "rect": [
+      0.39583,
+      0.54095,
+      0.04167,
+      0.04476
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/2_hair_wavy.png",
+     "rect": [
+      0.38917,
+      0.54286,
+      0.05,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/2_head_cap.png",
      "rect": [
@@ -523,6 +919,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/2_head_beret.png",
+     "rect": [
+      0.39333,
+      0.54095,
+      0.04417,
+      0.02381
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/2_head_bandana.png",
+     "rect": [
+      0.3875,
+      0.54095,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/2_head_flower.png",
+     "rect": [
+      0.41083,
+      0.5581,
+      0.0125,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/2_head_crown.png",
+     "rect": [
+      0.39583,
+      0.53238,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/2_face_glasses.png",
      "rect": [
@@ -545,9 +977,90 @@
      "asset": "assets/wardrobe/cabin/2_face_beard.png",
      "rect": [
       0.38833,
-      0.58,
+      0.58095,
       0.02583,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/2_face_round.png",
+     "rect": [
+      0.3875,
+      0.57048,
+      0.02,
+      0.02
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/2_face_mustache.png",
+     "rect": [
+      0.39083,
+      0.5819,
+      0.0125,
+      0.01048
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/2_face_earrings.png",
+     "rect": [
+      0.41917,
+      0.58667,
+      0.00583,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/2_face_freckles.png",
+     "rect": [
+      0.3875,
+      0.57619,
+      0.02,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/2_outfit_hoodie.png",
+     "rect": [
+      0.39667,
+      0.5781,
+      0.04167,
+      0.06
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/2_outfit_collar.png",
+     "rect": [
+      0.39667,
+      0.59429,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/2_outfit_jacket.png",
+     "rect": [
+      0.39,
+      0.58667,
+      0.05,
+      0.06571
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/2_outfit_tie.png",
+     "rect": [
+      0.4025,
+      0.6,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/2_outfit_scarf.png",
+     "rect": [
+      0.39083,
+      0.58571,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -599,7 +1112,7 @@
      "rect": [
       0.45833,
       0.62952,
-      0.03917,
+      0.0425,
       0.15048
      ]
     },
@@ -628,6 +1141,15 @@
       0.7,
       0.055,
       0.06286
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/3_brows.png",
+     "rect": [
+      0.48083,
+      0.62381,
+      0.0175,
+      0.01238
      ]
     },
     "hair_short": {
@@ -684,6 +1206,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/3_hair_spiky.png",
+     "rect": [
+      0.48083,
+      0.58571,
+      0.0475,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/3_hair_braids.png",
+     "rect": [
+      0.48083,
+      0.5981,
+      0.05,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/3_hair_afro.png",
+     "rect": [
+      0.48083,
+      0.58762,
+      0.05167,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/3_hair_mohawk.png",
+     "rect": [
+      0.4875,
+      0.59619,
+      0.04083,
+      0.04476
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/3_hair_wavy.png",
+     "rect": [
+      0.48083,
+      0.5981,
+      0.05,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/3_head_cap.png",
      "rect": [
@@ -720,6 +1287,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/3_head_beret.png",
+     "rect": [
+      0.48417,
+      0.59714,
+      0.045,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/3_head_bandana.png",
+     "rect": [
+      0.47917,
+      0.59619,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/3_head_flower.png",
+     "rect": [
+      0.50167,
+      0.61333,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/3_head_crown.png",
+     "rect": [
+      0.4875,
+      0.58762,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/3_face_glasses.png",
      "rect": [
@@ -742,9 +1345,90 @@
      "asset": "assets/wardrobe/cabin/3_face_beard.png",
      "rect": [
       0.48,
-      0.63524,
+      0.63619,
       0.02583,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/3_face_round.png",
+     "rect": [
+      0.47833,
+      0.62667,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/3_face_mustache.png",
+     "rect": [
+      0.4825,
+      0.6381,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/3_face_earrings.png",
+     "rect": [
+      0.51083,
+      0.6419,
+      0.00583,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/3_face_freckles.png",
+     "rect": [
+      0.47917,
+      0.63238,
+      0.01917,
+      0.01429
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/3_outfit_hoodie.png",
+     "rect": [
+      0.48833,
+      0.63333,
+      0.04167,
+      0.06
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/3_outfit_collar.png",
+     "rect": [
+      0.48833,
+      0.64952,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/3_outfit_jacket.png",
+     "rect": [
+      0.48167,
+      0.6419,
+      0.05,
+      0.06571
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/3_outfit_tie.png",
+     "rect": [
+      0.49417,
+      0.65524,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/3_outfit_scarf.png",
+     "rect": [
+      0.4825,
+      0.64095,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -794,10 +1478,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/4_base.png",
      "rect": [
-      0.37667,
+      0.37417,
       0.40381,
-      0.015,
-      0.0181
+      0.02083,
+      0.02095
      ]
     },
     "skin": {
@@ -816,6 +1500,15 @@
       0.42,
       0.07083,
       0.05238
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/4_brows.png",
+     "rect": [
+      0.37583,
+      0.39905,
+      0.01667,
+      0.01143
      ]
     },
     "hair_short": {
@@ -872,6 +1565,51 @@
       0.04476
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/4_hair_spiky.png",
+     "rect": [
+      0.375,
+      0.36095,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/4_hair_braids.png",
+     "rect": [
+      0.375,
+      0.37333,
+      0.05,
+      0.06857
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/4_hair_afro.png",
+     "rect": [
+      0.375,
+      0.36286,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/4_hair_mohawk.png",
+     "rect": [
+      0.3825,
+      0.37143,
+      0.04083,
+      0.04476
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/4_hair_wavy.png",
+     "rect": [
+      0.375,
+      0.37333,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/4_head_cap.png",
      "rect": [
@@ -908,6 +1646,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/4_head_beret.png",
+     "rect": [
+      0.37917,
+      0.37143,
+      0.045,
+      0.02381
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/4_head_bandana.png",
+     "rect": [
+      0.37333,
+      0.37143,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/4_head_flower.png",
+     "rect": [
+      0.39667,
+      0.38857,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/4_head_crown.png",
+     "rect": [
+      0.38167,
+      0.36286,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/4_face_glasses.png",
      "rect": [
@@ -930,9 +1704,90 @@
      "asset": "assets/wardrobe/cabin/4_face_beard.png",
      "rect": [
       0.37417,
-      0.41048,
+      0.41143,
       0.02667,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/4_face_round.png",
+     "rect": [
+      0.37333,
+      0.40095,
+      0.02,
+      0.02
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/4_face_mustache.png",
+     "rect": [
+      0.3775,
+      0.41238,
+      0.0125,
+      0.01048
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/4_face_earrings.png",
+     "rect": [
+      0.405,
+      0.41714,
+      0.00667,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/4_face_freckles.png",
+     "rect": [
+      0.37417,
+      0.40667,
+      0.01917,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/4_outfit_hoodie.png",
+     "rect": [
+      0.3825,
+      0.40857,
+      0.0425,
+      0.06
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/4_outfit_collar.png",
+     "rect": [
+      0.38333,
+      0.42476,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/4_outfit_jacket.png",
+     "rect": [
+      0.37667,
+      0.41714,
+      0.04917,
+      0.05524
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/4_outfit_tie.png",
+     "rect": [
+      0.38833,
+      0.43048,
+      0.00667,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/4_outfit_scarf.png",
+     "rect": [
+      0.37667,
+      0.41619,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -982,18 +1837,18 @@
     "base": {
      "asset": "assets/wardrobe/cabin/5_base.png",
      "rect": [
-      0.4675,
+      0.46583,
       0.45905,
-      0.01583,
-      0.0181
+      0.02083,
+      0.02095
      ]
     },
     "skin": {
      "asset": "assets/wardrobe/cabin/5_skin.png",
      "rect": [
-      0.46667,
+      0.4675,
       0.43714,
-      0.04167,
+      0.04083,
       0.04762
      ]
     },
@@ -1004,6 +1859,15 @@
       0.47524,
       0.06833,
       0.04476
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/5_brows.png",
+     "rect": [
+      0.4675,
+      0.45429,
+      0.01667,
+      0.01238
      ]
     },
     "hair_short": {
@@ -1060,6 +1924,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/5_hair_spiky.png",
+     "rect": [
+      0.46667,
+      0.41619,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/5_hair_braids.png",
+     "rect": [
+      0.46667,
+      0.42857,
+      0.05,
+      0.06857
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/5_hair_afro.png",
+     "rect": [
+      0.46667,
+      0.4181,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/5_hair_mohawk.png",
+     "rect": [
+      0.47333,
+      0.42667,
+      0.04167,
+      0.04476
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/5_hair_wavy.png",
+     "rect": [
+      0.46667,
+      0.42857,
+      0.05,
+      0.07048
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/5_head_cap.png",
      "rect": [
@@ -1096,6 +2005,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/5_head_beret.png",
+     "rect": [
+      0.47083,
+      0.42762,
+      0.045,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/5_head_bandana.png",
+     "rect": [
+      0.465,
+      0.42667,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/5_head_flower.png",
+     "rect": [
+      0.48833,
+      0.44381,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/5_head_crown.png",
+     "rect": [
+      0.47333,
+      0.4181,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/5_face_glasses.png",
      "rect": [
@@ -1118,9 +2063,90 @@
      "asset": "assets/wardrobe/cabin/5_face_beard.png",
      "rect": [
       0.46583,
-      0.46571,
+      0.46667,
       0.02667,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/5_face_round.png",
+     "rect": [
+      0.465,
+      0.45714,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/5_face_mustache.png",
+     "rect": [
+      0.46917,
+      0.46762,
+      0.0125,
+      0.01048
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/5_face_earrings.png",
+     "rect": [
+      0.49667,
+      0.47238,
+      0.00583,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/5_face_freckles.png",
+     "rect": [
+      0.465,
+      0.46286,
+      0.02,
+      0.01429
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/5_outfit_hoodie.png",
+     "rect": [
+      0.47417,
+      0.46381,
+      0.0425,
+      0.05048
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/5_outfit_collar.png",
+     "rect": [
+      0.47417,
+      0.48,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/5_outfit_jacket.png",
+     "rect": [
+      0.46833,
+      0.47238,
+      0.04917,
+      0.04286
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/5_outfit_tie.png",
+     "rect": [
+      0.48,
+      0.48571,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/5_outfit_scarf.png",
+     "rect": [
+      0.46833,
+      0.47143,
+      0.04667,
+      0.03714
      ]
     }
    }
@@ -1134,10 +2160,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/6_base.png",
      "rect": [
-      0.52333,
+      0.52083,
       0.49333,
-      0.01583,
-      0.0181
+      0.02167,
+      0.02
      ]
     },
     "skin": {
@@ -1165,6 +2191,15 @@
       0.56381,
       0.00583,
       0.00476
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/6_brows.png",
+     "rect": [
+      0.5225,
+      0.48762,
+      0.01667,
+      0.01238
      ]
     },
     "hair_short": {
@@ -1221,6 +2256,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/6_hair_spiky.png",
+     "rect": [
+      0.52167,
+      0.44952,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/6_hair_braids.png",
+     "rect": [
+      0.52167,
+      0.4619,
+      0.05083,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/6_hair_afro.png",
+     "rect": [
+      0.52167,
+      0.45143,
+      0.0525,
+      0.0581
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/6_hair_mohawk.png",
+     "rect": [
+      0.52917,
+      0.46095,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/6_hair_wavy.png",
+     "rect": [
+      0.52167,
+      0.4619,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/6_head_cap.png",
      "rect": [
@@ -1257,6 +2337,42 @@
       0.01714
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/6_head_beret.png",
+     "rect": [
+      0.52583,
+      0.46095,
+      0.045,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/6_head_bandana.png",
+     "rect": [
+      0.52,
+      0.46,
+      0.04917,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/6_head_flower.png",
+     "rect": [
+      0.54333,
+      0.47714,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/6_head_crown.png",
+     "rect": [
+      0.52917,
+      0.45143,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/6_face_glasses.png",
      "rect": [
@@ -1279,9 +2395,90 @@
      "asset": "assets/wardrobe/cabin/6_face_beard.png",
      "rect": [
       0.52167,
-      0.49905,
+      0.5,
       0.02583,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/6_face_round.png",
+     "rect": [
+      0.52,
+      0.49048,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/6_face_mustache.png",
+     "rect": [
+      0.52417,
+      0.5019,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/6_face_earrings.png",
+     "rect": [
+      0.5525,
+      0.50667,
+      0.00583,
+      0.00571
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/6_face_freckles.png",
+     "rect": [
+      0.52083,
+      0.49619,
+      0.01917,
+      0.01429
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/6_outfit_hoodie.png",
+     "rect": [
+      0.53,
+      0.4981,
+      0.04167,
+      0.05905
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/6_outfit_collar.png",
+     "rect": [
+      0.53,
+      0.51333,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/6_outfit_jacket.png",
+     "rect": [
+      0.52333,
+      0.50571,
+      0.05,
+      0.05714
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/6_outfit_tie.png",
+     "rect": [
+      0.53583,
+      0.51905,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/6_outfit_scarf.png",
+     "rect": [
+      0.52417,
+      0.50476,
+      0.04583,
+      0.0381
      ]
     },
     "desk_laptop": {
@@ -1333,7 +2530,7 @@
      "rect": [
       0.59167,
       0.54857,
-      0.03917,
+      0.04167,
       0.15048
      ]
     },
@@ -1362,6 +2559,15 @@
       0.61905,
       0.05583,
       0.06286
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/7_brows.png",
+     "rect": [
+      0.61417,
+      0.54286,
+      0.01667,
+      0.01238
      ]
     },
     "hair_short": {
@@ -1418,6 +2624,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/7_hair_spiky.png",
+     "rect": [
+      0.61333,
+      0.50476,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/7_hair_braids.png",
+     "rect": [
+      0.61333,
+      0.51714,
+      0.05083,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/7_hair_afro.png",
+     "rect": [
+      0.61333,
+      0.50667,
+      0.0525,
+      0.0581
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/7_hair_mohawk.png",
+     "rect": [
+      0.62083,
+      0.51619,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/7_hair_wavy.png",
+     "rect": [
+      0.61333,
+      0.51714,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/7_head_cap.png",
      "rect": [
@@ -1454,6 +2705,42 @@
       0.01714
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/7_head_beret.png",
+     "rect": [
+      0.6175,
+      0.51619,
+      0.045,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/7_head_bandana.png",
+     "rect": [
+      0.61167,
+      0.51524,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/7_head_flower.png",
+     "rect": [
+      0.635,
+      0.53238,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/7_head_crown.png",
+     "rect": [
+      0.62,
+      0.50762,
+      0.03167,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/7_face_glasses.png",
      "rect": [
@@ -1479,6 +2766,87 @@
       0.55524,
       0.02667,
       0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/7_face_round.png",
+     "rect": [
+      0.61167,
+      0.54571,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/7_face_mustache.png",
+     "rect": [
+      0.61583,
+      0.55714,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/7_face_earrings.png",
+     "rect": [
+      0.64417,
+      0.5619,
+      0.00583,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/7_face_freckles.png",
+     "rect": [
+      0.6125,
+      0.55143,
+      0.01917,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/7_outfit_hoodie.png",
+     "rect": [
+      0.62083,
+      0.55333,
+      0.0425,
+      0.05905
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/7_outfit_collar.png",
+     "rect": [
+      0.62167,
+      0.56857,
+      0.01833,
+      0.03143
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/7_outfit_jacket.png",
+     "rect": [
+      0.615,
+      0.5619,
+      0.05,
+      0.06476
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/7_outfit_tie.png",
+     "rect": [
+      0.62667,
+      0.57429,
+      0.00667,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/7_outfit_scarf.png",
+     "rect": [
+      0.615,
+      0.56095,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -1528,10 +2896,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/8_base.png",
      "rect": [
-      0.50917,
+      0.50667,
       0.32381,
-      0.01583,
-      0.01714
+      0.02167,
+      0.02
      ]
     },
     "skin": {
@@ -1550,6 +2918,15 @@
       0.33905,
       0.07083,
       0.05238
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/8_brows.png",
+     "rect": [
+      0.50833,
+      0.3181,
+      0.0175,
+      0.01238
      ]
     },
     "hair_short": {
@@ -1606,6 +2983,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/8_hair_spiky.png",
+     "rect": [
+      0.50833,
+      0.28,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/8_hair_braids.png",
+     "rect": [
+      0.50833,
+      0.29238,
+      0.05,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/8_hair_afro.png",
+     "rect": [
+      0.50833,
+      0.2819,
+      0.0525,
+      0.0581
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/8_hair_mohawk.png",
+     "rect": [
+      0.515,
+      0.29143,
+      0.04167,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/8_hair_wavy.png",
+     "rect": [
+      0.50833,
+      0.29238,
+      0.05,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/8_head_cap.png",
      "rect": [
@@ -1642,6 +3064,42 @@
       0.01714
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/8_head_beret.png",
+     "rect": [
+      0.5125,
+      0.29143,
+      0.04417,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/8_head_bandana.png",
+     "rect": [
+      0.50667,
+      0.29048,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/8_head_flower.png",
+     "rect": [
+      0.53,
+      0.30762,
+      0.0125,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/8_head_crown.png",
+     "rect": [
+      0.515,
+      0.2819,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/8_face_glasses.png",
      "rect": [
@@ -1664,9 +3122,90 @@
      "asset": "assets/wardrobe/cabin/8_face_beard.png",
      "rect": [
       0.5075,
-      0.32952,
+      0.33048,
       0.02667,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/8_face_round.png",
+     "rect": [
+      0.50667,
+      0.32095,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/8_face_mustache.png",
+     "rect": [
+      0.51083,
+      0.33238,
+      0.01167,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/8_face_earrings.png",
+     "rect": [
+      0.53833,
+      0.33714,
+      0.00583,
+      0.00571
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/8_face_freckles.png",
+     "rect": [
+      0.50667,
+      0.32667,
+      0.02,
+      0.01429
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/8_outfit_hoodie.png",
+     "rect": [
+      0.51583,
+      0.32762,
+      0.0425,
+      0.06
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/8_outfit_collar.png",
+     "rect": [
+      0.51583,
+      0.34381,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/8_outfit_jacket.png",
+     "rect": [
+      0.50917,
+      0.33619,
+      0.05,
+      0.05524
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/8_outfit_tie.png",
+     "rect": [
+      0.52167,
+      0.34952,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/8_outfit_scarf.png",
+     "rect": [
+      0.51,
+      0.33524,
+      0.04667,
+      0.0381
      ]
     },
     "desk_laptop": {
@@ -1716,10 +3255,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/9_base.png",
      "rect": [
-      0.60083,
+      0.59833,
       0.37905,
-      0.01583,
-      0.0181
+      0.02167,
+      0.02
      ]
     },
     "skin": {
@@ -1738,6 +3277,15 @@
       0.39524,
       0.06833,
       0.04381
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/9_brows.png",
+     "rect": [
+      0.6,
+      0.37333,
+      0.0175,
+      0.01238
      ]
     },
     "hair_short": {
@@ -1794,6 +3342,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/9_hair_spiky.png",
+     "rect": [
+      0.6,
+      0.33524,
+      0.0475,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/9_hair_braids.png",
+     "rect": [
+      0.6,
+      0.34762,
+      0.05,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/9_hair_afro.png",
+     "rect": [
+      0.6,
+      0.33714,
+      0.0525,
+      0.0581
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/9_hair_mohawk.png",
+     "rect": [
+      0.60667,
+      0.34667,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/9_hair_wavy.png",
+     "rect": [
+      0.6,
+      0.34762,
+      0.05,
+      0.07048
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/9_head_cap.png",
      "rect": [
@@ -1830,6 +3423,42 @@
       0.01714
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/9_head_beret.png",
+     "rect": [
+      0.60417,
+      0.34667,
+      0.04417,
+      0.02286
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/9_head_bandana.png",
+     "rect": [
+      0.59833,
+      0.34571,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/9_head_flower.png",
+     "rect": [
+      0.62167,
+      0.36286,
+      0.0125,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/9_head_crown.png",
+     "rect": [
+      0.60667,
+      0.3381,
+      0.03083,
+      0.03048
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/9_face_glasses.png",
      "rect": [
@@ -1856,6 +3485,87 @@
       0.02583,
       0.02286
      ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/9_face_round.png",
+     "rect": [
+      0.5975,
+      0.37619,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/9_face_mustache.png",
+     "rect": [
+      0.60167,
+      0.38762,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/9_face_earrings.png",
+     "rect": [
+      0.63,
+      0.39238,
+      0.00583,
+      0.00571
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/9_face_freckles.png",
+     "rect": [
+      0.59833,
+      0.3819,
+      0.02,
+      0.01429
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/9_outfit_hoodie.png",
+     "rect": [
+      0.6075,
+      0.38381,
+      0.04167,
+      0.05048
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/9_outfit_collar.png",
+     "rect": [
+      0.6075,
+      0.39905,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/9_outfit_jacket.png",
+     "rect": [
+      0.60083,
+      0.39238,
+      0.05,
+      0.04286
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/9_outfit_tie.png",
+     "rect": [
+      0.61333,
+      0.40476,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/9_outfit_scarf.png",
+     "rect": [
+      0.60167,
+      0.39048,
+      0.04667,
+      0.0381
+     ]
     }
    }
   },
@@ -1868,10 +3578,10 @@
     "base": {
      "asset": "assets/wardrobe/cabin/10_base.png",
      "rect": [
-      0.65667,
+      0.65417,
       0.41238,
-      0.01583,
-      0.0181
+      0.02083,
+      0.02
      ]
     },
     "skin": {
@@ -1899,6 +3609,15 @@
       0.48286,
       0.00583,
       0.00476
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/10_brows.png",
+     "rect": [
+      0.65583,
+      0.40762,
+      0.01667,
+      0.01143
      ]
     },
     "hair_short": {
@@ -1955,6 +3674,51 @@
       0.04571
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/10_hair_spiky.png",
+     "rect": [
+      0.655,
+      0.36952,
+      0.04833,
+      0.05333
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/10_hair_braids.png",
+     "rect": [
+      0.655,
+      0.38095,
+      0.05,
+      0.06952
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/10_hair_afro.png",
+     "rect": [
+      0.655,
+      0.37143,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/10_hair_mohawk.png",
+     "rect": [
+      0.6625,
+      0.38,
+      0.04083,
+      0.04381
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/10_hair_wavy.png",
+     "rect": [
+      0.655,
+      0.38095,
+      0.05083,
+      0.07238
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/10_head_cap.png",
      "rect": [
@@ -1991,6 +3755,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/10_head_beret.png",
+     "rect": [
+      0.65917,
+      0.38,
+      0.045,
+      0.02381
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/10_head_bandana.png",
+     "rect": [
+      0.65333,
+      0.37905,
+      0.04833,
+      0.03143
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/10_head_flower.png",
+     "rect": [
+      0.67667,
+      0.39619,
+      0.01333,
+      0.0181
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/10_head_crown.png",
+     "rect": [
+      0.66167,
+      0.37143,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/10_face_glasses.png",
      "rect": [
@@ -2016,6 +3816,87 @@
       0.41905,
       0.02667,
       0.02381
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/10_face_round.png",
+     "rect": [
+      0.65333,
+      0.40952,
+      0.02,
+      0.01905
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/10_face_mustache.png",
+     "rect": [
+      0.6575,
+      0.42095,
+      0.0125,
+      0.00952
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/10_face_earrings.png",
+     "rect": [
+      0.685,
+      0.42571,
+      0.00667,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/10_face_freckles.png",
+     "rect": [
+      0.65417,
+      0.41524,
+      0.01917,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/10_outfit_hoodie.png",
+     "rect": [
+      0.6625,
+      0.41714,
+      0.0425,
+      0.05905
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/10_outfit_collar.png",
+     "rect": [
+      0.66333,
+      0.43333,
+      0.01833,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/10_outfit_jacket.png",
+     "rect": [
+      0.65667,
+      0.42571,
+      0.05,
+      0.05619
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/10_outfit_tie.png",
+     "rect": [
+      0.66833,
+      0.43905,
+      0.00667,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/10_outfit_scarf.png",
+     "rect": [
+      0.65667,
+      0.42476,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {
@@ -2067,7 +3948,7 @@
      "rect": [
       0.725,
       0.46762,
-      0.03833,
+      0.04167,
       0.15048
      ]
     },
@@ -2096,6 +3977,15 @@
       0.5381,
       0.05583,
       0.06381
+     ]
+    },
+    "brows": {
+     "asset": "assets/wardrobe/cabin/11_brows.png",
+     "rect": [
+      0.7475,
+      0.46286,
+      0.01667,
+      0.01143
      ]
     },
     "hair_short": {
@@ -2152,6 +4042,51 @@
       0.04476
      ]
     },
+    "hair_spiky": {
+     "asset": "assets/wardrobe/cabin/11_hair_spiky.png",
+     "rect": [
+      0.74667,
+      0.42476,
+      0.04833,
+      0.05429
+     ]
+    },
+    "hair_braids": {
+     "asset": "assets/wardrobe/cabin/11_hair_braids.png",
+     "rect": [
+      0.74667,
+      0.43714,
+      0.05,
+      0.06857
+     ]
+    },
+    "hair_afro": {
+     "asset": "assets/wardrobe/cabin/11_hair_afro.png",
+     "rect": [
+      0.74667,
+      0.42667,
+      0.0525,
+      0.05714
+     ]
+    },
+    "hair_mohawk": {
+     "asset": "assets/wardrobe/cabin/11_hair_mohawk.png",
+     "rect": [
+      0.75333,
+      0.43524,
+      0.04167,
+      0.04476
+     ]
+    },
+    "hair_wavy": {
+     "asset": "assets/wardrobe/cabin/11_hair_wavy.png",
+     "rect": [
+      0.74667,
+      0.43714,
+      0.05083,
+      0.07143
+     ]
+    },
     "head_cap": {
      "asset": "assets/wardrobe/cabin/11_head_cap.png",
      "rect": [
@@ -2188,6 +4123,42 @@
       0.01619
      ]
     },
+    "head_beret": {
+     "asset": "assets/wardrobe/cabin/11_head_beret.png",
+     "rect": [
+      0.75083,
+      0.43524,
+      0.045,
+      0.02381
+     ]
+    },
+    "head_bandana": {
+     "asset": "assets/wardrobe/cabin/11_head_bandana.png",
+     "rect": [
+      0.745,
+      0.43524,
+      0.04833,
+      0.03048
+     ]
+    },
+    "head_flower": {
+     "asset": "assets/wardrobe/cabin/11_head_flower.png",
+     "rect": [
+      0.76833,
+      0.45238,
+      0.01333,
+      0.01714
+     ]
+    },
+    "head_crown": {
+     "asset": "assets/wardrobe/cabin/11_head_crown.png",
+     "rect": [
+      0.75333,
+      0.42667,
+      0.03083,
+      0.03143
+     ]
+    },
     "face_glasses": {
      "asset": "assets/wardrobe/cabin/11_face_glasses.png",
      "rect": [
@@ -2210,9 +4181,90 @@
      "asset": "assets/wardrobe/cabin/11_face_beard.png",
      "rect": [
       0.74583,
-      0.47429,
+      0.47524,
       0.02667,
-      0.02381
+      0.02286
+     ]
+    },
+    "face_round": {
+     "asset": "assets/wardrobe/cabin/11_face_round.png",
+     "rect": [
+      0.745,
+      0.46476,
+      0.02,
+      0.02
+     ]
+    },
+    "face_mustache": {
+     "asset": "assets/wardrobe/cabin/11_face_mustache.png",
+     "rect": [
+      0.74917,
+      0.47619,
+      0.0125,
+      0.01048
+     ]
+    },
+    "face_earrings": {
+     "asset": "assets/wardrobe/cabin/11_face_earrings.png",
+     "rect": [
+      0.77667,
+      0.48095,
+      0.00667,
+      0.00667
+     ]
+    },
+    "face_freckles": {
+     "asset": "assets/wardrobe/cabin/11_face_freckles.png",
+     "rect": [
+      0.745,
+      0.47048,
+      0.02,
+      0.01524
+     ]
+    },
+    "outfit_hoodie": {
+     "asset": "assets/wardrobe/cabin/11_outfit_hoodie.png",
+     "rect": [
+      0.75417,
+      0.47238,
+      0.0425,
+      0.06
+     ]
+    },
+    "outfit_collar": {
+     "asset": "assets/wardrobe/cabin/11_outfit_collar.png",
+     "rect": [
+      0.755,
+      0.48857,
+      0.0175,
+      0.03048
+     ]
+    },
+    "outfit_jacket": {
+     "asset": "assets/wardrobe/cabin/11_outfit_jacket.png",
+     "rect": [
+      0.74833,
+      0.48095,
+      0.04917,
+      0.06476
+     ]
+    },
+    "outfit_tie": {
+     "asset": "assets/wardrobe/cabin/11_outfit_tie.png",
+     "rect": [
+      0.76,
+      0.49429,
+      0.00583,
+      0.02571
+     ]
+    },
+    "outfit_scarf": {
+     "asset": "assets/wardrobe/cabin/11_outfit_scarf.png",
+     "rect": [
+      0.74833,
+      0.48,
+      0.04667,
+      0.03714
      ]
     },
     "desk_laptop": {

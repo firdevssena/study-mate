@@ -2881,6 +2881,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque.'**
   String get factMecca;
+
+  /// No description provided for @charDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get charDone;
+
+  /// No description provided for @charCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get charCancel;
+
+  /// No description provided for @customColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Any colour'**
+  String get customColor;
+
+  /// No description provided for @outfitStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit'**
+  String get outfitStyle;
+
+  /// No description provided for @hairSpiky.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiky'**
+  String get hairSpiky;
+
+  /// No description provided for @hairBraids.
+  ///
+  /// In en, this message translates to:
+  /// **'Braids'**
+  String get hairBraids;
+
+  /// No description provided for @hairAfro.
+  ///
+  /// In en, this message translates to:
+  /// **'Afro'**
+  String get hairAfro;
+
+  /// No description provided for @hairMohawk.
+  ///
+  /// In en, this message translates to:
+  /// **'Mohawk'**
+  String get hairMohawk;
+
+  /// No description provided for @hairWavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wavy'**
+  String get hairWavy;
+
+  /// No description provided for @itemBeret.
+  ///
+  /// In en, this message translates to:
+  /// **'Beret'**
+  String get itemBeret;
+
+  /// No description provided for @itemBandana.
+  ///
+  /// In en, this message translates to:
+  /// **'Bandana'**
+  String get itemBandana;
+
+  /// No description provided for @itemFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower'**
+  String get itemFlower;
+
+  /// No description provided for @itemCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Crown'**
+  String get itemCrown;
+
+  /// No description provided for @itemRoundGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Round glasses'**
+  String get itemRoundGlasses;
+
+  /// No description provided for @itemMustache.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustache'**
+  String get itemMustache;
+
+  /// No description provided for @itemEarrings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earrings'**
+  String get itemEarrings;
+
+  /// No description provided for @itemFreckles.
+  ///
+  /// In en, this message translates to:
+  /// **'Freckles'**
+  String get itemFreckles;
+
+  /// No description provided for @outfitHoodie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoodie'**
+  String get outfitHoodie;
+
+  /// No description provided for @outfitCollar.
+  ///
+  /// In en, this message translates to:
+  /// **'Shirt'**
+  String get outfitCollar;
+
+  /// No description provided for @outfitJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'Jacket'**
+  String get outfitJacket;
+
+  /// No description provided for @outfitTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie'**
+  String get outfitTie;
+
+  /// No description provided for @outfitScarf.
+  ///
+  /// In en, this message translates to:
+  /// **'Scarf'**
+  String get outfitScarf;
 }
 
 class _AppLocalizationsDelegate

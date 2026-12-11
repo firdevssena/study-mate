@@ -1589,4 +1589,70 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get factMecca =>
       'Cada año millones de peregrinos rodean la Kaaba, en el corazón de la Gran Mezquita.';
+
+  @override
+  String get charDone => 'Listo';
+
+  @override
+  String get charCancel => 'Cancelar';
+
+  @override
+  String get customColor => 'Cualquier color';
+
+  @override
+  String get outfitStyle => 'Estilo';
+
+  @override
+  String get hairSpiky => 'Puntas';
+
+  @override
+  String get hairBraids => 'Trenzas';
+
+  @override
+  String get hairAfro => 'Afro';
+
+  @override
+  String get hairMohawk => 'Cresta';
+
+  @override
+  String get hairWavy => 'Ondulado';
+
+  @override
+  String get itemBeret => 'Boina';
+
+  @override
+  String get itemBandana => 'Pañuelo';
+
+  @override
+  String get itemFlower => 'Flor';
+
+  @override
+  String get itemCrown => 'Corona';
+
+  @override
+  String get itemRoundGlasses => 'Gafas redondas';
+
+  @override
+  String get itemMustache => 'Bigote';
+
+  @override
+  String get itemEarrings => 'Pendientes';
+
+  @override
+  String get itemFreckles => 'Pecas';
+
+  @override
+  String get outfitHoodie => 'Sudadera';
+
+  @override
+  String get outfitCollar => 'Camisa';
+
+  @override
+  String get outfitJacket => 'Chaqueta';
+
+  @override
+  String get outfitTie => 'Corbata';
+
+  @override
+  String get outfitScarf => 'Bufanda';
 }

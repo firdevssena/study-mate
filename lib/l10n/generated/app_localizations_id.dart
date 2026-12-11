@@ -1590,4 +1590,70 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get factMecca =>
       'Setiap tahun jutaan jemaah bertawaf mengelilingi Kakbah di jantung Masjidilharam.';
+
+  @override
+  String get charDone => 'Selesai';
+
+  @override
+  String get charCancel => 'Batal';
+
+  @override
+  String get customColor => 'Warna lain';
+
+  @override
+  String get outfitStyle => 'Gaya';
+
+  @override
+  String get hairSpiky => 'Jabrik';
+
+  @override
+  String get hairBraids => 'Kepang';
+
+  @override
+  String get hairAfro => 'Afro';
+
+  @override
+  String get hairMohawk => 'Mohawk';
+
+  @override
+  String get hairWavy => 'Bergelombang';
+
+  @override
+  String get itemBeret => 'Baret';
+
+  @override
+  String get itemBandana => 'Bandana';
+
+  @override
+  String get itemFlower => 'Bunga';
+
+  @override
+  String get itemCrown => 'Mahkota';
+
+  @override
+  String get itemRoundGlasses => 'Kacamata bulat';
+
+  @override
+  String get itemMustache => 'Kumis';
+
+  @override
+  String get itemEarrings => 'Anting';
+
+  @override
+  String get itemFreckles => 'Bintik';
+
+  @override
+  String get outfitHoodie => 'Hoodie';
+
+  @override
+  String get outfitCollar => 'Kemeja';
+
+  @override
+  String get outfitJacket => 'Jaket';
+
+  @override
+  String get outfitTie => 'Dasi';
+
+  @override
+  String get outfitScarf => 'Syal';
 }

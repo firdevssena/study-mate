@@ -1567,4 +1567,70 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get factMecca =>
       'يطوف ملايين الحجاج كل عام حول الكعبة المشرفة في قلب المسجد الحرام.';
+
+  @override
+  String get charDone => 'تم';
+
+  @override
+  String get charCancel => 'إلغاء';
+
+  @override
+  String get customColor => 'لون مخصص';
+
+  @override
+  String get outfitStyle => 'الزي';
+
+  @override
+  String get hairSpiky => 'مدبب';
+
+  @override
+  String get hairBraids => 'ضفائر';
+
+  @override
+  String get hairAfro => 'أفرو';
+
+  @override
+  String get hairMohawk => 'موهوك';
+
+  @override
+  String get hairWavy => 'مموج';
+
+  @override
+  String get itemBeret => 'بيريه';
+
+  @override
+  String get itemBandana => 'باندانا';
+
+  @override
+  String get itemFlower => 'زهرة';
+
+  @override
+  String get itemCrown => 'تاج';
+
+  @override
+  String get itemRoundGlasses => 'نظارة دائرية';
+
+  @override
+  String get itemMustache => 'شارب';
+
+  @override
+  String get itemEarrings => 'أقراط';
+
+  @override
+  String get itemFreckles => 'نمش';
+
+  @override
+  String get outfitHoodie => 'هودي';
+
+  @override
+  String get outfitCollar => 'قميص';
+
+  @override
+  String get outfitJacket => 'سترة';
+
+  @override
+  String get outfitTie => 'ربطة عنق';
+
+  @override
+  String get outfitScarf => 'وشاح';
 }

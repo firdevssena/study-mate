@@ -1582,4 +1582,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get factMecca =>
       'Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque.';
+
+  @override
+  String get charDone => 'Done';
+
+  @override
+  String get charCancel => 'Cancel';
+
+  @override
+  String get customColor => 'Any colour';
+
+  @override
+  String get outfitStyle => 'Outfit';
+
+  @override
+  String get hairSpiky => 'Spiky';
+
+  @override
+  String get hairBraids => 'Braids';
+
+  @override
+  String get hairAfro => 'Afro';
+
+  @override
+  String get hairMohawk => 'Mohawk';
+
+  @override
+  String get hairWavy => 'Wavy';
+
+  @override
+  String get itemBeret => 'Beret';
+
+  @override
+  String get itemBandana => 'Bandana';
+
+  @override
+  String get itemFlower => 'Flower';
+
+  @override
+  String get itemCrown => 'Crown';
+
+  @override
+  String get itemRoundGlasses => 'Round glasses';
+
+  @override
+  String get itemMustache => 'Mustache';
+
+  @override
+  String get itemEarrings => 'Earrings';
+
+  @override
+  String get itemFreckles => 'Freckles';
+
+  @override
+  String get outfitHoodie => 'Hoodie';
+
+  @override
+  String get outfitCollar => 'Shirt';
+
+  @override
+  String get outfitJacket => 'Jacket';
+
+  @override
+  String get outfitTie => 'Tie';
+
+  @override
+  String get outfitScarf => 'Scarf';
 }

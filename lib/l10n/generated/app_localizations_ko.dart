@@ -1536,4 +1536,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get factMecca => '매년 수백만 명의 순례자가 대모스크 한가운데 있는 카바 주위를 돕니다.';
+
+  @override
+  String get charDone => '완료';
+
+  @override
+  String get charCancel => '취소';
+
+  @override
+  String get customColor => '원하는 색';
+
+  @override
+  String get outfitStyle => '스타일';
+
+  @override
+  String get hairSpiky => '뾰족';
+
+  @override
+  String get hairBraids => '땋은 머리';
+
+  @override
+  String get hairAfro => '아프로';
+
+  @override
+  String get hairMohawk => '모히칸';
+
+  @override
+  String get hairWavy => '웨이브';
+
+  @override
+  String get itemBeret => '베레모';
+
+  @override
+  String get itemBandana => '반다나';
+
+  @override
+  String get itemFlower => '꽃';
+
+  @override
+  String get itemCrown => '왕관';
+
+  @override
+  String get itemRoundGlasses => '동그란 안경';
+
+  @override
+  String get itemMustache => '콧수염';
+
+  @override
+  String get itemEarrings => '귀걸이';
+
+  @override
+  String get itemFreckles => '주근깨';
+
+  @override
+  String get outfitHoodie => '후드티';
+
+  @override
+  String get outfitCollar => '셔츠';
+
+  @override
+  String get outfitJacket => '재킷';
+
+  @override
+  String get outfitTie => '넥타이';
+
+  @override
+  String get outfitScarf => '목도리';
 }

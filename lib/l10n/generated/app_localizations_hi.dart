@@ -1576,4 +1576,70 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get factMecca =>
       'हर साल लाखों हाजी मस्जिद अल-हराम के बीच स्थित काबा की परिक्रमा करते हैं।';
+
+  @override
+  String get charDone => 'हो गया';
+
+  @override
+  String get charCancel => 'रद्द करें';
+
+  @override
+  String get customColor => 'कोई भी रंग';
+
+  @override
+  String get outfitStyle => 'पहनावा';
+
+  @override
+  String get hairSpiky => 'कांटेदार';
+
+  @override
+  String get hairBraids => 'चोटियाँ';
+
+  @override
+  String get hairAfro => 'एफ्रो';
+
+  @override
+  String get hairMohawk => 'मोहॉक';
+
+  @override
+  String get hairWavy => 'लहरदार';
+
+  @override
+  String get itemBeret => 'बेरे टोपी';
+
+  @override
+  String get itemBandana => 'बंदाना';
+
+  @override
+  String get itemFlower => 'फूल';
+
+  @override
+  String get itemCrown => 'मुकुट';
+
+  @override
+  String get itemRoundGlasses => 'गोल चश्मा';
+
+  @override
+  String get itemMustache => 'मूँछ';
+
+  @override
+  String get itemEarrings => 'झुमके';
+
+  @override
+  String get itemFreckles => 'झाइयाँ';
+
+  @override
+  String get outfitHoodie => 'हुडी';
+
+  @override
+  String get outfitCollar => 'शर्ट';
+
+  @override
+  String get outfitJacket => 'जैकेट';
+
+  @override
+  String get outfitTie => 'टाई';
+
+  @override
+  String get outfitScarf => 'स्कार्फ़';
 }

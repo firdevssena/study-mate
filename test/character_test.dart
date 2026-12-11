@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_mate/features/avatar/domain/character.dart';
@@ -25,6 +26,14 @@ void main() {
     expect(Character.fromAvatar('🙂'), const Character());
   });
 
+  test('old palette codes still load, and any colour survives', () {
+    final old = Character.decode('cust:1010300' '0')!;
+    expect(old.skinColor, Swatches.skin[1]);
+    expect(old.topColor, Swatches.clothes[0]);
+    const odd = Character(topColor: Color(0xFF123456), outfit: Outfit.scarf);
+    expect(Character.decode(odd.encode()), odd);
+  });
+
   test('layers stack body first, accessories last, with the right tints', () {
     const c = Character(
       hair: HairStyle.bun,
@@ -37,11 +46,12 @@ void main() {
       'top',
       'skin',
       'base',
+      'brows',
       'hair_bun',
       'face_beard',
       'head_cap',
     ]);
-    expect(c.layers()[5].$2, c.hairTint); // a beard matches the hair
+    expect(c.layers()[6].$2, c.hairTint); // a beard matches the hair
     final bald = const Character(hair: HairStyle.none).layers();
     expect(bald.any((l) => l.$1.startsWith('hair_')), isFalse);
   });
@@ -58,6 +68,9 @@ void main() {
         if (h != HeadItem.none) 'head_${h.name}',
       for (final f in FaceItem.values)
         if (f != FaceItem.none) 'face_${f.name}',
+      for (final o in Outfit.values)
+        if (o != Outfit.none) 'outfit_${o.name}',
+      'brows',
     };
     for (final scene in ['portrait', 'cafe', 'cabin']) {
       final j =

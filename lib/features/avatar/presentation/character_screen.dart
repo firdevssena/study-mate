@@ -10,51 +10,85 @@ import '../domain/character.dart';
 import 'character_view.dart';
 
 /// Dress up: a big live preview and tabs for skin, hair, clothes and
-/// accessories. Every tap saves.
-class CharacterScreen extends ConsumerWidget {
+/// accessories. Changes stay a draft until Done; Cancel leaves them.
+class CharacterScreen extends ConsumerStatefulWidget {
   const CharacterScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CharacterScreen> createState() => _CharacterScreenState();
+}
+
+class _CharacterScreenState extends ConsumerState<CharacterScreen> {
+  late Character _c = ref.read(characterProvider);
+
+  void _set(Character next) {
+    HapticFeedback.selectionClick();
+    setState(() => _c = next);
+  }
+
+  void _close() {
+    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+  }
+
+  Future<void> _done() async {
+    HapticFeedback.mediumImpact();
+    await ref.read(characterProvider.notifier).set(_c);
+    _close();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l10n;
     final t = Theme.of(context);
-    final c = ref.watch(characterProvider);
-    final ctrl = ref.read(characterProvider.notifier);
-    void set(Character next) {
-      HapticFeedback.selectionClick();
-      ctrl.set(next);
-    }
+    final c = _c;
+    final set = _set;
 
     return DefaultTabController(
       length: 4,
       child: Scaffold(
         appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leadingWidth: 96,
+          leading: TextButton(onPressed: _close, child: Text(l.charCancel)),
           title: Text(l.myCharacter),
+          centerTitle: true,
           actions: [
-            TextButton.icon(
-              onPressed: () => set(Character.random()),
-              icon: const Icon(Icons.casino_outlined),
-              label: Text(l.characterRandom),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilledButton(onPressed: _done, child: Text(l.charDone)),
             ),
           ],
         ),
         body: Column(
           children: [
-            Container(
-              height: 240,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                gradient: RadialGradient(
-                  center: const Alignment(0, -0.2),
-                  radius: 0.9,
-                  colors: [
-                    t.colorScheme.primary.withValues(alpha: 0.22),
-                    t.colorScheme.primary.withValues(alpha: 0.05),
-                  ],
+            Stack(
+              children: [
+                Container(
+                  height: 240,
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    gradient: RadialGradient(
+                      center: const Alignment(0, -0.2),
+                      radius: 0.9,
+                      colors: [
+                        t.colorScheme.primary.withValues(alpha: 0.22),
+                        t.colorScheme.primary.withValues(alpha: 0.05),
+                      ],
+                    ),
+                  ),
+                  child: Center(child: CharacterPortrait(c, size: 230)),
                 ),
-              ),
-              child: Center(child: CharacterPortrait(c, size: 230)),
+                Positioned(
+                  right: 24,
+                  bottom: 8,
+                  child: IconButton.filledTonal(
+                    tooltip: l.characterRandom,
+                    onPressed: () => set(Character.random()),
+                    icon: const Icon(Icons.casino_outlined),
+                  ),
+                ),
+              ],
             ),
             TabBar(
               isScrollable: true,
@@ -74,8 +108,8 @@ class CharacterScreen extends ConsumerWidget {
                       l.skinTone,
                       _Swatches(
                         colors: Swatches.skin,
-                        selected: c.skin,
-                        onSelected: (i) => set(c.copyWith(skin: i)),
+                        selected: c.skinColor,
+                        onSelected: (v) => set(c.copyWith(skinColor: v)),
                       ),
                     ),
                   ]),
@@ -95,26 +129,37 @@ class CharacterScreen extends ConsumerWidget {
                       l.hairColor,
                       _Swatches(
                         colors: Swatches.hair,
-                        selected: c.hairColor,
-                        onSelected: (i) => set(c.copyWith(hairColor: i)),
+                        selected: c.hairTint,
+                        onSelected: (v) => set(c.copyWith(hairTint: v)),
                       ),
                     ),
                   ]),
                   _Pane([
                     _Section(
+                      l.outfitStyle,
+                      _Options<Outfit>(
+                        values: Outfit.values,
+                        selected: c.outfit,
+                        label: (v) => _outfitName(l, v),
+                        preview: (v) => c.copyWith(outfit: v),
+                        onSelected: (v) => set(c.copyWith(outfit: v)),
+                        torso: true,
+                      ),
+                    ),
+                    _Section(
                       l.topColor,
                       _Swatches(
                         colors: Swatches.clothes,
-                        selected: c.top,
-                        onSelected: (i) => set(c.copyWith(top: i)),
+                        selected: c.topColor,
+                        onSelected: (v) => set(c.copyWith(topColor: v)),
                       ),
                     ),
                     _Section(
                       l.legsColor,
                       _Swatches(
                         colors: Swatches.clothes,
-                        selected: c.legs,
-                        onSelected: (i) => set(c.copyWith(legs: i)),
+                        selected: c.legsColor,
+                        onSelected: (v) => set(c.copyWith(legsColor: v)),
                       ),
                     ),
                   ]),
@@ -143,8 +188,8 @@ class CharacterScreen extends ConsumerWidget {
                       l.accessoryColor,
                       _Swatches(
                         colors: Swatches.accessory,
-                        selected: c.accent,
-                        onSelected: (i) => set(c.copyWith(accent: i)),
+                        selected: c.accentColor,
+                        onSelected: (v) => set(c.copyWith(accentColor: v)),
                       ),
                     ),
                   ]),
@@ -164,6 +209,11 @@ class CharacterScreen extends ConsumerWidget {
     HairStyle.curly => l.hairCurly,
     HairStyle.bob => l.hairBob,
     HairStyle.ponytail => l.hairPonytail,
+    HairStyle.spiky => l.hairSpiky,
+    HairStyle.braids => l.hairBraids,
+    HairStyle.afro => l.hairAfro,
+    HairStyle.mohawk => l.hairMohawk,
+    HairStyle.wavy => l.hairWavy,
     HairStyle.none => l.hairNone,
   };
 
@@ -173,6 +223,10 @@ class CharacterScreen extends ConsumerWidget {
     HeadItem.beanie => l.itemBeanie,
     HeadItem.headphones => l.itemHeadphones,
     HeadItem.bow => l.itemBow,
+    HeadItem.beret => l.itemBeret,
+    HeadItem.bandana => l.itemBandana,
+    HeadItem.flower => l.itemFlower,
+    HeadItem.crown => l.itemCrown,
   };
 
   static String _faceName(AppLocalizations l, FaceItem v) => switch (v) {
@@ -180,6 +234,19 @@ class CharacterScreen extends ConsumerWidget {
     FaceItem.glasses => l.itemGlasses,
     FaceItem.sunglasses => l.itemSunglasses,
     FaceItem.beard => l.itemBeard,
+    FaceItem.round => l.itemRoundGlasses,
+    FaceItem.mustache => l.itemMustache,
+    FaceItem.earrings => l.itemEarrings,
+    FaceItem.freckles => l.itemFreckles,
+  };
+
+  static String _outfitName(AppLocalizations l, Outfit v) => switch (v) {
+    Outfit.none => l.optionNone,
+    Outfit.hoodie => l.outfitHoodie,
+    Outfit.collar => l.outfitCollar,
+    Outfit.jacket => l.outfitJacket,
+    Outfit.tie => l.outfitTie,
+    Outfit.scarf => l.outfitScarf,
   };
 }
 
@@ -218,6 +285,7 @@ class _Section extends StatelessWidget {
   );
 }
 
+/// Ready-made colours plus a rainbow button for any colour at all.
 class _Swatches extends StatelessWidget {
   const _Swatches({
     required this.colors,
@@ -225,51 +293,278 @@ class _Swatches extends StatelessWidget {
     required this.onSelected,
   });
   final List<Color> colors;
-  final int selected;
-  final ValueChanged<int> onSelected;
+  final Color selected;
+  final ValueChanged<Color> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final ring = Theme.of(context).colorScheme.onSurface;
+    final custom = !colors.any((c) => c.toARGB32() == selected.toARGB32());
+    Widget dot({required bool on, required Decoration fill, Widget? child}) =>
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: 46,
+          height: 46,
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: on ? ring : Colors.transparent,
+              width: 2.5,
+            ),
+          ),
+          child: DecoratedBox(decoration: fill, child: child),
+        );
     return Wrap(
       spacing: 10,
       runSpacing: 10,
       children: [
-        for (var i = 0; i < colors.length; i++)
+        for (final c in colors)
           Semantics(
             button: true,
-            selected: i == selected,
+            selected: c.toARGB32() == selected.toARGB32(),
             child: PressableScale(
               child: GestureDetector(
-                onTap: () => onSelected(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  width: 46,
-                  height: 46,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
+                onTap: () => onSelected(c),
+                child: dot(
+                  on: c.toARGB32() == selected.toARGB32(),
+                  fill: BoxDecoration(
+                    color: c,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: i == selected ? ring : Colors.transparent,
-                      width: 2.5,
-                    ),
-                  ),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: colors[i],
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.black.withValues(alpha: 0.1),
-                      ),
+                      color: Colors.black.withValues(alpha: 0.1),
                     ),
                   ),
                 ),
               ),
             ),
           ),
+        Semantics(
+          button: true,
+          selected: custom,
+          label: context.l10n.customColor,
+          child: PressableScale(
+            child: GestureDetector(
+              onTap: () async {
+                final picked = await showModalBottomSheet<Color>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (_) => _SpectrumSheet(initial: selected),
+                );
+                if (picked != null) onSelected(picked);
+              },
+              child: dot(
+                on: custom,
+                fill: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: SweepGradient(
+                    colors: [
+                      Color(0xFFFF4D4D),
+                      Color(0xFFFFD84D),
+                      Color(0xFF5BE36B),
+                      Color(0xFF4DD8FF),
+                      Color(0xFF6B5BFF),
+                      Color(0xFFFF4DD8),
+                      Color(0xFFFF4D4D),
+                    ],
+                  ),
+                ),
+                child: custom
+                    ? Padding(
+                        padding: const EdgeInsets.all(9),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: selected,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                          ),
+                        ),
+                      )
+                    : const Icon(Icons.add, color: Colors.white, size: 20),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
+}
+
+/// Any colour: a hue bar over a saturation / brightness square.
+class _SpectrumSheet extends StatefulWidget {
+  const _SpectrumSheet({required this.initial});
+  final Color initial;
+
+  @override
+  State<_SpectrumSheet> createState() => _SpectrumSheetState();
+}
+
+class _SpectrumSheetState extends State<_SpectrumSheet> {
+  late HSVColor _hsv = HSVColor.fromColor(widget.initial);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final color = _hsv.toColor();
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.black12),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  l.customColor,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const Spacer(),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(color),
+                  child: Text(l.charDone),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            LayoutBuilder(
+              builder: (context, box) {
+                final w = box.maxWidth;
+                const h = 180.0;
+                void at(Offset p) => setState(
+                  () => _hsv = _hsv
+                      .withSaturation((p.dx / w).clamp(0.0, 1.0))
+                      .withValue(1 - (p.dy / h).clamp(0.0, 1.0)),
+                );
+                return GestureDetector(
+                  onPanDown: (d) => at(d.localPosition),
+                  onPanUpdate: (d) => at(d.localPosition),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: SizedBox(
+                      width: w,
+                      height: h,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.white,
+                                    HSVColor.fromAHSV(
+                                      1,
+                                      _hsv.hue,
+                                      1,
+                                      1,
+                                    ).toColor(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          const Positioned.fill(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [Colors.transparent, Colors.black],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            left: _hsv.saturation * w - 12,
+                            top: (1 - _hsv.value) * h - 12,
+                            child: _Knob(color),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 18),
+            LayoutBuilder(
+              builder: (context, box) {
+                final w = box.maxWidth;
+                void at(double x) => setState(
+                  () => _hsv = _hsv.withHue((x / w).clamp(0.0, 1.0) * 359.9),
+                );
+                return GestureDetector(
+                  onPanDown: (d) => at(d.localPosition.dx),
+                  onPanUpdate: (d) => at(d.localPosition.dx),
+                  child: SizedBox(
+                    height: 32,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned.fill(
+                          top: 4,
+                          bottom: 4,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              gradient: LinearGradient(
+                                colors: [
+                                  for (var i = 0; i <= 6; i++)
+                                    HSVColor.fromAHSV(
+                                      1,
+                                      i * 60.0 % 360,
+                                      1,
+                                      1,
+                                    ).toColor(),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: _hsv.hue / 360 * w - 12,
+                          top: 4,
+                          child: _Knob(
+                            HSVColor.fromAHSV(1, _hsv.hue, 1, 1).toColor(),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Knob extends StatelessWidget {
+  const _Knob(this.color);
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 24,
+    height: 24,
+    decoration: BoxDecoration(
+      color: color,
+      shape: BoxShape.circle,
+      border: Border.all(color: Colors.white, width: 3),
+      boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
+    ),
+  );
 }
 
 /// Style choices shown as little previews of me wearing each one.
@@ -280,7 +575,9 @@ class _Options<T> extends StatelessWidget {
     required this.label,
     required this.preview,
     required this.onSelected,
+    this.torso = false,
   });
+  final bool torso;
   final List<T> values;
   final T selected;
   final String Function(T) label;
@@ -326,7 +623,7 @@ class _Options<T> extends StatelessWidget {
                           child: CharacterPortrait(
                             preview(v),
                             size: 58,
-                            headshot: true,
+                            headshot: !torso,
                           ),
                         ),
                       ),

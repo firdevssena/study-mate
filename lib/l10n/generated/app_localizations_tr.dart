@@ -1575,4 +1575,70 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get factMecca =>
       'Her yıl milyonlarca hacı, Mescid-i Haram\'ın kalbindeki Kâbe\'yi tavaf eder.';
+
+  @override
+  String get charDone => 'Bitti';
+
+  @override
+  String get charCancel => 'İptal';
+
+  @override
+  String get customColor => 'Özel renk';
+
+  @override
+  String get outfitStyle => 'Kıyafet stili';
+
+  @override
+  String get hairSpiky => 'Diken';
+
+  @override
+  String get hairBraids => 'Örgü';
+
+  @override
+  String get hairAfro => 'Afro';
+
+  @override
+  String get hairMohawk => 'Mohikan';
+
+  @override
+  String get hairWavy => 'Dalgalı';
+
+  @override
+  String get itemBeret => 'Bere';
+
+  @override
+  String get itemBandana => 'Bandana';
+
+  @override
+  String get itemFlower => 'Çiçek';
+
+  @override
+  String get itemCrown => 'Taç';
+
+  @override
+  String get itemRoundGlasses => 'Yuvarlak gözlük';
+
+  @override
+  String get itemMustache => 'Bıyık';
+
+  @override
+  String get itemEarrings => 'Küpe';
+
+  @override
+  String get itemFreckles => 'Çil';
+
+  @override
+  String get outfitHoodie => 'Kapüşonlu';
+
+  @override
+  String get outfitCollar => 'Gömlek';
+
+  @override
+  String get outfitJacket => 'Ceket';
+
+  @override
+  String get outfitTie => 'Kravat';
+
+  @override
+  String get outfitScarf => 'Atkı';
 }

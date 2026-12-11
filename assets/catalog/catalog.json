@@ -5762,6 +5762,30 @@
           "seed": 32,
           "night": "keep",
           "react": "sleep"
+        },
+        {
+          "kind": "sloth",
+          "motion": "nap",
+          "emoji": "🦥",
+          "sprite": "sloth",
+          "x": 0.12,
+          "y": 0.45,
+          "size": 0.026,
+          "seed": 33,
+          "night": "keep",
+          "react": "sleep"
+        },
+        {
+          "kind": "sloth",
+          "motion": "nap",
+          "emoji": "🦥",
+          "sprite": "sloth",
+          "x": 0.92,
+          "y": 0.62,
+          "size": 0.026,
+          "seed": 34,
+          "night": "keep",
+          "react": "sleep"
         }
       ]
     },

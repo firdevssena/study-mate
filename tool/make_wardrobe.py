@@ -34,9 +34,10 @@ from make_cafe import ball, box, cyl, mat  # noqa: E402
 
 OUT = os.path.join(cafe.ROOT, 'assets/wardrobe')
 SEAT_Z, TABLE_Z = cafe.SEAT_Z, cafe.TABLE_Z
-HAIRS = ['short', 'long', 'bun', 'curly', 'bob', 'ponytail']
-HEADS = ['cap', 'beanie', 'headphones', 'bow']
-FACES = ['glasses', 'sunglasses', 'beard']
+HAIRS = ['short', 'long', 'bun', 'curly', 'bob', 'ponytail', 'spiky', 'braids', 'afro', 'mohawk', 'wavy']
+HEADS = ['cap', 'beanie', 'headphones', 'bow', 'beret', 'bandana', 'flower', 'crown']
+FACES = ['glasses', 'sunglasses', 'beard', 'round', 'mustache', 'earrings', 'freckles']
+OUTFITS = ['hoodie', 'collar', 'jacket', 'tie', 'scarf']
 
 
 def white():
@@ -46,7 +47,7 @@ def white():
 def person_parts(x, y, f, table=True):
     """The body, split into named groups of objects."""
     w = white()
-    parts = {'base': [], 'skin': [], 'top': [], 'legs': []}
+    parts = {'base': [], 'skin': [], 'top': [], 'legs': [], 'brows': []}
 
     def add(group, o):
         parts[group].append(o)
@@ -72,6 +73,13 @@ def person_parts(x, y, f, table=True):
     for dx in (-0.035, 0.035):
         add('base', ball(0.012, (x + dx, y + f * 0.115, hz + 0.01), eye))
     add('base', box((0.04, 0.008, 0.008), (x, y + f * 0.113, hz - 0.035), mat('mouth', 'A8564A'), 0.003))
+    # A softer, more lifelike face: nose, ears, cheeks and brows.
+    add('skin', box((0.026, 0.022, 0.034), (x, y + f * 0.118, hz - 0.008), w, 0.01))
+    for dx in (-1, 1):
+        add('skin', box((0.022, 0.04, 0.05), (x + dx * 0.092, y + f * 0.03, hz), w, 0.01))
+        add('base', ball(0.012, (x + dx * 0.055, y + f * 0.112, hz - 0.022), mat('cheek', 'E89A8C')))
+        add('brows', box((0.036, 0.008, 0.009), (x + dx * 0.036, y + f * 0.116, hz + 0.038), w, 0.003,
+                         rot=(0, dx * -8, 0)))
     return parts, hz
 
 
@@ -100,6 +108,28 @@ def hair(style, x, y, f, hz):
     elif style == 'ponytail':
         made.append(ball(0.035, (x, y - f * 0.11, hz + 0.03), w))
         made.append(box((0.05, 0.05, 0.18), (x, y - f * 0.13, hz - 0.07), w, 0.02, rot=(-f * 12, 0, 0)))
+    elif style == 'spiky':
+        for dx in (-0.06, 0, 0.06):
+            for dy in (-0.04, 0.03):
+                made.append(box((0.04, 0.04, 0.07), (x + dx, y + f * dy, hz + 0.13), w, 0.012,
+                                rot=(f * dy * 300, dx * 300, 0)))
+    elif style == 'braids':
+        made.append(box((0.19, 0.07, 0.1), (x, y - f * 0.065, hz - 0.02), w, 0.03))
+        for dx in (-0.08, 0.08):
+            for k in range(4):
+                made.append(ball(0.026, (x + dx, y - f * 0.02, hz - 0.06 - k * 0.045), w))
+    elif style == 'afro':
+        made.append(ball(0.13, (x, y - f * 0.01, hz + 0.05), w))
+    elif style == 'mohawk':
+        for o in made:
+            bpy.data.objects.remove(o, do_unlink=True)
+        made[:] = [box((0.18, 0.06, 0.12), (x, y - f * 0.06, hz + 0.0), w, 0.03)]
+        made.append(box((0.045, 0.2, 0.07), (x, y + f * 0.01, hz + 0.1), w, 0.015, rot=tilt))
+    elif style == 'wavy':
+        for k in range(5):
+            for dx in (-0.09, 0.09):
+                made.append(ball(0.032, (x + dx * (1 + 0.08 * (k % 2)), y - f * 0.02, hz + 0.02 - k * 0.045), w))
+        made.append(box((0.19, 0.07, 0.24), (x, y - f * 0.07, hz - 0.06), w, 0.04))
     return made
 
 
@@ -133,6 +163,32 @@ def head_acc(kind, x, y, f, hz):
             box((0.045, 0.02, 0.04), (bx + 0.03, y + f * 0.02, bz), w, 0.012, rot=(0, -20, 0)),
             ball(0.015, (bx, y + f * 0.025, bz), w),
         ]
+    if kind == 'beret':
+        o = cyl(0.11, 0.035, (x + 0.02, y + f * 0.01, hz + 0.115), w)
+        o.rotation_euler = (math.radians(f * 10), math.radians(-12), 0)
+        return [o, ball(0.012, (x + 0.02, y, hz + 0.14), w)]
+    if kind == 'bandana':
+        return [
+            box((0.19, 0.18, 0.05), (x, y + f * 0.02, hz + 0.095), w, 0.025, rot=tilt),
+            box((0.04, 0.03, 0.04), (x, y - f * 0.1, hz + 0.06), w, 0.01),
+            box((0.03, 0.02, 0.07), (x + 0.015, y - f * 0.11, hz + 0.01), w, 0.008, rot=(0, 15, 0)),
+        ]
+    if kind == 'flower':
+        cx, cz = x + 0.075, hz + 0.09
+        made = [ball(0.014, (cx, y + f * 0.06, cz), mat('pollen', 'F2C94C'))]
+        for a in range(5):
+            ang = a * 2 * math.pi / 5
+            made.append(ball(0.016, (cx + math.cos(ang) * 0.022, y + f * 0.055, cz + math.sin(ang) * 0.022), w))
+        return made
+    if kind == 'crown':
+        gold = w
+        made = [cyl(0.075, 0.03, (x, y + f * 0.02, hz + 0.12), gold)]
+        for a in range(5):
+            ang = a * 2 * math.pi / 5
+            made.append(box((0.02, 0.02, 0.04), (x + math.cos(ang) * 0.065, y + f * 0.02 + math.sin(ang) * 0.065,
+                                                  hz + 0.15), gold, 0.006))
+        made.append(ball(0.012, (x, y + f * 0.095, hz + 0.125), mat('gem', 'D8465B', rough=0.2)))
+        return made
     return []
 
 
@@ -159,6 +215,53 @@ def face_acc(kind, x, y, f, hz):
             box((0.16, 0.05, 0.075), (x, y + f * 0.09, hz - 0.055), w, 0.025, rot=(f * 10, 0, 0)),
             box((0.07, 0.015, 0.015), (x, y + f * 0.118, hz - 0.018), w, 0.006),
         ]
+    if kind == 'round':
+        made = []
+        for dx in (-0.038, 0.038):
+            o = cyl(0.026, 0.006, (x + dx, fy, hz + 0.011), w)
+            o.rotation_euler.x = math.radians(90)
+            made.append(o)
+            made.append(cyl(0.02, 0.008, (x + dx, fy, hz + 0.011), mat('glassLens', 'DDE8F0', rough=0.1)))
+            made[-1].rotation_euler.x = math.radians(90)
+        made.append(box((0.026, 0.008, 0.006), (x, fy, hz + 0.02), w, 0.002))
+        return made
+    if kind == 'mustache':
+        return [box((0.035, 0.012, 0.014), (x + dx, fy - f * 0.002, hz - 0.024), w, 0.006,
+                    rot=(0, dx * 300, 0)) for dx in (-0.02, 0.02)]
+    if kind == 'earrings':
+        return [ball(0.012, (x + dx * 0.094, y + f * 0.035, hz - 0.035), w) for dx in (-1, 1)]
+    if kind == 'freckles':
+        dot = mat('freckle', 'A0634A')
+        return [ball(0.004, (x + dx, fy - f * 0.002, hz - 0.012 + dz), dot)
+                for dx in (-0.06, -0.048, -0.054, 0.06, 0.048, 0.054) for dz in ((0.0,) if abs(dx) != 0.054 else (0.01,))]
+    return []
+
+
+def outfit(kind, x, y, f, hz):
+    """Extra clothing over the plain top (tinted with the top or accent colour)."""
+    w = white()
+    hip = SEAT_Z + 0.07
+    front = y + f * 0.058
+    if kind == 'hoodie':
+        return [
+            box((0.17, 0.08, 0.09), (x, y - f * 0.07, hip + 0.25), w, 0.035),
+            box((0.12, 0.012, 0.06), (x, front, hip + 0.06), w, 0.01),
+            box((0.008, 0.008, 0.06), (x - 0.025, front + f * 0.004, hip + 0.2), w, 0.002),
+            box((0.008, 0.008, 0.06), (x + 0.025, front + f * 0.004, hip + 0.2), w, 0.002),
+        ]
+    if kind == 'collar':
+        return [box((0.045, 0.02, 0.03), (x + dx * 0.03, front, hip + 0.235), w, 0.006,
+                    rot=(0, dx * 30, 0)) for dx in (-1, 1)] + [
+            ball(0.006, (x, front + f * 0.004, hip + z), mat('button', 'F4F1EA')) for z in (0.18, 0.12, 0.06)]
+    if kind == 'jacket':
+        return [box((0.07, 0.015, 0.23), (x + dx * 0.068, front + f * 0.002, hip + 0.13), w, 0.01)
+                for dx in (-1, 1)] + [box((0.22, 0.14, 0.03), (x, y - f * 0.01, hip + 0.245), w, 0.012)]
+    if kind == 'tie':
+        return [box((0.022, 0.008, 0.02), (x, front + f * 0.004, hip + 0.225), w, 0.004),
+                box((0.03, 0.008, 0.13), (x, front + f * 0.004, hip + 0.15), w, 0.006)]
+    if kind == 'scarf':
+        return [box((0.2, 0.15, 0.04), (x, y + f * 0.0, hip + 0.255), w, 0.02),
+                box((0.045, 0.015, 0.11), (x + 0.04, front + f * 0.006, hip + 0.18), w, 0.008)]
     return []
 
 
@@ -180,7 +283,8 @@ def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=(), desk=None):
 
     for g, objs in parts.items():
         shoot(g, set(objs))
-    for group, kinds, make in (('hair', HAIRS, hair), ('head', HEADS, head_acc), ('face', FACES, face_acc)):
+    for group, kinds, make in (('hair', HAIRS, hair), ('head', HEADS, head_acc), ('face', FACES, face_acc),
+                               ('outfit', OUTFITS, outfit)):
         for k in kinds:
             made = make(k, x, y, f, hz)
             shoot(f'{group}_{k}', set(made), made)

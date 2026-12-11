@@ -1584,4 +1584,70 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get factMecca =>
       'Каждый год миллионы паломников обходят Каабу в сердце Заповедной мечети.';
+
+  @override
+  String get charDone => 'Готово';
+
+  @override
+  String get charCancel => 'Отмена';
+
+  @override
+  String get customColor => 'Любой цвет';
+
+  @override
+  String get outfitStyle => 'Стиль одежды';
+
+  @override
+  String get hairSpiky => 'Ёжик';
+
+  @override
+  String get hairBraids => 'Косички';
+
+  @override
+  String get hairAfro => 'Афро';
+
+  @override
+  String get hairMohawk => 'Ирокез';
+
+  @override
+  String get hairWavy => 'Волнистые';
+
+  @override
+  String get itemBeret => 'Берет';
+
+  @override
+  String get itemBandana => 'Бандана';
+
+  @override
+  String get itemFlower => 'Цветок';
+
+  @override
+  String get itemCrown => 'Корона';
+
+  @override
+  String get itemRoundGlasses => 'Круглые очки';
+
+  @override
+  String get itemMustache => 'Усы';
+
+  @override
+  String get itemEarrings => 'Серьги';
+
+  @override
+  String get itemFreckles => 'Веснушки';
+
+  @override
+  String get outfitHoodie => 'Худи';
+
+  @override
+  String get outfitCollar => 'Рубашка';
+
+  @override
+  String get outfitJacket => 'Пиджак';
+
+  @override
+  String get outfitTie => 'Галстук';
+
+  @override
+  String get outfitScarf => 'Шарф';
 }

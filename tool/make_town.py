@@ -916,6 +916,31 @@ def fire_station():
             bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.38, depth=0.25, location=(x, y, 0.38), rotation=(math.pi / 2, 0, 0))
             bpy.context.object.data.materials.append(plain('tyre', '#1d1d1f', 0.8))
     cyl((3.4, -3.8, 0), 0.22, 0.8, plain('hydrant', '#f2b632', 0.4), 12)
+    # side windows (repeated on the left by back_sides) and the crew door
+    for u in (-1.2, 0.6):
+        window(('right', x1), u, 4.0, h=1.0)
+    window(('right', x1), -1.2, 1.3, h=1.3)
+    door(('right', x1), 0.6, w=1.1, mat=plain('reddoor', '#a32a22', 0.5))
+    # left wall: the station's round badge and a hose reel
+    gold = plain('gold', '#e0b040', 0.3, 0.9)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.9, depth=0.1, location=(x0 - 0.06, 0.6, 3.9), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(gold)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.72, depth=0.1, location=(x0 - 0.12, 0.6, 3.9), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(red)
+    box((x0 - 0.18, 0.6, 3.9), (0.04, 0.22, 0.9), gold, 0)
+    box((x0 - 0.18, 0.6, 3.9), (0.04, 0.9, 0.22), gold, 0)
+    box((x0 - 0.15, -0.9, 1.6), (0.2, 1.4, 1.0), plain('hosebox', '#c9ccd2', 0.4, 0.6), 0.05)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.38, minor_radius=0.1, location=(x0 - 0.3, -0.9, 1.6), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(red)
+    # back wall: an iron ladder up to the roof
+    iron = plain('iron', '#2f3336', 0.4, 0.8)
+    for u in (-2.0, -1.3):
+        box((u, y1 + 0.2, 3.0), (0.08, 0.08, 6.0), iron, 0)
+    for k in range(11):
+        box((-1.65, y1 + 0.2, 0.6 + k * 0.5), (0.7, 0.06, 0.06), iron, 0)
+    # roof: a beacon and a vent
+    box((-1.5, 1.0, 5.9), (1.2, 1.0, 0.5), plain('vent', '#9aa0a6', 0.4, 0.5), 0.05)
+    cyl((0.6, 0.6, 5.7), 0.25, 0.35, plain('beacon', '#ff4a3a', 0.2, emit=3), 16)
 
 
 def cinema():
@@ -939,6 +964,29 @@ def cinema():
         window(('right', x1), u, 4.4, h=1.0)
     for x in (-3.5, 3.5):
         lamp((x, -3.8, 0))
+    # film posters on both side walls, lit
+    frame = plain('posterframe', '#c9a13b', 0.3, 0.9)
+    cols = ['#e74c3c', '#27ae60', '#8e44ad', '#2e86c1', '#f39c12', '#16a085']
+    for i, u in enumerate((-0.6, 1.2, 3.0)):
+        for side, x, k in (('right', x1, 1), ('left', x0, -1)):
+            box((x + k * 0.05, u, 1.7), (0.08, 1.2, 1.8), frame, 0.02)
+            c = cols[i + (3 if side == 'left' else 0)]
+            box((x + k * 0.1, u, 1.7), (0.04, 1.0, 1.6), plain('film%s%d' % (side, i), c, 0.4, emit=0.5), 0)
+    for u in (0.0, 2.2):
+        window(('left', x0), u, 4.4, h=1.0)
+    # vertical blade sign on the front-left corner
+    box((x0 - 0.5, y0 + 0.6, 4.6), (0.9, 0.2, 3.2), plain('blade', '#d7322d', 0.4, emit=0.4), 0.05)
+    for i in range(7):
+        sphere((x0 - 0.5, y0 + 0.47, 3.3 + i * 0.43), 0.09, bulb)
+    # back: fire exit with a green sign and steps
+    door(('back', y1), -1.6, w=1.6, mat=plain('exitdoor', '#4a4f57', 0.4, 0.5))
+    box((-1.6, y1 + 0.45, 0.15), (2.2, 0.9, 0.3), plain('step', '#cfc8bb', 0.6), 0.02)
+    box((-1.6, y1 + 0.06, 2.75), (0.9, 0.08, 0.35), plain('exitsign', '#2ecc71', 0.3, emit=2.5), 0.02)
+    box((1.8, y1 + 0.3, 1.0), (1.4, 0.6, 2.0), plain('bins', '#3d6b4a', 0.6), 0.05)
+    # roof: air conditioning units
+    for x in (-2.0, 1.2):
+        box((x, 1.8, 6.85), (1.4, 1.0, 0.8), plain('acunit', '#c7cbd0', 0.4, 0.4), 0.05)
+        cyl((x, 1.8, 7.25), 0.35, 0.04, plain('fan', '#555a60', 0.5), 20)
 
 
 def hospital():

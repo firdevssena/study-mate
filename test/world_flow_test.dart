@@ -39,7 +39,8 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(
-        {'ui.locale': 'tr', 'game.themeId': 'town', 'focus.fullscreen': false});
+        // The town as designed (a new town would start shuffled).
+        {'ui.locale': 'tr', 'game.themeId': 'town', 'focus.fullscreen': false, 'world.layout.town': '{}'});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -138,6 +139,22 @@ void main() {
     await settle(2);
     expect(find.text('Biraz harap oldu. Sonraki seansla onarılır.'),
         findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await settle(2);
+
+    // Arrange: the house moves onto the bakery's plot (and the plot to the
+    // house's), and it stays that way.
+    await tester.tap(find.text('Düzenle'));
+    await settle(2);
+    expect(find.text('Taşımak istediğin şeye dokun'), findsOneWidget);
+    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev').first);
+    await settle(1);
+    await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Fırın').first);
+    await settle(2);
+    expect(jsonDecode(prefs.getString('world.layout.town')!),
+        {'town.house': 'town.bakery', 'town.bakery': 'town.house'});
+    await tester.tap(find.text('Bitti'));
+    await settle(2);
 
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

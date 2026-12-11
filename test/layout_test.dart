@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_mate/features/catalog/domain/catalog.dart';
@@ -53,6 +54,21 @@ void main() {
     // An incompatible or broken layout is ignored as a whole.
     expect(LayoutRules.apply(sea, {floor.id: swimmer.id, swimmer.id: floor.id}), same(sea));
     expect(LayoutRules.canRenovate(theme('countries')), isFalse);
+  });
+
+  test('every new town starts in a valid layout of its own', () {
+    final t = theme('town');
+    expect(LayoutRules.startsShuffled(t), isTrue);
+    expect(LayoutRules.startsShuffled(theme('zoo')), isFalse);
+    final a = LayoutRules.shuffled(t, math.Random(1)), b = LayoutRules.shuffled(t, math.Random(2));
+    expect(a, isNot(equals(b)));
+    for (final l in [a, b]) {
+      final moved = LayoutRules.apply(t, l);
+      expect(moved, isNot(same(t)), reason: 'a valid layout is applied');
+      // Every spot still holds exactly one building.
+      final tiles = {for (final x in moved.levels) '${x.tile?.x},${x.tile?.y}'};
+      expect(tiles, hasLength(t.levels.length));
+    }
   });
 
   test('layouts survive a round trip and junk decodes to nothing', () {

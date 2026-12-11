@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -95,6 +97,7 @@ class ProgressService {
     if (themeId == null) return null;
     final catalog = await _ref.read(catalogProvider.future);
     final base = catalog.themeById(themeId) ?? catalog.themes.first;
+    await _firstLayout(base);
     final theme = LayoutRules.apply(base, layoutOf(base.id));
     final minutes = await _db.themeMinutes(theme.id);
     final unlocked = await _db.unlockedIds();
@@ -129,6 +132,16 @@ class ProgressService {
   /// How the player arranged [themeId] (empty: as designed).
   WorldLayout layoutOf(String themeId) =>
       LayoutRules.decode(_ref.read(sharedPreferencesProvider).getString(_layoutKey(themeId)));
+
+  /// A brand-new town gets a layout of its own, once. Towns already being
+  /// built keep theirs.
+  Future<void> _firstLayout(StudyTheme t) async {
+    final prefs = _ref.read(sharedPreferencesProvider);
+    if (!LayoutRules.startsShuffled(t) || prefs.containsKey(_layoutKey(t.id))) return;
+    final fresh = (await _db.plantsFor(t.id)).isEmpty;
+    final layout = fresh ? LayoutRules.shuffled(t, math.Random()) : const <String, String>{};
+    await prefs.setString(_layoutKey(t.id), LayoutRules.encode(layout));
+  }
 
   /// Swaps two items' spots in [themeId].
   Future<void> swapSpots(String themeId, String a, String b) async {

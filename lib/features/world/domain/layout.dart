@@ -5,6 +5,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:math' as math;
 
 import '../../catalog/domain/catalog.dart';
 
@@ -76,6 +77,27 @@ class LayoutRules {
       hidden: theme.hidden,
       ambient: theme.ambient,
     );
+  }
+
+  /// Worlds that start in a layout of their own, so no two players' towns
+  /// look the same.
+  static bool startsShuffled(StudyTheme t) => t.id == 'town';
+
+  /// A random arrangement of [theme]: items trade spots only with items
+  /// that move the same way, as with [swap].
+  static WorldLayout shuffled(StudyTheme theme, math.Random rnd) {
+    final families = <String, List<Level>>{};
+    for (final l in theme.levels) {
+      (families[_family(l)] ??= []).add(l);
+    }
+    final out = <String, String>{};
+    for (final group in families.values) {
+      final spots = [for (final l in group) l.id]..shuffle(rnd);
+      for (final (i, l) in group.indexed) {
+        if (spots[i] != l.id) out[l.id] = spots[i];
+      }
+    }
+    return out;
   }
 
   static String encode(WorldLayout l) => jsonEncode(l);

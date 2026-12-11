@@ -60,19 +60,23 @@ final sceneSpritesProvider =
 
   final dpr = WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
   final images = <String, ui.Image>{};
-  for (final name in spriteNamesFor(theme)) {
-    final path = spritePath(theme, name)!;
-    if (!bundled.contains(path)) continue;
-    try {
-      // Picks the @2x / @3x variant that matches the screen, if bundled.
-      final key = await AssetImage(path).obtainKey(ImageConfiguration(devicePixelRatio: dpr));
-      final data = await rootBundle.load(key.name);
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-      images[name] = (await codec.getNextFrame()).image;
-    } catch (_) {
-      // A broken file falls back to emoji like a missing one.
-    }
-  }
+  // Decoded side by side: a town has 100+ pictures (four turns each).
+  await Future.wait([
+    for (final name in spriteNamesFor(theme))
+      if (bundled.contains(spritePath(theme, name)))
+        () async {
+          try {
+            // Picks the @2x / @3x variant that matches the screen, if bundled.
+            final key = await AssetImage(spritePath(theme, name)!)
+                .obtainKey(ImageConfiguration(devicePixelRatio: dpr));
+            final data = await rootBundle.load(key.name);
+            final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+            images[name] = (await codec.getNextFrame()).image;
+          } catch (_) {
+            // A broken file falls back to emoji like a missing one.
+          }
+        }(),
+  ]);
   ref.onDispose(() {
     for (final i in images.values) {
       i.dispose();

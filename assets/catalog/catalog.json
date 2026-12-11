@@ -5726,6 +5726,42 @@
           "seed": 23,
           "night": "hide",
           "react": "jump"
+        },
+        {
+          "kind": "sloth",
+          "motion": "nap",
+          "emoji": "🦥",
+          "sprite": "sloth",
+          "x": 0.27,
+          "y": 0.33,
+          "size": 0.026,
+          "seed": 30,
+          "night": "keep",
+          "react": "sleep"
+        },
+        {
+          "kind": "sloth",
+          "motion": "nap",
+          "emoji": "🦥",
+          "sprite": "sloth",
+          "x": 0.83,
+          "y": 0.37,
+          "size": 0.026,
+          "seed": 31,
+          "night": "keep",
+          "react": "sleep"
+        },
+        {
+          "kind": "sloth",
+          "motion": "nap",
+          "emoji": "🦥",
+          "sprite": "sloth",
+          "x": 0.63,
+          "y": 0.29,
+          "size": 0.026,
+          "seed": 32,
+          "night": "keep",
+          "react": "sleep"
         }
       ]
     },

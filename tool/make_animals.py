@@ -155,6 +155,37 @@ def mouse():
     box('tail2', (0.06, 0.06, 0.4), (0, 1.1, 0.42), pink, 0.02, rot=(-30, 0, 0))
 
 
+def sloth():
+    """Asleep, hugging a mossy stump: long arms around it, eyes closed in
+    dark patches and a little smile."""
+    fur, face, patch = mat('sFur', 'A8865F'), mat('sFace', 'EFDDBE'), mat('sPatch', '6B4E35')
+    wood, moss, ink = mat('sWood', '7A5532'), mat('sMoss', '7FB35A'), mat('sInk', '2B2B33')
+    blush = mat('sBlush', 'F2A0A0')
+    # The stump it clings to, a little moss on top.
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=1.9, location=(0, 0.35, 0.95), vertices=20)
+    bpy.context.object.data.materials.append(wood)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.45, depth=0.12, location=(0, 0.35, 1.92), vertices=20)
+    bpy.context.object.data.materials.append(moss)
+    # Round sleepy body pressed to the front of the stump.
+    box('body', (0.9, 0.6, 1.0), (0, -0.25, 0.95), fur, 0.25)
+    box('head', (0.85, 0.6, 0.7), (0, -0.4, 1.68), fur, 0.25)
+    box('face', (0.66, 0.1, 0.5), (0, -0.7, 1.64), face, 0.18)
+    for s in (-1, 1):
+        # Dark eye patches with closed, downturned eyelids.
+        box('patch', (0.22, 0.04, 0.13), (s * 0.17, -0.76, 1.7), patch, 0.05, rot=(0, s * 15, 0))
+        box('lid', (0.13, 0.04, 0.025), (s * 0.17, -0.79, 1.69), ink, 0.01, rot=(0, s * -12, 0))
+        disc('blush', 0.06, 0.03, (s * 0.25, -0.765, 1.55), blush)
+        # Arms wrapped around the stump, claws hooked on its far side.
+        box('arm', (0.2, 0.8, 0.22), (s * 0.48, 0.05, 1.3), fur, 0.08, rot=(0, 0, s * -18))
+        box('claw', (0.18, 0.12, 0.08), (s * 0.32, 0.55, 1.33), patch, 0.03)
+        box('leg', (0.22, 0.75, 0.22), (s * 0.45, 0.05, 0.55), fur, 0.08, rot=(0, 0, s * -14))
+        box('toe', (0.18, 0.12, 0.08), (s * 0.3, 0.52, 0.55), patch, 0.03)
+    box('nose', (0.16, 0.05, 0.1), (0, -0.77, 1.6), ink, 0.04)
+    # Smile: a small curved line under the nose.
+    for x, z, r in ((-0.06, 1.5, 25), (0.06, 1.5, -25)):
+        box('smile', (0.09, 0.03, 0.022), (x, -0.76, z), ink, 0.008, rot=(0, r, 0))
+
+
 def export(path):
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', export_apply=True)
 
@@ -162,7 +193,7 @@ def export(path):
 def main():
     out = sys.argv[sys.argv.index('--') + 1]
     os.makedirs(out, exist_ok=True)
-    for name, build in (('zebra', zebra), ('flamingo', flamingo), ('giraffe', giraffe), ('mouse', mouse)):
+    for name, build in (('zebra', zebra), ('flamingo', flamingo), ('giraffe', giraffe), ('mouse', mouse), ('sloth', sloth)):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         _mats.clear()
         build()

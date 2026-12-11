@@ -379,6 +379,7 @@ class AmbientRules {
       'sky' => _sky(s, i, w, t),
       'flutter' => _flutter(s, i, w, t),
       'spot' => _spot(s, i, t),
+      'nap' => _rest(s, i, w, night: false),
       _ => _rest(s, i, w, night: false),
     };
   }
@@ -428,6 +429,9 @@ class AmbientRules {
         if (r == null) break;
         final (x, y) = Roam.pointIn(r, math.Random(s.seed + i * 17));
         return at(x, y, AmbientAct.perch, dx: face);
+      case 'nap':
+        // Fast asleep in one place, day and night (the sloth).
+        return at(s.x, s.y, AmbientAct.idle, dx: 1, lift: s.lift);
       case 'spot':
         return at(s.x + i * 0.12, s.y, AmbientAct.idle, dx: face, lift: s.lift);
       case 'jelly' || 'ray':

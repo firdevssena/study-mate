@@ -82,6 +82,7 @@ SPRITES = [
     ('zoo/ambient/cat.png', 140, {'in': PETS + 'animal-cat.glb', 'view': 'side'}),
     ('zoo/ambient/dog.png', 150, {'in': PETS + 'animal-dog.glb', 'view': 'side'}),
     ('zoo/ambient/mouse.png', 100, {'in': 'custom/mouse.glb', 'view': 'side'}),
+    ('zoo/ambient/sloth.png', 130, {'in': 'custom/sloth.glb', 'view': 'front'}),
     # Not in Cube Pets: modelled by tool/make_animals.py into <kenney-dir>/custom/.
     ('zoo/zebra.png', 260, {'in': 'custom/zebra.glb', 'view': 'side'}),
     ('zoo/flamingo.png', 200, {'in': 'custom/flamingo.glb', 'view': 'side'}),

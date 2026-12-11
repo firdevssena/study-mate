@@ -180,7 +180,7 @@ class AmbientArtist {
     if (s.kind == 'drone') _droneLight(canvas, center - Offset(0, width * 0.45), width, t, sleeping: a.act == AmbientAct.sleep);
     if (s.kind == 'satellite') _antenna(canvas, center, width, t, a.spin, bright: reacting);
     if (s.kind == 'ufo' && reacting) _flash(canvas, center, width, tapAge);
-    if (a.act == AmbientAct.sleep && !a.glow && s.kind != 'ray' && s.kind != 'drone') {
+    if ((a.act == AmbientAct.sleep || s.motion == 'nap') && !a.glow && s.kind != 'ray' && s.kind != 'drone') {
       _zzz(canvas, o - Offset(-width * 0.3, width * 0.7), width, t);
     }
 

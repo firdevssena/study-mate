@@ -364,10 +364,19 @@ class IsoRenderer extends SceneRenderer {
     final base = plotArt ? cy + g.tileH / 2 : g.baseY(cy);
     final size = plotArt ? g.tileW * 0.98 / 1.6 : g.buildingSize;
     final sprite = p.level.sprite;
-    ui.Image? img(String suffix) =>
-        sprite == null ? null : sprites['$sprite$suffix'];
+    // A building the player turned has its own render per quarter turn;
+    // without one it is mirrored instead.
+    final facing = p.level.facing;
+    final turned = sprite == null || facing == 0
+        ? null
+        : sprites['${sprite}_r$facing'];
+    ui.Image? img(String suffix) => sprite == null
+        ? null
+        : suffix.isEmpty && turned != null
+        ? turned
+        : sprites['$sprite$suffix'];
 
-    _flip = p.level.mirror;
+    _flip = turned == null && facing.isOdd;
     canvas.save();
     final s = f.popScale(p.level.id);
     if (s != 1) {

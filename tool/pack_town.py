@@ -17,7 +17,7 @@ NAMES = ['house', 'bakery', 'library', 'market', 'school', 'park', 'tower', 'sta
          'cafe', 'post_office', 'fire_station', 'cinema', 'hospital', 'hotel', 'museum', 'town_hall']
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/town')
 out = Path('assets/worlds/town')
-for name in NAMES:
+for name in [n + t for n in NAMES for t in ('', '_r1', '_r2', '_r3')]:
     if not (src / f'{name}.png').exists():
         continue
     im = Image.open(src / f'{name}.png').convert('RGBA')

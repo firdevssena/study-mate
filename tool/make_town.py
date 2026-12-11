@@ -2,6 +2,10 @@
 
     Blender -b -P tool/make_town.py -- <out-dir> [name ...]
 
+Each building is rendered facing four ways: <name>.png as designed and
+<name>_r1/_r2/_r3.png turned a further 90 degrees each (clockwise seen
+from above), so the player can turn a building in the town builder.
+
 Every building stands on a square 10 x 10 plot (x right, y back, z up),
 seen from the front-right at 30 degrees like the rest of the isometric
 world, so the trimmed render is as wide as the plot's diamond. The
@@ -1054,14 +1058,22 @@ def camera_and_light():
 def main():
     global GLASS, FRAME
     os.makedirs(OUT, exist_ok=True)
-    for name, build in BUILDINGS.items():
-        if ONLY and name not in ONLY:
+    jobs = [(n, b, k) for n, b in BUILDINGS.items() for k in range(4)]
+    for base, build, turn in jobs:
+        if ONLY and base not in ONLY:
             continue
+        name = base if turn == 0 else f'{base}_r{turn}'
         stage()
         _mats.clear()
         GLASS = plain('glass', '#25364a', 0.08, 0.0, coat=1.0)
         FRAME = plain('frame', '#f4f1ea', 0.5)
         build()
+        if turn:
+            from mathutils import Matrix
+            rz = Matrix.Rotation(math.radians(-90 * turn), 4, 'Z')
+            bpy.context.view_layer.update()
+            for o in [o for o in bpy.data.objects if o.parent is None]:
+                o.matrix_world = rz @ o.matrix_world
         camera_and_light()
         bpy.context.scene.render.filepath = os.path.join(OUT, f'{name}.png')
         bpy.ops.render.render(write_still=True)

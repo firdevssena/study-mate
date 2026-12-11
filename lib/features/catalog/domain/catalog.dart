@@ -221,7 +221,7 @@ class Level {
     this.effects = const [],
     this.place,
     this.timeUnlock = true,
-    this.mirror = false,
+    this.facing = 0,
     this.offMap = false,
   });
 
@@ -247,13 +247,13 @@ class Level {
   /// chooses it (coins / ad / purchase).
   final bool timeUnlock;
 
-  /// Drawn mirrored: the player turned it to face the other way.
-  final bool mirror;
+  /// Which way the player turned it: 0 as designed, 1-3 quarter turns.
+  final int facing;
 
   /// Not on the map (a free-build town item not placed yet).
   final bool offMap;
 
-  Level copyWith({TilePos? tile, bool? mirror, bool? offMap}) => Level(
+  Level copyWith({TilePos? tile, int? facing, bool? offMap}) => Level(
     id: id,
     order: order,
     name: name,
@@ -267,7 +267,7 @@ class Level {
     effects: effects,
     place: place,
     timeUnlock: timeUnlock,
-    mirror: mirror ?? this.mirror,
+    facing: facing ?? this.facing,
     offMap: offMap ?? this.offMap,
   );
 

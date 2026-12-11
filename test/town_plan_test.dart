@@ -24,13 +24,15 @@ void main() {
     expect(t.ambient.where((x) => x.kind == 'duck'), isEmpty);
   });
 
-  test('placing on another building swaps them; turning mirrors', () {
+  test('placing on another building swaps them; turning goes round four ways', () {
     var p = const TownPlan().place('town.house', a).place('town.bakery', b);
     p = p.place('town.house', b);
-    expect(p.items['town.house'], (x: b.x, y: b.y, flip: false));
-    expect(p.items['town.bakery'], (x: a.x, y: a.y, flip: false));
+    expect(p.items['town.house'], (x: b.x, y: b.y, dir: 0));
+    expect(p.items['town.bakery'], (x: a.x, y: a.y, dir: 0));
     p = p.turn(b);
-    expect(p.apply(town).levelById('town.house')!.mirror, isTrue);
+    expect(p.apply(town).levelById('town.house')!.facing, 1);
+    p = p.turn(b).turn(b).turn(b);
+    expect(p.apply(town).levelById('town.house')!.facing, 0);
   });
 
   test('scenery, roads and ponds; buildings clear what was under them', () {

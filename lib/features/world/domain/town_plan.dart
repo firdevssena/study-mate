@@ -8,7 +8,7 @@ import 'dart:math' as math;
 
 import '../../catalog/domain/catalog.dart';
 
-typedef Spot = ({int x, int y, bool flip});
+typedef Spot = ({int x, int y, int dir});
 typedef DecorPiece = ({String kind, int x, int y, bool flip});
 
 /// What a tile holds, for taps while building.
@@ -126,10 +126,10 @@ class TownPlan {
       if (mine == null) {
         next.remove(other); // nowhere to send it: back to the list
       } else {
-        next[other] = (x: mine.x, y: mine.y, flip: items[other]!.flip);
+        next[other] = (x: mine.x, y: mine.y, dir: items[other]!.dir);
       }
     }
-    next[levelId] = (x: t.x, y: t.y, flip: mine?.flip ?? false);
+    next[levelId] = (x: t.x, y: t.y, dir: mine?.dir ?? 0);
     return _with(
       items: next,
       decor: _decorWithout(t),
@@ -176,11 +176,11 @@ class TownPlan {
     return _with(decor: _decorWithout(t), ground: _groundWithout(t));
   }
 
-  /// Turns whatever stands on [t] to face the other way.
+  /// Turns a building on [t] a quarter turn (four ways); scenery flips.
   TownPlan turn(TilePos t) {
     if (itemAt(t) case final id?) {
       final s = items[id]!;
-      return _with(items: {...items, id: (x: s.x, y: s.y, flip: !s.flip)});
+      return _with(items: {...items, id: (x: s.x, y: s.y, dir: (s.dir + 1) % 4)});
     }
     if (decorAt(t) case final d?) {
       return _with(
@@ -224,7 +224,7 @@ class TownPlan {
       items: {
         for (final l in theme.levels)
           if (standing.contains(l.id) && l.tile != null)
-            l.id: (x: l.tile!.x, y: l.tile!.y, flip: false),
+            l.id: (x: l.tile!.x, y: l.tile!.y, dir: 0),
       },
       decor: [
         for (final d in spec.decorations)
@@ -300,7 +300,7 @@ class TownPlan {
       levels: [
         for (final l in theme.levels)
           if (items[l.id] case final s?)
-            l.copyWith(tile: TilePos(s.x, s.y), mirror: s.flip)
+            l.copyWith(tile: TilePos(s.x, s.y), facing: s.dir)
           else
             l.copyWith(offMap: true),
       ],
@@ -425,7 +425,7 @@ class TownPlan {
   String encode() => jsonEncode({
     'items': {
       for (final e in items.entries)
-        e.key: [e.value.x, e.value.y, e.value.flip ? 1 : 0],
+        e.key: [e.value.x, e.value.y, e.value.dir],
     },
     'decor': [
       for (final d in decor) [d.kind, d.x, d.y, d.flip ? 1 : 0],
@@ -445,7 +445,7 @@ class TownPlan {
             e.key as String: (
               x: (e.value as List)[0] as int,
               y: e.value[1] as int,
-              flip: e.value[2] == 1,
+              dir: ((e.value[2] as int?) ?? 0) % 4,
             ),
         },
         decor: [

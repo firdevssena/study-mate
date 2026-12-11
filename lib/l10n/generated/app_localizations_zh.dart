@@ -1528,4 +1528,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pickSeat => '点按空椅子坐下';
+
+  @override
+  String get greetingMecca => '愿你平安';
+
+  @override
+  String get factMecca => '每年都有数百万朝觐者在禁寺中心环绕天房而行。';
 }

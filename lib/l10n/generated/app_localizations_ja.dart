@@ -1530,4 +1530,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pickSeat => '空いている椅子をタップして座ろう';
+
+  @override
+  String get greetingMecca => 'アッサラーム・アライクム';
+
+  @override
+  String get factMecca => '毎年何百万人もの巡礼者が、聖なるモスクの中心にあるカアバの周りを巡ります。';
 }

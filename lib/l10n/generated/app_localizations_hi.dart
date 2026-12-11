@@ -1569,4 +1569,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pickSeat => 'बैठने के लिए खाली कुर्सी छुओ';
+
+  @override
+  String get greetingMecca => 'अस्सलाम अलैकुम';
+
+  @override
+  String get factMecca =>
+      'हर साल लाखों हाजी मस्जिद अल-हराम के बीच स्थित काबा की परिक्रमा करते हैं।';
 }

@@ -1577,4 +1577,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pickSeat => 'Нажми на свободный стул, чтобы сесть';
+
+  @override
+  String get greetingMecca => 'Ас-саляму алейкум';
+
+  @override
+  String get factMecca =>
+      'Каждый год миллионы паломников обходят Каабу в сердце Заповедной мечети.';
 }

@@ -1588,4 +1588,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pickSeat => 'Touche une chaise libre pour t’y asseoir';
+
+  @override
+  String get greetingMecca => 'As-salam alaykoum';
+
+  @override
+  String get factMecca =>
+      'Chaque année, des millions de pèlerins tournent autour de la Kaaba, au cœur de la Grande Mosquée.';
 }

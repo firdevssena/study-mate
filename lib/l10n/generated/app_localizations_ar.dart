@@ -1560,4 +1560,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickSeat => 'المس كرسيًا فارغًا للجلوس';
+
+  @override
+  String get greetingMecca => 'السلام عليكم';
+
+  @override
+  String get factMecca =>
+      'يطوف ملايين الحجاج كل عام حول الكعبة المشرفة في قلب المسجد الحرام.';
 }

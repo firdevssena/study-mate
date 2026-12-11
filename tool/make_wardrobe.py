@@ -162,7 +162,7 @@ def face_acc(kind, x, y, f, hz):
     return []
 
 
-def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=()):
+def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=(), desk=None):
     """Every layer of one seat, as <key>_<layer>.png."""
     parts, hz = person_parts(x, y, f, table)
     body = [o for g in parts.values() for o in g]
@@ -189,7 +189,7 @@ def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=()):
     # What lies on the table in front of the seat, cut where the person
     # and the room hide it (drawn after the person).
     for k in desks:
-        made = cafe.desk(k, x, y, f)
+        made = desk(k) if desk else cafe.desk(k, x, y, f)
         shoot(f'desk_{k}', set(made), made)
         for o in made:
             bpy.data.objects.remove(o, do_unlink=True)
@@ -223,14 +223,20 @@ def do_cafe():
 
 
 def do_cabin():
+    saved = cafe.W, cafe.H, cafe.ROOM
+    cabin.frame()
     s, cam = fresh()
     cabin.build(s)
     scenery = meshes(s)
     for p in cabin.windows:
         p.is_holdout = True
-    seats = [render_seat(s, cam, scenery, f'cabin{i}', x, y, -1) for i, (x, y) in enumerate(cabin.SEATS)]
+    seats = [render_seat(s, cam, scenery, f'cabin{i}', x, y, -1, desks=cafe.DESKS,
+                         desk=lambda k, x=x, y=y: cabin.desk(k, x, y))
+             for i, (x, y) in enumerate(cabin.SEATS)]
     order = sorted(range(len(cabin.SEATS)), key=lambda i: (-cabin.SEATS[i][1], cabin.SEATS[i][0]))
-    return {'width': cafe.W, 'height': cafe.H, 'seats': seats, 'order': order}
+    out = {'width': cafe.W, 'height': cafe.H, 'seats': seats, 'order': order}
+    cafe.W, cafe.H, cafe.ROOM = saved
+    return out
 
 
 def do_portrait():
@@ -257,6 +263,8 @@ def main():
     os.makedirs(os.path.join(OUT, 'raw'), exist_ok=True)
     if 'cafe-only' in sys.argv:
         meta = {'cafe': do_cafe()}
+    elif 'cabin-seats-only' in sys.argv:
+        meta = {'cabin': do_cabin()}
     else:
         meta = {'portrait': do_portrait()}
         if 'portrait-only' not in sys.argv and 'cabin-only' not in sys.argv:

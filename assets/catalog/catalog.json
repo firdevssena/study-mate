@@ -696,7 +696,8 @@
             "size": 0.015
           }
         ]
-      }
+      },
+      "hidden": true
     },
     {
       "id": "countries",
@@ -1016,8 +1017,43 @@
           }
         },
         {
-          "id": "countries.dubai",
+          "id": "countries.mecca",
           "order": 8,
+          "emoji": "🕋",
+          "name": {
+            "tr": "Mekke",
+            "en": "Mecca",
+            "de": "Mekka",
+            "es": "La Meca",
+            "fr": "La Mecque",
+            "it": "La Mecca",
+            "pt": "Meca",
+            "ru": "Мекка",
+            "ar": "مكة المكرمة",
+            "hi": "मक्का",
+            "ja": "メッカ",
+            "ko": "메카",
+            "zh": "麦加",
+            "id": "Mekkah"
+          },
+          "requiredMinutes": 650,
+          "coinPrice": 540,
+          "adUnlockable": true,
+          "sprite": "mecca",
+          "place": {
+            "motion": "pin",
+            "x": 0.6106,
+            "y": 0.4589,
+            "size": 0.03,
+            "tz": "Asia/Riyadh",
+            "lat": 21.42,
+            "lon": 39.83,
+            "continent": "asia"
+          }
+        },
+        {
+          "id": "countries.dubai",
+          "order": 9,
           "emoji": "🏙️",
           "name": {
             "tr": "Dubai",
@@ -1052,7 +1088,7 @@
         },
         {
           "id": "countries.agra",
-          "order": 9,
+          "order": 10,
           "emoji": "🪷",
           "name": {
             "tr": "Agra",
@@ -1087,7 +1123,7 @@
         },
         {
           "id": "countries.new_york",
-          "order": 10,
+          "order": 11,
           "emoji": "🗽",
           "name": {
             "tr": "New York",
@@ -1122,7 +1158,7 @@
         },
         {
           "id": "countries.san_francisco",
-          "order": 11,
+          "order": 12,
           "emoji": "🌉",
           "name": {
             "tr": "San Francisco",
@@ -1157,7 +1193,7 @@
         },
         {
           "id": "countries.mexico",
-          "order": 12,
+          "order": 13,
           "emoji": "🌮",
           "name": {
             "tr": "Chichén Itzá",
@@ -1192,7 +1228,7 @@
         },
         {
           "id": "countries.rio",
-          "order": 13,
+          "order": 14,
           "emoji": "🏖️",
           "name": {
             "tr": "Rio de Janeiro",
@@ -1227,7 +1263,7 @@
         },
         {
           "id": "countries.machu_picchu",
-          "order": 14,
+          "order": 15,
           "emoji": "🦙",
           "name": {
             "tr": "Machu Picchu",
@@ -1262,7 +1298,7 @@
         },
         {
           "id": "countries.cape_town",
-          "order": 15,
+          "order": 16,
           "emoji": "🌊",
           "name": {
             "tr": "Cape Town",
@@ -1297,7 +1333,7 @@
         },
         {
           "id": "countries.sydney",
-          "order": 16,
+          "order": 17,
           "emoji": "🦘",
           "name": {
             "tr": "Sidney",
@@ -1332,7 +1368,7 @@
         },
         {
           "id": "countries.antarctica",
-          "order": 17,
+          "order": 18,
           "emoji": "🐧",
           "name": {
             "tr": "Antarktika",

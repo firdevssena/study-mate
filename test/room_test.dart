@@ -109,4 +109,16 @@ void main() {
     expect(at(30 * 60), isNull);
     expect(at(100 * 60 - 175), 'landing');
   });
+
+  test('leaving early keeps only fully finished focus rounds', () {
+    final plan = RoomRules.cafePlan(); // 25 5 25 5 25 5 25
+    final t0 = DateTime(2026, 1, 1, 10);
+    int at(int m) => RoomRules.finishedFocusMinutes(plan, t0, t0.add(Duration(minutes: m)));
+    expect(at(0), 0);
+    expect(at(24), 0);
+    expect(at(25), 25);
+    expect(at(40), 25); // walked out of round 2
+    expect(at(55), 50);
+    expect(at(115), 100);
+  });
 }

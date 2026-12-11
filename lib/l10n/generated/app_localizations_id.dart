@@ -1583,4 +1583,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pickSeat => 'Ketuk kursi kosong untuk duduk';
+
+  @override
+  String get greetingMecca => 'Assalamualaikum';
+
+  @override
+  String get factMecca =>
+      'Setiap tahun jutaan jemaah bertawaf mengelilingi Kakbah di jantung Masjidilharam.';
 }

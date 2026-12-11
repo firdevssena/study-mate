@@ -2869,6 +2869,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap an empty chair to sit there'**
   String get pickSeat;
+
+  /// No description provided for @greetingMecca.
+  ///
+  /// In en, this message translates to:
+  /// **'As-salamu alaykum'**
+  String get greetingMecca;
+
+  /// No description provided for @factMecca.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque.'**
+  String get factMecca;
 }
 
 class _AppLocalizationsDelegate

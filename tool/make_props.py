@@ -199,6 +199,39 @@ def dubai():
     cyl('palmT', 0.025, 0.35, (0.7, -0.5, 0.28), mat('dtrunk', '9A7045'), 6)
 
 
+def mecca():
+    """The Kaaba in its black kiswa with the gold band and door, on the round
+    white marble court, ringed by the arcade and the minarets."""
+    marble, shade = mat('mecMarble', 'F4F1EA'), mat('mecShade', 'D8D2C4')
+    gold, black = mat('mecGold', 'D6A73A'), mat('mecKiswa', '17171A')
+    cyl('court', 1.15, 0.12, (0, 0, 0.06), marble, 40)
+    cyl('ring', 0.62, 0.005, (0, 0, 0.125), shade, 40)
+    # Arcade around the court: a low colonnade with little domes.
+    for i in range(16):
+        a = math.radians(i * 22.5)
+        x, y = math.cos(a) * 1.02, math.sin(a) * 1.02
+        box('arch', (0.2, 0.08, 0.2), (x, y, 0.22), shade, 0.01, rot=(0, 0, i * 22.5 + 90))
+        ball('adome', 0.05, (x, y, 0.33), marble)
+    # Minarets around the arcade, none in front of the Kaaba.
+    for i in range(4):
+        a = math.radians(i * 90)
+        x, y = math.cos(a) * 1.02, math.sin(a) * 1.02
+        cyl('minaret', 0.045, 1.0, (x, y, 0.62), marble, 12)
+        cyl('balcony', 0.07, 0.04, (x, y, 0.92), shade, 12)
+        cone('mtop', 0.05, 0.2, (x, y, 1.22), gold, verts=10)
+    # The Kaaba (a little wider than deep), its gold band and door.
+    w, d, h = 0.42, 0.36, 0.48
+    box('kaaba', (w, d, h), (0, 0, 0.12 + h / 2), black, 0.01)
+    box('band', (w + 0.01, d + 0.01, 0.05), (0, 0, 0.12 + h * 0.72), gold, 0.005)
+    box('door', (0.09, 0.012, 0.16), (0.08, -d / 2 - 0.004, 0.12 + 0.16), gold, 0.004)
+    box('plinth', (w + 0.04, d + 0.04, 0.03), (0, 0, 0.135), shade, 0.005)
+    # Pilgrims in white, circling.
+    for i in range(14):
+        a = math.radians(i * 360 / 14 + 7)
+        r = 0.42 + 0.08 * (i % 2)
+        cyl('pilgrim', 0.025, 0.08, (math.cos(a) * r, math.sin(a) * r, 0.165), mat('mecWhite', 'FFFFFF'), 8)
+
+
 def agra():
     marble, shade = mat('tajMarble', 'F7F3EC'), mat('tajShade', 'DCD3C6')
     base('B9D19A')
@@ -356,14 +389,18 @@ BUILDS = {
     'landmark_london': london, 'landmark_moscow': moscow, 'landmark_dubai': dubai, 'landmark_agra': agra,
     'landmark_beijing': beijing, 'landmark_cape_town': cape_town, 'landmark_antarctica': antarctica,
     'landmark_machu_picchu': machu_picchu, 'landmark_mexico': mexico, 'landmark_san_francisco': san_francisco,
+    'landmark_mecca': mecca,
     'plane': plane, 'bucket': bucket, 'basket': basket,
 }
 
 
 def main():
-    out = sys.argv[sys.argv.index('--') + 1]
+    args = sys.argv[sys.argv.index('--') + 1:]
+    out, only = args[0], (args[1] if len(args) > 1 else '')
     os.makedirs(out, exist_ok=True)
     for name, build in BUILDS.items():
+        if not name.startswith(only):
+            continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         _mats.clear()
         build()

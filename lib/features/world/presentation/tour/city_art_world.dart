@@ -14,6 +14,8 @@ extension CityArtWorld on CityArt {
         _dubai();
       case 'agra':
         _agra();
+      case 'mecca':
+        _mecca();
       case 'beijing':
         _beijing();
       case 'cape_town':
@@ -212,6 +214,80 @@ extension CityArtWorld on CityArt {
     }
     _poly([Offset(b.dx - 3, y), Offset(b.dx, y - hgt * 0.18), Offset(b.dx + 3, y)], const Color(0xFFD3DCE3));
     if (night) c.drawCircle(Offset(b.dx, y - hgt * 0.18), 3 + math.sin(t * 4), fill(const Color(0xFFFF5A4A)));
+  }
+
+  // ------------------------------------------------------------- Mecca
+
+  // Rocky hills and the clock tower far off, the white arcades and minarets
+  // of the Grand Mosque, and the Kaaba on the marble court with pilgrims
+  // circling it.
+  void _mecca() {
+    ridge(horizon - 30, 70, const Color(0xFF8A7A6A), 0.55, seed: 6, freq: 0.6);
+    ridge(horizon - 16, 40, const Color(0xFFA08A72), 0.4, seed: 11, freq: 0.9);
+    // The clock tower.
+    const tower = Color(0xFFD9CFBE);
+    final ct = Rect.fromLTWH(w * 0.8, horizon - 230, 40, 230);
+    _box(ct, haze(tower, 0.3));
+    final face = Offset(ct.center.dx, ct.top + 26);
+    c.drawCircle(face, 14, fill(tone(night ? const Color(0xFFBFE7C2) : const Color(0xFFF4EEDC))));
+    c.drawCircle(face, 14, stroke(tone(const Color(0xFF3F7A55)), 2));
+    _poly([Offset(ct.left + 6, ct.top), Offset(ct.center.dx, ct.top - 70), Offset(ct.right - 6, ct.top)],
+        haze(const Color(0xFFC9B27A), 0.3));
+    c.drawLine(Offset(ct.center.dx, ct.top - 70), Offset(ct.center.dx, ct.top - 90),
+        stroke(tone(const Color(0xFFE0B040)), 2.5));
+    // The arcades: a long white band of arches.
+    const marble = Color(0xFFF4F1EA);
+    final arcade = Rect.fromLTWH(0, horizon - 54, w, 56);
+    _box(arcade, marble, dark: 0.12);
+    for (var x = 6.0; x < w; x += 18) {
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, arcade.top + 18, 11, 30), const Radius.circular(5.5)),
+          fill(tone(night ? const Color(0xFFFFE6A8) : const Color(0xFFCFC6B6))));
+    }
+    // Minarets with gold tips.
+    for (final x in [0.08, 0.3, 0.7, 0.92]) {
+      final m = Rect.fromLTWH(w * x - 6, horizon - 170, 12, 120);
+      _box(m, marble, dark: 0.18);
+      for (final y in [m.top + 28, m.top + 70]) {
+        c.drawRect(Rect.fromLTWH(m.left - 3, y, m.width + 6, 5), fill(tone(const Color(0xFFDDD5C6))));
+      }
+      _poly([Offset(m.left, m.top), Offset(m.center.dx, m.top - 26), Offset(m.right, m.top)], const Color(0xFFE0B040));
+    }
+    // The marble court.
+    _ground(const Color(0xFFF7F4EE), const Color(0xFFE4DED2));
+    final court = Offset(w * 0.5, horizon + (ground - horizon) * 0.42);
+    final ring = Rect.fromCenter(center: court, width: w * 0.8, height: (ground - horizon) * 0.55);
+    c.drawOval(ring, stroke(tone(const Color(0xFFDAD2C2)), 2));
+    // The Kaaba: black kiswa, the gold band and the door.
+    const k = 1.0;
+    final front = Rect.fromLTWH(court.dx - 46 * k, court.dy - 84 * k, 64 * k, 84 * k);
+    final sidePath = Path()
+      ..addPolygon([front.topRight, front.topRight + Offset(30 * k, -14 * k), front.bottomRight + Offset(30 * k, -14 * k),
+          front.bottomRight], true);
+    final top = Path()
+      ..addPolygon([front.topLeft, front.topLeft + Offset(30 * k, -14 * k), front.topRight + Offset(30 * k, -14 * k),
+          front.topRight], true);
+    c.drawRect(front, fill(const Color(0xFF1C1C20)));
+    c.drawPath(sidePath, fill(const Color(0xFF0F0F12)));
+    c.drawPath(top, fill(const Color(0xFF2A2A30)));
+    const gold = Color(0xFFD6A73A);
+    final band = front.top + 20 * k;
+    c.drawRect(Rect.fromLTWH(front.left, band, front.width, 8 * k), fill(gold));
+    c.drawPath(
+        Path()
+          ..addPolygon([Offset(front.right, band), Offset(front.right + 30 * k, band - 14 * k),
+              Offset(front.right + 30 * k, band - 6 * k), Offset(front.right, band + 8 * k)], true),
+        fill(shade(gold, 0.25)));
+    c.drawRect(Rect.fromLTWH(front.right - 22 * k, front.bottom - 46 * k, 13 * k, 30 * k), fill(gold));
+    // Pilgrims in white, slowly circling (counter-clockwise), the near ones
+    // drawn in front of the Kaaba.
+    for (var i = 0; i < 46; i++) {
+      final a = -t * 0.05 + i * math.pi * 2 / 46 + (i % 3) * 0.04;
+      final r = 0.32 + (i % 4) * 0.035;
+      final p = court + Offset(math.cos(a) * w * r, math.sin(a) * (ground - horizon) * r * 0.62 - 6);
+      c.drawCircle(p, 2.6, fill(Colors.white));
+      c.drawCircle(p - const Offset(0, 4), 1.8, fill(tone(const Color(0xFF8A6A50))));
+    }
+    birds(4, y0: 0.16);
   }
 
   // ------------------------------------------------------------- Agra

@@ -39,6 +39,7 @@ const airports = <Airport>[
   Airport('amsterdam', 'Amsterdam', 'Amsterdam', '🌷', 52.37, 4.90),
   Airport('barcelona', 'Barselona', 'Barcelona', '⛪', 41.39, 2.17),
   Airport('cairo', 'Kahire', 'Cairo', '🐪', 30.04, 31.24),
+  Airport('mecca', 'Mekke', 'Mecca', '🕋', 21.42, 39.83),
   Airport('dubai', 'Dubai', 'Dubai', '🏙️', 25.20, 55.27),
   Airport('delhi', 'Delhi', 'Delhi', '🛕', 28.61, 77.21),
   Airport('bangkok', 'Bangkok', 'Bangkok', '🛺', 13.76, 100.50),
@@ -182,6 +183,19 @@ class RoomRules {
       progress: 1,
       finished: true,
     );
+  }
+
+  /// Minutes of the focus blocks fully finished by [now]: what someone who
+  /// leaves early still earns (the block they walk out of does not count).
+  static int finishedFocusMinutes(List<Segment> plan, DateTime startedAt, DateTime now) {
+    final elapsed = now.difference(startedAt);
+    var acc = Duration.zero, done = 0;
+    for (final s in plan) {
+      acc += Duration(minutes: s.minutes);
+      if (acc > elapsed) break;
+      if (s.focus) done += s.minutes;
+    }
+    return done;
   }
 
   /// Focus minutes already behind us (what a leaver studied).

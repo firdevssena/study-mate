@@ -33,9 +33,9 @@
     "skin": {
      "asset": "assets/wardrobe/cabin/0_skin.png",
      "rect": [
-      0.21833,
+      0.21667,
       0.4619,
-      0.065,
+      0.06667,
       0.09333
      ]
     },
@@ -163,6 +163,42 @@
       0.49143,
       0.02667,
       0.02286
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/0_desk_laptop.png",
+     "rect": [
+      0.19583,
+      0.52095,
+      0.04583,
+      0.04286
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/0_desk_notebook.png",
+     "rect": [
+      0.19917,
+      0.53238,
+      0.03917,
+      0.02952
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/0_desk_tablet.png",
+     "rect": [
+      0.20333,
+      0.53619,
+      0.03917,
+      0.02667
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/0_desk_book.png",
+     "rect": [
+      0.19667,
+      0.53143,
+      0.04917,
+      0.03429
      ]
     }
    }
@@ -315,6 +351,42 @@
       0.54667,
       0.02667,
       0.02381
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/1_desk_laptop.png",
+     "rect": [
+      0.2875,
+      0.57619,
+      0.0425,
+      0.04
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/1_desk_notebook.png",
+     "rect": [
+      0.29083,
+      0.58857,
+      0.03917,
+      0.02667
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/1_desk_tablet.png",
+     "rect": [
+      0.29417,
+      0.59238,
+      0.03583,
+      0.02286
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/1_desk_book.png",
+     "rect": [
+      0.28833,
+      0.58667,
+      0.0425,
+      0.03048
      ]
     }
    }
@@ -477,6 +549,42 @@
       0.02583,
       0.02381
      ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/2_desk_laptop.png",
+     "rect": [
+      0.34333,
+      0.61048,
+      0.04583,
+      0.0419
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/2_desk_notebook.png",
+     "rect": [
+      0.3475,
+      0.62286,
+      0.03833,
+      0.02762
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/2_desk_tablet.png",
+     "rect": [
+      0.35,
+      0.62571,
+      0.04,
+      0.02571
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/2_desk_book.png",
+     "rect": [
+      0.345,
+      0.6219,
+      0.0475,
+      0.03238
+     ]
     }
    }
   },
@@ -498,9 +606,9 @@
     "skin": {
      "asset": "assets/wardrobe/cabin/3_skin.png",
      "rect": [
-      0.45667,
+      0.455,
       0.60667,
-      0.065,
+      0.06667,
       0.09333
      ]
     },
@@ -638,6 +746,42 @@
       0.02583,
       0.02381
      ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/3_desk_laptop.png",
+     "rect": [
+      0.435,
+      0.66571,
+      0.04583,
+      0.0419
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/3_desk_notebook.png",
+     "rect": [
+      0.4375,
+      0.67714,
+      0.03917,
+      0.02952
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/3_desk_tablet.png",
+     "rect": [
+      0.44167,
+      0.68095,
+      0.03917,
+      0.02571
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/3_desk_book.png",
+     "rect": [
+      0.435,
+      0.67619,
+      0.04917,
+      0.03429
+     ]
     }
    }
   },
@@ -662,7 +806,7 @@
       0.35,
       0.3819,
       0.06667,
-      0.08
+      0.08095
      ]
     },
     "top": {
@@ -789,6 +933,42 @@
       0.41048,
       0.02667,
       0.02381
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/4_desk_laptop.png",
+     "rect": [
+      0.34083,
+      0.44762,
+      0.02333,
+      0.03333
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/4_desk_notebook.png",
+     "rect": [
+      0.34083,
+      0.45238,
+      0.02333,
+      0.02667
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/4_desk_tablet.png",
+     "rect": [
+      0.34083,
+      0.45619,
+      0.0225,
+      0.02381
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/4_desk_book.png",
+     "rect": [
+      0.34083,
+      0.45048,
+      0.02417,
+      0.03238
      ]
     }
    }
@@ -963,10 +1143,10 @@
     "skin": {
      "asset": "assets/wardrobe/cabin/6_skin.png",
      "rect": [
-      0.49833,
+      0.49667,
       0.47048,
-      0.065,
-      0.07619
+      0.06667,
+      0.08095
      ]
     },
     "top": {
@@ -1102,6 +1282,42 @@
       0.49905,
       0.02583,
       0.02381
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/6_desk_laptop.png",
+     "rect": [
+      0.4875,
+      0.53714,
+      0.02333,
+      0.03333
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/6_desk_notebook.png",
+     "rect": [
+      0.4875,
+      0.5419,
+      0.02333,
+      0.02571
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/6_desk_tablet.png",
+     "rect": [
+      0.4875,
+      0.54476,
+      0.02333,
+      0.02476
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/6_desk_book.png",
+     "rect": [
+      0.4875,
+      0.54095,
+      0.02417,
+      0.03048
      ]
     }
    }
@@ -1264,6 +1480,42 @@
       0.02667,
       0.02286
      ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/7_desk_laptop.png",
+     "rect": [
+      0.57917,
+      0.59238,
+      0.03417,
+      0.03524
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/7_desk_notebook.png",
+     "rect": [
+      0.57917,
+      0.59619,
+      0.03083,
+      0.02952
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/7_desk_tablet.png",
+     "rect": [
+      0.57917,
+      0.6,
+      0.035,
+      0.02667
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/7_desk_book.png",
+     "rect": [
+      0.57917,
+      0.59524,
+      0.03833,
+      0.03429
+     ]
     }
    }
   },
@@ -1415,6 +1667,42 @@
       0.32952,
       0.02667,
       0.02381
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/8_desk_laptop.png",
+     "rect": [
+      0.47333,
+      0.36667,
+      0.02417,
+      0.03429
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/8_desk_notebook.png",
+     "rect": [
+      0.47333,
+      0.37143,
+      0.02333,
+      0.02667
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/8_desk_tablet.png",
+     "rect": [
+      0.47333,
+      0.37524,
+      0.02333,
+      0.02381
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/8_desk_book.png",
+     "rect": [
+      0.47333,
+      0.37048,
+      0.02417,
+      0.03143
      ]
     }
    }
@@ -1729,6 +2017,42 @@
       0.02667,
       0.02381
      ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/10_desk_laptop.png",
+     "rect": [
+      0.62083,
+      0.45619,
+      0.02333,
+      0.03333
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/10_desk_notebook.png",
+     "rect": [
+      0.62083,
+      0.46095,
+      0.02333,
+      0.02667
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/10_desk_tablet.png",
+     "rect": [
+      0.62083,
+      0.46476,
+      0.02333,
+      0.02381
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/10_desk_book.png",
+     "rect": [
+      0.62083,
+      0.46,
+      0.02417,
+      0.03143
+     ]
     }
    }
   },
@@ -1889,6 +2213,42 @@
       0.47429,
       0.02667,
       0.02381
+     ]
+    },
+    "desk_laptop": {
+     "asset": "assets/wardrobe/cabin/11_desk_laptop.png",
+     "rect": [
+      0.71167,
+      0.51143,
+      0.035,
+      0.03524
+     ]
+    },
+    "desk_notebook": {
+     "asset": "assets/wardrobe/cabin/11_desk_notebook.png",
+     "rect": [
+      0.7125,
+      0.51619,
+      0.03083,
+      0.02857
+     ]
+    },
+    "desk_tablet": {
+     "asset": "assets/wardrobe/cabin/11_desk_tablet.png",
+     "rect": [
+      0.7125,
+      0.52,
+      0.035,
+      0.02571
+     ]
+    },
+    "desk_book": {
+     "asset": "assets/wardrobe/cabin/11_desk_book.png",
+     "rect": [
+      0.7125,
+      0.51429,
+      0.03833,
+      0.03429
      ]
     }
    }

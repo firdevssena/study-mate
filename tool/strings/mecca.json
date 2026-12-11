@@ -1,0 +1,24 @@
+{
+  "greetingMecca": {
+    "en": "As-salamu alaykum", "tr": "Esselamü aleyküm", "de": "As-salamu alaikum", "es": "As-salamu alaikum",
+    "fr": "As-salam alaykoum", "it": "As-salamu alaykum", "pt": "As-salamu alaikum", "ru": "Ас-саляму алейкум",
+    "ar": "السلام عليكم", "hi": "अस्सलाम अलैकुम", "id": "Assalamualaikum", "ja": "アッサラーム・アライクム",
+    "ko": "앗살라무 알라이쿰", "zh": "愿你平安"
+  },
+  "factMecca": {
+    "en": "Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque.",
+    "tr": "Her yıl milyonlarca hacı, Mescid-i Haram'ın kalbindeki Kâbe'yi tavaf eder.",
+    "de": "Jedes Jahr umrunden Millionen Pilger die Kaaba im Herzen der Großen Moschee.",
+    "es": "Cada año millones de peregrinos rodean la Kaaba, en el corazón de la Gran Mezquita.",
+    "fr": "Chaque année, des millions de pèlerins tournent autour de la Kaaba, au cœur de la Grande Mosquée.",
+    "it": "Ogni anno milioni di pellegrini girano attorno alla Kaaba, nel cuore della Grande Moschea.",
+    "pt": "Todos os anos, milhões de peregrinos circundam a Caaba, no coração da Grande Mesquita.",
+    "ru": "Каждый год миллионы паломников обходят Каабу в сердце Заповедной мечети.",
+    "ar": "يطوف ملايين الحجاج كل عام حول الكعبة المشرفة في قلب المسجد الحرام.",
+    "hi": "हर साल लाखों हाजी मस्जिद अल-हराम के बीच स्थित काबा की परिक्रमा करते हैं।",
+    "id": "Setiap tahun jutaan jemaah bertawaf mengelilingi Kakbah di jantung Masjidilharam.",
+    "ja": "毎年何百万人もの巡礼者が、聖なるモスクの中心にあるカアバの周りを巡ります。",
+    "ko": "매년 수백만 명의 순례자가 대모스크 한가운데 있는 카바 주위를 돕니다.",
+    "zh": "每年都有数百万朝觐者在禁寺中心环绕天房而行。"
+  }
+}

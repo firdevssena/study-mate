@@ -152,6 +152,16 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       );
       if (ok != true) return;
       _leaving = true;
+      // Rounds already finished are kept: they count in the stats.
+      final kept = RoomRules.finishedFocusMinutes(room.plan, room.startedAt!, now);
+      if (kept > 0) {
+        await ref.read(progressServiceProvider).recordCompletedFocus(
+              sessionId: 'room-${room.code}-${room.startedAt!.millisecondsSinceEpoch}-done',
+              startedAt: room.startedAt!,
+              endedAt: now,
+              plannedSeconds: kept * 60,
+            );
+      }
       // Only the person who leaves pays: their own newest plant wilts.
       await ref
           .read(progressServiceProvider)
@@ -162,7 +172,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
             startedAt: room.startedAt!,
             endedAt: now,
             plannedSeconds: RoomRules.focusMinutesOf(room.plan) * 60,
-            penalize: true,
+            penalize: kept == 0, // what was just built stays green
           );
       // Out of the plane: a short skydive on the way down.
       if (flight && mounted) {
@@ -196,6 +206,12 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     }
     final flight = room.kind == RoomKind.flight;
     final focusing = clock.segment?.focus ?? true;
+    final ValueChanged<int>? onSit = room.me == null || room.me!.status == MemberStatus.left
+        ? null
+        : (seat) {
+            HapticFeedback.selectionClick();
+            _service.sit(room.code, seat);
+          };
     final title = flight
         ? '${room.from!.emoji} ${room.from!.name(context.lang)} → ${room.to!.emoji} ${room.to!.name(context.lang)}'
         : '☕ ${room.title ?? l.cafeCardTitle}';
@@ -239,19 +255,15 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                           map:
                               ref.watch(tourMapProvider).value ??
                               const TourMap(),
+                          onSit: onSit,
                         )
                       : _CafeRoom(
                           room: room,
                           focusing: focusing,
-                          onSit: room.me == null || room.me!.status == MemberStatus.left
-                              ? null
-                              : (seat) {
-                                  HapticFeedback.selectionClick();
-                                  _service.sit(room.code, seat);
-                                },
+                          onSit: onSit,
                         ),
                 ),
-                if (!flight && room.me != null)
+                if (room.me != null)
                   _DeskPicker(
                     desk: room.me!.desk,
                     onPick: (d) {
@@ -408,7 +420,7 @@ class _CafeRoom extends StatelessWidget {
   final bool focusing;
   final String dir;
 
-  /// Tapping a free chair moves me there (café only).
+  /// Tapping a free seat moves me there.
   final ValueChanged<int>? onSit;
 
   /// Flight progress (0–1): tints the sky outside the cabin windows.
@@ -970,10 +982,11 @@ class _Seat extends StatelessWidget {
 /// The route strip on top and the cut-away cabin with everyone in their
 /// seats below.
 class _Cabin extends StatelessWidget {
-  const _Cabin({required this.room, required this.clock, required this.map});
+  const _Cabin({required this.room, required this.clock, required this.map, this.onSit});
   final Room room;
   final RoomClock clock;
   final TourMap map;
+  final ValueChanged<int>? onSit;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -996,6 +1009,7 @@ class _Cabin extends StatelessWidget {
           focusing: clock.segment?.focus ?? true,
           dir: 'cabin',
           progress: clock.progress,
+          onSit: onSit,
         ),
       ),
     ],

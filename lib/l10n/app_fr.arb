@@ -457,5 +457,7 @@
   "deskNotebook": "Cahier",
   "deskTablet": "Tablette",
   "deskBook": "Livre",
-  "pickSeat": "Touche une chaise libre pour t’y asseoir"
+  "pickSeat": "Touche une chaise libre pour t’y asseoir",
+  "greetingMecca": "As-salam alaykoum",
+  "factMecca": "Chaque année, des millions de pèlerins tournent autour de la Kaaba, au cœur de la Grande Mosquée."
 }

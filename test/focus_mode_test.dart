@@ -79,7 +79,7 @@ void main() {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': 'fruit_garden'});
+    SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': 'town'});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -107,7 +107,7 @@ void main() {
     await tester.tap(find.text('Başlat'));
     await settle(4);
     expect(find.byType(FocusModeScreen), findsOneWidget);
-    expect(find.text('Büyüyor: Elma'), findsOneWidget);
+    expect(find.text('Büyüyor: Ev'), findsOneWidget);
     expect(find.text('25:00'), findsOneWidget);
 
     // The speaker opens the sound picker; the choice is remembered.

@@ -964,5 +964,7 @@
   "deskNotebook": "Notebook",
   "deskTablet": "Tablet",
   "deskBook": "Book",
-  "pickSeat": "Tap an empty chair to sit there"
+  "pickSeat": "Tap an empty chair to sit there",
+  "greetingMecca": "As-salamu alaykum",
+  "factMecca": "Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque."
 }

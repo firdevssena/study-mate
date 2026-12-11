@@ -43,12 +43,18 @@ void main() {
     expect(catalog.themeById('seasons'), isNotNull, reason: 'old data still resolves');
     expect(catalog.themeById('seasons')!.hidden, isTrue);
     expect(catalog.visibleThemes.map((t) => t.id), isNot(contains('seasons')));
-    expect(catalog.visibleThemes, hasLength(6));
+    expect(catalog.visibleThemes, hasLength(5));
+  });
+
+  test('Meyve Bahçesi is retired too: its people move to the World Tour', () {
+    expect(catalog.themeById('fruit_garden')!.hidden, isTrue);
+    expect(catalog.visibleThemes.map((t) => t.id), isNot(contains('fruit_garden')));
+    expect(catalog.replacementFor('fruit_garden'), 'countries');
   });
 
   test('who moves where', () {
-    expect(catalog.replacementFor('seasons'), 'fruit_garden');
-    expect(catalog.replacementFor('no_such_theme'), 'fruit_garden');
+    expect(catalog.replacementFor('seasons'), 'countries');
+    expect(catalog.replacementFor('no_such_theme'), 'countries');
     expect(catalog.replacementFor('town'), isNull);
     expect(catalog.replacementFor(null), isNull, reason: 'onboarding handles that');
   });
@@ -95,9 +101,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
 
-    expect(prefs.getString('game.themeId'), 'fruit_garden');
+    expect(prefs.getString('game.themeId'), 'countries');
     expect(find.textContaining('"Mevsimler" dünyası kaldırıldı'), findsOneWidget);
-    expect(find.textContaining('Meyve Bahçesi'), findsWidgets);
+    expect(find.textContaining('Dünya Turu'), findsWidgets);
 
     // Nothing was deleted: minutes and coins still count.
     final (sessions, coins, plants) = (await tester.runAsync(() async => (

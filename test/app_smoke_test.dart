@@ -64,7 +64,7 @@ void main() {
 
       // Onboarding: pick the first theme.
       expect(find.text(lang == 'tr' ? 'Dünyanı seç' : 'Choose your world'), findsOneWidget);
-      await tester.tap(find.text(lang == 'tr' ? 'Meyve Bahçesi' : 'Fruit Garden'));
+      await tester.tap(find.text(lang == 'tr' ? 'Dünya Turu' : 'World Tour'));
       await tester.pump();
       await tester.tap(find.text(lang == 'tr' ? 'Devam' : 'Continue'));
       for (var i = 0; i < 5; i++) {

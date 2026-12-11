@@ -128,7 +128,8 @@ SPRITES = [
     ('space_station/ambient/asteroid_3.png', 130, {'in': SPACE + 'rock_largeA.glb', 'mono': ('3B3633', 'B3A89C')}),
     *[(f'countries/landmark_{c}.png', 200, {'in': f'custom/landmark_{c}.glb'})
       for c in ['istanbul', 'paris', 'rome', 'tokyo', 'cairo', 'new_york', 'rio', 'sydney', 'london', 'moscow',
-                'dubai', 'agra', 'beijing', 'cape_town', 'antarctica', 'machu_picchu', 'mexico', 'san_francisco']],
+                'dubai', 'agra', 'beijing', 'cape_town', 'antarctica', 'machu_picchu', 'mexico', 'san_francisco',
+                'mecca']],
     ('countries/plane.png', 160, {'in': 'custom/plane.glb', 'view': 'top', 'turn': 135}),
     ('fruit_garden/sign.png', 120, {'in': NATURE + 'sign.glb'}),
     ('fruit_garden/sprout.png', 90, {'in': NATURE + 'crops_leafsStageA.glb'}),

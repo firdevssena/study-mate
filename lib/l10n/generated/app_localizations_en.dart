@@ -1575,4 +1575,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickSeat => 'Tap an empty chair to sit there';
+
+  @override
+  String get greetingMecca => 'As-salamu alaykum';
+
+  @override
+  String get factMecca =>
+      'Every year millions of pilgrims walk around the Kaaba, at the heart of the Grand Mosque.';
 }

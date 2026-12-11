@@ -129,17 +129,14 @@ def suite(x, y, side):
 
 
 def table_things(x, y, i):
-    ty = y - 0.27
-    z = TABLE_Z + 0.013
-    if i % 3 == 0:
-        box((0.16, 0.11, 0.01), (x, ty, z + 0.006), mat('laptop', 'B9C0C6'), 0.004)
-        box((0.16, 0.01, 0.11), (x, ty - 0.055, z + 0.06), mat('laptop', 'B9C0C6'), 0.004)
-    elif i % 3 == 1:
-        box((0.15, 0.11, 0.012), (x, ty, z + 0.006), mat('book', ['B8613A', '4A7559', '3A6EA5'][i % 3]), 0.003)
-        box((0.14, 0.1, 0.01), (x + 0.005, ty, z + 0.016), mat('paper', 'FBF8F2'), 0.002)
-    else:
-        box((0.12, 0.09, 0.008), (x - 0.02, ty, z + 0.004), mat('notebook', 'E3C770'), 0.003)
-    cyl(0.026, 0.05, (x + 0.11, ty + 0.03, z + 0.025), mat('cupWhite', 'F6F2EA'))
+    """Only a cup stays on the table: what each person studies with (laptop,
+    notebook, tablet or book) is a layer of their own, picked in the app."""
+    cyl(0.026, 0.05, (x + 0.12, y - 0.24, TABLE_Z + 0.038), mat('cupWhite', 'F6F2EA'))
+
+
+def desk(kind, x, y):
+    """The chosen study thing on the table in front of a suite."""
+    return cafe.desk(kind, x - 0.03, y - 0.09, -1)
 
 
 def build(s):
@@ -173,7 +170,13 @@ def cabin_lights(s):
     s.collection.objects.link(o)
 
 
+def frame():
+    """The cabin keeps its own, closer camera (the café grew bigger)."""
+    cafe.W, cafe.H, cafe.ROOM = 1200, 1050, 3.4
+
+
 def main():
+    frame()
     s, _ = cafe.setup()
     build(s)
     scenery = [o for o in s.objects if o.type in ('MESH', 'FONT')]

@@ -1568,4 +1568,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pickSeat => 'Oturmak için boş bir sandalyeye dokun';
+
+  @override
+  String get greetingMecca => 'Esselamü aleyküm';
+
+  @override
+  String get factMecca =>
+      'Her yıl milyonlarca hacı, Mescid-i Haram\'ın kalbindeki Kâbe\'yi tavaf eder.';
 }

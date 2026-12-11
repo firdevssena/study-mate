@@ -14,7 +14,8 @@ import '../../progress/application/progress_service.dart';
 import '../domain/stats.dart';
 
 final statsProvider = FutureProvider<StudyStats>((ref) async {
-  // Recompute whenever progress changes (a session was saved).
+  // Recompute whenever progress changes (a session was saved). The screen
+  // also refreshes it when the app comes back, so "today" rolls over.
   await ref.watch(progressProvider.future);
   final rows = await ref.read(databaseProvider).completedFocusSessions();
   return StudyStats.compute([
@@ -23,11 +24,42 @@ final statsProvider = FutureProvider<StudyStats>((ref) async {
   ], ref.read(clockProvider)());
 });
 
+/// Recomputes the stats when the app comes back to the front, so a day that
+/// ended while it sat in the background shows as a new day.
+class _RefreshOnResume extends ConsumerStatefulWidget {
+  const _RefreshOnResume({required this.child});
+  final Widget child;
+
+  @override
+  ConsumerState<_RefreshOnResume> createState() => _RefreshOnResumeState();
+}
+
+class _RefreshOnResumeState extends ConsumerState<_RefreshOnResume> {
+  late final AppLifecycleListener _life;
+
+  @override
+  void initState() {
+    super.initState();
+    _life = AppLifecycleListener(onResume: () => ref.invalidate(statsProvider));
+  }
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => _RefreshOnResume(child: _build(context, ref));
+
+  Widget _build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final stats = ref.watch(statsProvider);
     final today = ref.read(clockProvider)();

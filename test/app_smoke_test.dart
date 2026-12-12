@@ -85,8 +85,8 @@ void main() {
       expect(find.text(lang == 'tr' ? 'Duraklat' : 'Pause'), findsOneWidget);
 
       for (final tab in lang == 'tr'
-          ? ['Dünyam', 'İstatistik', 'Ayarlar']
-          : ['My World', 'Stats', 'Settings']) {
+          ? ['İstatistik', 'Ayarlar']
+          : ['Stats', 'Settings']) {
         await tester.tap(find.text(tab).last);
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
         await tester.pump(const Duration(milliseconds: 300));

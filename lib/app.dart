@@ -88,6 +88,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             ChatScreen(friendId: state.pathParameters['id']!),
       ),
+      // Opened from the focus screen: renovating, building, other worlds.
+      GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
       GoRoute(
         path: '/themes',
         builder: (_, _) => const ThemePickerScreen(isOnboarding: false),
@@ -98,11 +100,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(path: '/focus', builder: (_, _) => const FocusScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
             ],
           ),
           StatefulShellBranch(
@@ -192,11 +189,6 @@ class _HomeShell extends StatelessWidget {
             icon: Icons.timer_outlined,
             selectedIcon: Icons.timer,
             label: l.tabFocus,
-          ),
-          FloatingNavItem(
-            icon: Icons.park_outlined,
-            selectedIcon: Icons.park,
-            label: l.tabWorld,
           ),
           FloatingNavItem(
             icon: Icons.groups_outlined,

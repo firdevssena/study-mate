@@ -331,7 +331,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                   children: [
                     if (progress != null)
                       Flexible(
-                        flex: 6,
+                        flex: 100,
                         child: _ThemePill(
                           label:
                               '${progress.theme.emoji} ${progress.theme.name.of(context.lang)}',
@@ -358,6 +358,21 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                       ),
                     ],
                     const Spacer(),
+                    if (active == null) ...[
+                      const SizedBox(width: 8),
+                      Material(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.surface.withValues(alpha: 0.92),
+                        shape: const StadiumBorder(),
+                        elevation: 2,
+                        child: IconButton(
+                          tooltip: l.tabWorld,
+                          icon: const Icon(Icons.park_rounded),
+                          onPressed: () => context.push('/world'),
+                        ),
+                      ),
+                    ],
                     const SizedBox(width: 8),
                     const AccountBadge(),
                   ],

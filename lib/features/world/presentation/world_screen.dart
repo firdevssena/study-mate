@@ -236,6 +236,22 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               children: [
                 Row(
                   children: [
+                    if (context.canPop())
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: Material(
+                          color: cs.surface.withValues(alpha: 0.92),
+                          shape: const CircleBorder(),
+                          elevation: 2,
+                          child: IconButton(
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).backButtonTooltip,
+                            icon: const Icon(Icons.arrow_back_rounded),
+                            onPressed: () => context.pop(),
+                          ),
+                        ),
+                      ),
                     Expanded(
                       child: SizedBox(
                         height: 48,

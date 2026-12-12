@@ -148,6 +148,45 @@ def build(s):
     for i, (x, y) in enumerate(SEATS):
         suite(x, y, SIDE[i % 4])
         table_things(x, y, i)
+    details()
+
+
+def details():
+    """Finishing touches that leave the seats (and so the people) alone."""
+    walnut, brass = mat('walnut', '6B4A32', rough=0.45), mat('brass', 'C9A15A', rough=0.3)
+    # Reading-light buttons and row numbers under the bins.
+    for k, y in enumerate(ROWS):
+        for dy in (-0.12, 0.12):
+            cyl(0.018, 0.01, (-0.8, y + dy, 1.6), mat('readLed', 'FFF1D2', emit=3.0), 12)
+        box((0.005, 0.1, 0.05), (-0.666, y + 0.25, 1.86), mat('rowPlate', '3A3430'), 0.006)
+    # Bin doors: a brass latch on each and a soft cove light above.
+    for y in (-1.3, -0.73, -0.16, 0.41, 0.98, 1.55):
+        box((0.012, 0.12, 0.025), (-0.665, y, 1.88), brass, 0.006)
+        box((0.006, 0.005, 0.3), (-0.666, y + 0.26, 1.78), mat('binSeam', 'CFC4B4'), 0)
+    box((0.02, L, 0.012), (-0.67, 0, 1.95), mat('cove', 'FFD9A0', emit=2.5), 0)
+    # A folded blanket on every ottoman.
+    for x, y in SEATS:
+        box((0.22, 0.12, 0.035), (x, y - 0.62, 0.21), mat('blanket', 'A9B7C6'), 0.012)
+    # The bar: an orchid, glasses and a menu card.
+    cyl(0.04, 0.08, (0.32, H2 - 0.18, 0.56), mat('pot', 'F2EEE6'), 16)
+    cyl(0.006, 0.22, (0.32, H2 - 0.18, 0.71), mat('stem', '4F6B3A'), 6)
+    for k in range(4):
+        ball(0.025, (0.3 + k * 0.012, H2 - 0.2, 0.74 + k * 0.035), mat('orchid', 'F2C7D9'),
+             scale=(1, 0.5, 1))
+    for k in range(3):
+        cyl(0.018, 0.06, (0.62 + k * 0.06, H2 - 0.26, 0.55), mat('glass', 'D9EEF2', rough=0.05), 12)
+    box((0.08, 0.01, 0.12), (0.8, H2 - 0.2, 0.58), mat('menu', 'F7F1E4'), 0.004, rot=(-15, 0, 0))
+    # Brass sconces beside the screen and a warm wash on the bulkhead.
+    for sx in (0.18, 0.92):
+        cyl(0.03, 0.08, (sx, H2 - 0.04, 1.3), mat('sconce', 'FFE0A8', emit=2.5), 12)
+        box((0.012, 0.03, 0.05), (sx, H2 - 0.02, 1.24), brass, 0.004)
+    ld = bpy.data.lights.new('barWash', 'POINT')
+    ld.energy = 6
+    ld.color = (1, 0.78, 0.5)
+    o = bpy.data.objects.new('barWash', ld)
+    o.location = (0.55, H2 - 0.4, 1.2)
+    bpy.context.scene.collection.objects.link(o)
+    box((0.62, 0.02, 0.025), (0.55, H2 - 0.012, 1.3), walnut, 0.004)
 
 
 def cabin_lights(s):

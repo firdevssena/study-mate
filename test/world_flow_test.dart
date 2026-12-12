@@ -64,7 +64,11 @@ void main() {
       ],
       child: const StudyMateApp(),
     ));
-    await settle(50);
+    // The scene appears once its sprites are decoded (real async work).
+    final label = find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı');
+    for (var i = 0; i < 40 && label.evaluate().isEmpty; i++) {
+      await settle(5);
+    }
 
     expect(find.text('🏡 Kasaba Kur'), findsOneWidget);
     expect(find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı'), findsOneWidget);

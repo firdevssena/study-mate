@@ -613,6 +613,14 @@ class AmbientRules {
   static AmbientPose _sky(AmbientSpec s, int i, AmbientWorld w, double t) {
     final ps = w.perches;
     final tt = t + i * 1.7 + s.seed % 5;
+    if (ps.isEmpty) {
+      // Nowhere to land (a town with no fences or flowers yet): the flock
+      // just crosses the sky.
+      final q = (tt / (skyPeriod * 2)) % 1.0;
+      return AmbientPose(
+          spec: s, index: i, x: -0.1 + q * 1.2, y: 0.12 + 0.03 * i + 0.01 * math.sin(tt * 3),
+          act: AmbientAct.fly, dx: 1, k: (tt * 2) % 1.0);
+    }
     final n = (tt / skyPeriod).floor();
     final local = tt % skyPeriod;
     final from = ps[(s.seed + i + n) % ps.length];

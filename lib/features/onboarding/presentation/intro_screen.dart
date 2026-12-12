@@ -9,6 +9,7 @@ import '../../../core/l10n_x.dart';
 import '../../../core/widgets/polish.dart';
 
 /// First launch: three short pages on what the app is, then choosing a world.
+/// The art swipes on a deep backdrop; a cream sheet below holds the words.
 class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
 
@@ -42,19 +43,23 @@ class _IntroScreenState extends State<IntroScreen> {
       (const _CreaturesArt(), l.intro2Title, l.intro2Body),
       (const _CafeArt(), l.intro3Title, l.intro3Body),
     ];
-    final last = _page.round() == pages.length - 1;
-    // Each page has its own colors; they blend while swiping.
+    final current = _page.round().clamp(0, pages.length - 1);
+    final last = current == pages.length - 1;
+    // Each page has its own deep backdrop; they blend while swiping.
     const tints = [
-      [Color(0xFFBFE6D3), Color(0xFF8FD0B4), Color(0xFFA9CFF2)],
-      [Color(0xFFFFE0A8), Color(0xFFFFB997), Color(0xFFB8E0A0)],
-      [Color(0xFFE3D2FF), Color(0xFFF7B8CF), Color(0xFFFFD3A8)],
+      [Color(0xFF3A6B50), Color(0xFF24493A)],
+      [Color(0xFF2F5E6E), Color(0xFF1E3F4C)],
+      [Color(0xFF6B4A3A), Color(0xFF3F2B22)],
     ];
     final lo = _page.floor().clamp(0, tints.length - 1);
     final hi = (lo + 1).clamp(0, tints.length - 1);
     final k = (_page - lo).clamp(0.0, 1.0);
     final colors = [
-      for (var j = 0; j < 3; j++) Color.lerp(tints[lo][j], tints[hi][j], k)!,
+      for (var j = 0; j < 2; j++) Color.lerp(tints[lo][j], tints[hi][j], k)!,
     ];
+    const sheet = Color(0xFFFBF7F0);
+    const brand = Color(0xFF3A6B50);
+    final text = Theme.of(context).textTheme;
     return Scaffold(
       backgroundColor: colors.first,
       body: DecoratedBox(
@@ -67,108 +72,154 @@ class _IntroScreenState extends State<IntroScreen> {
         ),
         child: Stack(
           children: [
-            Positioned.fill(child: CustomPaint(painter: _Blobs(_page))),
-            SafeArea(
-              child: Column(
-                children: [
-                  Align(
+            Positioned.fill(child: CustomPaint(painter: _Glow(_page))),
+            Column(
+              children: [
+                SafeArea(
+                  bottom: false,
+                  child: Align(
                     alignment: Alignment.centerRight,
                     child: AnimatedOpacity(
                       opacity: last ? 0 : 1,
                       duration: const Duration(milliseconds: 200),
                       child: TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white.withValues(alpha: 0.85),
+                        ),
                         onPressed: last ? null : _finish,
                         child: Text(l.introSkip),
                       ),
                     ),
                   ),
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _pages,
-                      itemCount: pages.length,
-                      onPageChanged: (_) => HapticFeedback.selectionClick(),
-                      itemBuilder: (context, i) {
-                        final (art, title, body) = pages[i];
-                        // Parallax: the art drifts slower than the text.
-                        final offset = (_page - i).clamp(-1.0, 1.0);
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 28),
-                          child: Column(
-                            children: [
-                              Expanded(
-                                flex: 5,
-                                child: Transform.translate(
-                                  offset: Offset(offset * 60, 0),
-                                  child: Opacity(
-                                    opacity: (1 - offset.abs()).clamp(0.0, 1.0),
-                                    child: Center(child: art),
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                title,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium
-                                    ?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.ink,
-                                    ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                body,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context).textTheme.bodyLarge
-                                    ?.copyWith(
-                                      color: AppColors.ink.withValues(
-                                        alpha: 0.75,
-                                      ),
-                                      height: 1.45,
-                                    ),
-                              ),
-                              const Spacer(),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  _Dots(count: pages.length, page: _page),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
-                    child: PressableScale(
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            shape: const StadiumBorder(),
-                            textStyle: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          onPressed: last
-                              ? _finish
-                              : () => _pages.nextPage(
-                                  duration: const Duration(milliseconds: 420),
-                                  curve: Curves.easeOutCubic,
-                                ),
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 200),
-                            child: Text(
-                              last ? l.introStart : l.introNext,
-                              key: ValueKey(last),
+                ),
+                // The art swipes; the sheet below follows the page.
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pages,
+                    itemCount: pages.length,
+                    onPageChanged: (_) => HapticFeedback.selectionClick(),
+                    itemBuilder: (context, i) {
+                      final offset = (_page - i).clamp(-1.0, 1.0);
+                      return Transform.translate(
+                        offset: Offset(offset * 60, 0),
+                        child: Opacity(
+                          opacity: (1 - offset.abs()).clamp(0.0, 1.0),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: pages[i].$1,
                             ),
                           ),
                         ),
+                      );
+                    },
+                  ),
+                ),
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: sheet,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(32),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.18),
+                        blurRadius: 30,
+                        offset: const Offset(0, -6),
+                      ),
+                    ],
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(28, 26, 28, 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _Dots(count: pages.length, page: _page, color: brand),
+                          const SizedBox(height: 20),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 140),
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 260),
+                              transitionBuilder: (child, a) => FadeTransition(
+                                opacity: a,
+                                child: SlideTransition(
+                                  position: Tween(
+                                    begin: const Offset(0, 0.08),
+                                    end: Offset.zero,
+                                  ).animate(a),
+                                  child: child,
+                                ),
+                              ),
+                              child: Column(
+                                key: ValueKey(current),
+                                children: [
+                                  Text(
+                                    pages[current].$2,
+                                    textAlign: TextAlign.center,
+                                    style: text.headlineSmall?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.ink,
+                                      letterSpacing: -0.2,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Text(
+                                    pages[current].$3,
+                                    textAlign: TextAlign.center,
+                                    style: text.bodyLarge?.copyWith(
+                                      color: AppColors.ink.withValues(
+                                        alpha: 0.65,
+                                      ),
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          PressableScale(
+                            child: SizedBox(
+                              width: double.infinity,
+                              height: 56,
+                              child: FilledButton(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: brand,
+                                  foregroundColor: Colors.white,
+                                  shape: const StadiumBorder(),
+                                  textStyle: const TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                onPressed: last
+                                    ? _finish
+                                    : () => _pages.nextPage(
+                                        duration: const Duration(
+                                          milliseconds: 420,
+                                        ),
+                                        curve: Curves.easeOutCubic,
+                                      ),
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 200),
+                                  child: Text(
+                                    last ? l.introStart : l.introNext,
+                                    key: ValueKey(last),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -177,28 +228,48 @@ class _IntroScreenState extends State<IntroScreen> {
   }
 }
 
-/// Soft white circles that drift with the pages.
-class _Blobs extends CustomPainter {
-  _Blobs(this.page);
+/// A soft light behind the art and faint rings that drift with the pages.
+class _Glow extends CustomPainter {
+  _Glow(this.page);
   final double page;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final p = Paint()..color = Colors.white.withValues(alpha: 0.22);
-    final w = size.width, h = size.height;
-    canvas.drawCircle(Offset(w * 0.15 - page * 40, h * 0.12), w * 0.28, p);
-    canvas.drawCircle(Offset(w * 0.95 - page * 25, h * 0.38), w * 0.22, p);
-    canvas.drawCircle(Offset(w * 0.3 + page * 30, h * 0.92), w * 0.35, p);
+    final c = Offset(size.width / 2, size.height * 0.33);
+    final r = size.width * 0.7;
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0.16),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = Colors.white.withValues(alpha: 0.07);
+    for (var i = 1; i <= 3; i++) {
+      canvas.drawCircle(
+        c.translate(-page * 12 * i, 0),
+        size.width * (0.22 + 0.13 * i),
+        ring,
+      );
+    }
   }
 
   @override
-  bool shouldRepaint(_Blobs old) => old.page != page;
+  bool shouldRepaint(_Glow old) => old.page != page;
 }
 
 class _Dots extends StatelessWidget {
-  const _Dots({required this.count, required this.page});
+  const _Dots({required this.count, required this.page, required this.color});
   final int count;
   final double page;
+  final Color color;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -209,15 +280,11 @@ class _Dots extends StatelessWidget {
           () {
             final near = (1 - (page - i).abs()).clamp(0.0, 1.0);
             return Container(
-              width: 8 + 16 * near,
-              height: 8,
-              margin: const EdgeInsets.symmetric(horizontal: 4),
+              width: 7 + 17 * near,
+              height: 7,
+              margin: const EdgeInsets.symmetric(horizontal: 3),
               decoration: BoxDecoration(
-                color: Color.lerp(
-                  Colors.white.withValues(alpha: 0.7),
-                  AppColors.ink,
-                  near,
-                ),
+                color: Color.lerp(color.withValues(alpha: 0.2), color, near),
                 borderRadius: BorderRadius.circular(4),
               ),
             );
@@ -227,7 +294,7 @@ class _Dots extends StatelessWidget {
   );
 }
 
-/// Grows in with a little overshoot, then bobs gently.
+/// Eases in, then bobs gently.
 class _Bob extends StatefulWidget {
   const _Bob({required this.child, this.delay = 0, this.amplitude = 6});
   final Widget child;
@@ -241,11 +308,11 @@ class _Bob extends StatefulWidget {
 class _BobState extends State<_Bob> with TickerProviderStateMixin {
   late final AnimationController _in = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: const Duration(milliseconds: 700),
   );
   late final AnimationController _loop = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: 2200 + widget.delay),
+    duration: Duration(milliseconds: 2400 + widget.delay),
   );
 
   @override
@@ -273,12 +340,12 @@ class _BobState extends State<_Bob> with TickerProviderStateMixin {
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([_in, _loop]),
     builder: (context, child) {
-      final s = Curves.elasticOut.transform(_in.value);
-      final y = math.sin(_loop.value * math.pi) * widget.amplitude;
+      final s = Curves.easeOutBack.transform(_in.value);
+      final y = Curves.easeInOut.transform(_loop.value) * widget.amplitude;
       return Transform.translate(
-        offset: Offset(0, -y),
+        offset: Offset(0, -y + 24 * (1 - s)),
         child: Transform.scale(
-          scale: 0.2 + 0.8 * s,
+          scale: 0.9 + 0.1 * s,
           child: Opacity(opacity: _in.value.clamp(0, 1), child: child),
         ),
       );
@@ -293,78 +360,124 @@ class _LogoArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Bob(
     child: Container(
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: 0.12),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.25),
+          width: 1.5,
+        ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.sage.withValues(alpha: 0.35),
+            color: Colors.black.withValues(alpha: 0.25),
             blurRadius: 40,
-            offset: const Offset(0, 16),
+            offset: const Offset(0, 20),
           ),
         ],
       ),
-      child: Image.asset('assets/branding/logo.png', width: 220, height: 220),
+      child: Image.asset('assets/branding/logo.png', width: 190, height: 190),
     ),
   );
 }
 
+/// Three worlds fanned out like cards.
 class _CreaturesArt extends StatelessWidget {
   const _CreaturesArt();
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 300,
-    height: 240,
+  Widget build(BuildContext context) => const SizedBox(
+    width: 320,
+    height: 260,
     child: Stack(
+      alignment: Alignment.center,
       children: [
         Positioned(
-          left: 0,
-          right: 0,
-          bottom: 10,
-          child: Container(
-            height: 60,
-            decoration: BoxDecoration(
-              color: AppColors.sageLight.withValues(alpha: 0.5),
-              borderRadius: const BorderRadius.all(Radius.elliptical(150, 30)),
-            ),
-          ),
-        ),
-        const Positioned(
-          left: 10,
-          bottom: 30,
-          child: _Bob(
+          left: 6,
+          top: 44,
+          child: _Card(
             delay: 0,
-            child: _Sprite('assets/worlds/zoo/giraffe.png', 110),
+            angle: -0.16,
+            colors: [Color(0xFF8FD3E8), Color(0xFF3C8DB0)],
+            asset: 'assets/worlds/aquarium/turtle.png',
           ),
         ),
-        const Positioned(
-          left: 110,
-          bottom: 26,
-          child: _Bob(
-            delay: 180,
-            child: _Sprite('assets/worlds/town/tree.png', 90),
+        Positioned(
+          right: 6,
+          top: 44,
+          child: _Card(
+            delay: 160,
+            angle: 0.16,
+            colors: [Color(0xFF6E5CA8), Color(0xFF241C45)],
+            asset: 'assets/worlds/space_station/rocket.png',
           ),
         ),
-        const Positioned(
-          right: 8,
-          bottom: 30,
-          child: _Bob(
-            delay: 360,
-            child: _Sprite('assets/worlds/zoo/panda.png', 100),
-          ),
-        ),
-        const Positioned(
-          left: 120,
-          top: 0,
-          child: _Bob(
-            delay: 540,
-            amplitude: 10,
-            child: _Sprite('assets/worlds/zoo/ambient/butterfly.png', 48),
+        Positioned(
+          top: 10,
+          child: _Card(
+            delay: 320,
+            angle: 0,
+            big: true,
+            colors: [Color(0xFFF6DFA4), Color(0xFFB9D98A)],
+            asset: 'assets/worlds/zoo/giraffe.png',
           ),
         ),
       ],
     ),
   );
+}
+
+class _Card extends StatelessWidget {
+  const _Card({
+    required this.delay,
+    required this.angle,
+    required this.colors,
+    required this.asset,
+    this.big = false,
+  });
+  final int delay;
+  final double angle;
+  final List<Color> colors;
+  final String asset;
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = big ? 150.0 : 120.0;
+    return _Bob(
+      delay: delay,
+      amplitude: big ? 6 : 4,
+      child: Transform.rotate(
+        angle: angle,
+        child: Container(
+          width: w,
+          height: w * 1.32,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: colors,
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.75),
+              width: 3,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.28),
+                blurRadius: 24,
+                offset: const Offset(0, 14),
+              ),
+            ],
+          ),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(10),
+          child: _Sprite(asset, w * 0.8),
+        ),
+      ),
+    );
+  }
 }
 
 class _Sprite extends StatelessWidget {
@@ -386,12 +499,30 @@ class _CafeArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Bob(
     amplitude: 3,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Image.asset(
-        'assets/cafe/room.png',
-        width: 320,
-        errorBuilder: (_, _, _) => const SizedBox(),
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        color: const Color(0xFFF6EEE4),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.8),
+          width: 3,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.3),
+            blurRadius: 30,
+            offset: const Offset(0, 18),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Image.asset(
+          'assets/cafe/room.png',
+          width: math.min(300, MediaQuery.sizeOf(context).width - 80),
+          errorBuilder: (_, _, _) => const SizedBox(),
+        ),
       ),
     ),
   );

@@ -64,18 +64,7 @@ class SpaceRenderer extends FreeRenderer {
         rect,
         Paint()
           ..shader = ui.Gradient.linear(Offset.zero, Offset(0, h), [_top, _bottom]));
-    for (final (x, y, r, c) in [
-      (0.25, 0.3, 0.55, color('nebula', const Color(0xFF7B4FD6))),
-      (0.8, 0.62, 0.45, color('nebula2', const Color(0xFF2EC5CE))),
-      (0.45, 0.85, 0.4, color('nebula', const Color(0xFF7B4FD6))),
-    ]) {
-      canvas.drawCircle(
-          Offset(x * w, y * h),
-          r * w,
-          Paint()
-            ..shader = ui.Gradient.radial(Offset(x * w, y * h), r * w,
-                [c.withValues(alpha: 0.28), c.withValues(alpha: 0)]));
-    }
+    canvas.drawPicture(_nebulae[spec.seed] ??= _recordNebula());
 
     final t = f.animate ? f.t : 0.0;
     final layers = _starLayers[spec.seed] ??= [
@@ -122,12 +111,85 @@ class SpaceRenderer extends FreeRenderer {
     }
   }
 
+  static final _nebulae = <int, ui.Picture>{};
+
+  /// Soft clouds of gas in three colours, a Milky Way band of dust and
+  /// tiny stars across the sky, and dark lanes through it. Recorded once.
+  ui.Picture _recordNebula() {
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    final rnd = math.Random(spec.seed * 31);
+    final cols = [
+      color('nebula', const Color(0xFF7B4FD6)),
+      color('nebula2', const Color(0xFF2EC5CE)),
+      const Color(0xFFE05BA8),
+    ];
+    // Gas: many overlapping blurred puffs around a few centres.
+    for (final (cx, cy, k) in [(0.22, 0.28, 0), (0.8, 0.6, 1), (0.42, 0.86, 2), (0.7, 0.18, 0)]) {
+      for (var i = 0; i < 14; i++) {
+        final o = Offset((cx + (rnd.nextDouble() - 0.5) * 0.35) * w, (cy + (rnd.nextDouble() - 0.5) * 0.22) * h);
+        final r = (0.05 + rnd.nextDouble() * 0.12) * w;
+        final col = Color.lerp(cols[k], cols[(k + 1) % 3], rnd.nextDouble() * 0.4)!;
+        c.drawCircle(
+            o,
+            r,
+            Paint()
+              ..color = col.withValues(alpha: 0.07 + rnd.nextDouble() * 0.08)
+              ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.6));
+      }
+    }
+    // The Milky Way: a diagonal glow, dense dust, darker lanes.
+    final a = Offset(-0.1 * w, 0.95 * h), b = Offset(1.1 * w, 0.05 * h);
+    final dir = (b - a) / (b - a).distance;
+    final nrm = Offset(-dir.dy, dir.dx);
+    c.drawLine(
+        a,
+        b,
+        Paint()
+          ..strokeWidth = 0.16 * w
+          ..color = const Color(0xFFBFD0FF).withValues(alpha: 0.06)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 0.06 * w));
+    final len = (b - a).distance;
+    for (var i = 0; i < 1400; i++) {
+      final along = rnd.nextDouble() * len;
+      final g = (rnd.nextDouble() + rnd.nextDouble() + rnd.nextDouble() - 1.5) * 0.09 * w;
+      final o = a + dir * along + nrm * g;
+      c.drawCircle(o, 0.5 + rnd.nextDouble() * 0.9,
+          Paint()..color = Colors.white.withValues(alpha: 0.15 + rnd.nextDouble() * 0.35));
+    }
+    for (var i = 0; i < 9; i++) {
+      final o = a + dir * (len * (0.08 + i * 0.1)) + nrm * ((rnd.nextDouble() - 0.5) * 0.04 * w);
+      c.drawOval(
+          Rect.fromCenter(center: o, width: 0.12 * w, height: 0.025 * w),
+          Paint()
+            ..color = const Color(0xFF05040F).withValues(alpha: 0.35)
+            ..maskFilter = MaskFilter.blur(BlurStyle.normal, 0.012 * w));
+    }
+    return rec.endRecording();
+  }
+
   ui.Picture _recordStars(int seed, int count, double size) {
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
-    for (final (x, y, s) in Motion.scatter(seed, count)) {
-      c.drawCircle(Offset(x * w, y * h), size * (0.6 + s),
-          Paint()..color = Colors.white.withValues(alpha: 0.35 + 0.6 * s));
+    const tints = [Color(0xFFFFFFFF), Color(0xFFCFE0FF), Color(0xFFFFE8C8), Color(0xFFFFD0D8)];
+    for (final (i, (x, y, s)) in Motion.scatter(seed, count).indexed) {
+      final o = Offset(x * w, y * h);
+      final tint = tints[i % tints.length];
+      c.drawCircle(o, size * (0.6 + s), Paint()..color = tint.withValues(alpha: 0.35 + 0.6 * s));
+      if (s > 0.88) {
+        // A bright star: soft halo and four diffraction spikes.
+        final r = size * 6 * s;
+        c.drawCircle(o, r,
+            Paint()..shader = ui.Gradient.radial(o, r, [tint.withValues(alpha: 0.35), tint.withValues(alpha: 0)]));
+        final spike = Paint()
+          ..strokeWidth = 1.1
+          ..strokeCap = StrokeCap.round;
+        for (final d in [Offset(r * 1.6, 0), Offset(0, r * 1.6)]) {
+          spike.shader = ui.Gradient.linear(o - d, o + d,
+              [tint.withValues(alpha: 0), tint.withValues(alpha: 0.8), tint.withValues(alpha: 0)], [0, 0.5, 1]);
+          c.drawLine(o - d, o + d, spike);
+        }
+      }
     }
     return rec.endRecording();
   }
@@ -221,6 +283,17 @@ class SpaceRenderer extends FreeRenderer {
             _drawn(canvas, p, motion, c, r, t, f, still: true);
           }
         });
+
+      case PlotStatus.empty when sprite(p) != null:
+        // A faint ghost of the real thing, still to come.
+        canvas.saveLayer(
+            Rect.fromCircle(center: c, radius: r * 3),
+            Paint()
+              ..color = Colors.black.withValues(alpha: 0.72)
+              ..colorFilter = grayscale);
+        drawSpriteCentered(canvas, sprite(p)!, c.dx, c.dy, r * 2);
+        canvas.restore();
+        if (p.isSelected) _selectRing(canvas, c, r, t);
 
       case PlotStatus.empty:
         // Faint silhouette (a ghost of what is to come).

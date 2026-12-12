@@ -1732,4 +1732,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get decorDock => 'Pontile';
+
+  @override
+  String get editWorld => 'Modifica il mio mondo';
 }

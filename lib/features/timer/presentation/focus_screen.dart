@@ -367,8 +367,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         shape: const StadiumBorder(),
                         elevation: 2,
                         child: IconButton(
-                          tooltip: l.tabWorld,
-                          icon: const Icon(Icons.park_rounded),
+                          tooltip: l.editWorld,
+                          icon: const Icon(Icons.handyman_rounded),
                           onPressed: () => context.push('/world'),
                         ),
                       ),

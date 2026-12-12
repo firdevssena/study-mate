@@ -87,7 +87,7 @@ void main() {
     await settle(2);
 
     // The building sheet in the world tab knows about it.
-    await tester.tap(find.byTooltip('Dünyam').last);
+    await tester.tap(find.byTooltip('Dünyamı düzenle').last);
     await settle(3);
     await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
     await settle(2);
@@ -147,7 +147,7 @@ void main() {
     await tester.tap(find.text('Tamam'));
     await settle(2);
 
-    await tester.tap(find.byTooltip('Dünyam').last);
+    await tester.tap(find.byTooltip('Dünyamı düzenle').last);
     await settle(3);
     await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
     await settle(2);
@@ -221,7 +221,7 @@ void main() {
       await tester.tap(find.text('Tamam'));
       await settle(2);
 
-      await tester.tap(find.byTooltip('Dünyam').last);
+      await tester.tap(find.byTooltip('Dünyamı düzenle').last);
       // Many sprites to decode (the aquarium has a dozen swimming fish).
       await settle(80);
       // Through the screen-reader action: items move, and may be panned away.

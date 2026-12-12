@@ -504,5 +504,6 @@
   "decorFence": "Cerca",
   "decorRock": "Pedra",
   "decorKennel": "Casinha",
-  "decorDock": "Cais"
+  "decorDock": "Cais",
+  "editWorld": "Editar meu mundo"
 }

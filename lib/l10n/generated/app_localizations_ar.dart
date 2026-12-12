@@ -1706,4 +1706,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get decorDock => 'رصيف';
+
+  @override
+  String get editWorld => 'تعديل عالمي';
 }

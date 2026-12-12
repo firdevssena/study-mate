@@ -1738,4 +1738,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get decorDock => 'Steg';
+
+  @override
+  String get editWorld => 'Meine Welt bearbeiten';
 }

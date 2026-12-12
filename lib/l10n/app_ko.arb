@@ -504,5 +504,6 @@
   "decorFence": "울타리",
   "decorRock": "바위",
   "decorKennel": "개집",
-  "decorDock": "선착장"
+  "decorDock": "선착장",
+  "editWorld": "내 세계 편집"
 }

@@ -1715,4 +1715,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get decorDock => 'घाट';
+
+  @override
+  String get editWorld => 'मेरी दुनिया संपादित करें';
 }

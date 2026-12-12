@@ -1675,4 +1675,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get decorDock => '선착장';
+
+  @override
+  String get editWorld => '내 세계 편집';
 }

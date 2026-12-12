@@ -1716,4 +1716,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get decorDock => 'İskele';
+
+  @override
+  String get editWorld => 'Dünyamı düzenle';
 }

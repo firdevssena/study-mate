@@ -1724,4 +1724,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get decorDock => 'Причал';
+
+  @override
+  String get editWorld => 'Изменить мой мир';
 }

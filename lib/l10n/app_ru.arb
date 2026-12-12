@@ -504,5 +504,6 @@
   "decorFence": "Забор",
   "decorRock": "Камень",
   "decorKennel": "Будка",
-  "decorDock": "Причал"
+  "decorDock": "Причал",
+  "editWorld": "Изменить мой мир"
 }

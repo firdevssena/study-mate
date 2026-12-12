@@ -504,5 +504,6 @@
   "decorFence": "柵",
   "decorRock": "岩",
   "decorKennel": "犬小屋",
-  "decorDock": "桟橋"
+  "decorDock": "桟橋",
+  "editWorld": "ワールドを編集"
 }

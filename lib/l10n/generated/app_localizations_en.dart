@@ -1722,4 +1722,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get decorDock => 'Jetty';
+
+  @override
+  String get editWorld => 'Edit my world';
 }

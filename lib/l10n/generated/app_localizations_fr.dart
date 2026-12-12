@@ -1736,4 +1736,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get decorDock => 'Ponton';
+
+  @override
+  String get editWorld => 'Modifier mon monde';
 }

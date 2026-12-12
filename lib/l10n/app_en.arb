@@ -1011,5 +1011,9 @@
   "decorFence": "Fence",
   "decorRock": "Rock",
   "decorKennel": "Kennel",
-  "decorDock": "Jetty"
+  "decorDock": "Jetty",
+  "editWorld": "Edit my world",
+  "@editWorld": {
+    "description": "Focus screen button that opens the world page to renovate or build."
+  }
 }

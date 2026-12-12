@@ -504,5 +504,6 @@
   "decorFence": "Clôture",
   "decorRock": "Rocher",
   "decorKennel": "Niche",
-  "decorDock": "Ponton"
+  "decorDock": "Ponton",
+  "editWorld": "Modifier mon monde"
 }

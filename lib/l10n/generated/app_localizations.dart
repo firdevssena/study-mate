@@ -3151,6 +3151,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jetty'**
   String get decorDock;
+
+  /// Focus screen button that opens the world page to renovate or build.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my world'**
+  String get editWorld;
 }
 
 class _AppLocalizationsDelegate

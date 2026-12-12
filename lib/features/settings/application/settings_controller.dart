@@ -87,9 +87,11 @@ class SettingsController extends Notifier<AppSettings> {
           ThemeMode.values.asNameMap()[p.getString(_mode)] ?? ThemeMode.system,
       locale: localeCode == null ? null : Locale(localeCode),
       selectedThemeId: p.getString(_theme),
-      reduceMotion: p.getBool(_reduceMotion) ?? false,
-      ambientSound: p.getBool(_ambient) ?? false,
-      realSeasons: p.getBool(_seasons) ?? true,
+      // No longer user settings: the system's reduce-motion switch is
+      // honoured on its own, and world sound comes from the focus sound.
+      reduceMotion: false,
+      ambientSound: false,
+      realSeasons: true,
       palette:
           AppPalette.values.asNameMap()[p.getString(_palette)] ??
           AppPalette.sage,

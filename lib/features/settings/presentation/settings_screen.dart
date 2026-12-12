@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,8 +8,6 @@ import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../timer/domain/pomodoro.dart';
 import '../application/settings_controller.dart';
-import '../../progress/application/progress_service.dart';
-import '../../world/domain/world_scene.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -23,6 +20,8 @@ class SettingsScreen extends ConsumerWidget {
     final t = s.timer;
 
     Widget stepper(
+      IconData icon,
+      Color color,
       String label,
       String value,
       int current,
@@ -30,28 +29,17 @@ class SettingsScreen extends ConsumerWidget {
       int max,
       int step,
       TimerConfig Function(int) apply,
-    ) => ListTile(
-      title: Text(label),
-      subtitle: Text(value),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: '−',
-            onPressed: current - step < min
-                ? null
-                : () => c.setTimer(apply(current - step)),
-            icon: const Icon(Icons.remove_circle_outline),
-          ),
-          IconButton(
-            tooltip: '+',
-            onPressed: current + step > max
-                ? null
-                : () => c.setTimer(apply(current + step)),
-            icon: const Icon(Icons.add_circle_outline),
-          ),
-        ],
-      ),
+    ) => _TimerRow(
+      icon: icon,
+      color: color,
+      label: label,
+      value: value,
+      onMinus: current - step < min
+          ? null
+          : () => c.setTimer(apply(current - step)),
+      onPlus: current + step > max
+          ? null
+          : () => c.setTimer(apply(current + step)),
     );
 
     return Scaffold(
@@ -63,41 +51,67 @@ class SettingsScreen extends ConsumerWidget {
         ),
         children: [
           _Header(l.settingsTimer),
-          stepper(
-            l.focusMinutes,
-            l.minutesShort(t.focusMinutes),
-            t.focusMinutes,
-            5,
-            120,
-            5,
-            (v) => t.copyWith(focusMinutes: v),
-          ),
-          stepper(
-            l.shortBreakMinutes,
-            l.minutesShort(t.shortBreakMinutes),
-            t.shortBreakMinutes,
-            1,
-            30,
-            1,
-            (v) => t.copyWith(shortBreakMinutes: v),
-          ),
-          stepper(
-            l.longBreakMinutes,
-            l.minutesShort(t.longBreakMinutes),
-            t.longBreakMinutes,
-            5,
-            60,
-            5,
-            (v) => t.copyWith(longBreakMinutes: v),
-          ),
-          stepper(
-            l.longBreakEvery,
-            l.sessionsCount(t.longBreakEvery),
-            t.longBreakEvery,
-            2,
-            8,
-            1,
-            (v) => t.copyWith(longBreakEvery: v),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outlineVariant
+                      .withValues(alpha: 0.5),
+                ),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                children: [
+                  stepper(
+                    Icons.local_fire_department_rounded,
+                    Theme.of(context).colorScheme.primary,
+                    l.focusMinutes,
+                    l.minutesShort(t.focusMinutes),
+                    t.focusMinutes,
+                    5,
+                    120,
+                    5,
+                    (v) => t.copyWith(focusMinutes: v),
+                  ),
+                  stepper(
+                    Icons.coffee_rounded,
+                    const Color(0xFF3FA796),
+                    l.shortBreakMinutes,
+                    l.minutesShort(t.shortBreakMinutes),
+                    t.shortBreakMinutes,
+                    1,
+                    30,
+                    1,
+                    (v) => t.copyWith(shortBreakMinutes: v),
+                  ),
+                  stepper(
+                    Icons.self_improvement_rounded,
+                    AppColors.terracotta,
+                    l.longBreakMinutes,
+                    l.minutesShort(t.longBreakMinutes),
+                    t.longBreakMinutes,
+                    5,
+                    60,
+                    5,
+                    (v) => t.copyWith(longBreakMinutes: v),
+                  ),
+                  stepper(
+                    Icons.repeat_rounded,
+                    const Color(0xFFE0A030),
+                    l.longBreakEvery,
+                    l.sessionsCount(t.longBreakEvery),
+                    t.longBreakEvery,
+                    2,
+                    8,
+                    1,
+                    (v) => t.copyWith(longBreakEvery: v),
+                  ),
+                ],
+              ),
+            ),
           ),
           _Header(l.settingsFocusMode),
           SwitchListTile(
@@ -123,7 +137,10 @@ class SettingsScreen extends ConsumerWidget {
                 child: SegmentedButton<int>(
                   segments: [
                     for (final g in AppSettings.strictGraceChoices)
-                      ButtonSegment(value: g, label: Text(l.strictGraceValue(g))),
+                      ButtonSegment(
+                        value: g,
+                        label: Text(l.strictGraceValue(g)),
+                      ),
                   ],
                   selected: {s.strictGraceSeconds},
                   onSelectionChanged: (v) => c.setStrictGrace(v.first),
@@ -159,25 +176,6 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           _PalettePicker(selected: s.palette, onSelected: c.setPalette),
-          SwitchListTile(
-            title: Text(l.reduceMotion),
-            subtitle: Text(l.reduceMotionBody),
-            value: s.reduceMotion,
-            onChanged: c.setReduceMotion,
-          ),
-          SwitchListTile(
-            title: Text(l.ambientSound),
-            subtitle: Text(l.ambientSoundBody),
-            value: s.ambientSound,
-            onChanged: c.setAmbientSound,
-          ),
-          SwitchListTile(
-            title: Text(l.realSeasons),
-            subtitle: Text(l.realSeasonsBody),
-            value: s.realSeasons,
-            onChanged: c.setRealSeasons,
-          ),
-          if (kDebugMode) const _PreviewSwitch(),
           _Header(l.settingsLanguage),
           ListTile(
             leading: const Icon(Icons.language_rounded),
@@ -201,7 +199,9 @@ class SettingsScreen extends ConsumerWidget {
                     for (final code in [null, ...languageNames.keys])
                       ListTile(
                         title: Text(
-                          code == null ? l.languageSystem : languageNames[code]!,
+                          code == null
+                              ? l.languageSystem
+                              : languageNames[code]!,
                         ),
                         trailing: s.locale?.languageCode == code
                             ? Icon(
@@ -239,27 +239,6 @@ class _Header extends StatelessWidget {
       style: Theme.of(context).textTheme.titleSmall
           ?.copyWith(color: Theme.of(context).colorScheme.primary),
     ),
-  );
-}
-
-/// Debug-only: shows every level of every world as built.
-class _PreviewSwitch extends ConsumerStatefulWidget {
-  const _PreviewSwitch();
-  @override
-  ConsumerState<_PreviewSwitch> createState() => _PreviewSwitchState();
-}
-
-class _PreviewSwitchState extends ConsumerState<_PreviewSwitch> {
-  @override
-  Widget build(BuildContext context) => SwitchListTile(
-    title: const Text('Önizleme modu (geliştirici)'),
-    subtitle: const Text('Tüm dünyalarda her seviyeyi açık göster'),
-    value: WorldSceneRules.previewAll,
-    onChanged: (v) {
-      setState(() => WorldSceneRules.previewAll = v);
-      ref.invalidate(progressProvider);
-      ref.invalidate(worldSnapshotProvider);
-    },
   );
 }
 
@@ -394,3 +373,117 @@ const languageNames = {
   'zh': '简体中文',
   'id': 'Bahasa Indonesia',
 };
+
+/// One timer setting: a coloured badge, the name, the value large, and
+/// round minus / plus buttons in the same colour.
+class _TimerRow extends StatelessWidget {
+  const _TimerRow({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.value,
+    required this.onMinus,
+    required this.onPlus,
+  });
+  final IconData icon;
+  final Color color;
+  final String label, value;
+  final VoidCallback? onMinus, onPlus;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: color, size: 22),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: t.textTheme.bodyMedium?.copyWith(
+                    color: t.colorScheme.onSurface.withValues(alpha: 0.65),
+                  ),
+                ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 180),
+                  transitionBuilder: (child, a) =>
+                      ScaleTransition(scale: a, child: child),
+                  child: Text(
+                    value,
+                    key: ValueKey(value),
+                    style: t.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          _RoundButton(
+            icon: Icons.remove_rounded,
+            color: color,
+            onTap: onMinus,
+          ),
+          const SizedBox(width: 10),
+          _RoundButton(
+            icon: Icons.add_rounded,
+            color: color,
+            onTap: onPlus,
+            filled: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({
+    required this.icon,
+    required this.color,
+    required this.onTap,
+    this.filled = false,
+  });
+  final IconData icon;
+  final Color color;
+  final VoidCallback? onTap;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = onTap != null;
+    return Semantics(
+      button: true,
+      label: filled ? '+' : '−',
+      child: Opacity(
+        opacity: on ? 1 : 0.35,
+        child: Material(
+          color: filled ? color : color.withValues(alpha: 0.12),
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: 38,
+              child: Icon(icon, size: 22, color: filled ? Colors.white : color),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

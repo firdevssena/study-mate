@@ -504,5 +504,6 @@
   "decorFence": "Valla",
   "decorRock": "Roca",
   "decorKennel": "Caseta",
-  "decorDock": "Muelle"
+  "decorDock": "Muelle",
+  "editWorld": "Editar mi mundo"
 }

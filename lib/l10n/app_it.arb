@@ -504,5 +504,6 @@
   "decorFence": "Recinto",
   "decorRock": "Roccia",
   "decorKennel": "Cuccia",
-  "decorDock": "Pontile"
+  "decorDock": "Pontile",
+  "editWorld": "Modifica il mio mondo"
 }

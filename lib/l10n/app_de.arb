@@ -504,5 +504,6 @@
   "decorFence": "Zaun",
   "decorRock": "Fels",
   "decorKennel": "Hundehütte",
-  "decorDock": "Steg"
+  "decorDock": "Steg",
+  "editWorld": "Meine Welt bearbeiten"
 }

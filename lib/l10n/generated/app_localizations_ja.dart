@@ -1675,4 +1675,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get decorDock => '桟橋';
+
+  @override
+  String get editWorld => 'ワールドを編集';
 }

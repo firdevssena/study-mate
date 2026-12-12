@@ -1727,4 +1727,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get decorDock => 'Cais';
+
+  @override
+  String get editWorld => 'Editar meu mundo';
 }

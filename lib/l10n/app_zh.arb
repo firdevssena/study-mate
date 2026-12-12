@@ -504,5 +504,6 @@
   "decorFence": "栅栏",
   "decorRock": "岩石",
   "decorKennel": "狗屋",
-  "decorDock": "码头"
+  "decorDock": "码头",
+  "editWorld": "编辑我的世界"
 }

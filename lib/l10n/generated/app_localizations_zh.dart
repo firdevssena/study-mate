@@ -1673,4 +1673,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get decorDock => '码头';
+
+  @override
+  String get editWorld => '编辑我的世界';
 }

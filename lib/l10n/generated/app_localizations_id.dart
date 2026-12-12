@@ -1731,4 +1731,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get decorDock => 'Dermaga';
+
+  @override
+  String get editWorld => 'Ubah duniaku';
 }

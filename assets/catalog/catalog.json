@@ -2118,28 +2118,36 @@
             "sprite": "coral"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.06,
             "y": 0.68,
-            "size": 0.1111
+            "size": 0.0417,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.42,
             "y": 0.7,
-            "size": 0.0889
+            "size": 0.0383,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.93,
             "y": 0.7,
-            "size": 0.1222
+            "size": 0.0433,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.68,
             "y": 0.66,
-            "size": 0.0778
+            "size": 0.0367,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
             "type": "shell",
@@ -2187,22 +2195,28 @@
             "sprite": "coral"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.25,
             "y": 0.69,
-            "size": 0.1
+            "size": 0.04,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.56,
             "y": 0.67,
-            "size": 0.0833
+            "size": 0.0375,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
-            "type": "seaweed",
+            "type": "kelp",
             "x": 0.78,
             "y": 0.71,
-            "size": 0.1056
+            "size": 0.0408,
+            "sprite": "kelp",
+            "emoji": "🌿"
           },
           {
             "type": "shell",
@@ -2225,6 +2239,86 @@
             "x": 0.74,
             "y": 0.7,
             "size": 0.0444
+          },
+          {
+            "type": "kelp",
+            "x": 0.025,
+            "y": 0.68,
+            "size": 0.045,
+            "emoji": "🌿",
+            "sprite": "kelp"
+          },
+          {
+            "type": "kelp",
+            "x": 0.975,
+            "y": 0.67,
+            "size": 0.05,
+            "emoji": "🌿",
+            "sprite": "kelp"
+          },
+          {
+            "type": "kelp",
+            "x": 0.53,
+            "y": 0.665,
+            "size": 0.035,
+            "emoji": "🌿",
+            "sprite": "kelp"
+          },
+          {
+            "type": "table_coral",
+            "x": 0.175,
+            "y": 0.645,
+            "size": 0.07,
+            "emoji": "🪸",
+            "sprite": "table_coral"
+          },
+          {
+            "type": "sea_fan",
+            "x": 0.66,
+            "y": 0.67,
+            "size": 0.065,
+            "emoji": "🪸",
+            "sprite": "sea_fan"
+          },
+          {
+            "type": "brain_coral",
+            "x": 0.36,
+            "y": 0.715,
+            "size": 0.06,
+            "emoji": "🪸",
+            "sprite": "brain_coral"
+          },
+          {
+            "type": "sponge",
+            "x": 0.72,
+            "y": 0.735,
+            "size": 0.045,
+            "emoji": "🧽",
+            "sprite": "sponge"
+          },
+          {
+            "type": "chest",
+            "x": 0.58,
+            "y": 0.765,
+            "size": 0.06,
+            "emoji": "💰",
+            "sprite": "chest"
+          },
+          {
+            "type": "amphora",
+            "x": 0.24,
+            "y": 0.775,
+            "size": 0.06,
+            "emoji": "🏺",
+            "sprite": "amphora"
+          },
+          {
+            "type": "clam",
+            "x": 0.9,
+            "y": 0.75,
+            "size": 0.05,
+            "emoji": "🦪",
+            "sprite": "clam"
           }
         ],
         "regions": [

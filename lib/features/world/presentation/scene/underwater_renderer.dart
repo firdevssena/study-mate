@@ -91,6 +91,55 @@ class UnderwaterRenderer extends FreeRenderer {
             ]));
     }
 
+    // Far reef: hazy silhouettes in two layers, fading into the blue.
+    for (final (layer, base, amp, alpha) in [(0, 0.6, 70.0, 0.22), (1, 0.63, 50.0, 0.32)]) {
+      final reef = Path()..moveTo(0, h * 0.75);
+      final rnd = math.Random(spec.seed + layer * 17);
+      var x = 0.0;
+      while (x <= w) {
+        final hump = 30 + rnd.nextDouble() * 90;
+        final top = h * base - amp * (0.3 + rnd.nextDouble());
+        reef.quadraticBezierTo(x + hump / 2, top, x + hump, h * base - amp * 0.2 * rnd.nextDouble());
+        // now and then a coral tree or fan sticks up
+        if (rnd.nextDouble() < 0.35) {
+          final cx = x + hump / 2, ch = 40 + rnd.nextDouble() * 70;
+          reef.moveTo(cx, top + 10);
+          reef.lineTo(cx - 3, top - ch * 0.6);
+          reef.lineTo(cx - 18, top - ch);
+          reef.lineTo(cx, top - ch * 0.7);
+          reef.lineTo(cx + 16, top - ch * 0.95);
+          reef.lineTo(cx + 3, top - ch * 0.5);
+          reef.lineTo(cx + 4, top + 10);
+          reef.moveTo(x + hump, h * base);
+        }
+        x += hump;
+      }
+      reef
+        ..lineTo(w, h * 0.75)
+        ..close();
+      canvas.drawPath(reef, Paint()..color = Color.lerp(_bottom, _top, 0.35)!.withValues(alpha: alpha));
+    }
+
+    // Marine snow drifting down, and bubble columns rising from the reef.
+    for (final (i, (x0, y0, s)) in Motion.scatter(spec.seed + 21, 70).indexed) {
+      final y = ((y0 + t * (0.004 + s * 0.006)) % 1.0) * h * _floorY;
+      final x = x0 * w + 8 * math.sin(t * 0.5 + i);
+      canvas.drawCircle(Offset(x, y), 0.8 + s * 1.6, Paint()..color = Colors.white.withValues(alpha: 0.18 + s * 0.2));
+    }
+    for (final bx in [0.11, 0.47, 0.83]) {
+      for (var k = 0; k < 7; k++) {
+        final q = ((t * 0.12 + k / 7 + bx) % 1.0);
+        final o = Offset(bx * w + 6 * math.sin(t * 2 + k * 1.3), h * (_floorY - 0.02) * (1 - q));
+        final r = 2.5 + 3.5 * q;
+        canvas.drawCircle(o, r,
+            Paint()
+              ..color = Colors.white.withValues(alpha: 0.35 * (1 - q * 0.6))
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4);
+        canvas.drawCircle(o - Offset(r * 0.3, r * 0.3), r * 0.25, Paint()..color = Colors.white.withValues(alpha: 0.5 * (1 - q)));
+      }
+    }
+
     // Sand.
     final sand = Path()..moveTo(0, h);
     for (var x = 0.0; x <= w; x += 25) {
@@ -108,6 +157,20 @@ class UnderwaterRenderer extends FreeRenderer {
           Paint()..color = _sandDark.withValues(alpha: 0.6));
     }
 
+    // Ripples the current left in the sand.
+    final ripple = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = _sandDark.withValues(alpha: 0.5);
+    for (var row = 0; row < 9; row++) {
+      final y0 = h * (_floorY + 0.05 + row * 0.035);
+      final path = Path()..moveTo(0, y0);
+      for (var x = 0.0; x <= w; x += 12) {
+        path.lineTo(x, y0 + 4 * math.sin(x / (38 + row * 4) + row * 1.7) + 3 * math.sin(x / 140 + row));
+      }
+      canvas.drawPath(path, ripple);
+    }
+
     // Caustics: a shifting net of sunlight on the sand.
     final glow = Paint()
       ..color = Colors.white.withValues(alpha: 0.22)
@@ -120,12 +183,23 @@ class UnderwaterRenderer extends FreeRenderer {
       canvas.drawOval(Rect.fromCenter(center: c, width: r * 2, height: r * 0.7), glow);
     }
 
-    for (final d in spec.decorations) {
+    final decos = [...spec.decorations]..sort((a, b) => a.y.compareTo(b.y));
+    for (final d in decos) {
       final c = Offset(d.x * w, d.y * h);
       final r = d.size * w / 2;
       final img = d.sprite == null ? null : sprites[d.sprite];
       if (img != null) {
-        drawSprite(canvas, img, c.dx, c.dy, r * 2);
+        if (d.type == 'kelp') {
+          // Tall kelp leans with the current, pivoting at its holdfast.
+          canvas.save();
+          canvas.translate(c.dx, c.dy);
+          canvas.transform(Matrix4.skewX(0.08 * math.sin(t * 0.9 + d.x * 9)).storage);
+          canvas.translate(-c.dx, -c.dy);
+          drawSprite(canvas, img, c.dx, c.dy, r * 2);
+          canvas.restore();
+        } else {
+          drawSprite(canvas, img, c.dx, c.dy, r * 2);
+        }
         continue;
       }
       switch (d.type) {

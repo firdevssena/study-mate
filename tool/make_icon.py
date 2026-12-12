@@ -52,72 +52,108 @@ def _leaf(d, cx, cy, length, width, angle, fill, rib=None, k=1):
             d.line([(bx, by), (ex, ey)], fill=rib, width=round(4 * k))
 
 
-def emblem(size):
-    """A stopwatch whose crown is a growing leaf: time that grows."""
+RING = [(70, 228, 214), (122, 140, 255), (178, 92, 255), (255, 96, 170)]
+NIGHT_TOP, NIGHT_BOTTOM = (58, 36, 128), (12, 14, 38)
+
+
+def _ramp(t):
+    """Colour along the focus ring: teal, blue, violet, pink."""
+    t = min(1, max(0, t)) * (len(RING) - 1)
+    i = min(int(t), len(RING) - 2)
+    f = t - i
+    return tuple(round(RING[i][j] + (RING[i + 1][j] - RING[i][j]) * f) for j in range(3))
+
+
+def emblem(size, glow=True):
+    """A neon focus ring that a glowing sprout grows out of."""
     k = 4
     big = size * k
     im = Image.new('RGBA', (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    c = (big / 2, big * 0.585)
-    r = big * 0.285
-    # Stem and two leaves on top, like a stopwatch crown.
-    stem_top = c[1] - r - big * 0.075
-    d.rounded_rectangle([c[0] - big * 0.022, stem_top, c[0] + big * 0.022, c[1] - r + big * 0.01],
-                        radius=big * 0.012, fill=CREAM + (255,))
-    _leaf(d, c[0], stem_top + big * 0.01, big * 0.18, big * 0.105, 38, LEAF + (255,), LEAF_DARK + (255,), k)
-    _leaf(d, c[0], stem_top + big * 0.02, big * 0.13, big * 0.075, -42, LEAF_DARK + (255,), None, k)
-    # Side button.
-    a = math.radians(-45)
-    bx, by = c[0] + math.sin(a) * (r + big * 0.008), c[1] - math.cos(a) * (r + big * 0.008)
-    d.ellipse([bx - big * 0.03, by - big * 0.03, bx + big * 0.03, by + big * 0.03], fill=CREAM + (255,))
-    # The case and the face.
-    d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=CREAM + (255,))
-    fr = r * 0.84
-    d.ellipse([c[0] - fr, c[1] - fr, c[0] + fr, c[1] + fr], fill=(255, 252, 245, 255))
-    # Progress: a green sweep for the time already grown (a quarter left).
-    pr = r * 0.92
-    d.arc([c[0] - pr, c[1] - pr, c[0] + pr, c[1] + pr], start=-90, end=180, fill=LEAF + (255,), width=round(r * 0.1))
-    # Ticks at the hours.
-    for h in range(12):
-        a = math.radians(h * 30)
-        long = h % 3 == 0
-        r0, r1 = fr * (0.72 if long else 0.78), fr * 0.88
-        d.line([(c[0] + math.sin(a) * r0, c[1] - math.cos(a) * r0),
-                (c[0] + math.sin(a) * r1, c[1] - math.cos(a) * r1)],
-               fill=INK + (255 if long else 150,), width=round((9 if long else 6) * k))
-    # Hands: the minute hand is itself a slim leaf.
-    _leaf(d, c[0], c[1], fr * 0.7, fr * 0.16, 52, INK + (255,), None, k)
-    _leaf(d, c[0], c[1], fr * 0.45, fr * 0.14, -60, INK + (255,), None, k)
-    d.ellipse([c[0] - big * 0.022, c[1] - big * 0.022, c[0] + big * 0.022, c[1] + big * 0.022], fill=GOLD + (255,))
-    return im.resize((size, size), Image.LANCZOS)
+    c = (big / 2, big * 0.565)
+    r = big * 0.30
+    w = round(big * 0.062)
+    # The ring: a gradient sweep with a gap at the top for the sprout.
+    a0, a1 = -60, 240           # PIL degrees: 0 = 3 o'clock, clockwise
+    steps = 240
+    for i in range(steps):
+        t0 = a0 + (a1 - a0) * i / steps
+        t1 = a0 + (a1 - a0) * (i + 1.6) / steps
+        d.arc([c[0] - r, c[1] - r, c[0] + r, c[1] + r], start=t0, end=t1,
+              fill=_ramp(i / steps) + (255,), width=w)
+    # Rounded ends.
+    for ang, col in ((a0, _ramp(0)), (a1, _ramp(1))):
+        x = c[0] + math.cos(math.radians(ang)) * (r - w / 2)
+        y = c[1] + math.sin(math.radians(ang)) * (r - w / 2)
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=col + (255,))
+    # A spark at the end of the sweep, like time just ticking.
+    ex = c[0] + math.cos(math.radians(a1)) * (r - w / 2)
+    ey = c[1] + math.sin(math.radians(a1)) * (r - w / 2)
+    sr = big * 0.05
+    star = [(ex + math.cos(math.radians(45 * j - 90)) * (sr if j % 2 == 0 else sr * 0.32),
+             ey + math.sin(math.radians(45 * j - 90)) * (sr if j % 2 == 0 else sr * 0.32)) for j in range(8)]
+    d.polygon(star, fill=(255, 244, 214, 255))
+    # The sprout: a curved stem and two leaves, rising through the gap.
+    mint = (230, 255, 246, 255)
+    base = (c[0], c[1] + r * 0.2)
+    top = (c[0] + big * 0.005, c[1] - r - big * 0.035)
+    pts = []
+    for i in range(41):
+        f = i / 40
+        x = base[0] + (top[0] - base[0]) * f + math.sin(f * math.pi * 1.2) * big * 0.018
+        y = base[1] + (top[1] - base[1]) * f
+        pts.append((x, y))
+    d.line(pts, fill=mint, width=round(big * 0.026), joint='curve')
+    d.ellipse([base[0] - big * 0.013, base[1] - big * 0.013, base[0] + big * 0.013, base[1] + big * 0.013], fill=mint)
+    _leaf(d, top[0], top[1] + big * 0.02, big * 0.2, big * 0.11, 48, (126, 240, 200, 255), (40, 120, 110, 255), k)
+    _leaf(d, top[0], top[1] + big * 0.05, big * 0.15, big * 0.085, -50, (90, 214, 190, 255), None, k)
+    _leaf(d, pts[18][0], pts[18][1], big * 0.09, big * 0.05, -70, (160, 250, 220, 255), None, k)
+    out = im.resize((size, size), Image.LANCZOS)
+    if not glow:
+        return out
+    halo = out.filter(ImageFilter.GaussianBlur(size * 0.035))
+    g = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    g.alpha_composite(halo)
+    g.alpha_composite(halo)
+    g.alpha_composite(out)
+    return g
+
+
+def _night(n):
+    bg = Image.new('RGBA', (n, n))
+    px = bg.load()
+    for y in range(n):
+        for x in range(n):
+            t = min(1, max(0, (x * 0.45 + y) / (n * 1.45)))
+            px[x, y] = tuple(round(NIGHT_TOP[i] + (NIGHT_BOTTOM[i] - NIGHT_TOP[i]) * t) for i in range(3)) + (255,)
+    glow = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([-n * 0.25, -n * 0.3, n * 0.6, n * 0.45], fill=(90, 220, 255, 60))
+    gd.ellipse([n * 0.5, n * 0.55, n * 1.25, n * 1.25], fill=(255, 80, 170, 55))
+    bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(n * 0.12)))
+    # A few faint stars.
+    sd = ImageDraw.Draw(bg)
+    for (fx, fy, fr) in ((0.16, 0.2, 3), (0.82, 0.16, 4), (0.88, 0.42, 2.5), (0.12, 0.72, 2.5), (0.74, 0.86, 3), (0.3, 0.9, 2)):
+        rr = fr * n / 1024
+        sd.ellipse([fx * n - rr, fy * n - rr, fx * n + rr, fy * n + rr], fill=(255, 255, 255, 150))
+    return bg
 
 
 def icon():
-    bg = Image.new('RGBA', (S, S))
-    px = bg.load()
-    for y in range(S):
-        for x in range(S):
-            t = min(1, max(0, (x * 0.35 + y) / (S * 1.35)))
-            px[x, y] = tuple(round(SAGE_TOP[i] + (SAGE_BOTTOM[i] - SAGE_TOP[i]) * t) for i in range(3)) + (255,)
-    # A faint light from the top left.
-    glow = Image.new('RGBA', (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([-S * 0.2, -S * 0.3, S * 0.7, S * 0.5], fill=(255, 255, 255, 40))
-    bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(S * 0.08)))
-    shadow = emblem(S).getchannel('A').point(lambda a: a * 0.35)
-    sh = Image.new('RGBA', (S, S), (20, 40, 28, 0))
-    sh.putalpha(shadow)
-    bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(S * 0.02)), (0, round(S * 0.02)))
+    bg = _night(S)
     bg.alpha_composite(emblem(S))
     return bg
 
 
 def logo(size=600):
-    """Ring and tree on a sage disc, transparent around: for splash screens."""
+    """The icon's night disc and emblem, transparent around: for splash screens."""
     im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    disc = Image.new('RGBA', (size * 4, size * 4), (0, 0, 0, 0))
-    ImageDraw.Draw(disc).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=SAGE_BOTTOM + (255,))
-    im.alpha_composite(disc.resize((size, size), Image.LANCZOS))
-    im.alpha_composite(emblem(size))
+    mask = Image.new('L', (size * 4, size * 4), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)
+    disc = _night(size)
+    disc.putalpha(mask.resize((size, size), Image.LANCZOS))
+    im.alpha_composite(disc)
+    im.alpha_composite(emblem(size).resize((size, size)))
     return im
 
 
@@ -127,7 +163,12 @@ def save(im, path, size):
 
 
 def main():
+    import sys
     master = icon()
+    if '--preview' in sys.argv:
+        master.save('/tmp/icon_preview.png')
+        logo().save('/tmp/logo_preview.png')
+        return
     save(master, os.path.join(ROOT, 'assets/branding/icon.png'), 1024)
     lg = logo()
     lg.save(os.path.join(ROOT, 'assets/branding/logo.png'), optimize=True)

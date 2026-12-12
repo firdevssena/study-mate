@@ -14,9 +14,9 @@ class LaunchSplash extends StatefulWidget {
   final Widget child;
 
   static const gradient = [
-    Color(0xFF2F5D47),
-    Color(0xFF3A6B50),
-    Color(0xFF24493A),
+    Color(0xFF2A1F5C),
+    Color(0xFF3A2A80),
+    Color(0xFF0E1028),
   ];
 
   @override
@@ -159,7 +159,7 @@ class _LaunchSplashState extends State<LaunchSplash>
                                     width: 36 + 20 * tag,
                                     height: 3,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF7CC47F),
+                                      color: const Color(0xFFB25CFF),
                                       borderRadius: BorderRadius.circular(2),
                                     ),
                                   ),
@@ -213,7 +213,7 @@ class _Ring extends CustomPainter {
         ..shader = SweepGradient(
           startAngle: -math.pi / 2,
           endAngle: -math.pi / 2 + math.max(sweep, 0.01),
-          colors: const [Color(0x007CC47F), Color(0xFF9BE09E)],
+          colors: const [Color(0x0046E4D6), Color(0xFF46E4D6)],
           transform: const GradientRotation(-math.pi / 2),
         ).createShader(r),
     );
@@ -224,7 +224,7 @@ class _Ring extends CustomPainter {
       c,
       7,
       Paint()
-        ..color = const Color(0xFF9BE09E)
+        ..color = const Color(0xFF46E4D6)
             .withValues(alpha: 0.35 * (1 - p * 0.5))
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
     );
@@ -255,8 +255,8 @@ class _Backdrop extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            const Color(0xFF8FD694).withValues(alpha: 0.30 * g),
-            const Color(0xFF8FD694).withValues(alpha: 0),
+            const Color(0xFF7A8CFF).withValues(alpha: 0.30 * g),
+            const Color(0xFF7A8CFF).withValues(alpha: 0),
           ],
         ).createShader(Rect.fromCircle(center: c, radius: rad)),
     );
@@ -279,7 +279,7 @@ class _Backdrop extends CustomPainter {
         ..close();
       canvas.drawPath(
         leaf,
-        Paint()..color = const Color(0xFFB8E6B0).withValues(alpha: alpha),
+        Paint()..color = const Color(0xFFB8F5E0).withValues(alpha: alpha),
       );
       canvas.restore();
     }

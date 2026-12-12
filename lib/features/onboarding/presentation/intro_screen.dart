@@ -40,7 +40,7 @@ class _IntroScreenState extends State<IntroScreen> {
     final l = context.l10n;
     final pages = [
       (const _LogoArt(), l.intro1Title, l.intro1Body),
-      (const _CreaturesArt(), l.intro2Title, l.intro2Body),
+      (const _WiltArt(), l.intro2Title, l.intro2Body),
       (const _CafeArt(), l.intro3Title, l.intro3Body),
     ];
     final current = _page.round().clamp(0, pages.length - 1);
@@ -381,45 +381,68 @@ class _LogoArt extends StatelessWidget {
   );
 }
 
-/// Three worlds fanned out like cards.
-class _CreaturesArt extends StatelessWidget {
-  const _CreaturesArt();
+/// A wilted tree and the same tree thriving again, with an arrow between.
+class _WiltArt extends StatelessWidget {
+  const _WiltArt();
+
+  /// Dry and faded: what a broken session leaves behind.
+  static const _wilted = ColorFilter.matrix([
+    0.30, 0.45, 0.10, 0, 18, //
+    0.25, 0.40, 0.08, 0, 10,
+    0.18, 0.30, 0.06, 0, 4,
+    0, 0, 0, 1, 0,
+  ]);
 
   @override
-  Widget build(BuildContext context) => const SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: 320,
-    height: 260,
+    height: 240,
     child: Stack(
       alignment: Alignment.center,
       children: [
-        Positioned(
-          left: 6,
-          top: 44,
+        const Positioned(
+          left: 4,
           child: _Card(
             delay: 0,
-            angle: -0.16,
-            colors: [Color(0xFF8FD3E8), Color(0xFF3C8DB0)],
-            asset: 'assets/worlds/aquarium/turtle.png',
+            angle: -0.1,
+            colors: [Color(0xFFE6D3B3), Color(0xFFB59A78)],
+            asset: 'assets/worlds/fruit_garden/tree_apple_leaf.png',
+            filter: _wilted,
+            droop: true,
           ),
         ),
-        Positioned(
-          right: 6,
-          top: 44,
+        const Positioned(
+          right: 4,
           child: _Card(
-            delay: 160,
-            angle: 0.16,
-            colors: [Color(0xFF6E5CA8), Color(0xFF241C45)],
-            asset: 'assets/worlds/space_station/rocket.png',
-          ),
-        ),
-        Positioned(
-          top: 10,
-          child: _Card(
-            delay: 320,
-            angle: 0,
+            delay: 360,
+            angle: 0.1,
             big: true,
-            colors: [Color(0xFFF6DFA4), Color(0xFFB9D98A)],
-            asset: 'assets/worlds/zoo/giraffe.png',
+            colors: [Color(0xFFD9F0C2), Color(0xFF8CC97A)],
+            asset: 'assets/worlds/fruit_garden/tree_apple_harvest.png',
+          ),
+        ),
+        _Bob(
+          delay: 200,
+          amplitude: 3,
+          child: Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.arrow_forward_rounded,
+              color: Color(0xFF3A6B50),
+              size: 26,
+            ),
           ),
         ),
       ],
@@ -434,12 +457,16 @@ class _Card extends StatelessWidget {
     required this.colors,
     required this.asset,
     this.big = false,
+    this.filter,
+    this.droop = false,
   });
   final int delay;
   final double angle;
   final List<Color> colors;
   final String asset;
   final bool big;
+  final ColorFilter? filter;
+  final bool droop;
 
   @override
   Widget build(BuildContext context) {
@@ -473,7 +500,18 @@ class _Card extends StatelessWidget {
           ),
           alignment: Alignment.center,
           padding: const EdgeInsets.all(10),
-          child: _Sprite(asset, w * 0.8),
+          child: () {
+            Widget art = _Sprite(asset, w * 0.8);
+            if (droop) {
+              art = Transform(
+                alignment: Alignment.bottomCenter,
+                transform: Matrix4.skewX(0.18)..scaleByDouble(1, 0.9, 1, 1),
+                child: art,
+              );
+            }
+            final f = filter;
+            return f == null ? art : ColorFiltered(colorFilter: f, child: art);
+          }(),
         ),
       ),
     );

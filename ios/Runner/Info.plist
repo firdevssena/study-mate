@@ -22,6 +22,9 @@
 		<string>ko</string>
 		<string>zh</string>
 		<string>id</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>sv</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Study Mate</string>

@@ -372,6 +372,9 @@ const languageNames = {
   'ko': '한국어',
   'zh': '简体中文',
   'id': 'Bahasa Indonesia',
+  'nl': 'Nederlands',
+  'pl': 'Polski',
+  'sv': 'Svenska',
 };
 
 /// One timer setting: a coloured badge, the name, the value large, and

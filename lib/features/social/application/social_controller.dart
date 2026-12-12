@@ -47,6 +47,15 @@ class SocialController extends Notifier<SocialState> {
   final _subs = <StreamSubscription<Object?>>[];
   List<Signal> _in = const [], _out = const [];
   AppLifecycleListener? _life;
+  String? _roomCode, _roomTitle;
+
+  /// The shared room I am sitting in, so friends can see it and join me.
+  void setMyRoom(String? code, String? title) {
+    if (_roomCode == code && _roomTitle == title) return;
+    _roomCode = code;
+    _roomTitle = title;
+    _pushPresence();
+  }
   var _foreground = true;
 
   /// The name Apple shared at sign-in, offered as the nickname.
@@ -553,6 +562,8 @@ class SocialController extends Notifier<SocialState> {
           week: minutes(RankPeriod.week),
           month: minutes(RankPeriod.month),
           total: minutes(RankPeriod.all),
+          roomCode: _foreground ? _roomCode : null,
+          roomTitle: _foreground ? _roomTitle : null,
         )
         .catchError((_) {}));
   }

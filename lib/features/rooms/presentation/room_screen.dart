@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
 import '../../progress/application/progress_service.dart';
+import '../../social/application/social_controller.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
 import '../data/flight_log.dart';
@@ -34,10 +35,12 @@ class RoomScreen extends ConsumerStatefulWidget {
 class _RoomScreenState extends ConsumerState<RoomScreen> {
   Timer? _tick;
   bool _done = false, _leaving = false;
+  late final SocialController _social = ref.read(socialProvider.notifier);
 
   @override
   void initState() {
     super.initState();
+    _social;
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -46,6 +49,8 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   @override
   void dispose() {
     _tick?.cancel();
+    final social = _social;
+    Future.microtask(() => social.setMyRoom(null, null));
     super.dispose();
   }
 
@@ -215,6 +220,10 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     final title = flight
         ? '${room.from!.emoji} ${room.from!.name(context.lang)} → ${room.to!.emoji} ${room.to!.name(context.lang)}'
         : '☕ ${room.title ?? l.cafeCardTitle}';
+    final present = room.me != null && room.me!.status != MemberStatus.left;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _social.setMyRoom(present ? room.code : null, present ? title : null),
+    );
 
     return PopScope(
       canPop: false,

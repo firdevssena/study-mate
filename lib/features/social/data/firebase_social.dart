@@ -102,11 +102,15 @@ class FirebaseSocial {
     int? week,
     int? month,
     int? total,
+    String? roomCode,
+    String? roomTitle,
   }) async {
     final id = uid;
     if (id == null) return;
     await _user(id).set({
       'presence': presence,
+      'roomCode': roomCode,
+      'roomTitle': roomTitle,
       'seen': FieldValue.serverTimestamp(),
       'today': ?today,
       'todayKey': ?(today == null ? null : _dayKey(DateTime.now())),
@@ -166,13 +170,17 @@ class FirebaseSocial {
             'online' => Presence.online,
             _ => Presence.offline,
           };
+    final roomCode = d['roomCode'] as String?;
+    final inRoom = presence != Presence.offline && roomCode != null;
     final todayFresh = d['todayKey'] == _dayKey(DateTime.now());
     return Friend(
       id: id,
       nickname: d['nickname'] as String? ?? '?',
       avatar: d['avatar'] as String? ?? 'char:female_person',
       code: d['code'] as String? ?? '',
-      presence: presence,
+      presence: inRoom ? Presence.inRoom : presence,
+      roomCode: inRoom ? roomCode : null,
+      roomTitle: inRoom ? d['roomTitle'] as String? : null,
       today: todayFresh ? (d['today'] as num?)?.toInt() ?? 0 : 0,
       week: (d['week'] as num?)?.toInt(),
       month: (d['month'] as num?)?.toInt(),

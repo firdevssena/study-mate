@@ -284,11 +284,11 @@ class TourRenderer extends FreeRenderer {
         text: TextSpan(
           text: ocean ? text : text.toUpperCase(),
           style: TextStyle(
-            fontSize: ocean ? 24 : 20,
+            fontSize: ocean ? 20 : 18,
             fontStyle: ocean ? FontStyle.italic : FontStyle.normal,
             fontWeight: ocean ? FontWeight.w500 : FontWeight.w800,
-            letterSpacing: ocean ? 6 : 8,
-            color: ocean ? Colors.white.withValues(alpha: 0.6) : const Color(0xFF3D4A30).withValues(alpha: 0.42),
+            letterSpacing: ocean ? 3 : 6,
+            color: ocean ? Colors.white.withValues(alpha: 0.5) : const Color(0xFF3D4A30).withValues(alpha: 0.38),
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -297,6 +297,30 @@ class TourRenderer extends FreeRenderer {
       tp.paint(canvas, o - Offset(tp.width / 2, tp.height / 2));
       tp.dispose();
     }
+
+    // A compass rose out in the South Atlantic, like on a real chart.
+    final rose = geo(-28, -42);
+    const rr = 46.0;
+    final ink = Paint()..color = const Color(0xFF2F3E4E).withValues(alpha: 0.55);
+    final paper = Paint()..color = const Color(0xFFF6EFD9).withValues(alpha: 0.75);
+    canvas.drawCircle(rose, rr * 0.82, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = ink.color);
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4 - math.pi / 2;
+      final len = i.isEven ? rr : rr * 0.55;
+      final tip = rose + Offset(math.cos(a), math.sin(a)) * len;
+      final side = Offset(math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)) * (len * 0.16);
+      canvas.drawPath(Path()..moveTo(rose.dx, rose.dy)..lineTo(tip.dx, tip.dy)..lineTo(rose.dx + side.dx, rose.dy + side.dy)..close(), ink);
+      canvas.drawPath(Path()..moveTo(rose.dx, rose.dy)..lineTo(tip.dx, tip.dy)..lineTo(rose.dx - side.dx, rose.dy - side.dy)..close(), paper);
+    }
+    final north = TextPainter(
+      text: const TextSpan(text: 'N', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xCC2F3E4E))),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    north.paint(canvas, rose - Offset(north.width / 2, rr + north.height + 2));
+    north.dispose();
 
     // Compass rose in the South Pacific.
     final cr = geo(-128, -38);
@@ -366,11 +390,11 @@ class TourRenderer extends FreeRenderer {
     final t = f.animate ? f.t : 0.0;
     final plots = scene.plots.where((p) => p.level.place != null).toList();
 
-    // Dashed route through the cities, in tour order.
-    final route = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.5
-      ..color = c('route', 0xFFB5523B).withValues(alpha: 0.7);
+    // The route in tour order: legs already flown are a solid line with a
+    // white casing, the next leg is dashed, the rest a faint dotted hint.
+    bool been(PlotView p) => p.stars > 0 && p.status != PlotStatus.construction || p.isRebuilding;
+    final routeColor = c('route', 0xFFB5523B);
+    final next = plots.indexWhere((p) => !been(p));
     for (var i = 1; i < plots.length; i++) {
       final a = plots[i - 1].level.place!, b = plots[i].level.place!;
       final path = Path();
@@ -378,9 +402,30 @@ class TourRenderer extends FreeRenderer {
         final q = pt(TourRules.planeAt((a.x, a.y), (b.x, b.y), k / 30));
         k == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
       }
+      final flown = been(plots[i - 1]) && been(plots[i]);
+      if (flown) {
+        canvas.drawPath(path, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 7
+          ..strokeCap = StrokeCap.round
+          ..color = Colors.white.withValues(alpha: 0.85));
+        canvas.drawPath(path, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round
+          ..color = routeColor);
+        continue;
+      }
+      final isNext = i == next;
+      final dash = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = isNext ? 3.5 : 2.2
+        ..color = isNext ? routeColor.withValues(alpha: 0.85) : Colors.white.withValues(alpha: 0.45);
       for (final m in path.computeMetrics()) {
-        for (double d = 0; d < m.length; d += 22) {
-          canvas.drawPath(m.extractPath(d, math.min(d + 11, m.length)), route);
+        final (on, gap) = isNext ? (12.0, 10.0) : (0.5, 9.0);
+        for (double d = (t * 18) % (on + gap) * (isNext ? 1 : 0); d < m.length; d += on + gap) {
+          canvas.drawPath(m.extractPath(d, math.min(d + on, m.length)), dash);
         }
       }
     }
@@ -409,7 +454,7 @@ class TourRenderer extends FreeRenderer {
           ..shader = ui.Gradient.radial(o + const Offset(0, -30), 62,
               [const Color(0xFFFFE08A).withValues(alpha: 0.7 * glow), const Color(0x00FFE08A)]));
       }
-      if (mark != null) {
+      if (mark != null && p.status != PlotStatus.locked) {
         // The city's 3D landmark on a soft shadow: full colour once visited,
         // a faded grey model still to discover.
         final base = o + const Offset(0, -16);
@@ -513,6 +558,10 @@ class TourRenderer extends FreeRenderer {
   void _pin(Canvas canvas, Offset o, {required bool faded, required Color color}) {
     final a = faded ? 0.45 : 1.0;
     final head = o - const Offset(0, 22);
+    canvas.drawOval(Rect.fromCenter(center: o + const Offset(3, 1), width: 16, height: 6),
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.3 * a)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2));
     canvas.drawPath(
         Path()
           ..moveTo(o.dx, o.dy)
@@ -520,7 +569,11 @@ class TourRenderer extends FreeRenderer {
           ..arcToPoint(Offset(head.dx + 13, head.dy), radius: const Radius.circular(13))
           ..quadraticBezierTo(o.dx + 14, o.dy - 14, o.dx, o.dy)
           ..close(),
-        Paint()..color = color.withValues(alpha: a));
+        Paint()
+          ..shader = ui.Gradient.linear(head - const Offset(8, 12), o, [
+            Color.lerp(color, Colors.white, 0.3)!.withValues(alpha: a),
+            Color.lerp(color, Colors.black, 0.2)!.withValues(alpha: a),
+          ]));
     canvas.drawCircle(head, 5, Paint()..color = Colors.white.withValues(alpha: a));
   }
 

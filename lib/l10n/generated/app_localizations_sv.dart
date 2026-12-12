@@ -1718,4 +1718,67 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get editWorld => 'Redigera min värld';
+
+  @override
+  String get openRoom => 'Öppna rum';
+
+  @override
+  String get openRoomBody => 'Fokusera samtidigt som dina vänner';
+
+  @override
+  String get liveNow => 'Nu';
+
+  @override
+  String get openRooms => 'Öppna rum';
+
+  @override
+  String get noOpenRooms => 'Inga öppna rum just nu. Öppna det första bordet!';
+
+  @override
+  String get sitNext => 'Sätt dig bredvid';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count personer';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Bättre tillsammans';
+
+  @override
+  String get inviteEmptyBody => 'Bjud in en vän och plugga vid samma bord.';
+
+  @override
+  String get weeklyGoalTitle => 'Gruppens veckomål';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal h tillsammans';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Målet nått! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Dela';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Kom till mitt bord i Study Mate! Kod: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 tillsammansbonus';
+  }
+
+  @override
+  String get togetherBonusHint => 'Pass med en vän ger +25 % mynt';
+
+  @override
+  String jointStreak(Object count) {
+    return '$count dagars svit tillsammans';
+  }
 }

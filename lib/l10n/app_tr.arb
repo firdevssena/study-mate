@@ -505,5 +505,22 @@
   "decorRock": "Kaya",
   "decorKennel": "Kulübe",
   "decorDock": "İskele",
-  "editWorld": "Dünyamı düzenle"
+  "editWorld": "Dünyamı düzenle",
+  "openRoom": "Oda aç",
+  "openRoomBody": "Arkadaşlarınla aynı anda odaklan",
+  "liveNow": "Şimdi",
+  "openRooms": "Şu an açık odalar",
+  "noOpenRooms": "Şu an açık oda yok. İlk masayı sen aç!",
+  "sitNext": "Yanına otur",
+  "roomPeople": "{count} kişi",
+  "inviteEmptyTitle": "Birlikte daha keyifli",
+  "inviteEmptyBody": "Arkadaşını davet et, aynı masada çalışın.",
+  "weeklyGoalTitle": "Haftalık ortak hedef",
+  "weeklyGoalBody": "Birlikte {done} / {goal} saat",
+  "weeklyGoalDone": "Hedef tamam! +{coins} 🪙",
+  "shareRoom": "Paylaş",
+  "shareRoomMessage": "Study Mate'de masama gel! Davet kodu: {code}",
+  "togetherBonus": "+{coins} 🪙 birlikte bonusu",
+  "togetherBonusHint": "Arkadaşla bitirilen oturumlar +%25 coin kazandırır",
+  "jointStreak": "Birlikte {count} gün seri"
 }

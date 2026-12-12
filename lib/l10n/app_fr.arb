@@ -505,5 +505,22 @@
   "decorRock": "Rocher",
   "decorKennel": "Niche",
   "decorDock": "Ponton",
-  "editWorld": "Modifier mon monde"
+  "editWorld": "Modifier mon monde",
+  "openRoom": "Ouvrir une salle",
+  "openRoomBody": "Concentre-toi en même temps que tes amis",
+  "liveNow": "Maintenant",
+  "openRooms": "Salles ouvertes",
+  "noOpenRooms": "Aucune salle ouverte. Ouvre la première table !",
+  "sitNext": "S'asseoir avec eux",
+  "roomPeople": "{count} personnes",
+  "inviteEmptyTitle": "Mieux ensemble",
+  "inviteEmptyBody": "Invite un ami et étudiez à la même table.",
+  "weeklyGoalTitle": "Objectif hebdo du groupe",
+  "weeklyGoalBody": "{done} / {goal} h ensemble",
+  "weeklyGoalDone": "Objectif atteint ! +{coins} 🪙",
+  "shareRoom": "Partager",
+  "shareRoomMessage": "Viens à ma table sur Study Mate ! Code : {code}",
+  "togetherBonus": "+{coins} 🪙 bonus ensemble",
+  "togetherBonusHint": "Les sessions finies avec un ami rapportent +25 % de pièces",
+  "jointStreak": "Série de {count} jours ensemble"
 }

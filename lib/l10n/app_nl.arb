@@ -505,5 +505,22 @@
   "decorRock": "Rots",
   "decorKennel": "Hondenhok",
   "decorDock": "Steiger",
-  "editWorld": "Mijn wereld bewerken"
+  "editWorld": "Mijn wereld bewerken",
+  "openRoom": "Kamer openen",
+  "openRoomBody": "Focus tegelijk met je vrienden",
+  "liveNow": "Nu",
+  "openRooms": "Open kamers",
+  "noOpenRooms": "Geen open kamers. Open de eerste tafel!",
+  "sitNext": "Aanschuiven",
+  "roomPeople": "{count} personen",
+  "inviteEmptyTitle": "Samen beter",
+  "inviteEmptyBody": "Nodig een vriend uit en studeer aan dezelfde tafel.",
+  "weeklyGoalTitle": "Wekelijks groepsdoel",
+  "weeklyGoalBody": "{done} / {goal} u samen",
+  "weeklyGoalDone": "Doel bereikt! +{coins} 🪙",
+  "shareRoom": "Delen",
+  "shareRoomMessage": "Kom aan mijn tafel in Study Mate! Code: {code}",
+  "togetherBonus": "+{coins} 🪙 samenbonus",
+  "togetherBonusHint": "Sessies met een vriend leveren +25% munten op",
+  "jointStreak": "{count} dagen reeks samen"
 }

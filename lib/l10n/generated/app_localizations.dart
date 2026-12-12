@@ -3163,6 +3163,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit my world'**
   String get editWorld;
+
+  /// No description provided for @openRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a room'**
+  String get openRoom;
+
+  /// No description provided for @openRoomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus at the same time as your friends'**
+  String get openRoomBody;
+
+  /// No description provided for @liveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get liveNow;
+
+  /// No description provided for @openRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Open rooms'**
+  String get openRooms;
+
+  /// No description provided for @noOpenRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No open rooms right now. Open the first table!'**
+  String get noOpenRooms;
+
+  /// No description provided for @sitNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit with them'**
+  String get sitNext;
+
+  /// No description provided for @roomPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people'**
+  String roomPeople(Object count);
+
+  /// No description provided for @inviteEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Better together'**
+  String get inviteEmptyTitle;
+
+  /// No description provided for @inviteEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend and study at the same table.'**
+  String get inviteEmptyBody;
+
+  /// No description provided for @weeklyGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly group goal'**
+  String get weeklyGoalTitle;
+
+  /// No description provided for @weeklyGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {goal} h together'**
+  String weeklyGoalBody(Object done, Object goal);
+
+  /// No description provided for @weeklyGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached! +{coins} 🪙'**
+  String weeklyGoalDone(Object coins);
+
+  /// No description provided for @shareRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareRoom;
+
+  /// No description provided for @shareRoomMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Come to my table on Study Mate! Invite code: {code}'**
+  String shareRoomMessage(Object code);
+
+  /// No description provided for @togetherBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} 🪙 together bonus'**
+  String togetherBonus(Object coins);
+
+  /// No description provided for @togetherBonusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions finished with a friend earn +25% coins'**
+  String get togetherBonusHint;
+
+  /// No description provided for @jointStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day streak together'**
+  String jointStreak(Object count);
 }
 
 class _AppLocalizationsDelegate

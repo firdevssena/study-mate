@@ -1719,4 +1719,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get editWorld => 'Dünyamı düzenle';
+
+  @override
+  String get openRoom => 'Oda aç';
+
+  @override
+  String get openRoomBody => 'Arkadaşlarınla aynı anda odaklan';
+
+  @override
+  String get liveNow => 'Şimdi';
+
+  @override
+  String get openRooms => 'Şu an açık odalar';
+
+  @override
+  String get noOpenRooms => 'Şu an açık oda yok. İlk masayı sen aç!';
+
+  @override
+  String get sitNext => 'Yanına otur';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count kişi';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Birlikte daha keyifli';
+
+  @override
+  String get inviteEmptyBody => 'Arkadaşını davet et, aynı masada çalışın.';
+
+  @override
+  String get weeklyGoalTitle => 'Haftalık ortak hedef';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return 'Birlikte $done / $goal saat';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Hedef tamam! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Paylaş';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Study Mate\'de masama gel! Davet kodu: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 birlikte bonusu';
+  }
+
+  @override
+  String get togetherBonusHint =>
+      'Arkadaşla bitirilen oturumlar +%25 coin kazandırır';
+
+  @override
+  String jointStreak(Object count) {
+    return 'Birlikte $count gün seri';
+  }
 }

@@ -1678,4 +1678,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editWorld => 'ワールドを編集';
+
+  @override
+  String get openRoom => 'ルームを開く';
+
+  @override
+  String get openRoomBody => '友だちと同じ時間に集中しよう';
+
+  @override
+  String get liveNow => 'いま';
+
+  @override
+  String get openRooms => '開いているルーム';
+
+  @override
+  String get noOpenRooms => '開いているルームはありません。最初のテーブルを開こう!';
+
+  @override
+  String get sitNext => '一緒に座る';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count人';
+  }
+
+  @override
+  String get inviteEmptyTitle => '一緒ならもっと楽しい';
+
+  @override
+  String get inviteEmptyBody => '友だちを招待して同じテーブルで勉強しよう。';
+
+  @override
+  String get weeklyGoalTitle => '今週のみんなの目標';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '一緒に $done / $goal 時間';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return '目標達成! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => '共有';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Study Mateで私のテーブルに来て!招待コード: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 一緒ボーナス';
+  }
+
+  @override
+  String get togetherBonusHint => '友だちと終えたセッションはコイン+25%';
+
+  @override
+  String jointStreak(Object count) {
+    return '一緒に$count日連続';
+  }
 }

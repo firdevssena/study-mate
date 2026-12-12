@@ -1678,4 +1678,67 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editWorld => '내 세계 편집';
+
+  @override
+  String get openRoom => '방 열기';
+
+  @override
+  String get openRoomBody => '친구들과 같은 시간에 집중하세요';
+
+  @override
+  String get liveNow => '지금';
+
+  @override
+  String get openRooms => '열린 방';
+
+  @override
+  String get noOpenRooms => '지금 열린 방이 없어요. 첫 테이블을 열어 보세요!';
+
+  @override
+  String get sitNext => '같이 앉기';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count명';
+  }
+
+  @override
+  String get inviteEmptyTitle => '함께라서 더 좋아요';
+
+  @override
+  String get inviteEmptyBody => '친구를 초대해 같은 테이블에서 공부하세요.';
+
+  @override
+  String get weeklyGoalTitle => '주간 그룹 목표';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '함께 $done / $goal시간';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return '목표 달성! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => '공유';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Study Mate에서 내 테이블로 와! 초대 코드: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 함께 보너스';
+  }
+
+  @override
+  String get togetherBonusHint => '친구와 끝낸 세션은 코인 +25%';
+
+  @override
+  String jointStreak(Object count) {
+    return '함께 $count일 연속';
+  }
 }

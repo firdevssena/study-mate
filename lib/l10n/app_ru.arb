@@ -505,5 +505,22 @@
   "decorRock": "Камень",
   "decorKennel": "Будка",
   "decorDock": "Причал",
-  "editWorld": "Изменить мой мир"
+  "editWorld": "Изменить мой мир",
+  "openRoom": "Открыть комнату",
+  "openRoomBody": "Фокусируйся одновременно с друзьями",
+  "liveNow": "Сейчас",
+  "openRooms": "Открытые комнаты",
+  "noOpenRooms": "Сейчас нет открытых комнат. Открой первый стол!",
+  "sitNext": "Сесть рядом",
+  "roomPeople": "{count} чел.",
+  "inviteEmptyTitle": "Вместе лучше",
+  "inviteEmptyBody": "Пригласи друга и занимайтесь за одним столом.",
+  "weeklyGoalTitle": "Общая цель недели",
+  "weeklyGoalBody": "{done} / {goal} ч вместе",
+  "weeklyGoalDone": "Цель достигнута! +{coins} 🪙",
+  "shareRoom": "Поделиться",
+  "shareRoomMessage": "Присоединяйся к моему столу в Study Mate! Код: {code}",
+  "togetherBonus": "+{coins} 🪙 бонус за совместную учёбу",
+  "togetherBonusHint": "Сессии с другом дают +25% монет",
+  "jointStreak": "Серия вместе: {count} дн."
 }

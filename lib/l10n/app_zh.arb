@@ -505,5 +505,22 @@
   "decorRock": "岩石",
   "decorKennel": "狗屋",
   "decorDock": "码头",
-  "editWorld": "编辑我的世界"
+  "editWorld": "编辑我的世界",
+  "openRoom": "开个房间",
+  "openRoomBody": "和朋友同时专注",
+  "liveNow": "现在",
+  "openRooms": "开放的房间",
+  "noOpenRooms": "现在没有开放的房间。来开第一张桌子吧!",
+  "sitNext": "坐过去",
+  "roomPeople": "{count} 人",
+  "inviteEmptyTitle": "一起更好",
+  "inviteEmptyBody": "邀请朋友,在同一张桌子学习。",
+  "weeklyGoalTitle": "每周小组目标",
+  "weeklyGoalBody": "一起 {done} / {goal} 小时",
+  "weeklyGoalDone": "目标达成!+{coins} 🪙",
+  "shareRoom": "分享",
+  "shareRoomMessage": "来 Study Mate 我的桌子吧!邀请码:{code}",
+  "togetherBonus": "+{coins} 🪙 一起奖励",
+  "togetherBonusHint": "和朋友完成的专注可多得 25% 金币",
+  "jointStreak": "一起连续 {count} 天"
 }

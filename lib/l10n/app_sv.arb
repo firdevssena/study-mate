@@ -505,5 +505,22 @@
   "decorRock": "Sten",
   "decorKennel": "Hundkoja",
   "decorDock": "Brygga",
-  "editWorld": "Redigera min värld"
+  "editWorld": "Redigera min värld",
+  "openRoom": "Öppna rum",
+  "openRoomBody": "Fokusera samtidigt som dina vänner",
+  "liveNow": "Nu",
+  "openRooms": "Öppna rum",
+  "noOpenRooms": "Inga öppna rum just nu. Öppna det första bordet!",
+  "sitNext": "Sätt dig bredvid",
+  "roomPeople": "{count} personer",
+  "inviteEmptyTitle": "Bättre tillsammans",
+  "inviteEmptyBody": "Bjud in en vän och plugga vid samma bord.",
+  "weeklyGoalTitle": "Gruppens veckomål",
+  "weeklyGoalBody": "{done} / {goal} h tillsammans",
+  "weeklyGoalDone": "Målet nått! +{coins} 🪙",
+  "shareRoom": "Dela",
+  "shareRoomMessage": "Kom till mitt bord i Study Mate! Kod: {code}",
+  "togetherBonus": "+{coins} 🪙 tillsammansbonus",
+  "togetherBonusHint": "Pass med en vän ger +25 % mynt",
+  "jointStreak": "{count} dagars svit tillsammans"
 }

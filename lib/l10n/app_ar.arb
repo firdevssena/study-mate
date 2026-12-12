@@ -505,5 +505,22 @@
   "decorRock": "صخرة",
   "decorKennel": "بيت كلب",
   "decorDock": "رصيف",
-  "editWorld": "تعديل عالمي"
+  "editWorld": "تعديل عالمي",
+  "openRoom": "افتح غرفة",
+  "openRoomBody": "ركّز في نفس الوقت مع أصدقائك",
+  "liveNow": "الآن",
+  "openRooms": "الغرف المفتوحة",
+  "noOpenRooms": "لا توجد غرف مفتوحة الآن. افتح أول طاولة!",
+  "sitNext": "اجلس معهم",
+  "roomPeople": "{count} أشخاص",
+  "inviteEmptyTitle": "معًا أفضل",
+  "inviteEmptyBody": "ادعُ صديقًا وادرسا على الطاولة نفسها.",
+  "weeklyGoalTitle": "هدف المجموعة الأسبوعي",
+  "weeklyGoalBody": "{done} / {goal} ساعة معًا",
+  "weeklyGoalDone": "تحقق الهدف! +{coins} 🪙",
+  "shareRoom": "مشاركة",
+  "shareRoomMessage": "تعال إلى طاولتي في Study Mate! رمز الدعوة: {code}",
+  "togetherBonus": "+{coins} 🪙 مكافأة معًا",
+  "togetherBonusHint": "الجلسات مع صديق تمنح +25٪ عملات",
+  "jointStreak": "سلسلة {count} أيام معًا"
 }

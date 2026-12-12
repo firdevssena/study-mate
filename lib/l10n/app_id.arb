@@ -505,5 +505,22 @@
   "decorRock": "Batu",
   "decorKennel": "Kandang",
   "decorDock": "Dermaga",
-  "editWorld": "Ubah duniaku"
+  "editWorld": "Ubah duniaku",
+  "openRoom": "Buka ruang",
+  "openRoomBody": "Fokus bersamaan dengan teman",
+  "liveNow": "Sekarang",
+  "openRooms": "Ruang terbuka",
+  "noOpenRooms": "Belum ada ruang terbuka. Buka meja pertama!",
+  "sitNext": "Duduk bersama",
+  "roomPeople": "{count} orang",
+  "inviteEmptyTitle": "Lebih seru bersama",
+  "inviteEmptyBody": "Undang teman dan belajar di meja yang sama.",
+  "weeklyGoalTitle": "Target mingguan grup",
+  "weeklyGoalBody": "{done} / {goal} jam bersama",
+  "weeklyGoalDone": "Target tercapai! +{coins} 🪙",
+  "shareRoom": "Bagikan",
+  "shareRoomMessage": "Ayo ke mejaku di Study Mate! Kode undangan: {code}",
+  "togetherBonus": "+{coins} 🪙 bonus bersama",
+  "togetherBonusHint": "Sesi bersama teman memberi +25% koin",
+  "jointStreak": "Beruntun {count} hari bersama"
 }

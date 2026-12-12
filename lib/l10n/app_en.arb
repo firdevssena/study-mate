@@ -1015,5 +1015,22 @@
   "editWorld": "Edit my world",
   "@editWorld": {
     "description": "Focus screen button that opens the world page to renovate or build."
-  }
+  },
+  "openRoom": "Open a room",
+  "openRoomBody": "Focus at the same time as your friends",
+  "liveNow": "Now",
+  "openRooms": "Open rooms",
+  "noOpenRooms": "No open rooms right now. Open the first table!",
+  "sitNext": "Sit with them",
+  "roomPeople": "{count} people",
+  "inviteEmptyTitle": "Better together",
+  "inviteEmptyBody": "Invite a friend and study at the same table.",
+  "weeklyGoalTitle": "Weekly group goal",
+  "weeklyGoalBody": "{done} / {goal} h together",
+  "weeklyGoalDone": "Goal reached! +{coins} 🪙",
+  "shareRoom": "Share",
+  "shareRoomMessage": "Come to my table on Study Mate! Invite code: {code}",
+  "togetherBonus": "+{coins} 🪙 together bonus",
+  "togetherBonusHint": "Sessions finished with a friend earn +25% coins",
+  "jointStreak": "{count}-day streak together"
 }

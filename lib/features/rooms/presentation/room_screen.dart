@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
@@ -12,6 +13,7 @@ import '../../progress/application/progress_service.dart';
 import '../../social/application/social_controller.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
+import '../application/together_stats.dart';
 import '../data/flight_log.dart';
 import 'parachute_jump.dart';
 import '../data/room_service.dart';
@@ -81,6 +83,20 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
           endedAt: DateTime.now(),
           plannedSeconds: minutes * 60,
         );
+    final withFriends = room.members.any(
+      (m) => !m.isMe && m.status != MemberStatus.left,
+    );
+    var bonus = 0;
+    if (withFriends && reward.coins > 0) {
+      final extra = TogetherRules.bonusFor(reward.coins);
+      final paid = await ref
+          .read(progressServiceProvider)
+          .awardPrize(
+            extra,
+            'together-${room.code}-${room.startedAt!.millisecondsSinceEpoch}',
+          );
+      if (paid) bonus = extra;
+    }
     var firstStamp = false;
     if (room.kind == RoomKind.flight) {
       final log = ref.read(flightLogProvider.notifier);
@@ -107,6 +123,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         content: Text(
           [
             l.roomDoneBody(reward.minutes, reward.coins),
+            if (bonus > 0) l.togetherBonus(bonus),
             if (firstStamp)
               '${room.to!.emoji} ${l.newCityStamp(room.to!.name(ctx.lang))}',
           ].join('\n\n'),
@@ -341,6 +358,13 @@ class _CodeChip extends StatelessWidget {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(l.codeCopied)));
           },
+        ),
+        ActionChip(
+          avatar: const Icon(Icons.ios_share_rounded, size: 16),
+          label: Text(l.shareRoom),
+          onPressed: () => SharePlus.instance.share(
+            ShareParams(text: l.shareRoomMessage(code)),
+          ),
         ),
         Text(
           l.seatsLeft(seatsLeft),

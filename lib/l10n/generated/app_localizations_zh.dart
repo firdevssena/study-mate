@@ -1676,4 +1676,67 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get editWorld => '编辑我的世界';
+
+  @override
+  String get openRoom => '开个房间';
+
+  @override
+  String get openRoomBody => '和朋友同时专注';
+
+  @override
+  String get liveNow => '现在';
+
+  @override
+  String get openRooms => '开放的房间';
+
+  @override
+  String get noOpenRooms => '现在没有开放的房间。来开第一张桌子吧!';
+
+  @override
+  String get sitNext => '坐过去';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count 人';
+  }
+
+  @override
+  String get inviteEmptyTitle => '一起更好';
+
+  @override
+  String get inviteEmptyBody => '邀请朋友,在同一张桌子学习。';
+
+  @override
+  String get weeklyGoalTitle => '每周小组目标';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '一起 $done / $goal 小时';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return '目标达成!+$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => '分享';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return '来 Study Mate 我的桌子吧!邀请码:$code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 一起奖励';
+  }
+
+  @override
+  String get togetherBonusHint => '和朋友完成的专注可多得 25% 金币';
+
+  @override
+  String jointStreak(Object count) {
+    return '一起连续 $count 天';
+  }
 }

@@ -1734,4 +1734,67 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get editWorld => 'Ubah duniaku';
+
+  @override
+  String get openRoom => 'Buka ruang';
+
+  @override
+  String get openRoomBody => 'Fokus bersamaan dengan teman';
+
+  @override
+  String get liveNow => 'Sekarang';
+
+  @override
+  String get openRooms => 'Ruang terbuka';
+
+  @override
+  String get noOpenRooms => 'Belum ada ruang terbuka. Buka meja pertama!';
+
+  @override
+  String get sitNext => 'Duduk bersama';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count orang';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Lebih seru bersama';
+
+  @override
+  String get inviteEmptyBody => 'Undang teman dan belajar di meja yang sama.';
+
+  @override
+  String get weeklyGoalTitle => 'Target mingguan grup';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal jam bersama';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Target tercapai! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Bagikan';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Ayo ke mejaku di Study Mate! Kode undangan: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 bonus bersama';
+  }
+
+  @override
+  String get togetherBonusHint => 'Sesi bersama teman memberi +25% koin';
+
+  @override
+  String jointStreak(Object count) {
+    return 'Beruntun $count hari bersama';
+  }
 }

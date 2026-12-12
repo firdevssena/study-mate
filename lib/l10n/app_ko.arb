@@ -505,5 +505,22 @@
   "decorRock": "바위",
   "decorKennel": "개집",
   "decorDock": "선착장",
-  "editWorld": "내 세계 편집"
+  "editWorld": "내 세계 편집",
+  "openRoom": "방 열기",
+  "openRoomBody": "친구들과 같은 시간에 집중하세요",
+  "liveNow": "지금",
+  "openRooms": "열린 방",
+  "noOpenRooms": "지금 열린 방이 없어요. 첫 테이블을 열어 보세요!",
+  "sitNext": "같이 앉기",
+  "roomPeople": "{count}명",
+  "inviteEmptyTitle": "함께라서 더 좋아요",
+  "inviteEmptyBody": "친구를 초대해 같은 테이블에서 공부하세요.",
+  "weeklyGoalTitle": "주간 그룹 목표",
+  "weeklyGoalBody": "함께 {done} / {goal}시간",
+  "weeklyGoalDone": "목표 달성! +{coins} 🪙",
+  "shareRoom": "공유",
+  "shareRoomMessage": "Study Mate에서 내 테이블로 와! 초대 코드: {code}",
+  "togetherBonus": "+{coins} 🪙 함께 보너스",
+  "togetherBonusHint": "친구와 끝낸 세션은 코인 +25%",
+  "jointStreak": "함께 {count}일 연속"
 }

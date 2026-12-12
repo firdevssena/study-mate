@@ -1730,4 +1730,69 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get editWorld => 'Mijn wereld bewerken';
+
+  @override
+  String get openRoom => 'Kamer openen';
+
+  @override
+  String get openRoomBody => 'Focus tegelijk met je vrienden';
+
+  @override
+  String get liveNow => 'Nu';
+
+  @override
+  String get openRooms => 'Open kamers';
+
+  @override
+  String get noOpenRooms => 'Geen open kamers. Open de eerste tafel!';
+
+  @override
+  String get sitNext => 'Aanschuiven';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count personen';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Samen beter';
+
+  @override
+  String get inviteEmptyBody =>
+      'Nodig een vriend uit en studeer aan dezelfde tafel.';
+
+  @override
+  String get weeklyGoalTitle => 'Wekelijks groepsdoel';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal u samen';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Doel bereikt! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Delen';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Kom aan mijn tafel in Study Mate! Code: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 samenbonus';
+  }
+
+  @override
+  String get togetherBonusHint =>
+      'Sessies met een vriend leveren +25% munten op';
+
+  @override
+  String jointStreak(Object count) {
+    return '$count dagen reeks samen';
+  }
 }

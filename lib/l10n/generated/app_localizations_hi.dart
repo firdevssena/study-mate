@@ -1718,4 +1718,67 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get editWorld => 'मेरी दुनिया संपादित करें';
+
+  @override
+  String get openRoom => 'रूम खोलें';
+
+  @override
+  String get openRoomBody => 'दोस्तों के साथ एक ही समय पर ध्यान लगाएँ';
+
+  @override
+  String get liveNow => 'अभी';
+
+  @override
+  String get openRooms => 'खुले रूम';
+
+  @override
+  String get noOpenRooms => 'अभी कोई रूम खुला नहीं है। पहली मेज़ आप खोलें!';
+
+  @override
+  String get sitNext => 'साथ बैठें';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count लोग';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'साथ में बेहतर';
+
+  @override
+  String get inviteEmptyBody => 'किसी दोस्त को बुलाएँ और एक ही मेज़ पर पढ़ें।';
+
+  @override
+  String get weeklyGoalTitle => 'साप्ताहिक समूह लक्ष्य';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return 'साथ में $done / $goal घंटे';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'लक्ष्य पूरा! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'शेयर करें';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Study Mate पर मेरी मेज़ पर आओ! कोड: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 साथ बोनस';
+  }
+
+  @override
+  String get togetherBonusHint => 'दोस्त के साथ पूरे सत्र +25% सिक्के देते हैं';
+
+  @override
+  String jointStreak(Object count) {
+    return 'साथ में $count दिन की लय';
+  }
 }

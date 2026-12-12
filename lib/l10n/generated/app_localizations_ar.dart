@@ -1709,4 +1709,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editWorld => 'تعديل عالمي';
+
+  @override
+  String get openRoom => 'افتح غرفة';
+
+  @override
+  String get openRoomBody => 'ركّز في نفس الوقت مع أصدقائك';
+
+  @override
+  String get liveNow => 'الآن';
+
+  @override
+  String get openRooms => 'الغرف المفتوحة';
+
+  @override
+  String get noOpenRooms => 'لا توجد غرف مفتوحة الآن. افتح أول طاولة!';
+
+  @override
+  String get sitNext => 'اجلس معهم';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count أشخاص';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'معًا أفضل';
+
+  @override
+  String get inviteEmptyBody => 'ادعُ صديقًا وادرسا على الطاولة نفسها.';
+
+  @override
+  String get weeklyGoalTitle => 'هدف المجموعة الأسبوعي';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal ساعة معًا';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'تحقق الهدف! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'مشاركة';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'تعال إلى طاولتي في Study Mate! رمز الدعوة: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 مكافأة معًا';
+  }
+
+  @override
+  String get togetherBonusHint => 'الجلسات مع صديق تمنح +25٪ عملات';
+
+  @override
+  String jointStreak(Object count) {
+    return 'سلسلة $count أيام معًا';
+  }
 }

@@ -505,5 +505,22 @@
   "decorRock": "岩",
   "decorKennel": "犬小屋",
   "decorDock": "桟橋",
-  "editWorld": "ワールドを編集"
+  "editWorld": "ワールドを編集",
+  "openRoom": "ルームを開く",
+  "openRoomBody": "友だちと同じ時間に集中しよう",
+  "liveNow": "いま",
+  "openRooms": "開いているルーム",
+  "noOpenRooms": "開いているルームはありません。最初のテーブルを開こう!",
+  "sitNext": "一緒に座る",
+  "roomPeople": "{count}人",
+  "inviteEmptyTitle": "一緒ならもっと楽しい",
+  "inviteEmptyBody": "友だちを招待して同じテーブルで勉強しよう。",
+  "weeklyGoalTitle": "今週のみんなの目標",
+  "weeklyGoalBody": "一緒に {done} / {goal} 時間",
+  "weeklyGoalDone": "目標達成! +{coins} 🪙",
+  "shareRoom": "共有",
+  "shareRoomMessage": "Study Mateで私のテーブルに来て!招待コード: {code}",
+  "togetherBonus": "+{coins} 🪙 一緒ボーナス",
+  "togetherBonusHint": "友だちと終えたセッションはコイン+25%",
+  "jointStreak": "一緒に{count}日連続"
 }

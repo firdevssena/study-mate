@@ -505,5 +505,22 @@
   "decorRock": "Skała",
   "decorKennel": "Buda",
   "decorDock": "Pomost",
-  "editWorld": "Edytuj mój świat"
+  "editWorld": "Edytuj mój świat",
+  "openRoom": "Otwórz pokój",
+  "openRoomBody": "Skupiaj się w tym samym czasie co znajomi",
+  "liveNow": "Teraz",
+  "openRooms": "Otwarte pokoje",
+  "noOpenRooms": "Brak otwartych pokoi. Otwórz pierwszy stolik!",
+  "sitNext": "Dosiądź się",
+  "roomPeople": "{count} osób",
+  "inviteEmptyTitle": "Razem lepiej",
+  "inviteEmptyBody": "Zaproś znajomego i uczcie się przy jednym stoliku.",
+  "weeklyGoalTitle": "Tygodniowy cel grupy",
+  "weeklyGoalBody": "{done} / {goal} godz. razem",
+  "weeklyGoalDone": "Cel osiągnięty! +{coins} 🪙",
+  "shareRoom": "Udostępnij",
+  "shareRoomMessage": "Przyjdź do mojego stolika w Study Mate! Kod: {code}",
+  "togetherBonus": "+{coins} 🪙 bonus za wspólną naukę",
+  "togetherBonusHint": "Sesje ze znajomym dają +25% monet",
+  "jointStreak": "Wspólna seria: {count} dni"
 }

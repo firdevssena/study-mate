@@ -505,5 +505,22 @@
   "decorRock": "Roccia",
   "decorKennel": "Cuccia",
   "decorDock": "Pontile",
-  "editWorld": "Modifica il mio mondo"
+  "editWorld": "Modifica il mio mondo",
+  "openRoom": "Apri una stanza",
+  "openRoomBody": "Concentrati insieme ai tuoi amici",
+  "liveNow": "Ora",
+  "openRooms": "Stanze aperte",
+  "noOpenRooms": "Nessuna stanza aperta. Apri il primo tavolo!",
+  "sitNext": "Siediti con loro",
+  "roomPeople": "{count} persone",
+  "inviteEmptyTitle": "Meglio insieme",
+  "inviteEmptyBody": "Invita un amico e studiate allo stesso tavolo.",
+  "weeklyGoalTitle": "Obiettivo settimanale del gruppo",
+  "weeklyGoalBody": "{done} / {goal} h insieme",
+  "weeklyGoalDone": "Obiettivo raggiunto! +{coins} 🪙",
+  "shareRoom": "Condividi",
+  "shareRoomMessage": "Vieni al mio tavolo su Study Mate! Codice: {code}",
+  "togetherBonus": "+{coins} 🪙 bonus insieme",
+  "togetherBonusHint": "Le sessioni finite con un amico danno +25% di monete",
+  "jointStreak": "Serie di {count} giorni insieme"
 }

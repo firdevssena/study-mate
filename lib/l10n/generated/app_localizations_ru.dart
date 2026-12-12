@@ -1727,4 +1727,67 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get editWorld => 'Изменить мой мир';
+
+  @override
+  String get openRoom => 'Открыть комнату';
+
+  @override
+  String get openRoomBody => 'Фокусируйся одновременно с друзьями';
+
+  @override
+  String get liveNow => 'Сейчас';
+
+  @override
+  String get openRooms => 'Открытые комнаты';
+
+  @override
+  String get noOpenRooms => 'Сейчас нет открытых комнат. Открой первый стол!';
+
+  @override
+  String get sitNext => 'Сесть рядом';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count чел.';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Вместе лучше';
+
+  @override
+  String get inviteEmptyBody => 'Пригласи друга и занимайтесь за одним столом.';
+
+  @override
+  String get weeklyGoalTitle => 'Общая цель недели';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal ч вместе';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Цель достигнута! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Поделиться';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Присоединяйся к моему столу в Study Mate! Код: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 бонус за совместную учёбу';
+  }
+
+  @override
+  String get togetherBonusHint => 'Сессии с другом дают +25% монет';
+
+  @override
+  String jointStreak(Object count) {
+    return 'Серия вместе: $count дн.';
+  }
 }

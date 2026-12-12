@@ -1725,4 +1725,68 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get editWorld => 'Edytuj mój świat';
+
+  @override
+  String get openRoom => 'Otwórz pokój';
+
+  @override
+  String get openRoomBody => 'Skupiaj się w tym samym czasie co znajomi';
+
+  @override
+  String get liveNow => 'Teraz';
+
+  @override
+  String get openRooms => 'Otwarte pokoje';
+
+  @override
+  String get noOpenRooms => 'Brak otwartych pokoi. Otwórz pierwszy stolik!';
+
+  @override
+  String get sitNext => 'Dosiądź się';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count osób';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Razem lepiej';
+
+  @override
+  String get inviteEmptyBody =>
+      'Zaproś znajomego i uczcie się przy jednym stoliku.';
+
+  @override
+  String get weeklyGoalTitle => 'Tygodniowy cel grupy';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal godz. razem';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Cel osiągnięty! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Udostępnij';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Przyjdź do mojego stolika w Study Mate! Kod: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 bonus za wspólną naukę';
+  }
+
+  @override
+  String get togetherBonusHint => 'Sesje ze znajomym dają +25% monet';
+
+  @override
+  String jointStreak(Object count) {
+    return 'Wspólna seria: $count dni';
+  }
 }

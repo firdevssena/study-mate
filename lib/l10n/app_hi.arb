@@ -505,5 +505,22 @@
   "decorRock": "चट्टान",
   "decorKennel": "कुत्ता-घर",
   "decorDock": "घाट",
-  "editWorld": "मेरी दुनिया संपादित करें"
+  "editWorld": "मेरी दुनिया संपादित करें",
+  "openRoom": "रूम खोलें",
+  "openRoomBody": "दोस्तों के साथ एक ही समय पर ध्यान लगाएँ",
+  "liveNow": "अभी",
+  "openRooms": "खुले रूम",
+  "noOpenRooms": "अभी कोई रूम खुला नहीं है। पहली मेज़ आप खोलें!",
+  "sitNext": "साथ बैठें",
+  "roomPeople": "{count} लोग",
+  "inviteEmptyTitle": "साथ में बेहतर",
+  "inviteEmptyBody": "किसी दोस्त को बुलाएँ और एक ही मेज़ पर पढ़ें।",
+  "weeklyGoalTitle": "साप्ताहिक समूह लक्ष्य",
+  "weeklyGoalBody": "साथ में {done} / {goal} घंटे",
+  "weeklyGoalDone": "लक्ष्य पूरा! +{coins} 🪙",
+  "shareRoom": "शेयर करें",
+  "shareRoomMessage": "Study Mate पर मेरी मेज़ पर आओ! कोड: {code}",
+  "togetherBonus": "+{coins} 🪙 साथ बोनस",
+  "togetherBonusHint": "दोस्त के साथ पूरे सत्र +25% सिक्के देते हैं",
+  "jointStreak": "साथ में {count} दिन की लय"
 }

@@ -1725,4 +1725,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editWorld => 'Edit my world';
+
+  @override
+  String get openRoom => 'Open a room';
+
+  @override
+  String get openRoomBody => 'Focus at the same time as your friends';
+
+  @override
+  String get liveNow => 'Now';
+
+  @override
+  String get openRooms => 'Open rooms';
+
+  @override
+  String get noOpenRooms => 'No open rooms right now. Open the first table!';
+
+  @override
+  String get sitNext => 'Sit with them';
+
+  @override
+  String roomPeople(Object count) {
+    return '$count people';
+  }
+
+  @override
+  String get inviteEmptyTitle => 'Better together';
+
+  @override
+  String get inviteEmptyBody => 'Invite a friend and study at the same table.';
+
+  @override
+  String get weeklyGoalTitle => 'Weekly group goal';
+
+  @override
+  String weeklyGoalBody(Object done, Object goal) {
+    return '$done / $goal h together';
+  }
+
+  @override
+  String weeklyGoalDone(Object coins) {
+    return 'Goal reached! +$coins 🪙';
+  }
+
+  @override
+  String get shareRoom => 'Share';
+
+  @override
+  String shareRoomMessage(Object code) {
+    return 'Come to my table on Study Mate! Invite code: $code';
+  }
+
+  @override
+  String togetherBonus(Object coins) {
+    return '+$coins 🪙 together bonus';
+  }
+
+  @override
+  String get togetherBonusHint =>
+      'Sessions finished with a friend earn +25% coins';
+
+  @override
+  String jointStreak(Object count) {
+    return '$count-day streak together';
+  }
 }

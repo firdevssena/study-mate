@@ -147,12 +147,11 @@ def suite(x, y, side):
     # Table in front of the person, from the console.
     box((0.34, 0.28, 0.025), (x, y - 0.29, TABLE_Z), walnut, 0.008)
     box((0.1, 0.08, 0.02), (x + side * 0.15, y - 0.29, TABLE_Z - 0.02), brass, 0.004)
-    # Screen facing the seat, on the suite in front (or an arm for row one).
-    sy = y - 0.655
-    if y == ROWS[0]:
-        box((0.04, 0.03, 0.5), (x, sy - 0.02, 0.36), shell, 0.01)
-    box((0.32, 0.02, 0.21), (x, sy, 0.63), mat('bezel', '22201F', rough=0.2), 0.012)
-    box((0.29, 0.022, 0.18), (x, sy + 0.003, 0.63), mat('ifeScreen', '4E86B5', emit=0.8), 0.006)
+    # Screen facing the seat, on the suite in front (row one has none).
+    if y != ROWS[0]:
+        sy = y - 0.655
+        box((0.32, 0.02, 0.21), (x, sy, 0.63), mat('bezel', '22201F', rough=0.2), 0.012)
+        box((0.29, 0.022, 0.18), (x, sy + 0.003, 0.63), mat('ifeScreen', '4E86B5', emit=0.8), 0.006)
     # Ottoman for the feet, with a folded blanket.
     box((0.3, 0.2, 0.18), (x, y - 0.6, 0.09), leather, 0.03)
     box((0.31, 0.21, 0.02), (x, y - 0.6, 0.185), accent, 0.008)

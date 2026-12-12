@@ -208,14 +208,38 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 24,
                               ),
-                              child: Text(
-                                l.growing(level.name.of(context.lang)),
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  shadows: _shadow,
+                              child: _Glass(
+                                radius: 20,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 9,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.spa_rounded,
+                                        color: Colors.white,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          l.growing(
+                                            level.name.of(context.lang),
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -226,6 +250,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                               valueListenable: _clock,
                               builder: (context, t, child) => CustomPaint(
                                 painter: _FocusRing(
+                                  accent: _accents[type]!,
                                   fraction: fraction,
                                   t: reduce ? 0 : t,
                                   paused: paused,
@@ -255,9 +280,9 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                                 '${(remaining ~/ 60).toString().padLeft(2, '0')}:${(remaining % 60).toString().padLeft(2, '0')}',
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 64,
-                                  fontWeight: FontWeight.w300,
-                                  letterSpacing: 2,
+                                  fontSize: 68,
+                                  fontWeight: FontWeight.w200,
+                                  letterSpacing: 1,
                                   height: 1,
                                   fontFeatures: [FontFeature.tabularFigures()],
                                   shadows: _shadow,
@@ -265,7 +290,34 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                               ),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.flag_rounded,
+                                size: 16,
+                                color: Colors.white.withValues(alpha: 0.75),
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                _clockTime(
+                                  context,
+                                  now.add(Duration(seconds: remaining)),
+                                ),
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                  shadows: _shadow,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
                           Text(
                             paused
                                 ? l.pausedHint(config.maxPauseSeconds ~/ 60)
@@ -277,7 +329,9 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
                                 : l.noPausesLeft,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.8),
+                              color: Colors.white.withValues(alpha: 0.7),
+                              fontSize: 13,
+                              letterSpacing: 0.2,
                               shadows: _shadow,
                             ),
                           ),
@@ -340,9 +394,8 @@ class _GlassIcon extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white.withValues(alpha: 0.16),
-    shape: const CircleBorder(),
+  Widget build(BuildContext context) => _Glass(
+    radius: 24,
     child: IconButton(
       tooltip: tooltip,
       onPressed: onTap,
@@ -366,41 +419,82 @@ class _GlassButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
-    return Opacity(
-      opacity: enabled ? 1 : 0.45,
-      child: Material(
-        color: Colors.white.withValues(alpha: strong ? 0.92 : 0.16),
-        shape: const StadiumBorder(),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            height: 54,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, color: strong ? AppColors.ink : Colors.white),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: strong ? AppColors.ink : Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
+    final button = Material(
+      color: strong ? Colors.white.withValues(alpha: 0.94) : Colors.transparent,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          height: 54,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, color: strong ? AppColors.ink : Colors.white),
+                const SizedBox(width: 6),
+              ],
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: strong ? AppColors.ink : Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
+    return Opacity(
+      opacity: enabled ? 1 : 0.45,
+      child: strong ? button : _Glass(radius: 27, child: button),
+    );
   }
+}
+
+/// Frosted glass: blurs what is behind and lays a faint white sheen on it.
+class _Glass extends StatelessWidget {
+  const _Glass({required this.radius, required this.child});
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+        ),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// The ring's colours for each world: a light and a deep tone.
+const _accents = {
+  SceneType.orchard: (Color(0xFFD8F5B5), Color(0xFF7CC47F)),
+  SceneType.park: (Color(0xFFFFF0B0), Color(0xFFF2B84B)),
+  SceneType.isoGrid: (Color(0xFFFFE6C2), Color(0xFFF29A5B)),
+  SceneType.underwater: (Color(0xFFC9F6FF), Color(0xFF3CC8E0)),
+  SceneType.space: (Color(0xFFE6D9FF), Color(0xFF9B7BFF)),
+  SceneType.worldTour: (Color(0xFFFFF3C4), Color(0xFFFFB547)),
+};
+
+String _clockTime(BuildContext context, DateTime t) {
+  final h = MediaQuery.alwaysUse24HourFormatOf(context)
+      ? t.hour.toString().padLeft(2, '0')
+      : ((t.hour + 11) % 12 + 1).toString();
+  return '$h:${t.minute.toString().padLeft(2, '0')}';
 }
 
 /// The thing being earned. It starts small, grey and blurred and becomes
@@ -504,7 +598,13 @@ ColorFilter _saturation(double s) {
 /// The round timer: a faint track, and the time already focused painted in
 /// a slowly shifting band of colour, with a glowing head.
 class _FocusRing extends CustomPainter {
-  _FocusRing({required this.fraction, required this.t, required this.paused});
+  _FocusRing({
+    required this.accent,
+    required this.fraction,
+    required this.t,
+    required this.paused,
+  });
+  final (Color, Color) accent;
   final double fraction, t;
   final bool paused;
 
@@ -536,33 +636,32 @@ class _FocusRing extends CustomPainter {
         ..color = Colors.white.withValues(alpha: 0.18),
     );
 
-    // Minute dots on the track.
-    for (var i = 0; i < 60; i += 5) {
+    // Fine minute ticks just outside the track; every fifth is longer.
+    for (var i = 0; i < 60; i++) {
       final a = -math.pi / 2 + i * math.pi / 30;
-      canvas.drawCircle(
-        c + Offset(math.cos(a), math.sin(a)) * r,
-        stroke * 0.09,
-        Paint()..color = Colors.white.withValues(alpha: 0.5),
+      final long = i % 5 == 0;
+      final d = Offset(math.cos(a), math.sin(a));
+      final r0 = r + stroke * 0.85;
+      canvas.drawLine(
+        c + d * r0,
+        c + d * (r0 + stroke * (long ? 0.45 : 0.22)),
+        Paint()
+          ..strokeWidth = long ? 1.6 : 1
+          ..strokeCap = StrokeCap.round
+          ..color = Colors.white.withValues(alpha: long ? 0.55 : 0.25),
       );
     }
 
     final sweep = 2 * math.pi * fraction;
     if (sweep <= 0.001) return;
-    final p = AppPalette.current;
-    final colors = [
-      p.primaryLight,
-      p.primary,
-      const Color(0xFFE9A23B),
-      p.secondary,
-      const Color(0xFFD86A8A),
-    ];
     final arc = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round
       ..shader = SweepGradient(
-        colors: [...colors, colors.first],
-        transform: GradientRotation(-math.pi / 2 + t * 0.15),
+        endAngle: math.max(sweep, 0.01),
+        colors: [accent.$2, accent.$1],
+        transform: const GradientRotation(-math.pi / 2),
       ).createShader(rect);
     // A wide soft glow under the arc.
     canvas.drawArc(

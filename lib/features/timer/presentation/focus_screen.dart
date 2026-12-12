@@ -339,7 +339,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                           onTap: _openPicker,
                         ),
                       ),
-                    if (type == SceneType.worldTour) ...[
+                    if (type == SceneType.worldTour && active == null) ...[
                       const SizedBox(width: 8),
                       _PassportChip(label: l.passport),
                     ],
@@ -373,8 +373,11 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         ),
                       ),
                     ],
-                    const SizedBox(width: 8),
-                    const AccountBadge(),
+                    // While focusing, coins and profile step aside.
+                    if (active == null) ...[
+                      const SizedBox(width: 8),
+                      const AccountBadge(),
+                    ],
                   ],
                 ),
               ),

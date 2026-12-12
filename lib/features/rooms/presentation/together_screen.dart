@@ -132,15 +132,6 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
                 FilledButton(onPressed: _join, child: Text(l.join)),
               ],
             ),
-            const SizedBox(height: 18),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.info_outline, size: 18),
-                const SizedBox(width: 8),
-                Expanded(child: Text(l.demoNote, style: t.textTheme.bodySmall)),
-              ],
-            ),
           ],
         ),
       ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../../progress/presentation/account_badge.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -57,7 +58,8 @@ class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => _RefreshOnResume(child: _build(context, ref));
+  Widget build(BuildContext context, WidgetRef ref) =>
+      _RefreshOnResume(child: _build(context, ref));
 
   Widget _build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -349,16 +351,60 @@ class _TileGrid extends StatelessWidget {
         l.minutesShort,
       ),
     ];
-    return GridView.count(
-      crossAxisCount: 3,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 0.98,
+    // The three that matter most as tiles; the rest as one quiet line.
+    final muted = Theme.of(context).colorScheme.onSurface
+        .withValues(alpha: 0.6);
+    return Column(
       children: [
-        for (final (icon, label, value, format) in tiles)
-          _Tile(icon: icon, label: label, value: value, format: format),
+        GridView.count(
+          crossAxisCount: 3,
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: 0.98,
+          children: [
+            for (final (icon, label, value, format) in tiles.take(3))
+              _Tile(icon: icon, label: label, value: value, format: format),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            for (final (i, (_, label, value, format)) in tiles.skip(3).indexed)
+              Expanded(
+                child: Container(
+                  decoration: i == 0
+                      ? null
+                      : BoxDecoration(
+                          border: Border(
+                            left: BorderSide(
+                              color: muted.withValues(alpha: 0.2),
+                            ),
+                          ),
+                        ),
+                  child: Column(
+                    children: [
+                      Text(
+                        format(value),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }

@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import '../../progress/presentation/account_badge.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -214,7 +216,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
         !_modeOpen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final a = ref.read(timerControllerProvider).active;
-        if (mounted && a != null && a.id == active.id && !_modeOpen) _openMode(a);
+        if (mounted && a != null && a.id == active.id && !_modeOpen) {
+          _openMode(a);
+        }
       });
     }
     final canReturn =
@@ -260,13 +264,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
           Widget expanded(BuildContext context) => Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Text(
-                level != null && phase == Phase.focus
+              _GrowingChip(
+                label: level != null && phase == Phase.focus
                     ? l.growing(level.name.of(context.lang))
-                    : ' ',
-                style: Theme.of(context).textTheme.titleMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                    : null,
               ),
               _TimerRing(
                 remainingSeconds: remaining,
@@ -330,6 +331,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                   children: [
                     if (progress != null)
                       Flexible(
+                        flex: 6,
                         child: _ThemePill(
                           label:
                               '${progress.theme.emoji} ${progress.theme.name.of(context.lang)}',
@@ -637,7 +639,11 @@ class _TimerRingState extends State<_TimerRing>
             painter: _RingPainter(
               fraction: widget.fraction,
               accent: accent,
-              track: cs.onSurface.withValues(alpha: 0.08),
+              track: Color.lerp(
+                cs.onSurface.withValues(alpha: 0.07),
+                accent.withValues(alpha: 0.16),
+                0.5,
+              )!,
               tick: cs.onSurface.withValues(alpha: 0.22),
               glow: Curves.easeInOut.transform(_pulse.value),
             ),
@@ -795,6 +801,16 @@ class _Controls extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(28),
+              gradient: LinearGradient(
+                colors: [
+                  Color.lerp(
+                    Theme.of(context).colorScheme.primary,
+                    Colors.white,
+                    0.18,
+                  )!,
+                  Theme.of(context).colorScheme.primary,
+                ],
+              ),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.sage.withValues(alpha: 0.35),
@@ -806,6 +822,9 @@ class _Controls extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onStart,
               style: FilledButton.styleFrom(
+                backgroundColor: Colors.transparent,
+                shadowColor: Colors.transparent,
+                foregroundColor: Colors.white,
                 shape: const StadiumBorder(),
                 textStyle: const TextStyle(
                   fontSize: 18,
@@ -860,6 +879,48 @@ class _Controls extends StatelessWidget {
                 ),
         ),
       ],
+    );
+  }
+}
+
+/// What this session grows, as a quiet pill with a sprout.
+class _GrowingChip extends StatelessWidget {
+  const _GrowingChip({required this.label});
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final text = label;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      child: text == null
+          ? const SizedBox(height: 32)
+          : Container(
+              key: ValueKey(text),
+              height: 32,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: cs.primary.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.spa_rounded, size: 16, color: cs.primary),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ),
+            ),
     );
   }
 }

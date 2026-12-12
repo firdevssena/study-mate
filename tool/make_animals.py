@@ -158,7 +158,7 @@ def mouse():
 def sloth():
     """Asleep, hugging a mossy stump: long arms around it, eyes closed in
     dark patches and a little smile."""
-    fur, face, patch = mat('sFur', 'A8865F'), mat('sFace', 'EFDDBE'), mat('sPatch', '6B4E35')
+    fur, face, patch = mat('sFur', '9A968F'), mat('sFace', 'E4E1DA'), mat('sPatch', '4F4C48')
     wood, moss, ink = mat('sWood', '7A5532'), mat('sMoss', '7FB35A'), mat('sInk', '2B2B33')
     blush = mat('sBlush', 'F2A0A0')
     # The stump it clings to, a little moss on top.

@@ -144,6 +144,9 @@ class ParkRenderer extends FreeRenderer {
     for (final r in spec.regions) {
       _habitat(canvas, r);
     }
+    for (final r in spec.regions.where(_fenced)) {
+      _fence(canvas, r, back: true);
+    }
 
     // Visitor paths, the stream, bridges.
     final pathPaint = Paint()
@@ -187,7 +190,7 @@ class ParkRenderer extends FreeRenderer {
       }
       canvas.restore();
     }
-    for (final l in spec.lanterns) {
+    for (final l in sprites['lamp'] == null ? spec.lanterns : const <Pt>[]) {
       final o = p(l);
       canvas.drawLine(o, o - const Offset(0, 34),
           Paint()
@@ -212,14 +215,17 @@ class ParkRenderer extends FreeRenderer {
     return path;
   }
 
-  Rect _oval(FreeRegion r, [double k = 1]) =>
-      Rect.fromCenter(center: p((r.x, r.y)), width: r.rx * 2 * w * k, height: r.ry * 2 * h * k);
-
   void _habitat(Canvas canvas, FreeRegion r) {
     final rnd = math.Random(r.id.hashCode);
     switch (r.type) {
       case 'savanna':
-        canvas.drawOval(_oval(r), Paint()..color = const Color(0xFFE2C46A).withValues(alpha: 0.85));
+        _soft(canvas, r, const Color(0xFFE8CF7E), const Color(0xFFCFAE58));
+        // worn dirt patches where the animals walk
+        for (var i = 0; i < 6; i++) {
+          final o = p((r.x + (rnd.nextDouble() - 0.5) * r.rx * 1.2, r.y + (rnd.nextDouble() - 0.5) * r.ry * 1.1));
+          canvas.drawOval(Rect.fromCenter(center: o, width: 40 + rnd.nextDouble() * 50, height: 14 + rnd.nextDouble() * 12),
+              Paint()..color = const Color(0xFFC79F55).withValues(alpha: 0.22));
+        }
         for (var i = 0; i < 40; i++) {
           final a = rnd.nextDouble() * math.pi * 2, d = math.sqrt(rnd.nextDouble()) * 0.9;
           final o = p((r.x + math.cos(a) * r.rx * d, r.y + math.sin(a) * r.ry * d));
@@ -230,9 +236,34 @@ class ParkRenderer extends FreeRenderer {
         }
       case 'pond':
       case 'waterhole':
-        canvas.drawOval(_oval(r, 1.08), Paint()..color = const Color(0xFFD9C08A));
-        canvas.drawOval(_oval(r), Paint()..color = c('water', 0xFF69C3E0));
-        canvas.drawOval(_oval(r, 0.6), Paint()..color = Colors.white.withValues(alpha: 0.15));
+        // sandy shore, deep water toward the middle, pebbles and reeds
+        canvas.drawPath(_blob(r, 1.1), Paint()..color = const Color(0xFFDCC48F));
+        final water = _blob(r, 1);
+        final o = p((r.x, r.y));
+        canvas.drawPath(
+            water,
+            Paint()
+              ..shader = ui.Gradient.radial(o, r.rx * w, [
+                Color.lerp(c('water', 0xFF69C3E0), const Color(0xFF1F6F99), 0.45)!,
+                c('water', 0xFF69C3E0),
+                Color.lerp(c('water', 0xFF69C3E0), Colors.white, 0.25)!,
+              ], [0, 0.75, 1]));
+        for (var i = 0; i < 14; i++) {
+          final a = rnd.nextDouble() * math.pi * 2;
+          final q = p((r.x + math.cos(a) * r.rx * 1.06, r.y + math.sin(a) * r.ry * 1.06));
+          canvas.drawOval(Rect.fromCenter(center: q, width: 9 + rnd.nextDouble() * 8, height: 6),
+              Paint()..color = const Color(0xFFA79C8C));
+        }
+        for (final a in [2.6, 3.0, 0.4]) {
+          final q = p((r.x + math.cos(a) * r.rx * 0.98, r.y + math.sin(a) * r.ry * 0.98));
+          for (var k = -2; k <= 2; k++) {
+            canvas.drawLine(q + Offset(k * 3.0, 0), q + Offset(k * 5.0, -22 - (k.abs() * -4)),
+                Paint()
+                  ..color = const Color(0xFF5E8F3A)
+                  ..strokeWidth = 2.4
+                  ..strokeCap = StrokeCap.round);
+          }
+        }
         if (r.type == 'pond') {
           // An ice ledge for the penguins.
           final ledge = Rect.fromCenter(
@@ -240,7 +271,7 @@ class ParkRenderer extends FreeRenderer {
           canvas.drawOval(ledge, Paint()..color = const Color(0xFFEAF6FB));
         }
       case 'trees':
-        canvas.drawOval(_oval(r), Paint()..color = const Color(0xFF9ACB72));
+        _soft(canvas, r, const Color(0xFFA6D47E), const Color(0xFF86B860));
         for (final (dx, dy) in [(-0.7, -0.5), (0.65, -0.6), (0.1, -0.85), (-0.2, 0.55)]) {
           _acacia(canvas, p((r.x + dx * r.rx, r.y + dy * r.ry)));
         }
@@ -260,15 +291,86 @@ class ParkRenderer extends FreeRenderer {
                     [const Color(0xFFB9AE9F), const Color(0xFF857A6C)]));
         }
       case 'bamboo':
-        canvas.drawOval(_oval(r), Paint()..color = const Color(0xFF7DB85C));
+        _soft(canvas, r, const Color(0xFF8CC468), const Color(0xFF6AA34C));
       case 'flowers':
-        canvas.drawOval(_oval(r), Paint()..color = const Color(0xFFA3D483));
+        _soft(canvas, r, const Color(0xFFB0DC90), const Color(0xFF94C774));
         const colors = [Color(0xFFFF8FB1), Color(0xFFFFE066), Color(0xFFFFFFFF), Color(0xFFB794F6)];
         for (var i = 0; i < 36; i++) {
           final a = rnd.nextDouble() * math.pi * 2, d = math.sqrt(rnd.nextDouble()) * 0.9;
           canvas.drawCircle(p((r.x + math.cos(a) * r.rx * d, r.y + math.sin(a) * r.ry * d)), 4,
               Paint()..color = colors[i % colors.length]);
         }
+    }
+  }
+
+  /// An organic outline around a region (a wobbly ellipse), so habitats
+  /// do not look like stamped ovals.
+  Path _blob(FreeRegion r, [double k = 1]) {
+    final seed = r.id.hashCode % 100 / 10;
+    final path = Path();
+    for (var i = 0; i <= 64; i++) {
+      final a = i / 64 * math.pi * 2;
+      final wob = 1 + 0.06 * math.sin(a * 3 + seed) + 0.04 * math.sin(a * 5 + seed * 2);
+      final o = p((r.x + math.cos(a) * r.rx * k * wob, r.y + math.sin(a) * r.ry * k * wob));
+      i == 0 ? path.moveTo(o.dx, o.dy) : path.lineTo(o.dx, o.dy);
+    }
+    return path..close();
+  }
+
+  /// Ground that is lighter in the middle and darker toward a soft rim.
+  void _soft(Canvas canvas, FreeRegion r, Color light, Color dark) {
+    final o = p((r.x, r.y));
+    canvas.drawPath(_blob(r, 1.04), Paint()..color = dark.withValues(alpha: 0.35));
+    canvas.save();
+    canvas.translate(o.dx, o.dy);
+    canvas.scale(1, r.ry * h / (r.rx * w));
+    canvas.translate(-o.dx, -o.dy);
+    final g = ui.Gradient.radial(o, r.rx * w, [light, light, dark], [0, 0.55, 1]);
+    canvas.restore();
+    canvas.drawPath(_blob(r), Paint()..shader = g);
+  }
+
+  /// Animal habitats get a low wooden post-and-rail fence.
+  bool _fenced(FreeRegion r) => const {'savanna', 'rocks', 'bamboo', 'trees'}.contains(r.type);
+
+  /// Half a fence: the far side (drawn with the ground, behind the animals)
+  /// or the near side (drawn in front of them).
+  void _fence(Canvas canvas, FreeRegion r, {required bool back}) {
+    const k = 1.12;
+    final seed = r.id.hashCode % 100 / 10;
+    Offset at(double a) {
+      final wob = 1 + 0.06 * math.sin(a * 3 + seed) + 0.04 * math.sin(a * 5 + seed * 2);
+      return p((r.x + math.cos(a) * r.rx * k * wob, r.y + math.sin(a) * r.ry * k * wob));
+    }
+
+    // Sides: angles in (pi, 2pi) are behind (smaller y); a gap at the
+    // bottom is the keepers' gate.
+    final from = back ? math.pi : 0.0, to = back ? math.pi * 2 : math.pi;
+    final perimeter = (r.rx * w + r.ry * h) * math.pi;
+    final n = math.max(8, (perimeter / 2 / 26).round());
+    const post = 16.0;
+    final wood = Paint()
+      ..color = const Color(0xFF8A6038)
+      ..strokeWidth = 3.2
+      ..strokeCap = StrokeCap.round;
+    final rail = Paint()
+      ..color = const Color(0xFFA9774A)
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round;
+    bool gate(double a) => !back && (a - math.pi / 2).abs() < 0.16;
+    for (var i = 0; i < n; i++) {
+      final a0 = from + (to - from) * i / n, a1 = from + (to - from) * (i + 1) / n;
+      if (gate(a0) || gate(a1)) continue;
+      final b0 = at(a0), b1 = at(a1);
+      for (final hgt in [post * 0.45, post * 0.85]) {
+        canvas.drawLine(b0 - Offset(0, hgt), b1 - Offset(0, hgt), rail);
+      }
+    }
+    for (var i = 0; i <= n; i++) {
+      final a = from + (to - from) * i / n;
+      if (gate(a)) continue;
+      final b = at(a);
+      canvas.drawLine(b, b - const Offset(0, post), wood);
     }
   }
 
@@ -316,8 +418,7 @@ class ParkRenderer extends FreeRenderer {
     final t = f.animate ? f.t : 0.0;
     final actors = actorsAt(f);
 
-    // Foreground plants first, they sit on the lowest band.
-    for (final d in spec.decorations) {
+    void deco(FreeDecoration d) {
       final img = d.sprite == null ? null : sprites[d.sprite];
       if (img != null) {
         // Sits on the point the emoji was centred on, a touch lower.
@@ -327,9 +428,16 @@ class ParkRenderer extends FreeRenderer {
       }
     }
 
+    final lamp = sprites['lamp'];
+
     // Animals and ambient life together, back to front; birds in flight
     // pass over everything.
     final drawn = <(double, void Function())>[
+      // Plants and visitor props stand in depth order with the animals.
+      for (final d in spec.decorations) (d.y + d.size * 0.45 * w / h, () => deco(d)),
+      if (lamp != null)
+        for (final l in spec.lanterns) (l.$2, () => drawSprite(canvas, lamp, l.$1 * w, l.$2 * h, w * 0.02)),
+      for (final r in spec.regions.where(_fenced)) (r.y + r.ry * 1.12, () => _fence(canvas, r, back: false)),
       for (final a in actors)
         (a.y + a.size * 0.3, () {
           final plot = plotOf(a);

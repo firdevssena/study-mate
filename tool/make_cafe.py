@@ -213,6 +213,75 @@ def room():
     kit('pottedPlant', (H2 - 0.3, -H2 + 1.2, 0), scale=1.7)
     kit('pottedPlant', (0.45, -H2 + 0.35, 0), scale=1.5)
     kit('pottedPlant', (-H2 + 0.35, -H2 + 0.35, 0), scale=1.4)
+    details()
+
+
+def details():
+    """The lived-in touches, all along the walls and in the far corner so
+    they never hide a seated person: a chalkboard menu, a wall clock,
+    hanging plants, string lights, a reading corner and a pastry case."""
+    ink, chalk = mat('chalkboard', '2E3B36', rough=0.9), mat('chalk', 'F4F1E6', emit=0.2)
+    wood = mat('oak', 'D8B98E')
+    # Chalkboard menu on the left wall, past the counter.
+    box((0.03, 0.62, 0.78), (-H2 + 0.02, -1.95, 1.2), mat('boardFrame', '6B4A32'), 0.01)
+    box((0.02, 0.54, 0.7), (-H2 + 0.035, -1.95, 1.2), ink, 0.004)
+    for k, w in enumerate((0.36, 0.28, 0.4, 0.22, 0.34, 0.3)):
+        box((0.005, w, 0.022), (-H2 + 0.05, -1.95 - 0.04 + (0.4 - w) / 2 * 0, 1.46 - k * 0.09), chalk, 0)
+    box((0.005, 0.14, 0.14), (-H2 + 0.05, -1.78, 0.95), mat('chalkCup', 'E9C46A', emit=0.2), 0)
+    # Wall clock on the pink wall.
+    cyl(0.17, 0.04, (1.85, H2 - 0.03, 1.45), mat('clockRim', '3A3330'), 40).rotation_euler.x = math.pi / 2
+    cyl(0.15, 0.045, (1.85, H2 - 0.035, 1.45), mat('clockFace', 'F8F4EC'), 40).rotation_euler.x = math.pi / 2
+    for (ang, ln) in ((-60, 0.08), (40, 0.12)):
+        a = math.radians(ang)
+        box((0.012, 0.01, ln), (1.85 + math.sin(a) * ln / 2, H2 - 0.065, 1.45 + math.cos(a) * ln / 2),
+            mat('hands', '2A2522'), 0, rot=(0, ang, 0))
+    # String lights along the top of both walls.
+    bulb = mat('fairy', 'FFE3A0', emit=6.0)
+    wire = mat('wire', '3A3330')
+    for i in range(22):
+        x = -H2 + 0.15 + i * (ROOM - 0.3) / 21
+        sag = 0.08 * math.sin(math.pi * ((i % 7) / 6))
+        ball(0.022, (x, H2 - 0.06, 1.68 - sag), bulb)
+    for i in range(18):
+        y = -H2 + 0.25 + i * (ROOM - 0.5) / 17
+        sag = 0.08 * math.sin(math.pi * ((i % 6) / 5))
+        ball(0.022, (-H2 + 0.06, y, 1.68 - sag), bulb)
+    box((ROOM - 0.2, 0.006, 0.006), (0, H2 - 0.06, 1.7), wire, 0)
+    box((0.006, ROOM - 0.4, 0.006), (-H2 + 0.06, 0, 1.7), wire, 0)
+    # Hanging plants in macramé pots in front of the windows.
+    vine = mat('vine', '4E8A3A')
+    for x in (-1.6, -0.9):
+        box((0.004, 0.004, 0.35), (x, H2 - 0.35, 1.62), wire, 0)
+        cyl(0.08, 0.1, (x, H2 - 0.35, 1.4), mat('macrame', 'EADBC4'), 20, r2=0.06)
+        for k in range(7):
+            a = k * 0.9
+            ball(0.035, (x + 0.07 * math.cos(a), H2 - 0.35 + 0.07 * math.sin(a), 1.44 - (k % 3) * 0.07), vine,
+                 scale=(1, 1, 1.6))
+    # Reading corner at the far right: a lounge chair, floor lamp, rug, books.
+    kit('rugRound', (1.95, 1.75, 0.008), scale=1.3)
+    kit('loungeChairRelax', (2.02, 1.98, 0.01), rot=-150, scale=0.95)
+    kit('lampRoundFloor', (2.3, 2.25, 0), scale=1.3)
+    lamp = bpy.data.lights.new('reading', 'POINT')
+    lamp.energy = 8
+    lamp.color = (1, 0.82, 0.55)
+    lo = bpy.data.objects.new('reading', lamp)
+    lo.location = (2.3, 2.25, 1.05)
+    bpy.context.scene.collection.objects.link(lo)
+    kit('books', (1.6, 2.3, 0.0), rot=20, scale=1.4)
+    # A layer cake in the display case.
+    cyl(0.07, 0.08, (-H2 + 0.62, -0.62, 0.6), mat('sponge', 'F1D6A8'))
+    cyl(0.072, 0.02, (-H2 + 0.62, -0.62, 0.65), mat('icing', 'F7D3DC'))
+    ball(0.015, (-H2 + 0.62, -0.62, 0.67), mat('cherry', 'C9302C'))
+    # A soft daylight spill through the windows.
+    for x in (-1.6, -0.9):
+        ld = bpy.data.lights.new('window', 'AREA')
+        ld.energy = 14
+        ld.size = 0.5
+        ld.color = (0.9, 0.96, 1.0)
+        o = bpy.data.objects.new('window', ld)
+        o.location = (x, H2 - 0.15, 1.0)
+        o.rotation_euler = (math.radians(-70), 0, 0)
+        bpy.context.scene.collection.objects.link(o)
 
 
 def candle(x, y, z):

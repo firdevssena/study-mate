@@ -40,7 +40,7 @@ class FloatingNavBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(32),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: dark ? 0.45 : 0.14),
+              color: Colors.black.withValues(alpha: dark ? 0.35 : 0.10),
               blurRadius: 24,
               offset: const Offset(0, 8),
             ),
@@ -49,14 +49,36 @@ class FloatingNavBar extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(32),
           child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            // Blur and lift the colours behind, like real frosted glass.
+            filter: ui.ImageFilter.compose(
+              outer: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+              inner: const ui.ColorFilter.matrix([
+                1.25, -0.15, -0.1, 0, 10, //
+                -0.1, 1.2, -0.1, 0, 10,
+                -0.1, -0.15, 1.25, 0, 10,
+                0, 0, 0, 1, 0,
+              ]),
+            ),
             child: Container(
               height: height,
               decoration: BoxDecoration(
-                color: cs.surface.withValues(alpha: dark ? 0.72 : 0.78),
+                // A thin tint with a sheen from the top edge.
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: dark
+                      ? [
+                          Colors.white.withValues(alpha: 0.12),
+                          Colors.black.withValues(alpha: 0.28),
+                        ]
+                      : [
+                          Colors.white.withValues(alpha: 0.42),
+                          Colors.white.withValues(alpha: 0.18),
+                        ],
+                ),
                 borderRadius: BorderRadius.circular(32),
                 border: Border.all(
-                  color: dark ? Colors.white.withValues(alpha: 0.08) : Colors.white.withValues(alpha: 0.7),
+                  color: Colors.white.withValues(alpha: dark ? 0.14 : 0.55),
                 ),
               ),
               padding: const EdgeInsets.all(6),
@@ -127,7 +149,7 @@ class _Tab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final color = selected ? cs.primary : cs.onSurface.withValues(alpha: 0.62);
+    final color = selected ? cs.primary : cs.onSurface.withValues(alpha: 0.78);
     return Semantics(
       selected: selected,
       button: true,

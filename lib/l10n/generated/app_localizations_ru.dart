@@ -58,7 +58,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Пауза. Вернись в течение $minutes мин, иначе растение завянет.';
+    return 'Пауза. Вернись в течение $minutes мин, иначе самое новое в твоём мире завянет.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Твоё новое растение немного завянет. Одна завершённая сессия вернёт его.';
+      'Самое новое в твоём мире немного завянет. Одна завершённая сессия вернёт его.';
 
   @override
   String get giveUpGraceBody => 'Ты только начал, ничего не завянет.';
@@ -101,7 +101,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Увядшие растения снова свежие 🌱';
+  String get revived => 'Всё увядшее снова свежее ✨';
 
   @override
   String get wiltedTitle => 'Твоё новое творение немного пострадало';
@@ -131,7 +131,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifFocusTitle => 'Сессия фокуса завершена 🎉';
 
   @override
-  String get notifFocusBody => 'Новое растение готово. Время отдохнуть!';
+  String get notifFocusBody =>
+      'Сессия завершена, твой мир вырос. Время перерыва!';
 
   @override
   String get notifBreakTitle => 'Перерыв окончен';

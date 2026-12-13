@@ -58,7 +58,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Duraklatıldı. $minutes dk içinde dönmezsen fidanın solar.';
+    return 'Duraklatıldı. $minutes dk içinde dönmezsen dünyandaki son eklenen solar.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'En yeni fidanın biraz solacak. Tamamlanan bir seans onu geri canlandırır.';
+      'Dünyana en son eklenen biraz solacak. Tamamlanan bir seans onu geri canlandırır.';
 
   @override
   String get giveUpGraceBody => 'Daha yeni başladın, hiçbir şey solmayacak.';
@@ -101,7 +101,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Solan fidanların yeniden canlandı 🌱';
+  String get revived => 'Solan her şey yeniden canlandı ✨';
 
   @override
   String get wiltedTitle => 'Son eklediğin biraz yıprandı';
@@ -131,7 +131,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifFocusTitle => 'Odak seansı tamamlandı 🎉';
 
   @override
-  String get notifFocusBody => 'Yeni fidanın hazır. Mola zamanı!';
+  String get notifFocusBody =>
+      'Seans tamamlandı, dünyana yeni bir şey eklendi. Mola zamanı!';
 
   @override
   String get notifBreakTitle => 'Mola bitti';

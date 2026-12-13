@@ -58,7 +58,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return '일시정지됨. $minutes분 안에 돌아오지 않으면 식물이 시들어요.';
+    return '일시 정지됨. $minutes분 안에 돌아오지 않으면 세계에 가장 최근 추가된 것이 시들어요.';
   }
 
   @override
@@ -70,7 +70,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get giveUpTitle => '이번 세션을 포기할까요?';
 
   @override
-  String get giveUpBody => '가장 최근 식물이 조금 시들어요. 세션을 하나 마치면 다시 살아나요.';
+  String get giveUpBody => '세계에 가장 최근 추가된 것이 조금 시들어요. 세션을 하나 완료하면 되살아나요.';
 
   @override
   String get giveUpGraceBody => '방금 시작해서 아무것도 시들지 않아요.';
@@ -100,7 +100,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get revived => '시든 식물들이 다시 싱싱해졌어요 🌱';
+  String get revived => '시들었던 모든 것이 다시 싱싱해졌어요 ✨';
 
   @override
   String get wiltedTitle => '가장 최근 작품이 조금 낡았어요';
@@ -130,7 +130,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifFocusTitle => '집중 세션 완료 🎉';
 
   @override
-  String get notifFocusBody => '새 식물이 준비됐어요. 쉬는 시간이에요!';
+  String get notifFocusBody => '세션 완료, 세계가 자랐어요. 휴식 시간이에요!';
 
   @override
   String get notifBreakTitle => '휴식 끝';

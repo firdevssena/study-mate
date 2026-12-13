@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @pausedHint.
   ///
   /// In en, this message translates to:
-  /// **'Paused. Come back within {minutes} min or your plant will wilt.'**
+  /// **'Paused. Come back within {minutes} min or the newest thing in your world will wilt.'**
   String pausedHint(int minutes);
 
   /// No description provided for @growing.
@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveUpBody.
   ///
   /// In en, this message translates to:
-  /// **'Your newest plant will wilt a little. One completed session brings it back.'**
+  /// **'The newest thing in your world will wilt a little. One completed session brings it back.'**
   String get giveUpBody;
 
   /// No description provided for @giveUpGraceBody.
@@ -287,7 +287,7 @@ abstract class AppLocalizations {
   /// No description provided for @revived.
   ///
   /// In en, this message translates to:
-  /// **'Your wilted plants are fresh again 🌱'**
+  /// **'Everything that wilted is fresh again ✨'**
   String get revived;
 
   /// No description provided for @wiltedTitle.
@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifFocusBody.
   ///
   /// In en, this message translates to:
-  /// **'Your new plant is ready. Time for a break!'**
+  /// **'Session complete, something new joined your world. Time for a break!'**
   String get notifFocusBody;
 
   /// No description provided for @notifBreakTitle.

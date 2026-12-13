@@ -58,7 +58,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'En pause. Reviens dans $minutes min ou ta plante va faner.';
+    return 'En pause. Reviens dans $minutes min, sinon la dernière nouveauté de ton monde va faner.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Ta plante la plus récente va un peu faner. Une session terminée la ramène.';
+      'La dernière nouveauté de ton monde va un peu faner. Une séance terminée la ranime.';
 
   @override
   String get giveUpGraceBody => 'Tu viens de commencer, rien ne fanera.';
@@ -101,7 +101,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Tes plantes fanées sont de nouveau fraîches 🌱';
+  String get revived => 'Tout ce qui avait fané est de nouveau frais ✨';
 
   @override
   String get wiltedTitle => 'Ta dernière création s\'est un peu abîmée';
@@ -132,7 +132,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notifFocusBody =>
-      'Ta nouvelle plante est prête. C\'est l\'heure de la pause !';
+      'Séance terminée, ton monde a grandi. C’est l’heure de la pause !';
 
   @override
   String get notifBreakTitle => 'Fin de la pause';

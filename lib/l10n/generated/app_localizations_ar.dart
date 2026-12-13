@@ -58,7 +58,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'متوقف مؤقتًا. عُد خلال $minutes دقيقة وإلا ستذبل نبتتك.';
+    return 'متوقف مؤقتًا. عُد خلال $minutes دقيقة وإلا سيذبل أحدث شيء في عالمك.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'ستذبل أحدث نبتة لديك قليلًا. جلسة مكتملة واحدة تعيدها.';
+      'سيذبل أحدث شيء في عالمك قليلًا. جلسة مكتملة واحدة تعيده.';
 
   @override
   String get giveUpGraceBody => 'لقد بدأت للتو، لن يذبل شيء.';
@@ -101,7 +101,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get revived => 'نباتاتك الذابلة عادت نضرة 🌱';
+  String get revived => 'كل ما ذبل عاد نضرًا ✨';
 
   @override
   String get wiltedTitle => 'تضرّرت أحدث إضافة لك قليلًا';
@@ -131,7 +131,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifFocusTitle => 'اكتملت جلسة التركيز 🎉';
 
   @override
-  String get notifFocusBody => 'نبتتك الجديدة جاهزة. حان وقت الاستراحة!';
+  String get notifFocusBody => 'اكتملت الجلسة ونما عالمك. حان وقت الاستراحة!';
 
   @override
   String get notifBreakTitle => 'انتهت الاستراحة';

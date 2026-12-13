@@ -58,7 +58,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Wstrzymano. Wróć w ciągu $minutes min, inaczej roślina zwiędnie.';
+    return 'Wstrzymano. Wróć w ciągu $minutes min, inaczej najnowsza rzecz w twoim świecie zwiędnie.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Twoja najnowsza roślina trochę zwiędnie. Jedna ukończona sesja przywróci ją do życia.';
+      'Najnowsza rzecz w twoim świecie trochę zwiędnie. Jedna ukończona sesja ją przywróci.';
 
   @override
   String get giveUpGraceBody => 'Dopiero zacząłeś, nic nie zwiędnie.';
@@ -101,7 +101,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Zwiędłe rośliny znów są świeże 🌱';
+  String get revived => 'Wszystko, co zwiędło, znów jest świeże ✨';
 
   @override
   String get wiltedTitle => 'Twój najnowszy element trochę się zniszczył';
@@ -132,7 +132,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notifFocusBody =>
-      'Twoja nowa roślina jest gotowa. Czas na przerwę!';
+      'Sesja ukończona, twój świat urósł. Czas na przerwę!';
 
   @override
   String get notifBreakTitle => 'Koniec przerwy';

@@ -58,7 +58,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Dijeda. Kembali dalam $minutes menit atau tanamanmu akan layu.';
+    return 'Dijeda. Kembali dalam $minutes menit atau hal terbaru di duniamu akan layu.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Tanaman terbarumu akan sedikit layu. Satu sesi yang selesai akan memulihkannya.';
+      'Hal terbaru di duniamu akan sedikit layu. Satu sesi selesai akan memulihkannya.';
 
   @override
   String get giveUpGraceBody => 'Kamu baru mulai, tidak ada yang layu.';
@@ -101,7 +101,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Tanamanmu yang layu segar kembali 🌱';
+  String get revived => 'Semua yang layu segar kembali ✨';
 
   @override
   String get wiltedTitle => 'Kreasi terbarumu sedikit rusak';
@@ -131,7 +131,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifFocusTitle => 'Sesi fokus selesai 🎉';
 
   @override
-  String get notifFocusBody => 'Tanaman barumu sudah siap. Waktunya istirahat!';
+  String get notifFocusBody =>
+      'Sesi selesai, duniamu bertambah. Waktunya istirahat!';
 
   @override
   String get notifBreakTitle => 'Istirahat selesai';

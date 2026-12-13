@@ -58,7 +58,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Pausad. Kom tillbaka inom $minutes min, annars vissnar växten.';
+    return 'Pausad. Kom tillbaka inom $minutes min, annars vissnar det nyaste i din värld.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Din senaste växt vissnar lite. Ett avslutat pass väcker den till liv igen.';
+      'Det nyaste i din värld vissnar lite. Ett avslutat pass väcker det till liv igen.';
 
   @override
   String get giveUpGraceBody => 'Du har precis börjat, inget vissnar.';
@@ -101,7 +101,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Dina vissna växter är fräscha igen 🌱';
+  String get revived => 'Allt som vissnat är fräscht igen ✨';
 
   @override
   String get wiltedTitle => 'Ditt senaste föremål tog lite skada';
@@ -131,7 +131,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get notifFocusTitle => 'Fokuspass klart 🎉';
 
   @override
-  String get notifFocusBody => 'Din nya växt är klar. Dags för paus!';
+  String get notifFocusBody =>
+      'Passet klart, din värld har vuxit. Dags för paus!';
 
   @override
   String get notifBreakTitle => 'Pausen är slut';

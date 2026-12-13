@@ -58,7 +58,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return '已暂停。请在 $minutes 分钟内回来，否则植物会枯萎。';
+    return '已暂停。$minutes 分钟内不回来，你世界里最新的东西就会枯萎。';
   }
 
   @override
@@ -70,7 +70,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get giveUpTitle => '要放弃这次专注吗？';
 
   @override
-  String get giveUpBody => '你最新的植物会有点枯萎。完成一次专注就能让它恢复。';
+  String get giveUpBody => '你世界里最新的东西会稍微枯萎。完成一次专注即可恢复。';
 
   @override
   String get giveUpGraceBody => '你刚开始，不会有任何东西枯萎。';
@@ -100,7 +100,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get revived => '枯萎的植物又恢复生机了 🌱';
+  String get revived => '枯萎的一切又焕然一新 ✨';
 
   @override
   String get wiltedTitle => '你最新的作品有点受损了';
@@ -130,7 +130,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifFocusTitle => '专注完成 🎉';
 
   @override
-  String get notifFocusBody => '你的新植物已经长好了。休息一下吧！';
+  String get notifFocusBody => '专注完成，你的世界又长大了。休息一下吧！';
 
   @override
   String get notifBreakTitle => '休息结束';

@@ -58,7 +58,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return '一時停止中。$minutes分以内に戻らないと植物がしおれます。';
+    return '一時停止中。$minutes分以内に戻らないと、世界の一番新しいものがしおれます。';
   }
 
   @override
@@ -70,7 +70,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get giveUpTitle => 'このセッションをやめますか？';
 
   @override
-  String get giveUpBody => 'いちばん新しい植物が少ししおれます。セッションを1回終えると元に戻ります。';
+  String get giveUpBody => '世界の一番新しいものが少ししおれます。セッションを1回終えると元に戻ります。';
 
   @override
   String get giveUpGraceBody => '始めたばかりなので、何もしおれません。';
@@ -100,7 +100,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get revived => 'しおれた植物がまた元気になりました 🌱';
+  String get revived => 'しおれたものがすべて元気になりました ✨';
 
   @override
   String get wiltedTitle => 'いちばん新しい作品が少し傷んだ';
@@ -130,7 +130,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifFocusTitle => '集中セッション完了 🎉';
 
   @override
-  String get notifFocusBody => '新しい植物ができました。休憩しましょう！';
+  String get notifFocusBody => 'セッション完了、世界が広がりました。休憩しましょう！';
 
   @override
   String get notifBreakTitle => '休憩おわり';

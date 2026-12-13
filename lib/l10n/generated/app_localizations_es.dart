@@ -58,7 +58,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'En pausa. Vuelve en $minutes min o tu planta se marchitará.';
+    return 'En pausa. Vuelve en $minutes min o lo más nuevo de tu mundo se marchitará.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Tu planta más nueva se marchitará un poco. Una sesión completada la recupera.';
+      'Lo más nuevo de tu mundo se marchitará un poco. Una sesión completada lo recupera.';
 
   @override
   String get giveUpGraceBody => 'Acabas de empezar, nada se marchitará.';
@@ -101,7 +101,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Tus plantas marchitas vuelven a estar frescas 🌱';
+  String get revived => 'Todo lo marchito vuelve a estar fresco ✨';
 
   @override
   String get wiltedTitle => 'Lo más nuevo se desgastó un poco';
@@ -132,7 +132,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notifFocusBody =>
-      'Tu nueva planta está lista. ¡Hora de descansar!';
+      '¡Sesión completada, tu mundo ha crecido! Hora del descanso.';
 
   @override
   String get notifBreakTitle => 'Se acabó el descanso';

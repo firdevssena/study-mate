@@ -58,7 +58,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'Pausiert. Komm innerhalb von $minutes Min. zurück, sonst welkt deine Pflanze.';
+    return 'Pausiert. Komm innerhalb von $minutes Min. zurück, sonst welkt das Neueste in deiner Welt.';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'Deine neueste Pflanze welkt ein wenig. Eine abgeschlossene Sitzung bringt sie zurück.';
+      'Das Neueste in deiner Welt welkt ein wenig. Eine abgeschlossene Sitzung bringt es zurück.';
 
   @override
   String get giveUpGraceBody =>
@@ -102,7 +102,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get revived => 'Deine welken Pflanzen sind wieder frisch 🌱';
+  String get revived => 'Alles Verwelkte ist wieder frisch ✨';
 
   @override
   String get wiltedTitle => 'Dein Neuestes hat etwas gelitten';
@@ -133,7 +133,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifFocusBody =>
-      'Deine neue Pflanze ist da. Zeit für eine Pause!';
+      'Sitzung geschafft, deine Welt ist gewachsen. Zeit für eine Pause!';
 
   @override
   String get notifBreakTitle => 'Pause vorbei';

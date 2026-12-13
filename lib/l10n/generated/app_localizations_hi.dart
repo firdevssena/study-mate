@@ -58,7 +58,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String pausedHint(int minutes) {
-    return 'रुका हुआ है। $minutes मिनट में लौटें वरना आपका पौधा मुरझा जाएगा।';
+    return 'रुका हुआ। $minutes मिनट में लौटें, वरना आपकी दुनिया की सबसे नई चीज़ मुरझा जाएगी।';
   }
 
   @override
@@ -71,7 +71,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get giveUpBody =>
-      'आपका सबसे नया पौधा थोड़ा मुरझा जाएगा। एक पूरा सत्र उसे वापस ले आएगा।';
+      'आपकी दुनिया की सबसे नई चीज़ थोड़ी मुरझाएगी। एक पूरा सत्र उसे फिर से ताज़ा कर देगा।';
 
   @override
   String get giveUpGraceBody => 'आपने अभी शुरू किया है, कुछ नहीं मुरझाएगा।';
@@ -101,7 +101,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get revived => 'आपके मुरझाए पौधे फिर से ताज़ा हैं 🌱';
+  String get revived => 'मुरझाई हर चीज़ फिर से ताज़ा है ✨';
 
   @override
   String get wiltedTitle => 'आपकी सबसे नई चीज़ थोड़ी घिस गई';
@@ -131,7 +131,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notifFocusTitle => 'फ़ोकस सत्र पूरा 🎉';
 
   @override
-  String get notifFocusBody => 'आपका नया पौधा तैयार है। ब्रेक का समय!';
+  String get notifFocusBody => 'सत्र पूरा हुआ, आपकी दुनिया बढ़ी। ब्रेक का समय!';
 
   @override
   String get notifBreakTitle => 'ब्रेक खत्म';

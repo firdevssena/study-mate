@@ -22,7 +22,7 @@
     }
   },
   "noPausesLeft": "No pauses left, you've got this!",
-  "pausedHint": "Paused. Come back within {minutes} min or your plant will wilt.",
+  "pausedHint": "Paused. Come back within {minutes} min or the newest thing in your world will wilt.",
   "@pausedHint": {
     "placeholders": {
       "minutes": {
@@ -39,7 +39,7 @@
     }
   },
   "giveUpTitle": "Give up this session?",
-  "giveUpBody": "Your newest plant will wilt a little. One completed session brings it back.",
+  "giveUpBody": "The newest thing in your world will wilt a little. One completed session brings it back.",
   "giveUpGraceBody": "You just started, nothing will wilt.",
   "keepGoing": "Keep going",
   "giveUpConfirm": "Give up",
@@ -68,7 +68,7 @@
       }
     }
   },
-  "revived": "Your wilted plants are fresh again 🌱",
+  "revived": "Everything that wilted is fresh again ✨",
   "wiltedTitle": "Your newest piece got a little worn",
   "notWiltedTitle": "Session ended",
   "pauseTooLongTitle": "The pause was too long",
@@ -78,7 +78,7 @@
   "startFocus": "Start focus",
   "ok": "OK",
   "notifFocusTitle": "Focus session complete 🎉",
-  "notifFocusBody": "Your new plant is ready. Time for a break!",
+  "notifFocusBody": "Session complete, something new joined your world. Time for a break!",
   "notifBreakTitle": "Break's over",
   "notifBreakBody": "Let's grow something new.",
   "motivationDone0": "Great job, one step closer! 🌟",

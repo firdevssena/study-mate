@@ -1,5 +1,5 @@
-"""App icon and splash logo: a gold hourglass whose falling sand grows a
-tree, on near-black (our own art).
+"""App icon and splash logo: a coral planet with a sprout inside a focus
+ring, a friend planet riding the ring, on ocean blue (our own art).
 
 Usage: python3 tool/make_icon.py
 
@@ -52,87 +52,58 @@ def _leaf(d, cx, cy, length, width, angle, fill, rib=None, k=1):
             d.line([(bx, by), (ex, ey)], fill=rib, width=round(4 * k))
 
 
-GOLD_HI, GOLD_LO = (255, 222, 140), (201, 148, 58)
-DARK_TOP, DARK_BOTTOM = (34, 30, 26), (6, 6, 8)
-
-
-def _gold(y, top, bottom):
-    t = min(1, max(0, (y - top) / (bottom - top)))
-    t = abs(0.5 - t) * 2          # brightest in the middle, like polished metal
-    return tuple(round(GOLD_HI[i] + (GOLD_LO[i] - GOLD_HI[i]) * t) for i in range(3)) + (255,)
+SEA_TOP, SEA_BOTTOM = (40, 150, 220), (20, 50, 140)
+ARC0, ARC1 = (255, 230, 140), (255, 255, 255)
+CORAL, CORAL_DARK = (255, 140, 110), (235, 105, 90)
+MINT = (110, 220, 190)
 
 
 def emblem(size, glow=True):
-    """A gold hourglass whose falling sand grows a tree: time that grows."""
+    """A coral planet inside a focus ring, a sprout on top and a small friend
+    planet travelling along the ring: focusing together."""
     k = 4
     big = size * k
     im = Image.new('RGBA', (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    cx = big / 2
-    top, bot = big * 0.2, big * 0.8
-    mid = (top + bot) / 2
-    hw = big * 0.2                 # half width of a bulb
-    neck = big * 0.022
-
-    def bulb_x(y):
-        """Glass outline: wide at the caps, pinched at the neck."""
-        f = abs(y - mid) / (mid - top - big * 0.03)
-        f = min(1, f)
-        return neck + (hw - neck) * math.sin(f * math.pi / 2) ** 0.9
-
-    # Glass: a faint fill and a bright rim.
-    ys = [top + big * 0.03 + (bot - top - big * 0.06) * i / 200 for i in range(201)]
-    left = [(cx - bulb_x(y), y) for y in ys]
-    right = [(cx + bulb_x(y), y) for y in ys]
-    d.polygon(left + right[::-1], fill=(255, 240, 210, 26))
-    rim = round(big * 0.011)
-    d.line(left, fill=(255, 236, 196, 210), width=rim, joint='curve')
-    d.line(right, fill=(255, 236, 196, 210), width=rim, joint='curve')
-    # Sand left in the top bulb.
-    sand_top = top + big * 0.13
-    sand = [(cx - bulb_x(y) + rim, y) for y in ys if sand_top <= y <= mid - big * 0.01]
-    sand += [(cx + bulb_x(y) - rim, y) for y in ys[::-1] if sand_top <= y <= mid - big * 0.01]
-    d.polygon(sand, fill=(240, 190, 90, 255))
-    # The falling stream.
-    d.line([(cx, mid - big * 0.01), (cx, bot - big * 0.24)], fill=(250, 206, 110, 255), width=round(big * 0.008))
-    # A tree in the lower bulb, growing from a small mound of sand.
-    ground = bot - big * 0.045
-    d.chord([cx - hw * 0.8, ground - big * 0.05, cx + hw * 0.8, ground + big * 0.05], 180, 360, fill=(240, 190, 90, 255))
-    d.rectangle([cx - big * 0.011, ground - big * 0.09, cx + big * 0.011, ground - big * 0.01], fill=(190, 130, 60, 255))
-    for ox, oy, r, col in ((0, -0.135, 0.055, (104, 196, 120)), (-0.045, -0.105, 0.04, (86, 172, 104)),
-                           (0.045, -0.105, 0.04, (86, 172, 104)), (0.012, -0.152, 0.026, (150, 226, 150))):
-        x, y, rr = cx + ox * big, ground + oy * big, r * big
-        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col + (255,))
-    # Gold caps and posts.
-    cap_h = big * 0.035
-    for y0 in (top - cap_h / 2, bot - cap_h / 2):
-        for i in range(round(cap_h)):
-            y = y0 + i
-            d.line([(cx - hw - big * 0.04, y), (cx + hw + big * 0.04, y)], fill=_gold(y, y0, y0 + cap_h))
-    for x in (cx - hw - big * 0.02, cx + hw + big * 0.02):
-        d.rounded_rectangle([x - big * 0.011, top, x + big * 0.011, bot], radius=big * 0.011, fill=GOLD_LO + (255,))
-        d.line([(x - big * 0.004, top), (x - big * 0.004, bot)], fill=GOLD_HI + (200,), width=round(big * 0.005))
+    cx, cy = big / 2, big * 0.53
+    R, w = big * 0.32, round(big * 0.04)
+    d.arc([cx - R, cy - R, cx + R, cy + R], 0, 360, fill=(255, 255, 255, 55), width=w)
+    n = 270
+    for i in range(n):
+        t = i / n
+        col = tuple(round(ARC0[j] + (ARC1[j] - ARC0[j]) * t) for j in range(3)) + (255,)
+        d.arc([cx - R, cy - R, cx + R, cy + R], -90 + i, -90 + i + 1.5, fill=col, width=w)
+    r = big * 0.18
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=CORAL + (255,))
+    d.chord([cx - r, cy - r, cx + r, cy + r], 20, 160, fill=CORAL_DARK + (255,))
+    # Sprout.
+    d.line([(cx, cy - r + big * 0.01), (cx, cy - r - big * 0.06)], fill=(255, 255, 255, 255), width=round(big * 0.018))
+    _leaf(d, cx, cy - r - big * 0.05, big * 0.12, big * 0.07, 45, (150, 240, 170, 255), None, k)
+    _leaf(d, cx, cy - r - big * 0.04, big * 0.09, big * 0.055, -50, (110, 210, 150, 255), None, k)
+    # The friend: a small mint planet riding the ring where the sweep ends.
+    a = math.radians(-90 + n)
+    x, y = cx + R * math.cos(a), cy + R * math.sin(a)
+    fr = big * 0.07
+    d.ellipse([x - fr, y - fr, x + fr, y + fr], fill=MINT + (255,), outline=(255, 255, 255, 255), width=round(big * 0.012))
     out = im.resize((size, size), Image.LANCZOS)
     if not glow:
         return out
-    halo = out.filter(ImageFilter.GaussianBlur(size * 0.03))
+    sh = Image.new('RGBA', (size, size), (0, 10, 40, 0))
+    sh.putalpha(out.getchannel('A').point(lambda v: v * 0.35))
     g = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    g.alpha_composite(halo)
+    g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(size * 0.02)), (0, round(size * 0.02)))
     g.alpha_composite(out)
     return g
 
 
 def _night(n):
-    """Near-black with a warm glow behind the glass."""
+    """Ocean blue, lighter at the top left."""
     bg = Image.new('RGBA', (n, n))
     px = bg.load()
     for y in range(n):
         for x in range(n):
-            t = min(1, max(0, (x * 0.3 + y) / (n * 1.3)))
-            px[x, y] = tuple(round(DARK_TOP[i] + (DARK_BOTTOM[i] - DARK_TOP[i]) * t) for i in range(3)) + (255,)
-    glow = Image.new('RGBA', (n, n), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([n * 0.2, n * 0.2, n * 0.8, n * 0.8], fill=(255, 190, 90, 34))
-    bg.alpha_composite(glow.filter(ImageFilter.GaussianBlur(n * 0.1)))
+            t = min(1, max(0, (x * 0.5 + y) / (n * 1.5)))
+            px[x, y] = tuple(round(SEA_TOP[i] + (SEA_BOTTOM[i] - SEA_TOP[i]) * t) for i in range(3)) + (255,)
     return bg
 
 
@@ -143,7 +114,7 @@ def icon():
 
 
 def logo(size=600):
-    """The icon's dark disc and hourglass, transparent around: for splash screens."""
+    """The icon's blue disc and emblem, transparent around: for splash screens."""
     im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     mask = Image.new('L', (size * 4, size * 4), 0)
     ImageDraw.Draw(mask).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)

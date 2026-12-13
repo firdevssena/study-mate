@@ -14,9 +14,9 @@ class LaunchSplash extends StatefulWidget {
   final Widget child;
 
   static const gradient = [
-    Color(0xFF2A2520),
-    Color(0xFF1A1714),
-    Color(0xFF060608),
+    Color(0xFF2896DC),
+    Color(0xFF1E6FB8),
+    Color(0xFF14328C),
   ];
 
   @override
@@ -160,7 +160,7 @@ class _LaunchSplashState extends State<LaunchSplash>
                                     width: 36 + 20 * tag,
                                     height: 3,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE9B85C),
+                                      color: const Color(0xFFFFE68C),
                                       borderRadius: BorderRadius.circular(2),
                                     ),
                                   ),

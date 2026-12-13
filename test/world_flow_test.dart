@@ -158,8 +158,8 @@ void main() {
     }
     await settle(1);
     // After a focus the next phase is a break: skip it, then start focus.
-    if (find.text('Molayı geç').evaluate().isNotEmpty) {
-      await tester.tap(find.text('Molayı geç'));
+    if (find.byTooltip('Molayı geç').evaluate().isNotEmpty) {
+      await tester.tap(find.byTooltip('Molayı geç'));
       await settle(3);
       if (find.text('Tamam').evaluate().isNotEmpty) {
         await tester.tap(find.text('Tamam'));
@@ -169,7 +169,7 @@ void main() {
       await settle(2);
     }
     now = now.add(const Duration(minutes: 3));
-    await tester.tap(find.text('Vazgeç').first);
+    await tester.tap(find.byTooltip('Vazgeç').first);
     await settle(2);
     await tester.tap(find.text('Vazgeç').last); // confirm in the dialog
     await settle(3);

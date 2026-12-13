@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'dart:async';
 
 import '../../progress/presentation/account_badge.dart';
@@ -37,7 +38,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
     with WidgetsBindingObserver {
   Timer? _ticker;
   SceneCelebration? _celebration;
-  var _collapsed = false;
+  // The panel stays a slim glass bar so the world stays in view.
+  final _collapsed = true;
 
   /// The focus session full-screen mode was last opened for, and whether it
   /// is showing now. Closing it keeps the session going in the world view.
@@ -247,7 +249,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
           final fullH = landscape
               ? h - pad.top - pad.bottom - 2 * gap
               : math.min(h * 0.4, 360.0);
-          final panelH = collapsed ? 76.0 : fullH;
+          final panelH = collapsed ? 80.0 : fullH;
           final ring = math.min(panelW * 0.55, fullH - 180).clamp(90.0, 210.0);
           final obscured = landscape
               ? EdgeInsets.only(
@@ -388,35 +390,29 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                 bottom: gap + pad.bottom,
                 width: panelW,
                 height: panelH,
-                child: ThemedPanel(
-                  type: type,
-                  // Built inside the panel so text picks up its theme.
-                  builder: (context) => Column(
-                    children: [
-                      _PanelHandle(
-                        collapsed: collapsed,
-                        label: collapsed ? l.panelExpand : l.panelCollapse,
-                        onToggle: () =>
-                            setState(() => _collapsed = !_collapsed),
-                      ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-                          child: collapsed
-                              ? _CompactBar(
-                                  remainingSeconds: remaining,
-                                  fraction: fraction,
-                                  active: active,
-                                  onStart: _start,
-                                  onPause: pause,
-                                  onResume: resume,
-                                )
-                              : expanded(context),
+                child: collapsed
+                    ? _GlassBar(
+                        child: _CompactBar(
+                          remainingSeconds: remaining,
+                          fraction: fraction,
+                          active: active,
+                          caption: level != null && phase == Phase.focus
+                              ? l.growing(level.name.of(context.lang))
+                              : l.phaseName(phase),
+                          isBreak: phase != Phase.focus,
+                          onStart: _start,
+                          onPause: pause,
+                          onResume: resume,
+                          onCancel: () => _confirmCancel(active!),
+                        ),
+                      )
+                    : ThemedPanel(
+                        type: type,
+                        builder: (context) => Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+                          child: expanded(context),
                         ),
                       ),
-                    ],
-                  ),
-                ),
               ),
             ],
           );
@@ -426,67 +422,85 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
   }
 }
 
-/// Grab bar on top of the panel: tap or swipe to shrink it to one line,
-/// so the whole world is visible.
-class _PanelHandle extends StatelessWidget {
-  const _PanelHandle({
-    required this.collapsed,
-    required this.label,
-    required this.onToggle,
-  });
-  final bool collapsed;
-  final String label;
-  final VoidCallback onToggle;
+/// Frosted glass, like the tab bar: the world shows through, softened.
+class _GlassBar extends StatelessWidget {
+  const _GlassBar({required this.child});
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: label,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onToggle,
-      onVerticalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if ((v > 150 && !collapsed) || (v < -150 && collapsed)) onToggle();
-      },
-      child: SizedBox(
-        height: collapsed ? 18 : 22,
-        width: double.infinity,
-        child: Center(
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: dark ? 0.35 : 0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(28),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
           child: Container(
-            width: 40,
-            height: 5,
+            padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSurface
-                  .withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: BorderRadius.circular(28),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: dark
+                    ? [
+                        Colors.white.withValues(alpha: 0.16),
+                        Colors.black.withValues(alpha: 0.30),
+                      ]
+                    : [
+                        Colors.white.withValues(alpha: 0.62),
+                        Colors.white.withValues(alpha: 0.38),
+                      ],
+              ),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: dark ? 0.18 : 0.7),
+              ),
             ),
+            child: child,
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-/// The panel when shrunk: time, a thin progress bar and the main button.
+/// The focus bar: a small progress ring, the time and what is growing, and
+/// the main button.
 class _CompactBar extends StatelessWidget {
   const _CompactBar({
     required this.remainingSeconds,
     required this.fraction,
     required this.active,
+    required this.caption,
+    required this.isBreak,
     required this.onStart,
     required this.onPause,
     required this.onResume,
+    required this.onCancel,
   });
 
   final int remainingSeconds;
   final double fraction;
   final ActiveSession? active;
-  final VoidCallback onStart, onPause, onResume;
+  final String caption;
+  final bool isBreak;
+  final VoidCallback onStart, onPause, onResume, onCancel;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final t = Theme.of(context);
+    final cs = t.colorScheme;
     final m = remainingSeconds ~/ 60, s = remainingSeconds % 60;
     final a = active;
     final (IconData icon, String label, VoidCallback onTap) = a == null
@@ -494,33 +508,121 @@ class _CompactBar extends StatelessWidget {
         : a.isPaused
         ? (Icons.play_arrow_rounded, l.resume, onResume)
         : (Icons.pause_rounded, l.pause, onPause);
+    final accent = isBreak ? const Color(0xFF3FA796) : cs.primary;
     return Row(
       children: [
-        Semantics(
-          label: l.semanticTimer(m, s),
-          child: ExcludeSemantics(
-            child: Text(
-              '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                fontFeatures: const [FontFeature.tabularFigures()],
+        SizedBox(
+          width: 50,
+          height: 50,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox.expand(
+                child: CircularProgressIndicator(
+                  value: a == null ? 0 : fraction,
+                  strokeWidth: 4.5,
+                  strokeCap: StrokeCap.round,
+                  backgroundColor: accent.withValues(alpha: 0.16),
+                  color: accent,
+                ),
               ),
-            ),
+              Icon(
+                isBreak ? Icons.local_cafe_rounded : Icons.spa_rounded,
+                size: 20,
+                color: accent,
+              ),
+            ],
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: LinearProgressIndicator(
-            value: fraction,
-            minHeight: 6,
-            borderRadius: BorderRadius.circular(3),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                label: l.semanticTimer(m, s),
+                child: ExcludeSemantics(
+                  child: Text(
+                    '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}',
+                    style: TextStyle(
+                      fontSize: 23,
+                      fontWeight: FontWeight.w700,
+                      height: 1.1,
+                      color: const Color(0xFF1F2A24),
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ),
+              Text(
+                caption,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.2,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF1F2A24).withValues(alpha: 0.62),
+                ),
+              ),
+            ],
+          ),
           ),
         ),
-        const SizedBox(width: 12),
-        FilledButton.icon(
-          onPressed: onTap,
-          icon: Icon(icon),
-          label: Text(label),
+        if (a != null)
+          IconButton(
+            tooltip: isBreak ? l.skipBreak : l.giveUp,
+            onPressed: onCancel,
+            icon: Icon(
+              isBreak ? Icons.skip_next_rounded : Icons.close_rounded,
+              color: const Color(0xFF1F2A24).withValues(alpha: 0.55),
+            ),
+          ),
+        const SizedBox(width: 4),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: LinearGradient(
+              colors: [Color.lerp(accent, Colors.white, 0.18)!, accent],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: accent.withValues(alpha: 0.35),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(22),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, color: Colors.white, size: 22),
+                    const SizedBox(width: 6),
+                    Text(
+                      label,
+                      style: t.textTheme.titleSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ],
     );

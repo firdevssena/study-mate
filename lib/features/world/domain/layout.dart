@@ -15,8 +15,11 @@ class LayoutRules {
   const LayoutRules._();
 
   /// Worlds that can be renovated. The World Tour follows real geography.
+  /// Free-roaming worlds (zoo, space, sea) keep their own layout.
   static bool canRenovate(StudyTheme t) =>
-      t.sceneType != SceneType.worldTour && !t.freeBuild;
+      !const {SceneType.worldTour, SceneType.park, SceneType.space, SceneType.underwater}
+          .contains(t.sceneType) &&
+      !t.freeBuild;
 
   /// Which items may trade places: anything on a town grid, any animal in
   /// the zoo; in the free worlds only items that move the same way (a crab
@@ -30,17 +33,6 @@ class LayoutRules {
   };
 
   static bool compatible(Level a, Level b) => _family(a) == _family(b);
-
-  /// Layout values starting with this name a habitat instead of a spot:
-  /// a roaming animal moved there freely.
-  static const habitat = '@';
-
-  /// Whether [l] may be sent to any habitat (zoo animals).
-  static bool roams(Level l) => l.place?.motion == 'roam';
-
-  /// Moves [a] into the habitat [regionId], leaving its old spot empty.
-  static WorldLayout moveToRegion(WorldLayout layout, String a, String regionId) =>
-      {...layout, a: '$habitat$regionId'};
 
   /// The spot [levelId] stands on under [layout].
   static String spotOf(WorldLayout layout, String levelId) =>
@@ -65,16 +57,8 @@ class LayoutRules {
     final byId = {for (final l in theme.levels) l.id: l};
     // Ignore anything stale (a removed level, a spot taken twice).
     final used = <String>{};
-    final moves = <String, Level>{}; // id -> the item at its new place
+    final moves = <String, Level>{};
     for (final e in layout.entries) {
-      if (e.value.startsWith(habitat)) {
-        final item = byId[e.key];
-        final r = theme.freeScene?.region(e.value.substring(habitat.length));
-        final p = item?.place;
-        if (item == null || r == null || p == null || !roams(item)) return theme;
-        moves[e.key] = item.placedAt(Placement(motion: p.motion, x: r.x, y: r.y, region: r.id));
-        continue;
-      }
       final item = byId[e.key], spot = byId[e.value];
       if (item == null ||
           spot == null ||
@@ -82,12 +66,12 @@ class LayoutRules {
           !compatible(item, spot)) {
         return theme;
       }
-      moves[e.key] = item.movedTo(spot);
+      moves[e.key] = spot;
     }
     return theme.copyWith(
       levels: [
         for (final l in theme.levels)
-          moves[l.id] ?? l,
+          if (moves[l.id] case final spot?) l.movedTo(spot) else l,
       ],
     );
   }

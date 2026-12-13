@@ -31,15 +31,13 @@ void main() {
     expect(LayoutRules.startsShuffled(t), isFalse);
   });
 
-  test('zoo animals move to each other\'s habitat but keep how they move', () {
-    final t = theme('zoo');
-    final a = t.levels.first, b = t.levels.last;
-    final moved = LayoutRules.apply(t, {a.id: b.id, b.id: a.id});
-    final ma = moved.levelById(a.id)!.place!;
-    expect(ma.region, b.place!.region);
-    expect((ma.x, ma.y), (b.place!.x, b.place!.y));
-    expect(ma.size, a.place!.size);
-    expect(ma.special, a.place!.special);
+  test('free-roaming worlds keep their own layout', () {
+    for (final id in ['zoo', 'space_station', 'aquarium']) {
+      final t = theme(id);
+      expect(LayoutRules.canRenovate(t), isFalse, reason: id);
+      final a = t.levels.first, b = t.levels.last;
+      expect(LayoutRules.apply(t, {a.id: b.id, b.id: a.id}), same(t));
+    }
   });
 
   test('a crab cannot swim mid-water; the world tour cannot be arranged', () {
@@ -53,16 +51,17 @@ void main() {
   });
 
   test('a shuffled layout is valid and differs by seed', () {
-    final t = theme('zoo');
+    final t = theme('seasons');
+    expect(LayoutRules.canRenovate(t), isTrue);
     expect(LayoutRules.startsShuffled(t), isFalse);
     final a = LayoutRules.shuffled(t, math.Random(1)), b = LayoutRules.shuffled(t, math.Random(2));
     expect(a, isNot(equals(b)));
     for (final l in [a, b]) {
       final moved = LayoutRules.apply(t, l);
       expect(moved, isNot(same(t)), reason: 'a valid layout is applied');
-      // Every spot still holds exactly one animal.
-      final spots = {for (final x in moved.levels) '${x.place?.region},${x.place?.x},${x.place?.y}'};
-      expect(spots, hasLength({for (final x in t.levels) '${x.place?.region},${x.place?.x},${x.place?.y}'}.length));
+      // Every spot still holds exactly one item.
+      final spots = {for (final x in moved.levels) '${x.tile?.x},${x.tile?.y}'};
+      expect(spots, hasLength({for (final x in t.levels) '${x.tile?.x},${x.tile?.y}'}.length));
     }
   });
 
@@ -70,20 +69,5 @@ void main() {
     expect(LayoutRules.decode(LayoutRules.encode({'a': 'b', 'b': 'a'})), {'a': 'b', 'b': 'a'});
     expect(LayoutRules.decode('nope'), isEmpty);
     expect(LayoutRules.decode(null), isEmpty);
-  });
-
-  test('a zoo animal can move into any habitat, even a shared one', () {
-    final t = theme('zoo');
-    final savanna = t.freeScene!.region('savanna')!;
-    var l = LayoutRules.moveToRegion(const {}, 'zoo.rabbit', 'savanna');
-    l = LayoutRules.moveToRegion(l, 'zoo.penguin', 'savanna');
-    final moved = LayoutRules.apply(t, l);
-    for (final id in ['zoo.rabbit', 'zoo.penguin']) {
-      final p = moved.levelById(id)!.place!;
-      expect(p.region, 'savanna');
-      expect((p.x, p.y), (savanna.x, savanna.y));
-      expect(p.motion, 'roam');
-    }
-    expect(LayoutRules.apply(t, LayoutRules.moveToRegion(const {}, 'zoo.rabbit', 'nowhere')), same(t));
   });
 }

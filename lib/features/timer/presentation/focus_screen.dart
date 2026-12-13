@@ -20,6 +20,7 @@ import '../domain/pomodoro.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../catalog/domain/catalog.dart' show SceneType;
+import '../../world/domain/layout.dart';
 import '../../world/presentation/building_sheet.dart';
 import '../../world/presentation/themed_panel.dart';
 import '../../world/presentation/world_picker_sheet.dart';
@@ -360,7 +361,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                       ),
                     ],
                     const Spacer(),
-                    if (active == null) ...[
+                    if (active == null &&
+                        progress != null &&
+                        (progress.theme.freeBuild ||
+                            LayoutRules.canRenovate(progress.theme))) ...[
                       const SizedBox(width: 8),
                       Material(
                         color: Theme.of(

@@ -281,9 +281,9 @@ void main() {
       await tester.tap(find.text('Tamam'));
       await settle(2);
 
-      // The edit button opens straight into arranging; just look here.
-      GoRouter.of(tester.element(find.byTooltip('Dünyamı düzenle').last))
-          .push('/world');
+      // Free-roaming worlds offer no edit button; just look here.
+      expect(find.byTooltip('Dünyamı düzenle'), findsNothing);
+      GoRouter.of(tester.element(find.text('Başlat').last)).push('/world');
       // Many sprites to decode (the aquarium has a dozen swimming fish).
       await settle(80);
       // Through the screen-reader action: items move, and may be panned away.

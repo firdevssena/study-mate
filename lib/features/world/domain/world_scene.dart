@@ -124,7 +124,16 @@ class WorldScene {
       other.theme.id == theme.id &&
       other.editing == editing &&
       other.cursor == cursor &&
+      other._groundKey == _groundKey &&
       _listEquals(other.plots, plots);
+
+  /// Painted ground and scenery (roads, water, trees), so erasing one
+  /// repaints at once.
+  String get _groundKey => [
+    for (final d in spec?.decorations ?? const <SceneDecoration>[])
+      '${d.type}|${d.sprite}|${d.at?.x},${d.at?.y}|'
+          '${d.rect?.tiles.map((t) => '${t.x},${t.y}').join(';')}',
+  ].join('/');
 
   @override
   int get hashCode => Object.hash(theme.id, Object.hashAll(plots));

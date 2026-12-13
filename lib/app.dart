@@ -187,22 +187,22 @@ class _HomeShell extends StatelessWidget {
         items: [
           FloatingNavItem(
             icon: Icons.timer_outlined,
-            selectedIcon: Icons.timer,
+            selectedIcon: Icons.timer_rounded,
             label: l.tabFocus,
           ),
           FloatingNavItem(
             icon: Icons.groups_outlined,
-            selectedIcon: Icons.groups,
+            selectedIcon: Icons.groups_rounded,
             label: l.tabTogether,
           ),
           FloatingNavItem(
             icon: Icons.insights_outlined,
-            selectedIcon: Icons.insights,
+            selectedIcon: Icons.insights_rounded,
             label: l.tabStats,
           ),
           FloatingNavItem(
             icon: Icons.settings_outlined,
-            selectedIcon: Icons.settings,
+            selectedIcon: Icons.settings_rounded,
             label: l.tabSettings,
           ),
         ],

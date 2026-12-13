@@ -232,6 +232,18 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       ),
                       evening: phase == Phase.focus ? 0 : 1,
                       onTileTap: _building ? (t) => _buildTap(s, t) : null,
+                      onRegionTap: _renovating &&
+                              _picked != null &&
+                              LayoutRules.roams(s.theme.levelById(_picked!)!)
+                          ? (r) {
+                              final id = _picked!;
+                              HapticFeedback.mediumImpact();
+                              setState(() => _picked = null);
+                              ref
+                                  .read(progressServiceProvider)
+                                  .moveToRegion(s.theme.id, id, r);
+                            }
+                          : null,
                       onPlotTap: (p, plantedAt) => _renovating
                           ? _renovateTap(s, p)
                           : showBuildingSheet(

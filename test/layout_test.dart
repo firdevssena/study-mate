@@ -71,4 +71,19 @@ void main() {
     expect(LayoutRules.decode('nope'), isEmpty);
     expect(LayoutRules.decode(null), isEmpty);
   });
+
+  test('a zoo animal can move into any habitat, even a shared one', () {
+    final t = theme('zoo');
+    final savanna = t.freeScene!.region('savanna')!;
+    var l = LayoutRules.moveToRegion(const {}, 'zoo.rabbit', 'savanna');
+    l = LayoutRules.moveToRegion(l, 'zoo.penguin', 'savanna');
+    final moved = LayoutRules.apply(t, l);
+    for (final id in ['zoo.rabbit', 'zoo.penguin']) {
+      final p = moved.levelById(id)!.place!;
+      expect(p.region, 'savanna');
+      expect((p.x, p.y), (savanna.x, savanna.y));
+      expect(p.motion, 'roam');
+    }
+    expect(LayoutRules.apply(t, LayoutRules.moveToRegion(const {}, 'zoo.rabbit', 'nowhere')), same(t));
+  });
 }

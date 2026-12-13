@@ -72,11 +72,30 @@ abstract class FreeRenderer extends SceneRenderer {
   }
 
   @override
-  PlotView? hitTest(Offset p, SceneFrame f) {
+  PlotView? actorAt(Offset p, SceneFrame f) {
     for (final a in actorsAt(f).reversed) {
       if (!a.visible) continue;
       if ((pos(a) - p).distance <= math.max(radius(a) * 1.2, 36)) return plotOf(a);
     }
+    return null;
+  }
+
+  /// The smallest habitat around [p], if any.
+  @override
+  String? regionAt(Offset p) {
+    final (x, y) = (p.dx / w, p.dy / h);
+    FreeRegion? best;
+    for (final r in spec.regions) {
+      final dx = (x - r.x) / r.rx, dy = (y - r.y) / r.ry;
+      if (dx * dx + dy * dy > 1) continue;
+      if (best == null || r.rx * r.ry < best.rx * best.ry) best = r;
+    }
+    return best?.id;
+  }
+
+  @override
+  PlotView? hitTest(Offset p, SceneFrame f) {
+    if (actorAt(p, f) case final hit?) return hit;
     for (final plot in scene.plots) {
       if (homeRect(plot).contains(p)) return plot;
     }

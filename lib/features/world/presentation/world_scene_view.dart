@@ -61,6 +61,7 @@ class WorldSceneView extends ConsumerStatefulWidget {
     this.interactive = true,
     this.animate = true,
     this.onPlotTap,
+    this.onRegionTap,
     this.onTileTap,
     this.celebration,
     this.obscured = EdgeInsets.zero,
@@ -80,6 +81,9 @@ class WorldSceneView extends ConsumerStatefulWidget {
 
   /// [plantedAt]: date of the tapped item when it has one (a tree).
   final void Function(PlotView plot, DateTime? plantedAt)? onPlotTap;
+
+  /// Arranging: a tap on open ground inside a habitat (not on an item).
+  final void Function(String regionId)? onRegionTap;
   final SceneCelebration? celebration;
 
   /// Parts of the viewport covered by floating panels; the first view
@@ -410,6 +414,13 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
             final tile = renderer.tileAt(d.localPosition);
             if (tile != null) onTile(tile);
             return;
+          }
+          if (widget.onRegionTap case final onRegion?
+              when renderer.actorAt(d.localPosition, frame) == null) {
+            if (renderer.regionAt(d.localPosition) case final r?) {
+              onRegion(r);
+              return;
+            }
           }
           final creature = renderer.ambientAt(d.localPosition, frame);
           if (creature != null) return _react(creature);

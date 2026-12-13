@@ -301,7 +301,12 @@ class Level {
 
   /// This item standing on [spot]'s place (renovation): its grid tile or
   /// home position, nothing else.
-  Level movedTo(Level spot) => Level(
+  Level movedTo(Level spot) => _at(spot.tile ?? tile, spot.place);
+
+  /// This item standing at a place of its own choosing (a zoo habitat).
+  Level placedAt(Placement there) => _at(tile, there);
+
+  Level _at(TilePos? spotTile, Placement? spotPlace) => Level(
     id: id,
     order: order,
     name: name,
@@ -309,11 +314,11 @@ class Level {
     requiredMinutes: requiredMinutes,
     coinPrice: coinPrice,
     adUnlockable: adUnlockable,
-    tile: spot.tile ?? tile,
+    tile: spotTile,
     sprite: sprite,
     focusSprite: focusSprite,
     effects: effects,
-    place: switch ((place, spot.place)) {
+    place: switch ((place, spotPlace)) {
       (final mine?, final there?) => mine.movedTo(there),
       _ => place,
     },

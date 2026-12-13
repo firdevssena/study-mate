@@ -31,6 +31,17 @@ class LayoutRules {
 
   static bool compatible(Level a, Level b) => _family(a) == _family(b);
 
+  /// Layout values starting with this name a habitat instead of a spot:
+  /// a roaming animal moved there freely.
+  static const habitat = '@';
+
+  /// Whether [l] may be sent to any habitat (zoo animals).
+  static bool roams(Level l) => l.place?.motion == 'roam';
+
+  /// Moves [a] into the habitat [regionId], leaving its old spot empty.
+  static WorldLayout moveToRegion(WorldLayout layout, String a, String regionId) =>
+      {...layout, a: '$habitat$regionId'};
+
   /// The spot [levelId] stands on under [layout].
   static String spotOf(WorldLayout layout, String levelId) =>
       layout[levelId] ?? levelId;
@@ -54,8 +65,16 @@ class LayoutRules {
     final byId = {for (final l in theme.levels) l.id: l};
     // Ignore anything stale (a removed level, a spot taken twice).
     final used = <String>{};
-    final moves = <String, Level>{};
+    final moves = <String, Level>{}; // id -> the item at its new place
     for (final e in layout.entries) {
+      if (e.value.startsWith(habitat)) {
+        final item = byId[e.key];
+        final r = theme.freeScene?.region(e.value.substring(habitat.length));
+        final p = item?.place;
+        if (item == null || r == null || p == null || !roams(item)) return theme;
+        moves[e.key] = item.placedAt(Placement(motion: p.motion, x: r.x, y: r.y, region: r.id));
+        continue;
+      }
       final item = byId[e.key], spot = byId[e.value];
       if (item == null ||
           spot == null ||
@@ -63,12 +82,12 @@ class LayoutRules {
           !compatible(item, spot)) {
         return theme;
       }
-      moves[e.key] = spot;
+      moves[e.key] = item.movedTo(spot);
     }
     return theme.copyWith(
       levels: [
         for (final l in theme.levels)
-          if (moves[l.id] case final spot?) l.movedTo(spot) else l,
+          moves[l.id] ?? l,
       ],
     );
   }

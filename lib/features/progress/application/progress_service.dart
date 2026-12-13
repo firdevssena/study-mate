@@ -233,6 +233,15 @@ class ProgressService {
     _changed();
   }
 
+  /// Sends the animal [a] of [themeId] to the habitat [regionId].
+  Future<void> moveToRegion(String themeId, String a, String regionId) async {
+    final next = LayoutRules.moveToRegion(layoutOf(themeId), a, regionId);
+    await _ref
+        .read(sharedPreferencesProvider)
+        .setString(_layoutKey(themeId), LayoutRules.encode(next));
+    _changed();
+  }
+
   /// Puts every item of [themeId] back where it was designed to be.
   Future<void> resetLayout(String themeId) async {
     await _ref.read(sharedPreferencesProvider).remove(_layoutKey(themeId));

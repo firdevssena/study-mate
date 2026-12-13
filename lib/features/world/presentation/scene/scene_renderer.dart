@@ -83,6 +83,12 @@ abstract class SceneRenderer {
   /// The level at [p] (scene units), front-most first.
   PlotView? hitTest(Offset p, SceneFrame f);
 
+  /// Only an item drawn right at [p] (not its home area).
+  PlotView? actorAt(Offset p, SceneFrame f) => hitTest(p, f);
+
+  /// The habitat at [p], in worlds where animals can be moved freely.
+  String? regionAt(Offset p) => null;
+
   /// The planting date of the item at [p], when items have one (trees).
   DateTime? itemDateAt(Offset p, SceneFrame f) => null;
 

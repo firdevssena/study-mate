@@ -216,17 +216,6 @@ class _TownBuilderPanelState extends State<TownBuilderPanel> {
                 tool is GroundTool && tool.kind == k ? null : GroundTool(k),
               ),
             ),
-          tile(
-            on: tool is EraseTool,
-            art: Icon(
-              Icons.auto_fix_normal,
-              size: 30,
-              color: cs.onSurfaceVariant,
-            ),
-            label: l.townErase,
-            onTap: () =>
-                widget.onTool(tool is EraseTool ? null : const EraseTool()),
-          ),
         ];
     }
 
@@ -271,6 +260,15 @@ class _TownBuilderPanelState extends State<TownBuilderPanel> {
                   ),
                 ],
                 const SizedBox(width: 4),
+                // Always at hand, whichever tab is open.
+                (tool is EraseTool ? FilledButton.icon : OutlinedButton.icon)(
+                  onPressed: () => widget.onTool(
+                    tool is EraseTool ? null : const EraseTool(),
+                  ),
+                  icon: const Icon(Icons.auto_fix_normal),
+                  label: Text(l.townErase),
+                ),
+                const SizedBox(width: 6),
                 FilledButton(
                   onPressed: widget.onDone,
                   child: Text(l.renovateDone),

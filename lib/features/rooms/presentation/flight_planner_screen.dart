@@ -41,6 +41,7 @@ class _FlightPlannerScreenState extends ConsumerState<FlightPlannerScreen> {
     final lang = context.lang;
     final picked = await showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       isScrollControlled: true,
       builder: (ctx) => DraggableScrollableSheet(

@@ -309,6 +309,7 @@ class _SpecialCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         onTap: () => showModalBottomSheet<void>(
           context: context,
+          useRootNavigator: true,
           showDragHandle: true,
           backgroundColor: _paper,
           builder: (ctx) => SafeArea(

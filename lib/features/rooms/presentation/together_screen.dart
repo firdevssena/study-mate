@@ -71,6 +71,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final l = context.l10n;
     final choice = await showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (ctx) => SafeArea(
         child: Padding(

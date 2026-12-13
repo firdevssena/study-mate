@@ -90,6 +90,7 @@ Future<String?> roomNickname(BuildContext context, WidgetRef ref, {bool guestOk 
   if (guestOk && c.isGuest && c.guestName != null) return c.guestName;
   final name = await showModalBottomSheet<String>(
     context: context,
+    useRootNavigator: true,
     showDragHandle: true,
     isScrollControlled: true,
     builder: (_) => _RoomEntrySheet(guestOk: guestOk),
@@ -280,6 +281,7 @@ class ActivityBell extends ConsumerWidget {
 
 Future<void> showActivity(BuildContext context) => showModalBottomSheet<void>(
   context: context,
+  useRootNavigator: true,
   showDragHandle: true,
   isScrollControlled: true,
   builder: (_) => const _ActivitySheet(),
@@ -643,6 +645,7 @@ class _FriendTile extends ConsumerWidget {
 
 Future<void> showAddFriend(BuildContext context) => showModalBottomSheet<void>(
   context: context,
+  useRootNavigator: true,
   showDragHandle: true,
   isScrollControlled: true,
   builder: (_) => const _AddFriendSheet(),

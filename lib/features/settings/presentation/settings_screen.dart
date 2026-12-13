@@ -189,6 +189,7 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => showModalBottomSheet<void>(
               context: context,
+              useRootNavigator: true,
               showDragHandle: true,
               isScrollControlled: true,
               builder: (ctx) => DraggableScrollableSheet(

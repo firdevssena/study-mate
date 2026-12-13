@@ -348,6 +348,7 @@ class _Swatches extends StatelessWidget {
               onTap: () async {
                 final picked = await showModalBottomSheet<Color>(
                   context: context,
+                  useRootNavigator: true,
                   showDragHandle: true,
                   builder: (_) => _SpectrumSheet(initial: selected),
                 );

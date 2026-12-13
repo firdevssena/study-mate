@@ -1,4 +1,8 @@
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,6 +23,14 @@ Future<void> main() async {
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
     social = FirebaseSocial();
+    // Crash reports from real phones (not from debug runs).
+    final crashes = FirebaseCrashlytics.instance;
+    await crashes.setCrashlyticsCollectionEnabled(!kDebugMode);
+    FlutterError.onError = crashes.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (e, st) {
+      crashes.recordError(e, st, fatal: true);
+      return true;
+    };
   } catch (_) {}
   runApp(
     ProviderScope(

@@ -18,6 +18,7 @@ class DefaultFirebaseOptions {
     projectId: 'studymate-focus-app',
     storageBucket: 'studymate-focus-app.firebasestorage.app',
     iosBundleId: 'app.studymate.studyMate',
+    iosClientId: '157917471620-2gf1ghfba5b5890f3brcbdf93iddak0r.apps.googleusercontent.com',
   );
 
   static const android = FirebaseOptions(

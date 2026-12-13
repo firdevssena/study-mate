@@ -12,7 +12,28 @@
           "package_name": "app.studymate.study_mate"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "157917471620-0pej99i95qst334ghtmtjr2o9flqm783.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.studymate.study_mate",
+            "certificate_hash": "d4b462490909471a6b0e72a37b1aa16ed78821f9"
+          }
+        },
+        {
+          "client_id": "157917471620-eh9cok9sldhm4o3e0rkpa53cndqo7ln4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.studymate.study_mate",
+            "certificate_hash": "1c6c4b02aa04403f209286958edb1023e7da0263"
+          }
+        },
+        {
+          "client_id": "157917471620-369d32hsa7q9juordl5tu9bsoaj3t9je.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB8Y-aa0lz8hQpNC7lxnHgczvVqU2hpewQ"
@@ -20,7 +41,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "157917471620-369d32hsa7q9juordl5tu9bsoaj3t9je.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "157917471620-2gf1ghfba5b5890f3brcbdf93iddak0r.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.studymate.studyMate"
+              }
+            }
+          ]
         }
       }
     }

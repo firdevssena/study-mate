@@ -1796,8 +1796,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'दोस्तों के साथ एक कमरे में पढ़ने के लिए पहले Apple से साइन इन करें और उपनाम चुनें।';
+      'दोस्तों के साथ एक ही कमरे में पढ़ने के लिए साइन इन करें। या बिना खाते के, सिर्फ़ नाम के साथ मेहमान बनकर जुड़ें।';
 
   @override
   String get roomNeedsNickname => 'पहले साथ टैब में अपना उपनाम चुनें।';
+
+  @override
+  String get signInWithGoogle => 'Google से साइन इन करें';
+
+  @override
+  String get orGuest => 'या बिना खाते के जुड़ें';
+
+  @override
+  String get guestNameHint => 'कमरे में आपका नाम';
+
+  @override
+  String get continueAsGuest => 'मेहमान के रूप में जारी रखें';
 }

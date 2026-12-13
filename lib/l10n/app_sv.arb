@@ -527,6 +527,10 @@
   "privacyPolicy": "Integritetspolicy",
   "supportPage": "Support",
   "roomSignInTitle": "Logga in för att plugga tillsammans",
-  "roomSignInBody": "För att dela ett rum med vänner loggar du först in med Apple och väljer ett smeknamn.",
-  "roomNeedsNickname": "Välj först ditt smeknamn på fliken Tillsammans."
+  "roomSignInBody": "Logga in för att plugga i samma rum som dina vänner. Eller gå med som gäst med bara ett namn, utan konto.",
+  "roomNeedsNickname": "Välj först ditt smeknamn på fliken Tillsammans.",
+  "signInWithGoogle": "Logga in med Google",
+  "orGuest": "eller gå med utan konto",
+  "guestNameHint": "Ditt namn i rummet",
+  "continueAsGuest": "Fortsätt som gäst"
 }

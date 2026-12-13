@@ -1822,9 +1822,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Um mit Freunden einen Raum zu teilen, melde dich zuerst mit Apple an und wähle einen Spitznamen.';
+      'Melde dich an, um mit Freunden im selben Raum zu lernen. Oder tritt ohne Konto als Gast nur mit einem Namen bei.';
 
   @override
   String get roomNeedsNickname =>
       'Wähle zuerst im Tab „Zusammen“ deinen Spitznamen.';
+
+  @override
+  String get signInWithGoogle => 'Mit Google anmelden';
+
+  @override
+  String get orGuest => 'oder ohne Konto beitreten';
+
+  @override
+  String get guestNameHint => 'Dein Name im Raum';
+
+  @override
+  String get continueAsGuest => 'Als Gast fortfahren';
 }

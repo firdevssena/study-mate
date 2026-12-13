@@ -1797,9 +1797,21 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'För att dela ett rum med vänner loggar du först in med Apple och väljer ett smeknamn.';
+      'Logga in för att plugga i samma rum som dina vänner. Eller gå med som gäst med bara ett namn, utan konto.';
 
   @override
   String get roomNeedsNickname =>
       'Välj först ditt smeknamn på fliken Tillsammans.';
+
+  @override
+  String get signInWithGoogle => 'Logga in med Google';
+
+  @override
+  String get orGuest => 'eller gå med utan konto';
+
+  @override
+  String get guestNameHint => 'Ditt namn i rummet';
+
+  @override
+  String get continueAsGuest => 'Fortsätt som gäst';
 }

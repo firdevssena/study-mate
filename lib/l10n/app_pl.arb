@@ -527,6 +527,10 @@
   "privacyPolicy": "Polityka prywatności",
   "supportPage": "Pomoc",
   "roomSignInTitle": "Zaloguj się, aby uczyć się razem",
-  "roomSignInBody": "Aby dzielić pokój z przyjaciółmi, zaloguj się przez Apple i wybierz pseudonim.",
-  "roomNeedsNickname": "Najpierw wybierz pseudonim w karcie Razem."
+  "roomSignInBody": "Zaloguj się, aby uczyć się w tym samym pokoju co przyjaciele. Albo dołącz jako gość tylko z imieniem, bez konta.",
+  "roomNeedsNickname": "Najpierw wybierz pseudonim w karcie Razem.",
+  "signInWithGoogle": "Zaloguj się przez Google",
+  "orGuest": "lub dołącz bez konta",
+  "guestNameHint": "Twoje imię w pokoju",
+  "continueAsGuest": "Kontynuuj jako gość"
 }

@@ -1755,8 +1755,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get roomSignInTitle => '함께 공부하려면 로그인하세요';
 
   @override
-  String get roomSignInBody => '친구와 같은 방에서 공부하려면 Apple로 로그인하고 닉네임을 정하세요.';
+  String get roomSignInBody =>
+      '친구와 같은 방에서 공부하려면 로그인하세요. 계정 없이 이름만으로 게스트로 참여할 수도 있어요.';
 
   @override
   String get roomNeedsNickname => '먼저 함께 탭에서 닉네임을 정하세요.';
+
+  @override
+  String get signInWithGoogle => 'Google로 로그인';
+
+  @override
+  String get orGuest => '또는 계정 없이 참여';
+
+  @override
+  String get guestNameHint => '방에서 보일 이름';
+
+  @override
+  String get continueAsGuest => '게스트로 계속하기';
 }

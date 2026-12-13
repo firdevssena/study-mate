@@ -1805,9 +1805,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'To share a room with friends, sign in with Apple and pick a nickname first.';
+      'Sign in to study in the same room as your friends. Or join as a guest with just a name, no account needed.';
 
   @override
   String get roomNeedsNickname =>
       'Pick your nickname on the Together tab first.';
+
+  @override
+  String get signInWithGoogle => 'Sign in with Google';
+
+  @override
+  String get orGuest => 'or join without an account';
+
+  @override
+  String get guestNameHint => 'Your name in the room';
+
+  @override
+  String get continueAsGuest => 'Continue as guest';
 }

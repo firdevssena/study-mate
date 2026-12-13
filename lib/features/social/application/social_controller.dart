@@ -371,17 +371,42 @@ class SocialController extends Notifier<SocialState> {
 
   // ---- Account -------------------------------------------------------------
 
-  /// Signs in with Apple. False when cancelled or it failed.
-  Future<bool> signIn() async {
+  /// Signs in with Apple (or Google). False when cancelled or it failed.
+  Future<bool> signIn({bool google = false}) async {
     final r = _remote;
     if (r == null) return false;
     try {
-      suggestedName = await r.signInWithApple();
+      final wasGuest = r.isGuest;
+      suggestedName = await (google ? r.signInWithGoogle() : r.signInWithApple());
+      // Linking a guest keeps the same user, so no auth event follows.
+      if (wasGuest) await _onAuth(r.uid);
       return true;
     } catch (_) {
       return false;
     }
   }
+
+  static const _guestNameKey = 'social.guestName';
+
+  /// The name a guest sat at tables with last time.
+  String? get guestName => ref.read(sharedPreferencesProvider).getString(_guestNameKey);
+
+  /// Signs in as a guest named [name], to sit in rooms by their code.
+  Future<bool> continueAsGuest(String name) async {
+    final r = _remote;
+    final n = name.trim();
+    if (r == null || n.isEmpty || n.length > 20) return false;
+    try {
+      await r.signInAsGuest();
+      await ref.read(sharedPreferencesProvider).setString(_guestNameKey, n);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Signed in as a guest only.
+  bool get isGuest => _remote?.isGuest ?? false;
 
   /// Sets (or changes) my nickname; creates my profile the first time.
   Future<bool> saveNickname(String raw) async {
@@ -425,7 +450,8 @@ class SocialController extends Notifier<SocialState> {
   Future<void> _onAuth(Object? user) async {
     _stopLive();
     final r = _remote!;
-    if (user == null || r.uid == null) {
+    // A guest has no profile or friends: only rooms by code.
+    if (user == null || r.uid == null || r.isGuest) {
       state = const SocialState(myCode: '', account: Account.signedOut);
       return;
     }

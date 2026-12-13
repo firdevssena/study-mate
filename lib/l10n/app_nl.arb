@@ -527,6 +527,10 @@
   "privacyPolicy": "Privacybeleid",
   "supportPage": "Ondersteuning",
   "roomSignInTitle": "Log in om samen te studeren",
-  "roomSignInBody": "Om een kamer met vrienden te delen, log je eerst in met Apple en kies je een bijnaam.",
-  "roomNeedsNickname": "Kies eerst je bijnaam op het tabblad Samen."
+  "roomSignInBody": "Log in om in dezelfde kamer als je vrienden te studeren. Of doe als gast mee met alleen een naam, zonder account.",
+  "roomNeedsNickname": "Kies eerst je bijnaam op het tabblad Samen.",
+  "signInWithGoogle": "Inloggen met Google",
+  "orGuest": "of doe mee zonder account",
+  "guestNameHint": "Je naam in de kamer",
+  "continueAsGuest": "Doorgaan als gast"
 }

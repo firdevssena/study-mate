@@ -9,6 +9,7 @@ import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/widgets/polish.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../rooms/data/room_service.dart' show roomServiceProvider;
 import '../../rooms/presentation/room_screen.dart' show Avatar;
 import '../application/social_controller.dart';
 import '../domain/social.dart';
@@ -73,45 +74,180 @@ void coffeeFriend(BuildContext context, WidgetRef ref, Friend f) {
   _toast(context, context.l10n.coffeeSent(f.nickname));
 }
 
-/// The name to sit at a shared table with, or null when the player has to
-/// sign in (or pick a nickname) first: shared rooms live on the server, so a
-/// room opened while signed out would only ever hold its owner.
-Future<String?> roomNickname(BuildContext context, WidgetRef ref) async {
+/// The name to sit at a shared table with, or null when the player backed
+/// out. Shared rooms live on the server, so a signed-out player first signs
+/// in, or joins as a guest with just a name.
+Future<String?> roomNickname(BuildContext context, WidgetRef ref, {bool guestOk = true}) async {
   final l = context.l10n;
   final social = ref.read(socialProvider);
+  final c = ref.read(socialProvider.notifier);
   if (ref.read(socialBackendProvider) == null || social.account == Account.samples) return l.you;
   if (social.account == Account.signedIn) return social.nickname ?? l.you;
   if (social.account == Account.needsName) {
     _toast(context, l.roomNeedsNickname);
     return null;
   }
-  final go = await showDialog<bool>(
+  if (guestOk && c.isGuest && c.guestName != null) return c.guestName;
+  final name = await showModalBottomSheet<String>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l.roomSignInTitle),
-      content: Text(l.roomSignInBody),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
-        FilledButton.icon(
-          onPressed: () => Navigator.pop(ctx, true),
-          icon: const Icon(Icons.apple),
-          label: Text(l.signInWithApple),
-        ),
-      ],
-    ),
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (_) => _RoomEntrySheet(guestOk: guestOk),
   );
-  if (go != true || !context.mounted) return null;
-  final ok = await ref.read(socialProvider.notifier).signIn();
-  if (!context.mounted) return null;
-  if (!ok) {
-    _toast(context, l.signInFailed);
-    return null;
-  }
-  // A new account still needs its nickname (the card on the Together tab).
+  if (name == null || !context.mounted) return null;
+  // Now signed in: rooms move from the local sample to the server.
+  ref.invalidate(roomServiceProvider);
+  if (name.isNotEmpty) return name;
+  // Signed in for real: a new account still needs its nickname first.
   final now = ref.read(socialProvider);
   if (now.account == Account.signedIn) return now.nickname ?? l.you;
   _toast(context, l.roomNeedsNickname);
   return null;
+}
+
+/// Apple (on iPhone) and Google buttons, for the Together card and the room sheet.
+class SignInButtons extends ConsumerStatefulWidget {
+  const SignInButtons({super.key, this.onDone});
+
+  /// Called after a successful sign-in.
+  final VoidCallback? onDone;
+
+  @override
+  ConsumerState<SignInButtons> createState() => _SignInButtonsState();
+}
+
+class _SignInButtonsState extends ConsumerState<SignInButtons> {
+  var _busy = false;
+
+  Future<void> _go({required bool google}) async {
+    setState(() => _busy = true);
+    final ok = await ref.read(socialProvider.notifier).signIn(google: google);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) {
+      widget.onDone?.call();
+    } else {
+      _toast(context, context.l10n.signInFailed);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final apple = Theme.of(context).platform == TargetPlatform.iOS;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (apple) ...[
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: _busy ? null : () => _go(google: false),
+            icon: const Icon(Icons.apple, size: 22),
+            label: Text(l.signInWithApple),
+          ),
+          const SizedBox(height: 10),
+        ],
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: Colors.white,
+            foregroundColor: const Color(0xFF1F1F1F),
+            minimumSize: const Size.fromHeight(48),
+            side: const BorderSide(color: Color(0xFFDADCE0)),
+          ),
+          onPressed: _busy ? null : () => _go(google: true),
+          icon: const Text('G', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF4285F4))),
+          label: Text(l.signInWithGoogle),
+        ),
+      ],
+    );
+  }
+}
+
+/// Sign in, or (for rooms) sit down as a guest with just a name. Pops the
+/// guest name, or '' after a real sign-in.
+class _RoomEntrySheet extends ConsumerStatefulWidget {
+  const _RoomEntrySheet({required this.guestOk});
+  final bool guestOk;
+
+  @override
+  ConsumerState<_RoomEntrySheet> createState() => _RoomEntrySheetState();
+}
+
+class _RoomEntrySheetState extends ConsumerState<_RoomEntrySheet> {
+  late final _name = TextEditingController(text: ref.read(socialProvider.notifier).guestName ?? '');
+  var _busy = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _guest() async {
+    final n = _name.text.trim();
+    if (n.isEmpty) return;
+    setState(() => _busy = true);
+    final ok = await ref.read(socialProvider.notifier).continueAsGuest(n);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) {
+      Navigator.pop(context, n);
+    } else {
+      _toast(context, context.l10n.signInFailed);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final t = Theme.of(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.roomSignInTitle, style: t.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Text(widget.guestOk ? l.roomSignInBody : l.socialSignInBody, style: t.textTheme.bodyMedium),
+            const SizedBox(height: 16),
+            SignInButtons(onDone: () => Navigator.pop(context, '')),
+            if (widget.guestOk) ...[
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Text(l.orGuest, style: t.textTheme.bodySmall),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _name,
+                maxLength: 20,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(labelText: l.guestNameHint, border: const OutlineInputBorder()),
+                onSubmitted: (_) => _guest(),
+              ),
+              FilledButton.tonal(
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+                onPressed: _busy ? null : _guest,
+                child: Text(l.continueAsGuest),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 Future<void> joinFriendRoom(BuildContext context, WidgetRef ref, Friend f) async {
@@ -638,16 +774,6 @@ class SignInCard extends ConsumerStatefulWidget {
 }
 
 class _SignInCardState extends ConsumerState<SignInCard> {
-  var _busy = false;
-
-  Future<void> _signIn() async {
-    setState(() => _busy = true);
-    final ok = await ref.read(socialProvider.notifier).signIn();
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (!ok) _toast(context, context.l10n.signInFailed);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -671,16 +797,7 @@ class _SignInCardState extends ConsumerState<SignInCard> {
           const SizedBox(height: 6),
           Text(l.socialSignInBody, textAlign: TextAlign.center, style: t.textTheme.bodyMedium),
           const SizedBox(height: 14),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(48),
-            ),
-            onPressed: _busy ? null : _signIn,
-            icon: const Icon(Icons.apple, size: 22),
-            label: Text(l.signInWithApple),
-          ),
+          const SignInButtons(),
         ],
       ),
     );

@@ -3293,7 +3293,7 @@ abstract class AppLocalizations {
   /// No description provided for @roomSignInBody.
   ///
   /// In en, this message translates to:
-  /// **'To share a room with friends, sign in with Apple and pick a nickname first.'**
+  /// **'Sign in to study in the same room as your friends. Or join as a guest with just a name, no account needed.'**
   String get roomSignInBody;
 
   /// No description provided for @roomNeedsNickname.
@@ -3301,6 +3301,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick your nickname on the Together tab first.'**
   String get roomNeedsNickname;
+
+  /// No description provided for @signInWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get signInWithGoogle;
+
+  /// No description provided for @orGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'or join without an account'**
+  String get orGuest;
+
+  /// No description provided for @guestNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name in the room'**
+  String get guestNameHint;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as guest'**
+  String get continueAsGuest;
 }
 
 class _AppLocalizationsDelegate

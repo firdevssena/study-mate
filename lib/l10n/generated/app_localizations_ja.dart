@@ -1755,8 +1755,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roomSignInTitle => '一緒に勉強するにはサインイン';
 
   @override
-  String get roomSignInBody => '友だちと同じ部屋で勉強するには、Appleでサインインしてニックネームを決めてください。';
+  String get roomSignInBody =>
+      '友だちと同じ部屋で勉強するにはサインインしてください。アカウントなしで、名前だけのゲストとして参加することもできます。';
 
   @override
   String get roomNeedsNickname => 'まず「一緒に」タブでニックネームを決めてください。';
+
+  @override
+  String get signInWithGoogle => 'Googleでサインイン';
+
+  @override
+  String get orGuest => 'またはアカウントなしで参加';
+
+  @override
+  String get guestNameHint => '部屋での表示名';
+
+  @override
+  String get continueAsGuest => 'ゲストとして続ける';
 }

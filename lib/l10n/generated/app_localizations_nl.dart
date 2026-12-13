@@ -1811,8 +1811,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Om een kamer met vrienden te delen, log je eerst in met Apple en kies je een bijnaam.';
+      'Log in om in dezelfde kamer als je vrienden te studeren. Of doe als gast mee met alleen een naam, zonder account.';
 
   @override
   String get roomNeedsNickname => 'Kies eerst je bijnaam op het tabblad Samen.';
+
+  @override
+  String get signInWithGoogle => 'Inloggen met Google';
+
+  @override
+  String get orGuest => 'of doe mee zonder account';
+
+  @override
+  String get guestNameHint => 'Je naam in de kamer';
+
+  @override
+  String get continueAsGuest => 'Doorgaan als gast';
 }

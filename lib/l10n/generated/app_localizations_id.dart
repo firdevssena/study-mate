@@ -1813,8 +1813,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Untuk berbagi ruangan dengan teman, masuk dengan Apple dan pilih nama panggilan dulu.';
+      'Masuk untuk belajar di ruangan yang sama dengan temanmu. Atau gabung sebagai tamu hanya dengan nama, tanpa akun.';
 
   @override
   String get roomNeedsNickname => 'Pilih nama panggilanmu dulu di tab Bersama.';
+
+  @override
+  String get signInWithGoogle => 'Masuk dengan Google';
+
+  @override
+  String get orGuest => 'atau gabung tanpa akun';
+
+  @override
+  String get guestNameHint => 'Namamu di ruangan';
+
+  @override
+  String get continueAsGuest => 'Lanjut sebagai tamu';
 }

@@ -527,6 +527,10 @@
   "privacyPolicy": "Datenschutzerklärung",
   "supportPage": "Support",
   "roomSignInTitle": "Melde dich an, um gemeinsam zu lernen",
-  "roomSignInBody": "Um mit Freunden einen Raum zu teilen, melde dich zuerst mit Apple an und wähle einen Spitznamen.",
-  "roomNeedsNickname": "Wähle zuerst im Tab „Zusammen“ deinen Spitznamen."
+  "roomSignInBody": "Melde dich an, um mit Freunden im selben Raum zu lernen. Oder tritt ohne Konto als Gast nur mit einem Namen bei.",
+  "roomNeedsNickname": "Wähle zuerst im Tab „Zusammen“ deinen Spitznamen.",
+  "signInWithGoogle": "Mit Google anmelden",
+  "orGuest": "oder ohne Konto beitreten",
+  "guestNameHint": "Dein Name im Raum",
+  "continueAsGuest": "Als Gast fortfahren"
 }

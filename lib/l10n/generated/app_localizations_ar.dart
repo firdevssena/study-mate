@@ -1787,8 +1787,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'لمشاركة غرفة مع أصدقائك، سجّل الدخول باستخدام Apple واختر اسمًا مستعارًا أولًا.';
+      'سجّل الدخول لتدرس في الغرفة نفسها مع أصدقائك. أو انضم كضيف باسم فقط، دون حساب.';
 
   @override
   String get roomNeedsNickname => 'اختر اسمك المستعار أولًا في تبويب معًا.';
+
+  @override
+  String get signInWithGoogle => 'تسجيل الدخول باستخدام Google';
+
+  @override
+  String get orGuest => 'أو انضم بدون حساب';
+
+  @override
+  String get guestNameHint => 'اسمك في الغرفة';
+
+  @override
+  String get continueAsGuest => 'المتابعة كضيف';
 }

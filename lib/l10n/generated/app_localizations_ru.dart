@@ -1806,8 +1806,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Чтобы заниматься в одной комнате с друзьями, войди через Apple и выбери никнейм.';
+      'Войди, чтобы заниматься в одной комнате с друзьями. Или зайди как гость — только с именем, без аккаунта.';
 
   @override
   String get roomNeedsNickname => 'Сначала выбери никнейм на вкладке «Вместе».';
+
+  @override
+  String get signInWithGoogle => 'Войти через Google';
+
+  @override
+  String get orGuest => 'или войти без аккаунта';
+
+  @override
+  String get guestNameHint => 'Твоё имя в комнате';
+
+  @override
+  String get continueAsGuest => 'Продолжить как гость';
 }

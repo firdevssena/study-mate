@@ -1810,8 +1810,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Para dividir uma sala com amigos, entre com a Apple e escolha um apelido.';
+      'Entre para estudar na mesma sala que seus amigos. Ou participe como convidado só com um nome, sem conta.';
 
   @override
   String get roomNeedsNickname => 'Escolha primeiro seu apelido na aba Juntos.';
+
+  @override
+  String get signInWithGoogle => 'Entrar com Google';
+
+  @override
+  String get orGuest => 'ou participe sem conta';
+
+  @override
+  String get guestNameHint => 'Seu nome na sala';
+
+  @override
+  String get continueAsGuest => 'Continuar como convidado';
 }

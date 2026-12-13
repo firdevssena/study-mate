@@ -28,7 +28,7 @@ class Signal {
   final String? emoji;
 }
 
-/// Friends on Firebase: Apple sign-in, a friend code, a mutual friend list,
+/// Friends on Firebase: Apple or Google sign-in (guests may sit in rooms), a friend code, a mutual friend list,
 /// presence with today's focus minutes, and an inbox of ready-made signals.
 /// No free text is ever stored.
 class FirebaseSocial {
@@ -47,11 +47,36 @@ class FirebaseSocial {
 
   DocumentReference<Map<String, dynamic>> _user(String uid) => _db.collection('users').doc(uid);
 
+  /// Signed in only as a guest (to sit in a room by its code).
+  bool get isGuest => _auth.currentUser?.isAnonymous ?? false;
+
   /// Signs in with Apple. Returns the name Apple shared, if any.
-  Future<String?> signInWithApple() async {
-    final provider = AppleAuthProvider()..addScope('name');
-    final cred = await _auth.signInWithProvider(provider);
+  Future<String?> signInWithApple() => _signIn(AppleAuthProvider()..addScope('name'));
+
+  /// Signs in with Google. Returns the account's name, if any.
+  Future<String?> signInWithGoogle() => _signIn(GoogleAuthProvider());
+
+  /// A guest keeps their uid when they sign in for real, so rooms they sit
+  /// in stay theirs; an account that already exists simply takes over.
+  Future<String?> _signIn(AuthProvider provider) async {
+    final current = _auth.currentUser;
+    UserCredential cred;
+    if (current != null && current.isAnonymous) {
+      try {
+        cred = await current.linkWithProvider(provider);
+      } on FirebaseAuthException catch (e) {
+        if (e.code != 'credential-already-in-use' && e.code != 'email-already-in-use') rethrow;
+        cred = await _auth.signInWithProvider(provider);
+      }
+    } else {
+      cred = await _auth.signInWithProvider(provider);
+    }
     return cred.user?.displayName ?? cred.additionalUserInfo?.profile?['name']?.toString();
+  }
+
+  /// Signs in as a guest, unless already signed in.
+  Future<void> signInAsGuest() async {
+    if (_auth.currentUser == null) await _auth.signInAnonymously();
   }
 
   Future<void> signOut() => _auth.signOut();
@@ -289,7 +314,8 @@ class FirebaseSocial {
       await user.delete();
     } on FirebaseAuthException catch (e) {
       if (e.code != 'requires-recent-login') rethrow;
-      await user.reauthenticateWithProvider(AppleAuthProvider());
+      final google = user.providerData.any((p) => p.providerId == 'google.com');
+      await user.reauthenticateWithProvider(google ? GoogleAuthProvider() : AppleAuthProvider());
       await user.delete();
     }
   }

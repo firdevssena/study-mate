@@ -527,6 +527,10 @@
   "privacyPolicy": "Política de privacidad",
   "supportPage": "Soporte",
   "roomSignInTitle": "Inicia sesión para estudiar juntos",
-  "roomSignInBody": "Para compartir una sala con amigos, inicia sesión con Apple y elige un apodo.",
-  "roomNeedsNickname": "Primero elige tu apodo en la pestaña Juntos."
+  "roomSignInBody": "Inicia sesión para estudiar en la misma sala que tus amigos. O únete como invitado solo con un nombre, sin cuenta.",
+  "roomNeedsNickname": "Primero elige tu apodo en la pestaña Juntos.",
+  "signInWithGoogle": "Iniciar sesión con Google",
+  "orGuest": "o únete sin cuenta",
+  "guestNameHint": "Tu nombre en la sala",
+  "continueAsGuest": "Continuar como invitado"
 }

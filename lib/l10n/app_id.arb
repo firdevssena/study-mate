@@ -527,6 +527,10 @@
   "privacyPolicy": "Kebijakan privasi",
   "supportPage": "Dukungan",
   "roomSignInTitle": "Masuk untuk belajar bersama",
-  "roomSignInBody": "Untuk berbagi ruangan dengan teman, masuk dengan Apple dan pilih nama panggilan dulu.",
-  "roomNeedsNickname": "Pilih nama panggilanmu dulu di tab Bersama."
+  "roomSignInBody": "Masuk untuk belajar di ruangan yang sama dengan temanmu. Atau gabung sebagai tamu hanya dengan nama, tanpa akun.",
+  "roomNeedsNickname": "Pilih nama panggilanmu dulu di tab Bersama.",
+  "signInWithGoogle": "Masuk dengan Google",
+  "orGuest": "atau gabung tanpa akun",
+  "guestNameHint": "Namamu di ruangan",
+  "continueAsGuest": "Lanjut sebagai tamu"
 }

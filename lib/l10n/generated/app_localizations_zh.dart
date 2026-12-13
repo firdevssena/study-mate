@@ -1753,8 +1753,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roomSignInTitle => '登录后一起学习';
 
   @override
-  String get roomSignInBody => '要和朋友在同一个房间学习，请先用 Apple 登录并设置昵称。';
+  String get roomSignInBody => '登录后即可和朋友在同一房间学习。也可以不注册，只填名字以访客身份加入。';
 
   @override
   String get roomNeedsNickname => '请先在“一起”标签页设置昵称。';
+
+  @override
+  String get signInWithGoogle => '使用 Google 登录';
+
+  @override
+  String get orGuest => '或无需账号加入';
+
+  @override
+  String get guestNameHint => '你在房间里的名字';
+
+  @override
+  String get continueAsGuest => '以访客身份继续';
 }

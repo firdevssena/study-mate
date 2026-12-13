@@ -1799,8 +1799,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get roomSignInBody =>
-      'Arkadaşlarınla aynı odada çalışabilmen için önce Apple ile giriş yapıp bir takma ad seçmelisin.';
+      'Arkadaşlarınla aynı odada çalışmak için giriş yap. İstersen hesap açmadan, sadece bir isimle misafir olarak da katılabilirsin.';
 
   @override
   String get roomNeedsNickname => 'Önce Birlikte sekmesinde takma adını seç.';
+
+  @override
+  String get signInWithGoogle => 'Google ile giriş yap';
+
+  @override
+  String get orGuest => 'ya da hesapsız katıl';
+
+  @override
+  String get guestNameHint => 'Odada görünecek adın';
+
+  @override
+  String get continueAsGuest => 'Misafir olarak devam et';
 }

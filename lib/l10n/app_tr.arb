@@ -527,6 +527,10 @@
   "privacyPolicy": "Gizlilik politikası",
   "supportPage": "Destek",
   "roomSignInTitle": "Birlikte çalışmak için giriş yap",
-  "roomSignInBody": "Arkadaşlarınla aynı odada çalışabilmen için önce Apple ile giriş yapıp bir takma ad seçmelisin.",
-  "roomNeedsNickname": "Önce Birlikte sekmesinde takma adını seç."
+  "roomSignInBody": "Arkadaşlarınla aynı odada çalışmak için giriş yap. İstersen hesap açmadan, sadece bir isimle misafir olarak da katılabilirsin.",
+  "roomNeedsNickname": "Önce Birlikte sekmesinde takma adını seç.",
+  "signInWithGoogle": "Google ile giriş yap",
+  "orGuest": "ya da hesapsız katıl",
+  "guestNameHint": "Odada görünecek adın",
+  "continueAsGuest": "Misafir olarak devam et"
 }

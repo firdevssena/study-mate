@@ -527,6 +527,10 @@
   "privacyPolicy": "개인정보 처리방침",
   "supportPage": "지원",
   "roomSignInTitle": "함께 공부하려면 로그인하세요",
-  "roomSignInBody": "친구와 같은 방에서 공부하려면 Apple로 로그인하고 닉네임을 정하세요.",
-  "roomNeedsNickname": "먼저 함께 탭에서 닉네임을 정하세요."
+  "roomSignInBody": "친구와 같은 방에서 공부하려면 로그인하세요. 계정 없이 이름만으로 게스트로 참여할 수도 있어요.",
+  "roomNeedsNickname": "먼저 함께 탭에서 닉네임을 정하세요.",
+  "signInWithGoogle": "Google로 로그인",
+  "orGuest": "또는 계정 없이 참여",
+  "guestNameHint": "방에서 보일 이름",
+  "continueAsGuest": "게스트로 계속하기"
 }

@@ -527,6 +527,10 @@
   "privacyPolicy": "Politique de confidentialité",
   "supportPage": "Assistance",
   "roomSignInTitle": "Connecte-toi pour étudier ensemble",
-  "roomSignInBody": "Pour partager une salle avec tes amis, connecte-toi avec Apple et choisis un pseudo.",
-  "roomNeedsNickname": "Choisis d’abord ton pseudo dans l’onglet Ensemble."
+  "roomSignInBody": "Connecte-toi pour étudier dans la même salle que tes amis. Ou rejoins en invité avec juste un nom, sans compte.",
+  "roomNeedsNickname": "Choisis d’abord ton pseudo dans l’onglet Ensemble.",
+  "signInWithGoogle": "Se connecter avec Google",
+  "orGuest": "ou rejoindre sans compte",
+  "guestNameHint": "Ton nom dans la salle",
+  "continueAsGuest": "Continuer en invité"
 }

@@ -1037,6 +1037,10 @@
   "privacyPolicy": "Privacy policy",
   "supportPage": "Support",
   "roomSignInTitle": "Sign in to study together",
-  "roomSignInBody": "To share a room with friends, sign in with Apple and pick a nickname first.",
-  "roomNeedsNickname": "Pick your nickname on the Together tab first."
+  "roomSignInBody": "Sign in to study in the same room as your friends. Or join as a guest with just a name, no account needed.",
+  "roomNeedsNickname": "Pick your nickname on the Together tab first.",
+  "signInWithGoogle": "Sign in with Google",
+  "orGuest": "or join without an account",
+  "guestNameHint": "Your name in the room",
+  "continueAsGuest": "Continue as guest"
 }

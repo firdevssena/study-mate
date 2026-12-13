@@ -527,6 +527,10 @@
   "privacyPolicy": "Informativa sulla privacy",
   "supportPage": "Assistenza",
   "roomSignInTitle": "Accedi per studiare insieme",
-  "roomSignInBody": "Per condividere una stanza con gli amici, accedi con Apple e scegli un nickname.",
-  "roomNeedsNickname": "Scegli prima il tuo nickname nella scheda Insieme."
+  "roomSignInBody": "Accedi per studiare nella stessa stanza dei tuoi amici. Oppure entra come ospite solo con un nome, senza account.",
+  "roomNeedsNickname": "Scegli prima il tuo nickname nella scheda Insieme.",
+  "signInWithGoogle": "Accedi con Google",
+  "orGuest": "oppure entra senza account",
+  "guestNameHint": "Il tuo nome nella stanza",
+  "continueAsGuest": "Continua come ospite"
 }

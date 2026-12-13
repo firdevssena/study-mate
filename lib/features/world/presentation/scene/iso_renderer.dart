@@ -33,6 +33,10 @@ class IsoRenderer extends SceneRenderer {
   @override
   double get initialZoom => 1.3;
 
+  /// The town can be seen whole, with grass around it.
+  @override
+  double get minZoom => 0.55;
+
   @override
   (double, double) get focus => (0.5, 0.6);
 

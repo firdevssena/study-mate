@@ -548,13 +548,18 @@ class ParkRenderer extends FreeRenderer {
         // Legs step through the rendered walk cycle; the penguin waddles
         // side to side and the rabbit hops.
         final strip = f.animate ? sprite(plot, '_walk') : null;
-        final step = strip != null ? (t * 6 + a.index).floor() % 4 : 0;
+        final step = strip != null ? (t * 7 + a.index).floor() % 4 : 0;
+        // The body rises softly once per footfall, in time with the frames,
+        // instead of bouncing; rabbits still hop, penguins still waddle.
+        final gait = t * 7 * math.pi / 2 + a.index;
         final hop = switch (kind) {
-          'rabbit' => math.sin(t * 10 + a.index).abs() * 8,
-          'penguin' => math.sin(t * 9 + a.index).abs() * 2,
-          _ => strip != null ? (step.isOdd ? 1.5 : 0.0) : math.sin(t * 8 + a.index).abs() * 3,
+          'rabbit' => math.pow(math.sin(t * 6 + a.index).abs(), 2) * 6,
+          'penguin' => math.sin(gait).abs() * 1.2,
+          _ => math.sin(gait).abs() * (strip != null ? 0.6 : 1.2),
         };
-        final waddle = kind == 'penguin' ? 0.14 * math.sin(t * 9 + a.index) : 0.0;
+        final waddle = kind == 'penguin'
+            ? 0.1 * math.sin(gait / 2)
+            : (strip != null ? 0.008 : 0.02) * math.sin(gait / 2);
         _body(canvas, plot, img, o, r, facing: a.facing, bob: hop + jump, tilt: waddle, strip: strip, frame: step);
       case AnimalState.eat when kind == 'giraffe':
         // Reaches up into a branch and nibbles: small tugs of the head.

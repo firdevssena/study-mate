@@ -443,10 +443,19 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
           final fit = _fit(viewport, size, renderer);
           // No boundary margin + min zoom = cover: the world always fills
           // the screen and panning stops at its edges.
+          final loose = renderer.minZoom < 1;
           body = InteractiveViewer(
             transformationController: _transform,
             constrained: false,
-            minScale: fit.minScale,
+            // Worlds that zoom out past the screen may drift a little so the
+            // whole of them can be centred.
+            boundaryMargin: loose
+                ? EdgeInsets.symmetric(
+                    horizontal: viewport.width * 0.45,
+                    vertical: viewport.height * 0.45,
+                  )
+                : EdgeInsets.zero,
+            minScale: fit.minScale * renderer.minZoom,
             maxScale: fit.maxScale,
             child: world,
           );

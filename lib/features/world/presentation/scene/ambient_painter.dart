@@ -64,7 +64,12 @@ class AmbientArtist {
     final floating = !shadow;
     switch (a.act) {
       case AmbientAct.walk:
-        lift += (math.sin(t * 9 + a.index * 1.3)).abs() * width * 0.07;
+        // A calm gait: the walk strip moves the legs; the body only rises a
+        // touch with each step and leans gently from side to side.
+        final hasStrip = spriteName(a) != null && sprites['${spriteName(a)}_walk'] != null;
+        final step = t * 8 * math.pi / 2 + a.index * 1.3;
+        lift += (math.sin(step)).abs() * width * (hasStrip ? 0.008 : 0.018);
+        tilt += math.sin(step / 2) * (hasStrip ? 0.012 : 0.03);
       case AmbientAct.idle:
         sy = 1 + 0.025 * math.sin(t * 2 + a.index);
         if (floating) lift += math.sin(t * 1.3 + a.index) * width * 0.06;

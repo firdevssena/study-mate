@@ -62,6 +62,10 @@ abstract class SceneRenderer {
   /// First zoom, relative to "just covers the screen".
   double get initialZoom => 1;
 
+  /// How far out people may pinch, relative to "just covers the screen".
+  /// Below 1 the [backdrop] shows around the world.
+  double get minZoom => 1;
+
   /// Behind the world when zoomed out (top, bottom).
   List<Color> get backdrop;
 

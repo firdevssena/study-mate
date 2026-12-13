@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -458,6 +460,9 @@ class SocialController extends Notifier<SocialState> {
       return;
     }
     unawaited(_syncBackup(r.uid!));
+    unawaited(r
+        .registerPush(lang: PlatformDispatcher.instance.locale.languageCode)
+        .catchError((_) {}));
     try {
       final p = await r.myProfile();
       if (p == null) {

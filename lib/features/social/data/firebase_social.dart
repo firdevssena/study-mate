@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../rooms/domain/room.dart';
@@ -254,6 +255,24 @@ class FirebaseSocial {
         'reason': reason,
         'at': FieldValue.serverTimestamp(),
       });
+
+  /// Lets the server push my pokes and coffees while the app is closed.
+  /// The token sits in a private document only I (and the server) can read.
+  Future<void> registerPush({required String lang}) async {
+    final id = uid;
+    if (id == null || isGuest) return;
+    final m = FirebaseMessaging.instance;
+    final perm = await m.requestPermission();
+    if (perm.authorizationStatus == AuthorizationStatus.denied) return;
+    // ignore: deprecated_member_use
+    final token = await m.getToken();
+    if (token == null) return;
+    await _user(id).collection('private').doc('push').set({
+      'token': token,
+      'lang': lang,
+      'at': FieldValue.serverTimestamp(),
+    });
+  }
 
   /// Sends a ready-made signal: poke, coffee, a quick line (1–4) or an emoji.
   Future<void> send(String friendId, String kind, {int? quick, String? emoji}) async {

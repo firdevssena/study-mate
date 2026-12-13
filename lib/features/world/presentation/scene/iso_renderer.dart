@@ -59,9 +59,21 @@ class IsoRenderer extends SceneRenderer {
   @override
   double ambientWidth(AmbientPose a) => a.spec.size * a.scale * g.tileW;
 
-  /// On screen, x - y grows to the right.
+  static bool _vehicle(AmbientPose a) => a.spec.kind == 'car' || a.spec.kind == 'bus';
+
+  /// On screen, x - y grows to the right. Vehicles keep to a road axis:
+  /// their art drives up-left (-x); mirrored it drives up-right (-y).
   @override
-  bool ambientFacesRight(AmbientPose a) => a.dx - a.dy > 0;
+  bool ambientFacesRight(AmbientPose a) =>
+      _vehicle(a) ? a.dy.abs() > a.dx.abs() : a.dx - a.dy > 0;
+
+  /// Vehicles coming down the screen show their front (`_toward` art).
+  @override
+  String ambientVariant(AmbientPose a) {
+    if (!_vehicle(a)) return '';
+    final toward = a.dy.abs() > a.dx.abs() ? a.dy > 0 : a.dx > 0;
+    return toward ? '_toward' : '';
+  }
 
   @override
   CustomPainter foreground(SceneFrame f) => FnPainter(

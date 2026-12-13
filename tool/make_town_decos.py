@@ -295,9 +295,24 @@ def vehicle(body, length=4.2, width=1.9, cab=None, bus=False):
     return make
 
 
+def turned(make):
+    """The same vehicle driving the other way: seen from behind."""
+    def build():
+        make()
+        for o in bpy.context.scene.objects:
+            if o.type == 'MESH':
+                o.select_set(True)
+        bpy.ops.transform.rotate(value=math.pi, orient_axis='Z', center_override=(0, 0, 0))
+    return build
+
+
+_CAR, _CAR2 = vehicle('#d7322d'), vehicle('#2e6fb8', cab='#2e6fb8')
+_TAXI, _BUS = vehicle('#f2b632'), vehicle('#2f8f5b', length=8.0, width=2.3, bus=True)
+
 THINGS = {
-    'car': vehicle('#d7322d'), 'car_2': vehicle('#2e6fb8', cab='#2e6fb8'),
-    'taxi': vehicle('#f2b632'), 'bus': vehicle('#2f8f5b', length=8.0, width=2.3, bus=True),
+    'car': _CAR, 'car_2': _CAR2, 'taxi': _TAXI, 'bus': _BUS,
+    'car_back': turned(_CAR), 'car_2_back': turned(_CAR2),
+    'taxi_back': turned(_TAXI), 'bus_back': turned(_BUS),
     'tree': tree, 'pine': pine, 'flowers': flowers, 'rock': rock, 'fence': fence,
     'kennel': kennel, 'dock': dock,
     'ground_grass': lambda: tile('grass'), 'path': lambda: tile('path'), 'water': lambda: tile('water'),

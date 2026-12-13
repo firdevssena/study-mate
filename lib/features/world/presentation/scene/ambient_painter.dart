@@ -39,6 +39,7 @@ class AmbientArtist {
     required Offset ground,
     required double width,
     required bool faceRight,
+    String variant = '',
     required double t,
     double? tapAge,
     bool shadow = true,
@@ -169,7 +170,7 @@ class AmbientArtist {
       // Lower body under water.
       canvas.clipRect(Rect.fromLTRB(-width, -width * 2, width, -width * 0.05));
     }
-    _body(canvas, a, width, t);
+    _body(canvas, a, width, t, variant);
     canvas.restore();
 
     if (!floating && (a.act == AmbientAct.swim || (s.motion == 'line' && a.act == AmbientAct.idle))) {
@@ -209,8 +210,9 @@ class AmbientArtist {
     }
   }
 
-  void _body(Canvas canvas, AmbientPose a, double width, double t) {
-    final name = spriteName(a);
+  void _body(Canvas canvas, AmbientPose a, double width, double t, [String variant = '']) {
+    final base = spriteName(a);
+    final name = base != null && variant.isNotEmpty && sprites['$base$variant'] != null ? '$base$variant' : base;
     final strip = name == null
         ? null
         : switch (a.act) {

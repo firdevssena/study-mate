@@ -19,9 +19,12 @@ L = ['tr', 'en', 'de', 'es', 'fr', 'it', 'pt', 'ru', 'ar', 'hi', 'ja', 'ko', 'zh
 
 # Vehicles: trimmed, bottom-centred stills in town/ambient.
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '/tmp/town')
-for name, w in {'car': 120, 'car_2': 120, 'taxi': 120, 'bus': 190}.items():
+VEHICLES = {'car': 120, 'car_2': 120, 'taxi': 120, 'bus': 190}
+# `<name>_back` renders (turned 180°) show the front: saved as `<name>_toward`.
+for name, w in [*VEHICLES.items(), *((f'{n}_back', w) for n, w in VEHICLES.items())]:
     if (src / f'{name}.png').exists():
         im = Image.open(src / f'{name}.png').convert('RGBA')
+        name = name.replace('_back', '_toward')
         im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox())
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
             f'assets/worlds/town/ambient/{name}.png', optimize=True)

@@ -129,6 +129,9 @@ abstract class SceneRenderer {
   /// Heading right on screen (art faces left).
   bool ambientFacesRight(AmbientPose a) => a.dx > 0;
 
+  /// Suffix of a sprite variant for this heading (e.g. `_toward`), if any.
+  String ambientVariant(AmbientPose a) => '';
+
   /// Seconds since this creature was tapped, while it still reacts.
   double? ambientTapAge(AmbientPose a, SceneFrame f) {
     if (!f.animate) return null;
@@ -152,6 +155,7 @@ abstract class SceneRenderer {
         ground: g,
         width: w,
         faceRight: ambientFacesRight(a),
+        variant: ambientVariant(a),
         t: f.animate ? f.t : 0,
         tapAge: ambientTapAge(a, f),
         shadow: ambientShadows,

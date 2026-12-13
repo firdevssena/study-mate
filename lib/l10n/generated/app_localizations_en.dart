@@ -1798,4 +1798,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportPage => 'Support';
+
+  @override
+  String get roomSignInTitle => 'Sign in to study together';
+
+  @override
+  String get roomSignInBody =>
+      'To share a room with friends, sign in with Apple and pick a nickname first.';
+
+  @override
+  String get roomNeedsNickname =>
+      'Pick your nickname on the Together tab first.';
 }

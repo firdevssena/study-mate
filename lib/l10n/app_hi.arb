@@ -525,5 +525,8 @@
   "jointStreak": "साथ में {count} दिन की लय",
   "settingsAbout": "परिचय",
   "privacyPolicy": "गोपनीयता नीति",
-  "supportPage": "सहायता"
+  "supportPage": "सहायता",
+  "roomSignInTitle": "साथ पढ़ने के लिए साइन इन करें",
+  "roomSignInBody": "दोस्तों के साथ एक कमरे में पढ़ने के लिए पहले Apple से साइन इन करें और उपनाम चुनें।",
+  "roomNeedsNickname": "पहले साथ टैब में अपना उपनाम चुनें।"
 }

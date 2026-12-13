@@ -525,5 +525,8 @@
   "jointStreak": "Birlikte {count} gün seri",
   "settingsAbout": "Hakkında",
   "privacyPolicy": "Gizlilik politikası",
-  "supportPage": "Destek"
+  "supportPage": "Destek",
+  "roomSignInTitle": "Birlikte çalışmak için giriş yap",
+  "roomSignInBody": "Arkadaşlarınla aynı odada çalışabilmen için önce Apple ile giriş yapıp bir takma ad seçmelisin.",
+  "roomNeedsNickname": "Önce Birlikte sekmesinde takma adını seç."
 }

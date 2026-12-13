@@ -1798,4 +1798,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get supportPage => 'Pomoc';
+
+  @override
+  String get roomSignInTitle => 'Zaloguj się, aby uczyć się razem';
+
+  @override
+  String get roomSignInBody =>
+      'Aby dzielić pokój z przyjaciółmi, zaloguj się przez Apple i wybierz pseudonim.';
+
+  @override
+  String get roomNeedsNickname => 'Najpierw wybierz pseudonim w karcie Razem.';
 }

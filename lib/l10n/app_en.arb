@@ -1035,5 +1035,8 @@
   "jointStreak": "{count}-day streak together",
   "settingsAbout": "About",
   "privacyPolicy": "Privacy policy",
-  "supportPage": "Support"
+  "supportPage": "Support",
+  "roomSignInTitle": "Sign in to study together",
+  "roomSignInBody": "To share a room with friends, sign in with Apple and pick a nickname first.",
+  "roomNeedsNickname": "Pick your nickname on the Together tab first."
 }

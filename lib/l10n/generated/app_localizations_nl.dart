@@ -1804,4 +1804,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get supportPage => 'Ondersteuning';
+
+  @override
+  String get roomSignInTitle => 'Log in om samen te studeren';
+
+  @override
+  String get roomSignInBody =>
+      'Om een kamer met vrienden te delen, log je eerst in met Apple en kies je een bijnaam.';
+
+  @override
+  String get roomNeedsNickname => 'Kies eerst je bijnaam op het tabblad Samen.';
 }

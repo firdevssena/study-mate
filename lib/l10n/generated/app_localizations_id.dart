@@ -1806,4 +1806,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get supportPage => 'Dukungan';
+
+  @override
+  String get roomSignInTitle => 'Masuk untuk belajar bersama';
+
+  @override
+  String get roomSignInBody =>
+      'Untuk berbagi ruangan dengan teman, masuk dengan Apple dan pilih nama panggilan dulu.';
+
+  @override
+  String get roomNeedsNickname => 'Pilih nama panggilanmu dulu di tab Bersama.';
 }

@@ -73,10 +73,53 @@ void coffeeFriend(BuildContext context, WidgetRef ref, Friend f) {
   _toast(context, context.l10n.coffeeSent(f.nickname));
 }
 
+/// The name to sit at a shared table with, or null when the player has to
+/// sign in (or pick a nickname) first: shared rooms live on the server, so a
+/// room opened while signed out would only ever hold its owner.
+Future<String?> roomNickname(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  final social = ref.read(socialProvider);
+  if (ref.read(socialBackendProvider) == null || social.account == Account.samples) return l.you;
+  if (social.account == Account.signedIn) return social.nickname ?? l.you;
+  if (social.account == Account.needsName) {
+    _toast(context, l.roomNeedsNickname);
+    return null;
+  }
+  final go = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.roomSignInTitle),
+      content: Text(l.roomSignInBody),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
+        FilledButton.icon(
+          onPressed: () => Navigator.pop(ctx, true),
+          icon: const Icon(Icons.apple),
+          label: Text(l.signInWithApple),
+        ),
+      ],
+    ),
+  );
+  if (go != true || !context.mounted) return null;
+  final ok = await ref.read(socialProvider.notifier).signIn();
+  if (!context.mounted) return null;
+  if (!ok) {
+    _toast(context, l.signInFailed);
+    return null;
+  }
+  // A new account still needs its nickname (the card on the Together tab).
+  final now = ref.read(socialProvider);
+  if (now.account == Account.signedIn) return now.nickname ?? l.you;
+  _toast(context, l.roomNeedsNickname);
+  return null;
+}
+
 Future<void> joinFriendRoom(BuildContext context, WidgetRef ref, Friend f) async {
+  final name = await roomNickname(context, ref);
+  if (name == null || !context.mounted) return;
   final room = await ref
       .read(socialProvider.notifier)
-      .joinFriend(f, nickname: context.l10n.you, avatar: ref.read(myAvatarProvider));
+      .joinFriend(f, nickname: name, avatar: ref.read(myAvatarProvider));
   if (room != null && context.mounted) context.push('/room/${room.code}');
 }
 

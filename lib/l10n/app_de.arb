@@ -525,5 +525,8 @@
   "jointStreak": "{count} Tage Serie zusammen",
   "settingsAbout": "Über",
   "privacyPolicy": "Datenschutzerklärung",
-  "supportPage": "Support"
+  "supportPage": "Support",
+  "roomSignInTitle": "Melde dich an, um gemeinsam zu lernen",
+  "roomSignInBody": "Um mit Freunden einen Raum zu teilen, melde dich zuerst mit Apple an und wähle einen Spitznamen.",
+  "roomNeedsNickname": "Wähle zuerst im Tab „Zusammen“ deinen Spitznamen."
 }

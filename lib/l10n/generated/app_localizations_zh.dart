@@ -1748,4 +1748,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportPage => '支持';
+
+  @override
+  String get roomSignInTitle => '登录后一起学习';
+
+  @override
+  String get roomSignInBody => '要和朋友在同一个房间学习，请先用 Apple 登录并设置昵称。';
+
+  @override
+  String get roomNeedsNickname => '请先在“一起”标签页设置昵称。';
 }

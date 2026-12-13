@@ -1792,4 +1792,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get supportPage => 'Destek';
+
+  @override
+  String get roomSignInTitle => 'Birlikte çalışmak için giriş yap';
+
+  @override
+  String get roomSignInBody =>
+      'Arkadaşlarınla aynı odada çalışabilmen için önce Apple ile giriş yapıp bir takma ad seçmelisin.';
+
+  @override
+  String get roomNeedsNickname => 'Önce Birlikte sekmesinde takma adını seç.';
 }

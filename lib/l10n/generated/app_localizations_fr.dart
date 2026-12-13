@@ -1812,4 +1812,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supportPage => 'Assistance';
+
+  @override
+  String get roomSignInTitle => 'Connecte-toi pour étudier ensemble';
+
+  @override
+  String get roomSignInBody =>
+      'Pour partager une salle avec tes amis, connecte-toi avec Apple et choisis un pseudo.';
+
+  @override
+  String get roomNeedsNickname =>
+      'Choisis d’abord ton pseudo dans l’onglet Ensemble.';
 }

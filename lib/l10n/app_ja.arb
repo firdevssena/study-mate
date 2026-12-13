@@ -525,5 +525,8 @@
   "jointStreak": "一緒に{count}日連続",
   "settingsAbout": "このアプリについて",
   "privacyPolicy": "プライバシーポリシー",
-  "supportPage": "サポート"
+  "supportPage": "サポート",
+  "roomSignInTitle": "一緒に勉強するにはサインイン",
+  "roomSignInBody": "友だちと同じ部屋で勉強するには、Appleでサインインしてニックネームを決めてください。",
+  "roomNeedsNickname": "まず「一緒に」タブでニックネームを決めてください。"
 }

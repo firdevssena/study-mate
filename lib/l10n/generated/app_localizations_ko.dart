@@ -1750,4 +1750,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get supportPage => '지원';
+
+  @override
+  String get roomSignInTitle => '함께 공부하려면 로그인하세요';
+
+  @override
+  String get roomSignInBody => '친구와 같은 방에서 공부하려면 Apple로 로그인하고 닉네임을 정하세요.';
+
+  @override
+  String get roomNeedsNickname => '먼저 함께 탭에서 닉네임을 정하세요.';
 }

@@ -525,5 +525,8 @@
   "jointStreak": "{count} dagen reeks samen",
   "settingsAbout": "Over",
   "privacyPolicy": "Privacybeleid",
-  "supportPage": "Ondersteuning"
+  "supportPage": "Ondersteuning",
+  "roomSignInTitle": "Log in om samen te studeren",
+  "roomSignInBody": "Om een kamer met vrienden te delen, log je eerst in met Apple en kies je een bijnaam.",
+  "roomNeedsNickname": "Kies eerst je bijnaam op het tabblad Samen."
 }

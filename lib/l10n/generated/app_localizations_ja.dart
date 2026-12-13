@@ -1750,4 +1750,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get supportPage => 'サポート';
+
+  @override
+  String get roomSignInTitle => '一緒に勉強するにはサインイン';
+
+  @override
+  String get roomSignInBody => '友だちと同じ部屋で勉強するには、Appleでサインインしてニックネームを決めてください。';
+
+  @override
+  String get roomNeedsNickname => 'まず「一緒に」タブでニックネームを決めてください。';
 }

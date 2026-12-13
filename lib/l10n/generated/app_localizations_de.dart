@@ -1816,4 +1816,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supportPage => 'Support';
+
+  @override
+  String get roomSignInTitle => 'Melde dich an, um gemeinsam zu lernen';
+
+  @override
+  String get roomSignInBody =>
+      'Um mit Freunden einen Raum zu teilen, melde dich zuerst mit Apple an und wähle einen Spitznamen.';
+
+  @override
+  String get roomNeedsNickname =>
+      'Wähle zuerst im Tab „Zusammen“ deinen Spitznamen.';
 }

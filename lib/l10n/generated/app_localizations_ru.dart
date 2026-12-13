@@ -1799,4 +1799,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get supportPage => 'Поддержка';
+
+  @override
+  String get roomSignInTitle => 'Войди, чтобы заниматься вместе';
+
+  @override
+  String get roomSignInBody =>
+      'Чтобы заниматься в одной комнате с друзьями, войди через Apple и выбери никнейм.';
+
+  @override
+  String get roomNeedsNickname => 'Сначала выбери никнейм на вкладке «Вместе».';
 }

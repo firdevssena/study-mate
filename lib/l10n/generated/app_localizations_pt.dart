@@ -1803,4 +1803,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get supportPage => 'Suporte';
+
+  @override
+  String get roomSignInTitle => 'Entre para estudar juntos';
+
+  @override
+  String get roomSignInBody =>
+      'Para dividir uma sala com amigos, entre com a Apple e escolha um apelido.';
+
+  @override
+  String get roomNeedsNickname => 'Escolha primeiro seu apelido na aba Juntos.';
 }

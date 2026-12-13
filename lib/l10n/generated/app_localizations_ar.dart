@@ -1781,4 +1781,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportPage => 'الدعم';
+
+  @override
+  String get roomSignInTitle => 'سجّل الدخول للدراسة معًا';
+
+  @override
+  String get roomSignInBody =>
+      'لمشاركة غرفة مع أصدقائك، سجّل الدخول باستخدام Apple واختر اسمًا مستعارًا أولًا.';
+
+  @override
+  String get roomNeedsNickname => 'اختر اسمك المستعار أولًا في تبويب معًا.';
 }

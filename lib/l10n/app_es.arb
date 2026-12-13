@@ -525,5 +525,8 @@
   "jointStreak": "Racha de {count} días juntos",
   "settingsAbout": "Acerca de",
   "privacyPolicy": "Política de privacidad",
-  "supportPage": "Soporte"
+  "supportPage": "Soporte",
+  "roomSignInTitle": "Inicia sesión para estudiar juntos",
+  "roomSignInBody": "Para compartir una sala con amigos, inicia sesión con Apple y elige un apodo.",
+  "roomNeedsNickname": "Primero elige tu apodo en la pestaña Juntos."
 }

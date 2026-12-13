@@ -525,5 +525,8 @@
   "jointStreak": "Beruntun {count} hari bersama",
   "settingsAbout": "Tentang",
   "privacyPolicy": "Kebijakan privasi",
-  "supportPage": "Dukungan"
+  "supportPage": "Dukungan",
+  "roomSignInTitle": "Masuk untuk belajar bersama",
+  "roomSignInBody": "Untuk berbagi ruangan dengan teman, masuk dengan Apple dan pilih nama panggilan dulu.",
+  "roomNeedsNickname": "Pilih nama panggilanmu dulu di tab Bersama."
 }

@@ -525,5 +525,8 @@
   "jointStreak": "함께 {count}일 연속",
   "settingsAbout": "정보",
   "privacyPolicy": "개인정보 처리방침",
-  "supportPage": "지원"
+  "supportPage": "지원",
+  "roomSignInTitle": "함께 공부하려면 로그인하세요",
+  "roomSignInBody": "친구와 같은 방에서 공부하려면 Apple로 로그인하고 닉네임을 정하세요.",
+  "roomNeedsNickname": "먼저 함께 탭에서 닉네임을 정하세요."
 }

@@ -525,5 +525,8 @@
   "jointStreak": "Wspólna seria: {count} dni",
   "settingsAbout": "O aplikacji",
   "privacyPolicy": "Polityka prywatności",
-  "supportPage": "Pomoc"
+  "supportPage": "Pomoc",
+  "roomSignInTitle": "Zaloguj się, aby uczyć się razem",
+  "roomSignInBody": "Aby dzielić pokój z przyjaciółmi, zaloguj się przez Apple i wybierz pseudonim.",
+  "roomNeedsNickname": "Najpierw wybierz pseudonim w karcie Razem."
 }

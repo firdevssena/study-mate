@@ -33,6 +33,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
 
   Future<void> _openCafe() async {
     final l = context.l10n;
+    final name = await roomNickname(context, ref);
+    if (name == null || !mounted) return;
     final title = await showDialog<String>(
       context: context,
       builder: (_) => const _RoomNameDialog(),
@@ -41,7 +43,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final room = await ref
         .read(roomServiceProvider)
         .createCafe(
-          nickname: l.you,
+          nickname: name,
           avatar: ref.read(myAvatarProvider),
           title: title.trim().isEmpty ? l.myTable : title.trim(),
         );
@@ -50,9 +52,11 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
 
   Future<void> _join() async {
     final l = context.l10n;
+    final name = await roomNickname(context, ref);
+    if (name == null || !mounted) return;
     final room = await ref
         .read(roomServiceProvider)
-        .join(_code.text, nickname: l.you, avatar: ref.read(myAvatarProvider));
+        .join(_code.text, nickname: name, avatar: ref.read(myAvatarProvider));
     if (!mounted) return;
     if (room == null) {
       setState(() => _error = l.codeNotFound);
@@ -103,6 +107,7 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     if (choice == 'cafe') {
       await _openCafe();
     } else if (choice == 'flight') {
+      if (await roomNickname(context, ref) == null || !mounted) return;
       context.push('/flight-plan');
     }
   }

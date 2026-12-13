@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../avatar/application/character_controller.dart';
 import '../../../core/l10n_x.dart';
+import '../../social/presentation/social_widgets.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
 import '../data/room_service.dart';
@@ -23,10 +24,12 @@ class _FlightPlannerScreenState extends ConsumerState<FlightPlannerScreen> {
   String _from = 'istanbul', _to = 'paris';
 
   Future<void> _create() async {
+    final name = await roomNickname(context, ref);
+    if (name == null || !mounted) return;
     final room = await ref
         .read(roomServiceProvider)
         .createFlight(
-          nickname: context.l10n.you,
+          nickname: name,
           avatar: ref.read(myAvatarProvider),
           fromId: _from,
           toId: _to,

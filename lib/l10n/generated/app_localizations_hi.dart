@@ -1790,4 +1790,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get supportPage => 'सहायता';
+
+  @override
+  String get roomSignInTitle => 'साथ पढ़ने के लिए साइन इन करें';
+
+  @override
+  String get roomSignInBody =>
+      'दोस्तों के साथ एक कमरे में पढ़ने के लिए पहले Apple से साइन इन करें और उपनाम चुनें।';
+
+  @override
+  String get roomNeedsNickname => 'पहले साथ टैब में अपना उपनाम चुनें।';
 }

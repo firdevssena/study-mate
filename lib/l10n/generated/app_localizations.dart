@@ -3283,6 +3283,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support'**
   String get supportPage;
+
+  /// No description provided for @roomSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to study together'**
+  String get roomSignInTitle;
+
+  /// No description provided for @roomSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To share a room with friends, sign in with Apple and pick a nickname first.'**
+  String get roomSignInBody;
+
+  /// No description provided for @roomNeedsNickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your nickname on the Together tab first.'**
+  String get roomNeedsNickname;
 }
 
 class _AppLocalizationsDelegate

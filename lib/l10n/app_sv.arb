@@ -525,5 +525,8 @@
   "jointStreak": "{count} dagars svit tillsammans",
   "settingsAbout": "Om",
   "privacyPolicy": "Integritetspolicy",
-  "supportPage": "Support"
+  "supportPage": "Support",
+  "roomSignInTitle": "Logga in för att plugga tillsammans",
+  "roomSignInBody": "För att dela ett rum med vänner loggar du först in med Apple och väljer ett smeknamn.",
+  "roomNeedsNickname": "Välj först ditt smeknamn på fliken Tillsammans."
 }

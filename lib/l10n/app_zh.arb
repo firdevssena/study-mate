@@ -525,5 +525,8 @@
   "jointStreak": "一起连续 {count} 天",
   "settingsAbout": "关于",
   "privacyPolicy": "隐私政策",
-  "supportPage": "支持"
+  "supportPage": "支持",
+  "roomSignInTitle": "登录后一起学习",
+  "roomSignInBody": "要和朋友在同一个房间学习，请先用 Apple 登录并设置昵称。",
+  "roomNeedsNickname": "请先在“一起”标签页设置昵称。"
 }

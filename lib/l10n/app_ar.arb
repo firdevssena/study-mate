@@ -525,5 +525,8 @@
   "jointStreak": "سلسلة {count} أيام معًا",
   "settingsAbout": "حول",
   "privacyPolicy": "سياسة الخصوصية",
-  "supportPage": "الدعم"
+  "supportPage": "الدعم",
+  "roomSignInTitle": "سجّل الدخول للدراسة معًا",
+  "roomSignInBody": "لمشاركة غرفة مع أصدقائك، سجّل الدخول باستخدام Apple واختر اسمًا مستعارًا أولًا.",
+  "roomNeedsNickname": "اختر اسمك المستعار أولًا في تبويب معًا."
 }

@@ -1790,4 +1790,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get supportPage => 'Support';
+
+  @override
+  String get roomSignInTitle => 'Logga in för att plugga tillsammans';
+
+  @override
+  String get roomSignInBody =>
+      'För att dela ett rum med vänner loggar du först in med Apple och väljer ett smeknamn.';
+
+  @override
+  String get roomNeedsNickname =>
+      'Välj först ditt smeknamn på fliken Tillsammans.';
 }

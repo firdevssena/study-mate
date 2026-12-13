@@ -525,5 +525,8 @@
   "jointStreak": "Serie di {count} giorni insieme",
   "settingsAbout": "Informazioni",
   "privacyPolicy": "Informativa sulla privacy",
-  "supportPage": "Assistenza"
+  "supportPage": "Assistenza",
+  "roomSignInTitle": "Accedi per studiare insieme",
+  "roomSignInBody": "Per condividere una stanza con gli amici, accedi con Apple e scegli un nickname.",
+  "roomNeedsNickname": "Scegli prima il tuo nickname nella scheda Insieme."
 }

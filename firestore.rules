@@ -36,6 +36,11 @@ service cloud.firestore {
         allow read, write: if me(uid);
       }
 
+      // My own progress copy, for a new phone.
+      match /backup/{doc} {
+        allow read, write: if me(uid);
+      }
+
       // What friends sent me. Only a friend who is not blocked may write,
       // and only ready-made kinds.
       match /inbox/{id} {

@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
 import '../../avatar/application/character_controller.dart';
+import '../../progress/application/progress_service.dart';
+import '../../progress/data/cloud_backup.dart';
 import '../../rooms/data/room_service.dart';
 import '../../rooms/domain/room.dart';
 import '../../timer/application/timer_controller.dart';
@@ -455,6 +457,7 @@ class SocialController extends Notifier<SocialState> {
       state = const SocialState(myCode: '', account: Account.signedOut);
       return;
     }
+    unawaited(_syncBackup(r.uid!));
     try {
       final p = await r.myProfile();
       if (p == null) {
@@ -466,6 +469,24 @@ class SocialController extends Notifier<SocialState> {
     } catch (_) {
       state = const SocialState(myCode: '', account: Account.needsName);
     }
+  }
+
+  CloudBackup? _backup;
+  CloudBackup get _cloud =>
+      _backup ??= CloudBackup(ref.read(databaseProvider), ref.read(sharedPreferencesProvider));
+
+  /// A new phone gets its progress back; otherwise the copy is refreshed.
+  Future<void> _syncBackup(String uid) async {
+    try {
+      if (await _cloud.sync(uid)) ref.invalidate(progressProvider);
+    } catch (_) {}
+  }
+
+  void _uploadBackup() {
+    final r = _remote;
+    final uid = r?.uid;
+    if (r == null || uid == null || r.isGuest) return;
+    unawaited(_cloud.upload(uid).catchError((_) {}));
   }
 
   final _live = <StreamSubscription<Object?>>[];
@@ -558,6 +579,7 @@ class SocialController extends Notifier<SocialState> {
       onPause: () {
         _foreground = false;
         _pushPresence();
+        _uploadBackup();
       },
     );
     ref.listen(timerControllerProvider.select((t) => t.active?.phase == Phase.focus), (_, _) {

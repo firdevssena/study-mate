@@ -522,5 +522,8 @@
   "shareRoomMessage": "Kom aan mijn tafel in Study Mate! Code: {code}",
   "togetherBonus": "+{coins} 🪙 samenbonus",
   "togetherBonusHint": "Sessies met een vriend leveren +25% munten op",
-  "jointStreak": "{count} dagen reeks samen"
+  "jointStreak": "{count} dagen reeks samen",
+  "settingsAbout": "Over",
+  "privacyPolicy": "Privacybeleid",
+  "supportPage": "Ondersteuning"
 }

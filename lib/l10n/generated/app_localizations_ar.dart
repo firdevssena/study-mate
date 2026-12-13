@@ -1772,4 +1772,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String jointStreak(Object count) {
     return 'سلسلة $count أيام معًا';
   }
+
+  @override
+  String get settingsAbout => 'حول';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get supportPage => 'الدعم';
 }

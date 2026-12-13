@@ -522,5 +522,8 @@
   "shareRoomMessage": "Kom till mitt bord i Study Mate! Kod: {code}",
   "togetherBonus": "+{coins} 🪙 tillsammansbonus",
   "togetherBonusHint": "Pass med en vän ger +25 % mynt",
-  "jointStreak": "{count} dagars svit tillsammans"
+  "jointStreak": "{count} dagars svit tillsammans",
+  "settingsAbout": "Om",
+  "privacyPolicy": "Integritetspolicy",
+  "supportPage": "Support"
 }

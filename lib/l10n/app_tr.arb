@@ -522,5 +522,8 @@
   "shareRoomMessage": "Study Mate'de masama gel! Davet kodu: {code}",
   "togetherBonus": "+{coins} 🪙 birlikte bonusu",
   "togetherBonusHint": "Arkadaşla bitirilen oturumlar +%25 coin kazandırır",
-  "jointStreak": "Birlikte {count} gün seri"
+  "jointStreak": "Birlikte {count} gün seri",
+  "settingsAbout": "Hakkında",
+  "privacyPolicy": "Gizlilik politikası",
+  "supportPage": "Destek"
 }

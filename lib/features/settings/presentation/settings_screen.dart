@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -220,6 +221,20 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          _Header(l.settingsAbout),
+          for (final (icon, label, path) in [
+            (Icons.privacy_tip_outlined, l.privacyPolicy, 'privacy'),
+            (Icons.help_outline_rounded, l.supportPage, 'support'),
+          ])
+            ListTile(
+              leading: Icon(icon),
+              title: Text(label),
+              trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+              onTap: () => launchUrl(
+                Uri.parse('https://studymate-focus-app.web.app/$path'),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
           const SizedBox(height: 32),
         ],
       ),

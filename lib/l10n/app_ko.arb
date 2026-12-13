@@ -522,5 +522,8 @@
   "shareRoomMessage": "Study Mate에서 내 테이블로 와! 초대 코드: {code}",
   "togetherBonus": "+{coins} 🪙 함께 보너스",
   "togetherBonusHint": "친구와 끝낸 세션은 코인 +25%",
-  "jointStreak": "함께 {count}일 연속"
+  "jointStreak": "함께 {count}일 연속",
+  "settingsAbout": "정보",
+  "privacyPolicy": "개인정보 처리방침",
+  "supportPage": "지원"
 }

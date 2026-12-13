@@ -1795,4 +1795,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String jointStreak(Object count) {
     return '$count dagen reeks samen';
   }
+
+  @override
+  String get settingsAbout => 'Over';
+
+  @override
+  String get privacyPolicy => 'Privacybeleid';
+
+  @override
+  String get supportPage => 'Ondersteuning';
 }

@@ -522,5 +522,8 @@
   "shareRoomMessage": "Ayo ke mejaku di Study Mate! Kode undangan: {code}",
   "togetherBonus": "+{coins} 🪙 bonus bersama",
   "togetherBonusHint": "Sesi bersama teman memberi +25% koin",
-  "jointStreak": "Beruntun {count} hari bersama"
+  "jointStreak": "Beruntun {count} hari bersama",
+  "settingsAbout": "Tentang",
+  "privacyPolicy": "Kebijakan privasi",
+  "supportPage": "Dukungan"
 }

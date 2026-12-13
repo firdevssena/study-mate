@@ -522,5 +522,8 @@
   "shareRoomMessage": "Study Mateで私のテーブルに来て!招待コード: {code}",
   "togetherBonus": "+{coins} 🪙 一緒ボーナス",
   "togetherBonusHint": "友だちと終えたセッションはコイン+25%",
-  "jointStreak": "一緒に{count}日連続"
+  "jointStreak": "一緒に{count}日連続",
+  "settingsAbout": "このアプリについて",
+  "privacyPolicy": "プライバシーポリシー",
+  "supportPage": "サポート"
 }

@@ -1032,5 +1032,8 @@
   "shareRoomMessage": "Come to my table on Study Mate! Invite code: {code}",
   "togetherBonus": "+{coins} 🪙 together bonus",
   "togetherBonusHint": "Sessions finished with a friend earn +25% coins",
-  "jointStreak": "{count}-day streak together"
+  "jointStreak": "{count}-day streak together",
+  "settingsAbout": "About",
+  "privacyPolicy": "Privacy policy",
+  "supportPage": "Support"
 }

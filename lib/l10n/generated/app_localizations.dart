@@ -3265,6 +3265,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}-day streak together'**
   String jointStreak(Object count);
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @supportPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportPage;
 }
 
 class _AppLocalizationsDelegate

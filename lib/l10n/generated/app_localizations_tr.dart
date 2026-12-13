@@ -1783,4 +1783,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Birlikte $count gün seri';
   }
+
+  @override
+  String get settingsAbout => 'Hakkında';
+
+  @override
+  String get privacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get supportPage => 'Destek';
 }

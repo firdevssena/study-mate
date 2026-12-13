@@ -1790,4 +1790,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Серия вместе: $count дн.';
   }
+
+  @override
+  String get settingsAbout => 'О приложении';
+
+  @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get supportPage => 'Поддержка';
 }

@@ -522,5 +522,8 @@
   "shareRoomMessage": "Study Mate पर मेरी मेज़ पर आओ! कोड: {code}",
   "togetherBonus": "+{coins} 🪙 साथ बोनस",
   "togetherBonusHint": "दोस्त के साथ पूरे सत्र +25% सिक्के देते हैं",
-  "jointStreak": "साथ में {count} दिन की लय"
+  "jointStreak": "साथ में {count} दिन की लय",
+  "settingsAbout": "परिचय",
+  "privacyPolicy": "गोपनीयता नीति",
+  "supportPage": "सहायता"
 }

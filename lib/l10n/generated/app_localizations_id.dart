@@ -1797,4 +1797,13 @@ class AppLocalizationsId extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Beruntun $count hari bersama';
   }
+
+  @override
+  String get settingsAbout => 'Tentang';
+
+  @override
+  String get privacyPolicy => 'Kebijakan privasi';
+
+  @override
+  String get supportPage => 'Dukungan';
 }

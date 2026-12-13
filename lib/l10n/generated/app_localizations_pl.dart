@@ -1789,4 +1789,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Wspólna seria: $count dni';
   }
+
+  @override
+  String get settingsAbout => 'O aplikacji';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get supportPage => 'Pomoc';
 }

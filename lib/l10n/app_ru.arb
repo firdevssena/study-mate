@@ -522,5 +522,8 @@
   "shareRoomMessage": "Присоединяйся к моему столу в Study Mate! Код: {code}",
   "togetherBonus": "+{coins} 🪙 бонус за совместную учёбу",
   "togetherBonusHint": "Сессии с другом дают +25% монет",
-  "jointStreak": "Серия вместе: {count} дн."
+  "jointStreak": "Серия вместе: {count} дн.",
+  "settingsAbout": "О приложении",
+  "privacyPolicy": "Политика конфиденциальности",
+  "supportPage": "Поддержка"
 }

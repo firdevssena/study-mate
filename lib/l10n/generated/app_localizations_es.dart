@@ -1798,4 +1798,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Racha de $count días juntos';
   }
+
+  @override
+  String get settingsAbout => 'Acerca de';
+
+  @override
+  String get privacyPolicy => 'Política de privacidad';
+
+  @override
+  String get supportPage => 'Soporte';
 }

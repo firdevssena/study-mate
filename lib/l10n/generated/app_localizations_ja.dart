@@ -1741,4 +1741,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String jointStreak(Object count) {
     return '一緒に$count日連続';
   }
+
+  @override
+  String get settingsAbout => 'このアプリについて';
+
+  @override
+  String get privacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get supportPage => 'サポート';
 }

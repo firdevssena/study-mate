@@ -522,5 +522,8 @@
   "shareRoomMessage": "来 Study Mate 我的桌子吧!邀请码:{code}",
   "togetherBonus": "+{coins} 🪙 一起奖励",
   "togetherBonusHint": "和朋友完成的专注可多得 25% 金币",
-  "jointStreak": "一起连续 {count} 天"
+  "jointStreak": "一起连续 {count} 天",
+  "settingsAbout": "关于",
+  "privacyPolicy": "隐私政策",
+  "supportPage": "支持"
 }

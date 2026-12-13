@@ -522,5 +522,8 @@
   "shareRoomMessage": "Przyjdź do mojego stolika w Study Mate! Kod: {code}",
   "togetherBonus": "+{coins} 🪙 bonus za wspólną naukę",
   "togetherBonusHint": "Sesje ze znajomym dają +25% monet",
-  "jointStreak": "Wspólna seria: {count} dni"
+  "jointStreak": "Wspólna seria: {count} dni",
+  "settingsAbout": "O aplikacji",
+  "privacyPolicy": "Polityka prywatności",
+  "supportPage": "Pomoc"
 }

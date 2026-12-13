@@ -1789,4 +1789,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String jointStreak(Object count) {
     return '$count-day streak together';
   }
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get supportPage => 'Support';
 }

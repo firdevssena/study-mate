@@ -1739,4 +1739,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String jointStreak(Object count) {
     return '一起连续 $count 天';
   }
+
+  @override
+  String get settingsAbout => '关于';
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get supportPage => '支持';
 }

@@ -29,9 +29,9 @@ Study Mate, odaklanmayı keyifli hale getiren bir çalışma arkadaşı.
 Sayacı başlat ve telefonu bırak: her odak seansı kendi dünyana yeni bir şey katar. Seansı yarıda bırakırsan büyüyen şey solar.
 
 DÜNYALARINI BÜYÜT
-• Meyve bahçesi, kasaba, akvaryum, hayvanat bahçesi ve uzay istasyonu
+• Kasaba, akvaryum, hayvanat bahçesi ve uzay istasyonu
 • Odaklandıkça yeni binalar, hayvanlar ve süsler aç
-• Düzenle modu ile her şeyi istediğin yere taşı
+• Kasabanı yollar, sular ve süslerle kendin kur
 
 DÜNYA TURU
 • Odaklandıkça şehirden şehre uç, 7 kıtayı dolaş
@@ -68,9 +68,9 @@ Study Mate is a study companion that makes focus feel rewarding.
 Start the timer and put your phone down: every focus session adds something new to your own world. Give up halfway and what you were growing withers.
 
 GROW YOUR WORLDS
-• An orchard, a town, an aquarium, a zoo and a space station
+• A town, an aquarium, a zoo and a space station
 • Unlock new buildings, animals and decorations as you focus
-• Arrange mode lets you move everything where you like
+• Build your own town with roads, water and decorations
 
 WORLD TOUR
 • Fly from city to city as you focus, across all 7 continents

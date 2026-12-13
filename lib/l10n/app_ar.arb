@@ -522,5 +522,8 @@
   "shareRoomMessage": "تعال إلى طاولتي في Study Mate! رمز الدعوة: {code}",
   "togetherBonus": "+{coins} 🪙 مكافأة معًا",
   "togetherBonusHint": "الجلسات مع صديق تمنح +25٪ عملات",
-  "jointStreak": "سلسلة {count} أيام معًا"
+  "jointStreak": "سلسلة {count} أيام معًا",
+  "settingsAbout": "حول",
+  "privacyPolicy": "سياسة الخصوصية",
+  "supportPage": "الدعم"
 }

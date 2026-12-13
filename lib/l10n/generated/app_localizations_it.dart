@@ -1800,4 +1800,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String jointStreak(Object count) {
     return 'Serie di $count giorni insieme';
   }
+
+  @override
+  String get settingsAbout => 'Informazioni';
+
+  @override
+  String get privacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get supportPage => 'Assistenza';
 }

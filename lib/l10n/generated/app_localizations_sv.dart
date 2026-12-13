@@ -1781,4 +1781,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String jointStreak(Object count) {
     return '$count dagars svit tillsammans';
   }
+
+  @override
+  String get settingsAbout => 'Om';
+
+  @override
+  String get privacyPolicy => 'Integritetspolicy';
+
+  @override
+  String get supportPage => 'Support';
 }

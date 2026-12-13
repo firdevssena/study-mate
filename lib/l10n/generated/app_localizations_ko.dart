@@ -1741,4 +1741,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String jointStreak(Object count) {
     return '함께 $count일 연속';
   }
+
+  @override
+  String get settingsAbout => '정보';
+
+  @override
+  String get privacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get supportPage => '지원';
 }

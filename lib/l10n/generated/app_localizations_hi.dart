@@ -1781,4 +1781,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String jointStreak(Object count) {
     return 'साथ में $count दिन की लय';
   }
+
+  @override
+  String get settingsAbout => 'परिचय';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get supportPage => 'सहायता';
 }

@@ -146,6 +146,7 @@ class _LaunchSplashState extends State<LaunchSplash>
                                       fontSize: 30,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 0.6,
+                                      decoration: TextDecoration.none,
                                     ),
                                   ),
                                 ),

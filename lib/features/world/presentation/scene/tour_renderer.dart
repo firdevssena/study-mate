@@ -136,6 +136,19 @@ class TourRenderer extends FreeRenderer {
             ..strokeWidth = 1.0
             ..strokeJoin = StrokeJoin.round
             ..color = Colors.white.withValues(alpha: 0.45));
+      // Melt the top and bottom edges into the sea behind, so zooming all
+      // the way out shows no hard line where the map ends.
+      final sea = c('oceanDeep', 0xFF3F7EA6);
+      final band = rect.height * 0.07;
+      canvas.drawRect(
+          Rect.fromLTWH(0, rect.bottom - band, rect.width, band),
+          Paint()
+            ..shader = ui.Gradient.linear(Offset(0, rect.bottom - band), rect.bottomLeft,
+                [sea.withValues(alpha: 0), sea]));
+      canvas.drawRect(
+          Rect.fromLTWH(0, 0, rect.width, band),
+          Paint()
+            ..shader = ui.Gradient.linear(rect.topLeft, Offset(0, band), [sea, sea.withValues(alpha: 0)]));
     } else {
     // Ocean: deep in the middle of the basins, lighter towards the edges.
     canvas.drawRect(

@@ -369,7 +369,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen>
                         child: IconButton(
                           tooltip: l.editWorld,
                           icon: const Icon(Icons.handyman_rounded),
-                          onPressed: () => context.push('/world'),
+                          onPressed: () => context.push('/world?edit=1'),
                         ),
                       ),
                     ],

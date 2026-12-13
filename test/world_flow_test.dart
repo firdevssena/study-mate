@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,8 +18,9 @@ import 'package:study_mate/features/timer/data/notification_service.dart';
 class _Cat implements CatalogSource {
   @override
   Future<Catalog> load() async => Catalog.fromJson(
-      jsonDecode(File('assets/catalog/catalog.json').readAsStringSync())
-          as Map<String, Object?>);
+    jsonDecode(File('assets/catalog/catalog.json').readAsStringSync())
+        as Map<String, Object?>,
+  );
 }
 
 class _NoNotif implements SessionNotifier {
@@ -28,19 +31,29 @@ class _NoNotif implements SessionNotifier {
   @override
   Future<void> requestPermission() async {}
   @override
-  Future<void> scheduleSessionEnd(
-      {required DateTime at, required String title, required String body}) async {}
+  Future<void> scheduleSessionEnd({
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {}
 }
 
 void main() {
-  testWidgets('Kasaba: build → pop → result → building; give up → ruined',
-      (tester) async {
+  testWidgets('Kasaba: build → pop → result → building; give up → ruined', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(
-        // The town as designed (a new town would start shuffled).
-        {'ui.locale': 'tr', 'game.themeId': 'town', 'focus.fullscreen': false, 'world.layout.town': '{}'});
+      // The town as designed (a new town would start shuffled).
+      {
+        'ui.locale': 'tr',
+        'game.themeId': 'town',
+        'focus.fullscreen': false,
+        'world.layout.town': '{}',
+      },
+    );
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -49,21 +62,24 @@ void main() {
     Future<void> settle([int rounds = 5, int ms = 300]) async {
       for (var i = 0; i < rounds; i++) {
         await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await tester.pump(Duration(milliseconds: ms));
       }
     }
 
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        databaseProvider.overrideWithValue(db),
-        catalogSourceProvider.overrideWithValue(_Cat()),
-        sessionNotifierProvider.overrideWithValue(_NoNotif()),
-        clockProvider.overrideWithValue(() => now),
-      ],
-      child: const StudyMateApp(),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          databaseProvider.overrideWithValue(db),
+          catalogSourceProvider.overrideWithValue(_Cat()),
+          sessionNotifierProvider.overrideWithValue(_NoNotif()),
+          clockProvider.overrideWithValue(() => now),
+        ],
+        child: const StudyMateApp(),
+      ),
+    );
     // The scene appears once its sprites are decoded (real async work).
     final label = find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı');
     for (var i = 0; i < 40 && label.evaluate().isEmpty; i++) {
@@ -71,7 +87,10 @@ void main() {
     }
 
     expect(find.text('🏡 Kasaba Kur'), findsOneWidget);
-    expect(find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Kasaba Kur: 0 / 16 kazanıldı'),
+      findsOneWidget,
+    );
 
     // A full focus session builds the house.
     await tester.tap(find.text('Başlat'));
@@ -82,12 +101,17 @@ void main() {
     // The pop animation plays first, then the result sheet opens.
     await settle(4, 500);
     expect(find.text('Seans tamamlandı!'), findsOneWidget);
-    expect(find.bySemanticsLabel('Kasaba Kur: 1 / 16 kazanıldı'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Kasaba Kur: 1 / 16 kazanıldı'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Tamam'));
     await settle(2);
 
     // The building sheet in the world tab knows about it.
-    await tester.tap(find.byTooltip('Dünyamı düzenle').last);
+    // The edit button opens straight into arranging; just look here.
+    GoRouter.of(tester.element(find.byTooltip('Dünyamı düzenle').last))
+        .push('/world');
     await settle(3);
     await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
     await settle(2);
@@ -114,16 +138,22 @@ void main() {
     // Giving up after the grace period ruins the house.
     await tester.binding.handlePopRoute(); // back to the focus screen
     await settle(2);
-    for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+    for (final m in tester.stateList<ScaffoldMessengerState>(
+      find.byType(ScaffoldMessenger),
+    )) {
       m.removeCurrentSnackBar();
     }
     await settle(1);
-    await tester.tap(find.text('Odaklanmaya başla').evaluate().isEmpty
-        ? find.text('Başlat')
-        : find.text('Odaklanmaya başla'));
+    await tester.tap(
+      find.text('Odaklanmaya başla').evaluate().isEmpty
+          ? find.text('Başlat')
+          : find.text('Odaklanmaya başla'),
+    );
     await settle(2);
     // A friend's poke may be showing over the buttons: clear it first.
-    for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+    for (final m in tester.stateList<ScaffoldMessengerState>(
+      find.byType(ScaffoldMessenger),
+    )) {
       m.removeCurrentSnackBar();
     }
     await settle(1);
@@ -147,12 +177,16 @@ void main() {
     await tester.tap(find.text('Tamam'));
     await settle(2);
 
-    await tester.tap(find.byTooltip('Dünyamı düzenle').last);
+    // The edit button opens straight into arranging; just look here.
+    GoRouter.of(tester.element(find.byTooltip('Dünyamı düzenle').last))
+        .push('/world');
     await settle(3);
     await tester.tap(warnIfMissed: false, find.bySemanticsLabel('Ev'));
     await settle(2);
-    expect(find.text('Biraz harap oldu. Sonraki seansla onarılır.'),
-        findsOneWidget);
+    expect(
+      find.text('Biraz harap oldu. Sonraki seansla onarılır.'),
+      findsOneWidget,
+    );
     await tester.binding.handlePopRoute();
     await settle(2);
 
@@ -163,7 +197,10 @@ void main() {
     await settle(1);
     await tester.tap(find.text('Yol'));
     await settle(1);
-    expect(find.text('Karelere dokunarak boya, tekrar dokununca silinir'), findsOneWidget);
+    expect(
+      find.text('Karelere dokunarak boya, tekrar dokununca silinir'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Bitti'));
     await settle(2);
     final plan = jsonDecode(prefs.getString('world.plan.town')!) as Map;
@@ -174,19 +211,38 @@ void main() {
   });
 
   for (final (themeId, title, first, locked, lockedText) in [
-    ('space_station', '🚀 Uzay İstasyonu', 'Ana Modül', 'Roket',
-        '60 dk çalışınca ya da 50 coin ile açılır'),
-    ('aquarium', '🐠 Akvaryum', 'Japon Balığı', 'Tropikal Balık',
-        '60 dk çalışınca ya da 50 coin ile açılır'),
-    ('zoo', '🦁 Hayvanat Bahçesi', 'Tavşan', 'Penguen',
-        '60 dk çalışınca ya da 50 coin ile açılır'),
+    (
+      'space_station',
+      '🚀 Uzay İstasyonu',
+      'Ana Modül',
+      'Roket',
+      '60 dk çalışınca ya da 50 coin ile açılır',
+    ),
+    (
+      'aquarium',
+      '🐠 Akvaryum',
+      'Japon Balığı',
+      'Tropikal Balık',
+      '60 dk çalışınca ya da 50 coin ile açılır',
+    ),
+    (
+      'zoo',
+      '🦁 Hayvanat Bahçesi',
+      'Tavşan',
+      'Penguen',
+      '60 dk çalışınca ya da 50 coin ile açılır',
+    ),
   ]) {
     testWidgets('$title: build in a free world, tap items', (tester) async {
       tester.view.physicalSize = const Size(390 * 3, 844 * 3);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       final semantics = tester.ensureSemantics();
-      SharedPreferences.setMockInitialValues({'ui.locale': 'tr', 'game.themeId': themeId, 'focus.fullscreen': false});
+      SharedPreferences.setMockInitialValues({
+        'ui.locale': 'tr',
+        'game.themeId': themeId,
+        'focus.fullscreen': false,
+      });
       final prefs = await SharedPreferences.getInstance();
       final db = AppDatabase(NativeDatabase.memory());
       addTearDown(db.close);
@@ -194,21 +250,25 @@ void main() {
 
       Future<void> settle([int rounds = 5, int ms = 300]) async {
         for (var i = 0; i < rounds; i++) {
-          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
           await tester.pump(Duration(milliseconds: ms));
         }
       }
 
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          databaseProvider.overrideWithValue(db),
-          catalogSourceProvider.overrideWithValue(_Cat()),
-          sessionNotifierProvider.overrideWithValue(_NoNotif()),
-          clockProvider.overrideWithValue(() => now),
-        ],
-        child: const StudyMateApp(),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            databaseProvider.overrideWithValue(db),
+            catalogSourceProvider.overrideWithValue(_Cat()),
+            sessionNotifierProvider.overrideWithValue(_NoNotif()),
+            clockProvider.overrideWithValue(() => now),
+          ],
+          child: const StudyMateApp(),
+        ),
+      );
       await settle(30);
       expect(find.text(title), findsOneWidget);
 
@@ -221,7 +281,9 @@ void main() {
       await tester.tap(find.text('Tamam'));
       await settle(2);
 
-      await tester.tap(find.byTooltip('Dünyamı düzenle').last);
+      // The edit button opens straight into arranging; just look here.
+      GoRouter.of(tester.element(find.byTooltip('Dünyamı düzenle').last))
+          .push('/world');
       // Many sprites to decode (the aquarium has a dozen swimming fish).
       await settle(80);
       // Through the screen-reader action: items move, and may be panned away.

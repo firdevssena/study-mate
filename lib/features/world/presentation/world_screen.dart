@@ -27,7 +27,10 @@ import 'world_scene_view.dart';
 /// "My World": the selected world full screen (no timer). The tabs on top
 /// browse other worlds without switching; a button switches.
 class WorldScreen extends ConsumerStatefulWidget {
-  const WorldScreen({super.key});
+  const WorldScreen({super.key, this.edit = false});
+
+  /// Open straight into arranging (or building, for free-build worlds).
+  final bool edit;
 
   @override
   ConsumerState<WorldScreen> createState() => _WorldScreenState();
@@ -81,6 +84,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
 
   /// Building the town: what a tap does, and the chosen square.
   var _building = false;
+  var _autoEditDone = false;
   TownTool? _tool;
   TilePos? _cursor;
 
@@ -190,6 +194,15 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
     if (viewing == null) return const SizedBox.shrink();
 
     final snap = ref.watch(worldSnapshotProvider(viewing));
+    if (widget.edit && !_autoEditDone && snap.value != null) {
+      _autoEditDone = true;
+      final s = snap.value!;
+      if (s.theme.freeBuild && s.plan != null) {
+        _building = true;
+      } else if (LayoutRules.canRenovate(s.theme)) {
+        _renovating = true;
+      }
+    }
     final active = timer.active;
     final phase = active?.phase ?? timer.nextPhase;
     final building =

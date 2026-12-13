@@ -89,7 +89,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ChatScreen(friendId: state.pathParameters['id']!),
       ),
       // Opened from the focus screen: renovating, building, other worlds.
-      GoRoute(path: '/world', builder: (_, _) => const WorldScreen()),
+      GoRoute(
+        path: '/world',
+        builder: (_, state) =>
+            WorldScreen(edit: state.uri.queryParameters['edit'] == '1'),
+      ),
       GoRoute(
         path: '/themes',
         builder: (_, _) => const ThemePickerScreen(isOnboarding: false),

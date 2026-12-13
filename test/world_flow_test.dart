@@ -199,7 +199,7 @@ void main() {
     await settle(1);
     expect(
       find.text('Karelere dokunarak boya, tekrar dokununca silinir'),
-      findsOneWidget,
+      findsNothing,
     );
     await tester.tap(find.text('Bitti'));
     await settle(2);

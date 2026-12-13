@@ -89,7 +89,7 @@ class _TownBuilderPanelState extends State<TownBuilderPanel> {
       PlaceItemTool(:final levelId) => l.townHintPlace(
         s.theme.levelById(levelId)?.name.of(context.lang) ?? '',
       ),
-      DecorTool() || GroundTool() || EraseTool() => l.townHintPaint,
+      DecorTool() || GroundTool() || EraseTool() => '',
       null when widget.cursorThing != null => l.townHintSelected,
       null => l.townHintPick,
     };

@@ -26,7 +26,7 @@ def card(path, box, size):
 def main(lang, out):
     o = Image.new('RGB', (W, H))
     d = ImageDraw.Draw(o)
-    top, bottom = (46, 125, 166), (35, 78, 120)
+    top, bottom = (36, 98, 170), (18, 50, 110)
     for y in range(H):
         t = y / H
         d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))

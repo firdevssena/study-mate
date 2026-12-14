@@ -537,5 +537,8 @@
   "moodWink": "Göz kırpma",
   "moodSurprised": "Şaşkın",
   "moodSleepy": "Uykulu",
-  "moodCalm": "Sakin"
+  "moodCalm": "Sakin",
+  "widgetPaused": "Duraklatıldı",
+  "widgetIdle": "Odaklanmaya hazır mısın?",
+  "widgetStreak": "{n} gün seri"
 }

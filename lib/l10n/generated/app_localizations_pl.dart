@@ -1835,4 +1835,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get moodCalm => 'Spokojny';
+
+  @override
+  String get widgetPaused => 'Wstrzymano';
+
+  @override
+  String get widgetIdle => 'Gotowy, by się skupić?';
+
+  @override
+  String widgetStreak(int n) {
+    return 'Seria: $n dni';
+  }
 }

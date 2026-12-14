@@ -1784,4 +1784,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get moodCalm => '平静';
+
+  @override
+  String get widgetPaused => '已暂停';
+
+  @override
+  String get widgetIdle => '准备好专注了吗？';
+
+  @override
+  String widgetStreak(int n) {
+    return '连续 $n 天';
+  }
 }

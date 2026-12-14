@@ -537,5 +537,8 @@
   "moodWink": "윙크",
   "moodSurprised": "깜짝",
   "moodSleepy": "졸림",
-  "moodCalm": "차분함"
+  "moodCalm": "차분함",
+  "widgetPaused": "일시정지됨",
+  "widgetIdle": "집중할 준비됐나요?",
+  "widgetStreak": "{n}일 연속"
 }

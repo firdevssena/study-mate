@@ -537,5 +537,8 @@
   "moodWink": "眨眼",
   "moodSurprised": "惊讶",
   "moodSleepy": "困倦",
-  "moodCalm": "平静"
+  "moodCalm": "平静",
+  "widgetPaused": "已暂停",
+  "widgetIdle": "准备好专注了吗？",
+  "widgetStreak": "连续 {n} 天"
 }

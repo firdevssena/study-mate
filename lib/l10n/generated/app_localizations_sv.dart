@@ -1829,4 +1829,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get moodCalm => 'Lugn';
+
+  @override
+  String get widgetPaused => 'Pausad';
+
+  @override
+  String get widgetIdle => 'Redo att fokusera?';
+
+  @override
+  String widgetStreak(int n) {
+    return '$n dagar i rad';
+  }
 }

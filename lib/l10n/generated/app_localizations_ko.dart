@@ -1787,4 +1787,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get moodCalm => '차분함';
+
+  @override
+  String get widgetPaused => '일시정지됨';
+
+  @override
+  String get widgetIdle => '집중할 준비됐나요?';
+
+  @override
+  String widgetStreak(int n) {
+    return '$n일 연속';
+  }
 }

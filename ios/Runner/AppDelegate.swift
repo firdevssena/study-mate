@@ -27,6 +27,15 @@ import UserNotifications
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StudyMateStrict") else { return }
+    let surfaces = FlutterMethodChannel(name: "study_mate/surfaces", binaryMessenger: registrar.messenger())
+    surfaces.setMethodCallHandler { call, result in
+      if call.method == "update", let json = call.arguments as? String {
+        FocusSurfaces.update(json)
+        result(nil)
+      } else {
+        result(FlutterMethodNotImplemented)
+      }
+    }
     let channel = FlutterMethodChannel(name: "study_mate/strict", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { [weak self] call, result in
       switch call.method {

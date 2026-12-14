@@ -537,5 +537,8 @@
   "moodWink": "Kedip",
   "moodSurprised": "Terkejut",
   "moodSleepy": "Mengantuk",
-  "moodCalm": "Tenang"
+  "moodCalm": "Tenang",
+  "widgetPaused": "Dijeda",
+  "widgetIdle": "Siap fokus?",
+  "widgetStreak": "Runtutan {n} hari"
 }

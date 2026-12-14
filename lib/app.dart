@@ -3,6 +3,7 @@ import 'core/widgets/launch_splash.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 
+import 'features/timer/application/focus_surfaces.dart';
 import 'features/social/presentation/chat_screen.dart';
 import 'features/social/presentation/leaderboard_screen.dart';
 import 'features/social/presentation/visit_screen.dart';
@@ -178,8 +179,10 @@ class _HomeShell extends StatelessWidget {
       body: RetiredThemeGuard(
         child: SocialEventsHost(
           child: StrictModeGuard(
-            child: AmbientSoundHost(
-              child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+            child: FocusSurfacesHost(
+              child: AmbientSoundHost(
+                child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+              ),
             ),
           ),
         ),

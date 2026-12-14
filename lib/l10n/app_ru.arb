@@ -537,5 +537,8 @@
   "moodWink": "Подмигивание",
   "moodSurprised": "Удивление",
   "moodSleepy": "Сонный",
-  "moodCalm": "Спокойный"
+  "moodCalm": "Спокойный",
+  "widgetPaused": "Пауза",
+  "widgetIdle": "Готов сосредоточиться?",
+  "widgetStreak": "Серия: {n} дн."
 }

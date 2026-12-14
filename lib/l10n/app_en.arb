@@ -1047,5 +1047,15 @@
   "moodWink": "Wink",
   "moodSurprised": "Surprised",
   "moodSleepy": "Sleepy",
-  "moodCalm": "Calm"
+  "moodCalm": "Calm",
+  "widgetPaused": "Paused",
+  "widgetIdle": "Ready to focus?",
+  "widgetStreak": "{n}-day streak",
+  "@widgetStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

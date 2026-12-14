@@ -1845,4 +1845,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moodCalm => 'Tranquilo';
+
+  @override
+  String get widgetPaused => 'En pausa';
+
+  @override
+  String get widgetIdle => '¿Listo para concentrarte?';
+
+  @override
+  String widgetStreak(int n) {
+    return 'Racha de $n días';
+  }
 }

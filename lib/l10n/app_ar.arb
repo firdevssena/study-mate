@@ -537,5 +537,8 @@
   "moodWink": "غمزة",
   "moodSurprised": "متفاجئ",
   "moodSleepy": "نعسان",
-  "moodCalm": "هادئ"
+  "moodCalm": "هادئ",
+  "widgetPaused": "متوقف مؤقتًا",
+  "widgetIdle": "مستعد للتركيز؟",
+  "widgetStreak": "سلسلة {n} يوم"
 }

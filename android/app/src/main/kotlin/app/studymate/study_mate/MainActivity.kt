@@ -30,6 +30,15 @@ class MainActivity : FlutterActivity() {
         } else {
             registerReceiver(screenOff, filter)
         }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "study_mate/surfaces")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "update") {
+                    (call.arguments as? String)?.let { FocusWidgetProvider.update(this, it) }
+                    result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "study_mate/strict")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

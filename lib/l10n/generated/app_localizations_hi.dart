@@ -1827,4 +1827,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get moodCalm => 'शांत';
+
+  @override
+  String get widgetPaused => 'रुका हुआ';
+
+  @override
+  String get widgetIdle => 'ध्यान लगाने के लिए तैयार?';
+
+  @override
+  String widgetStreak(int n) {
+    return '$n दिन की लय';
+  }
 }

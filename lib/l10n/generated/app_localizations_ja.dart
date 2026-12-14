@@ -1787,4 +1787,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get moodCalm => 'おだやか';
+
+  @override
+  String get widgetPaused => '一時停止中';
+
+  @override
+  String get widgetIdle => '集中する準備はできた？';
+
+  @override
+  String widgetStreak(int n) {
+    return '$n日連続';
+  }
 }

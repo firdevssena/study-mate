@@ -537,5 +537,8 @@
   "moodWink": "Blinkning",
   "moodSurprised": "Förvånad",
   "moodSleepy": "Sömnig",
-  "moodCalm": "Lugn"
+  "moodCalm": "Lugn",
+  "widgetPaused": "Pausad",
+  "widgetIdle": "Redo att fokusera?",
+  "widgetStreak": "{n} dagar i rad"
 }

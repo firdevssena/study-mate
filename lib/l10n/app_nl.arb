@@ -537,5 +537,8 @@
   "moodWink": "Knipoog",
   "moodSurprised": "Verrast",
   "moodSleepy": "Slaperig",
-  "moodCalm": "Kalm"
+  "moodCalm": "Kalm",
+  "widgetPaused": "Gepauzeerd",
+  "widgetIdle": "Klaar om te focussen?",
+  "widgetStreak": "{n} dagen op rij"
 }

@@ -3355,6 +3355,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calm'**
   String get moodCalm;
+
+  /// No description provided for @widgetPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get widgetPaused;
+
+  /// No description provided for @widgetIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to focus?'**
+  String get widgetIdle;
+
+  /// No description provided for @widgetStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}-day streak'**
+  String widgetStreak(int n);
 }
 
 class _AppLocalizationsDelegate

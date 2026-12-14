@@ -1844,4 +1844,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get moodCalm => 'Tenang';
+
+  @override
+  String get widgetPaused => 'Dijeda';
+
+  @override
+  String get widgetIdle => 'Siap fokus?';
+
+  @override
+  String widgetStreak(int n) {
+    return 'Runtutan $n hari';
+  }
 }

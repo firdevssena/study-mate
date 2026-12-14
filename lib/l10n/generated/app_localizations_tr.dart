@@ -1830,4 +1830,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get moodCalm => 'Sakin';
+
+  @override
+  String get widgetPaused => 'Duraklatıldı';
+
+  @override
+  String get widgetIdle => 'Odaklanmaya hazır mısın?';
+
+  @override
+  String widgetStreak(int n) {
+    return '$n gün seri';
+  }
 }

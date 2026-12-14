@@ -537,5 +537,8 @@
   "moodWink": "Guiño",
   "moodSurprised": "Sorprendido",
   "moodSleepy": "Somnoliento",
-  "moodCalm": "Tranquilo"
+  "moodCalm": "Tranquilo",
+  "widgetPaused": "En pausa",
+  "widgetIdle": "¿Listo para concentrarte?",
+  "widgetStreak": "Racha de {n} días"
 }

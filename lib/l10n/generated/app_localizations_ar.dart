@@ -1818,4 +1818,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moodCalm => 'هادئ';
+
+  @override
+  String get widgetPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get widgetIdle => 'مستعد للتركيز؟';
+
+  @override
+  String widgetStreak(int n) {
+    return 'سلسلة $n يوم';
+  }
 }

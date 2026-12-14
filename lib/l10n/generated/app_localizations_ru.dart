@@ -1837,4 +1837,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get moodCalm => 'Спокойный';
+
+  @override
+  String get widgetPaused => 'Пауза';
+
+  @override
+  String get widgetIdle => 'Готов сосредоточиться?';
+
+  @override
+  String widgetStreak(int n) {
+    return 'Серия: $n дн.';
+  }
 }

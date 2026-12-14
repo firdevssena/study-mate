@@ -1838,4 +1838,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n दिन की लय';
   }
+
+  @override
+  String get watchToUnlock => 'अनलॉक करने के लिए वीडियो देखें';
+
+  @override
+  String get adNotReady =>
+      'वीडियो अभी तैयार नहीं है। थोड़ी देर में फिर कोशिश करें।';
 }

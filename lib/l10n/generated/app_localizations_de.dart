@@ -1865,4 +1865,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n Tage in Folge';
   }
+
+  @override
+  String get watchToUnlock => 'Video ansehen & freischalten';
+
+  @override
+  String get adNotReady =>
+      'Das Video ist noch nicht bereit. Versuch es gleich noch einmal.';
 }

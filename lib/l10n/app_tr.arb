@@ -540,5 +540,7 @@
   "moodCalm": "Sakin",
   "widgetPaused": "Duraklatıldı",
   "widgetIdle": "Odaklanmaya hazır mısın?",
-  "widgetStreak": "{n} gün seri"
+  "widgetStreak": "{n} gün seri",
+  "watchToUnlock": "Video izle, kilidi aç",
+  "adNotReady": "Video henüz hazır değil. Biraz sonra tekrar dene."
 }

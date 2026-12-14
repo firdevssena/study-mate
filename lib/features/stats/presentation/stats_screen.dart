@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/ads.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
@@ -91,7 +90,6 @@ class StatsScreen extends ConsumerWidget {
             _StreakHero(stats: s),
             const SizedBox(height: 12),
             _TileGrid(stats: s),
-            const AdBanner(padding: EdgeInsets.only(top: 12)),
             const SizedBox(height: 20),
             if (s.sessionCount == 0)
               const _EmptyState()

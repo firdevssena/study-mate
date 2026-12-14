@@ -540,5 +540,7 @@
   "moodCalm": "Lugn",
   "widgetPaused": "Pausad",
   "widgetIdle": "Redo att fokusera?",
-  "widgetStreak": "{n} dagar i rad"
+  "widgetStreak": "{n} dagar i rad",
+  "watchToUnlock": "Titta på en video för att låsa upp",
+  "adNotReady": "Videon är inte redo än. Försök igen om en stund."
 }

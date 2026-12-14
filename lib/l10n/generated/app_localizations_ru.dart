@@ -1848,4 +1848,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String widgetStreak(int n) {
     return 'Серия: $n дн.';
   }
+
+  @override
+  String get watchToUnlock => 'Посмотри видео, чтобы открыть';
+
+  @override
+  String get adNotReady => 'Видео ещё не готово. Попробуй чуть позже.';
 }

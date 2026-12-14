@@ -1855,4 +1855,10 @@ class AppLocalizationsId extends AppLocalizations {
   String widgetStreak(int n) {
     return 'Runtutan $n hari';
   }
+
+  @override
+  String get watchToUnlock => 'Tonton video untuk membuka';
+
+  @override
+  String get adNotReady => 'Video belum siap. Coba lagi sebentar lagi.';
 }

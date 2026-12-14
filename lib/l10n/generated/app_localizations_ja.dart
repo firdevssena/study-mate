@@ -1798,4 +1798,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n日連続';
   }
+
+  @override
+  String get watchToUnlock => '動画を見てアンロック';
+
+  @override
+  String get adNotReady => '動画の準備ができていません。少ししてからもう一度お試しください。';
 }

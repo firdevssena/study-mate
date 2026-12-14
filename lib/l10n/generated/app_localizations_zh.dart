@@ -1795,4 +1795,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String widgetStreak(int n) {
     return '连续 $n 天';
   }
+
+  @override
+  String get watchToUnlock => '观看视频即可解锁';
+
+  @override
+  String get adNotReady => '视频还没准备好，请稍后再试。';
 }

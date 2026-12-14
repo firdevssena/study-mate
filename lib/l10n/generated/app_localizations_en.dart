@@ -1848,4 +1848,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n-day streak';
   }
+
+  @override
+  String get watchToUnlock => 'Watch a video to unlock';
+
+  @override
+  String get adNotReady => 'The video isn\'t ready yet. Try again in a moment.';
 }

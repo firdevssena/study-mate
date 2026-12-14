@@ -1846,4 +1846,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String widgetStreak(int n) {
     return 'Seria: $n dni';
   }
+
+  @override
+  String get watchToUnlock => 'Obejrzyj film, aby odblokować';
+
+  @override
+  String get adNotReady => 'Film nie jest jeszcze gotowy. Spróbuj za chwilę.';
 }

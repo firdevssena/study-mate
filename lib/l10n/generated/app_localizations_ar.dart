@@ -1829,4 +1829,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String widgetStreak(int n) {
     return 'سلسلة $n يوم';
   }
+
+  @override
+  String get watchToUnlock => 'شاهد فيديو لفتح القفل';
+
+  @override
+  String get adNotReady => 'الفيديو غير جاهز بعد. حاول مرة أخرى بعد قليل.';
 }

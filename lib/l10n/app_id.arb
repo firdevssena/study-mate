@@ -540,5 +540,7 @@
   "moodCalm": "Tenang",
   "widgetPaused": "Dijeda",
   "widgetIdle": "Siap fokus?",
-  "widgetStreak": "Runtutan {n} hari"
+  "widgetStreak": "Runtutan {n} hari",
+  "watchToUnlock": "Tonton video untuk membuka",
+  "adNotReady": "Video belum siap. Coba lagi sebentar lagi."
 }

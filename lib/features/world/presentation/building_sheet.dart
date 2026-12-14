@@ -5,6 +5,7 @@ import '../application/scene_sprites.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ads.dart';
 import '../../../core/l10n_x.dart';
 import '../../progress/application/progress_service.dart';
 import '../../timer/application/timer_controller.dart';
@@ -90,7 +91,40 @@ class _BuildingSheet extends ConsumerWidget {
     };
 
     Widget action;
-    if (!unlocked) {
+    if (!unlocked && level.adUnlockable && !sessionRunning && Ads.supported) {
+      Ads.prepare();
+      action = Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.end,
+        children: [
+          FilledButton.icon(
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final watched = await Ads.showRewarded();
+              if (!watched) {
+                messenger.showSnackBar(SnackBar(content: Text(l.adNotReady)));
+                return;
+              }
+              await ref.read(progressServiceProvider).unlockByAd(level);
+              messenger.showSnackBar(SnackBar(content: Text(l.unlocked(name))));
+            },
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(l.watchToUnlock),
+          ),
+          FilledButton.tonal(
+            onPressed: () async {
+              final ok = await ref.read(progressServiceProvider).buyLevel(level);
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(ok ? l.unlocked(name) : l.notEnoughCoins)),
+              );
+            },
+            child: Text(l.buyFor(level.coinPrice)),
+          ),
+        ],
+      );
+    } else if (!unlocked) {
       action = FilledButton.tonal(
         onPressed: () async {
           final ok = await ref.read(progressServiceProvider).buyLevel(level);

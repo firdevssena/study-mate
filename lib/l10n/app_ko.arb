@@ -540,5 +540,7 @@
   "moodCalm": "차분함",
   "widgetPaused": "일시정지됨",
   "widgetIdle": "집중할 준비됐나요?",
-  "widgetStreak": "{n}일 연속"
+  "widgetStreak": "{n}일 연속",
+  "watchToUnlock": "동영상 보고 잠금 해제",
+  "adNotReady": "동영상이 아직 준비되지 않았어요. 잠시 후 다시 시도하세요."
 }

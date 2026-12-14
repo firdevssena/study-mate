@@ -1841,4 +1841,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n gün seri';
   }
+
+  @override
+  String get watchToUnlock => 'Video izle, kilidi aç';
+
+  @override
+  String get adNotReady => 'Video henüz hazır değil. Biraz sonra tekrar dene.';
 }

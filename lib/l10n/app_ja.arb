@@ -540,5 +540,7 @@
   "moodCalm": "おだやか",
   "widgetPaused": "一時停止中",
   "widgetIdle": "集中する準備はできた？",
-  "widgetStreak": "{n}日連続"
+  "widgetStreak": "{n}日連続",
+  "watchToUnlock": "動画を見てアンロック",
+  "adNotReady": "動画の準備ができていません。少ししてからもう一度お試しください。"
 }

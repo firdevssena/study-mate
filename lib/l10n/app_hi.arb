@@ -540,5 +540,7 @@
   "moodCalm": "शांत",
   "widgetPaused": "रुका हुआ",
   "widgetIdle": "ध्यान लगाने के लिए तैयार?",
-  "widgetStreak": "{n} दिन की लय"
+  "widgetStreak": "{n} दिन की लय",
+  "watchToUnlock": "अनलॉक करने के लिए वीडियो देखें",
+  "adNotReady": "वीडियो अभी तैयार नहीं है। थोड़ी देर में फिर कोशिश करें।"
 }

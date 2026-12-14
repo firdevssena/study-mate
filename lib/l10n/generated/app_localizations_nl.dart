@@ -1853,4 +1853,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n dagen op rij';
   }
+
+  @override
+  String get watchToUnlock => 'Bekijk een video om te ontgrendelen';
+
+  @override
+  String get adNotReady =>
+      'De video is nog niet klaar. Probeer het zo opnieuw.';
 }

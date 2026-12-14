@@ -1057,5 +1057,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "watchToUnlock": "Watch a video to unlock",
+  "adNotReady": "The video isn't ready yet. Try again in a moment.",
+  "@watchToUnlock": {"description": "Button: unlock an item by watching a rewarded video ad."}
 }

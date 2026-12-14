@@ -1856,4 +1856,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String widgetStreak(int n) {
     return 'Racha de $n días';
   }
+
+  @override
+  String get watchToUnlock => 'Mira un vídeo para desbloquear';
+
+  @override
+  String get adNotReady =>
+      'El vídeo aún no está listo. Inténtalo en un momento.';
 }

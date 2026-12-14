@@ -540,5 +540,7 @@
   "moodCalm": "هادئ",
   "widgetPaused": "متوقف مؤقتًا",
   "widgetIdle": "مستعد للتركيز؟",
-  "widgetStreak": "سلسلة {n} يوم"
+  "widgetStreak": "سلسلة {n} يوم",
+  "watchToUnlock": "شاهد فيديو لفتح القفل",
+  "adNotReady": "الفيديو غير جاهز بعد. حاول مرة أخرى بعد قليل."
 }

@@ -540,5 +540,7 @@
   "moodCalm": "Kalm",
   "widgetPaused": "Gepauzeerd",
   "widgetIdle": "Klaar om te focussen?",
-  "widgetStreak": "{n} dagen op rij"
+  "widgetStreak": "{n} dagen op rij",
+  "watchToUnlock": "Bekijk een video om te ontgrendelen",
+  "adNotReady": "De video is nog niet klaar. Probeer het zo opnieuw."
 }

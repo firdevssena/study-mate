@@ -540,5 +540,7 @@
   "moodCalm": "平静",
   "widgetPaused": "已暂停",
   "widgetIdle": "准备好专注了吗？",
-  "widgetStreak": "连续 {n} 天"
+  "widgetStreak": "连续 {n} 天",
+  "watchToUnlock": "观看视频即可解锁",
+  "adNotReady": "视频还没准备好，请稍后再试。"
 }

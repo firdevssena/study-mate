@@ -1798,4 +1798,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n일 연속';
   }
+
+  @override
+  String get watchToUnlock => '동영상 보고 잠금 해제';
+
+  @override
+  String get adNotReady => '동영상이 아직 준비되지 않았어요. 잠시 후 다시 시도하세요.';
 }

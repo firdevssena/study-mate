@@ -540,5 +540,7 @@
   "moodCalm": "Calmo",
   "widgetPaused": "In pausa",
   "widgetIdle": "Pronto a concentrarti?",
-  "widgetStreak": "Serie di {n} giorni"
+  "widgetStreak": "Serie di {n} giorni",
+  "watchToUnlock": "Guarda un video per sbloccare",
+  "adNotReady": "Il video non è ancora pronto. Riprova tra poco."
 }

@@ -432,6 +432,38 @@ class ProgressService {
     return true;
   }
 
+  /// Opens a level after the player watched a rewarded video for it. Only
+  /// for levels marked [Level.adUnlockable]; false if already open.
+  Future<bool> unlockByAd(Level level) async {
+    if (!level.adUnlockable) return false;
+    final catalog = await _ref.read(catalogProvider.future);
+    final snap = await snapshot(themeId: catalog.themeOfLevel(level.id)?.id);
+    if (snap == null || snap.isUnlocked(level)) return false;
+    final now = _ref.read(clockProvider)();
+    await _db
+        .into(_db.unlocks)
+        .insert(
+          UnlocksCompanion.insert(
+            itemId: level.id,
+            themeId: snap.theme.id,
+            via: UnlockVia.ad.name,
+            unlockedAt: now,
+          ),
+        );
+    final plan = snap.plan;
+    if (plan != null &&
+        snap.theme.scene != null &&
+        !plan.items.containsKey(level.id)) {
+      await savePlan(
+        snap.theme.id,
+        plan.place(level.id, plan.freeTileNear(snap.theme.scene!)),
+      );
+      await selectLevel(snap.theme.id, level.id);
+    }
+    _changed();
+    return true;
+  }
+
   /// Pays a leaderboard prize once per [refId] (e.g. the week). False when
   /// it was already paid.
   Future<bool> awardPrize(int coins, String refId) async {

@@ -1840,4 +1840,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String widgetStreak(int n) {
     return '$n dagar i rad';
   }
+
+  @override
+  String get watchToUnlock => 'Titta på en video för att låsa upp';
+
+  @override
+  String get adNotReady => 'Videon är inte redo än. Försök igen om en stund.';
 }

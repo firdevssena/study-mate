@@ -49,7 +49,7 @@ ODAK İÇİN
 • Seri, günlük ve haftalık istatistikler
 • Kendi karakterini tasarla
 
-Ücretsiz; yalnızca istatistik ekranında küçük, kişiselleştirilmemiş bir reklam var. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
+Ücretsiz ve araya giren reklam yok; bazı objeleri istersen kısa bir video izleyerek açabilirsin. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
 
 ## English
 
@@ -88,7 +88,7 @@ BUILT FOR FOCUS
 • Streaks, daily and weekly stats
 • Design your own character
 
-Free; a small, non-personalised ad appears only on the stats screen. Use it without an account; friend features only need Sign in with Apple.
+Free with no interrupting ads; you can choose to watch a short video to unlock some items. Use it without an account; friend features only need Sign in with Apple.
 
 ## Uygulama Gizliliği (App Privacy) cevapları
 

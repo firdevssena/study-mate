@@ -540,5 +540,7 @@
   "moodCalm": "Ruhig",
   "widgetPaused": "Pausiert",
   "widgetIdle": "Bereit zum Fokussieren?",
-  "widgetStreak": "{n} Tage in Folge"
+  "widgetStreak": "{n} Tage in Folge",
+  "watchToUnlock": "Video ansehen & freischalten",
+  "adNotReady": "Das Video ist noch nicht bereit. Versuch es gleich noch einmal."
 }

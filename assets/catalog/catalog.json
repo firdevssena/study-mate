@@ -98,7 +98,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "orange",
           "place": {
             "motion": "orchard",
@@ -136,7 +136,7 @@
           },
           "requiredMinutes": 120,
           "coinPrice": 100,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orchard",
             "region": "spring",
@@ -174,7 +174,7 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "cherry",
           "place": {
             "motion": "orchard",
@@ -212,7 +212,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orchard",
             "region": "spring",
@@ -250,7 +250,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "pear",
           "place": {
             "motion": "orchard",
@@ -288,7 +288,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orchard",
             "region": "winter",
@@ -326,7 +326,7 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "peach",
           "place": {
             "motion": "orchard",
@@ -364,7 +364,7 @@
           },
           "requiredMinutes": 750,
           "coinPrice": 620,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orchard",
             "region": "autumn",
@@ -402,7 +402,7 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "lemon",
           "place": {
             "motion": "orchard",
@@ -440,7 +440,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orchard",
             "region": "summer",
@@ -478,7 +478,7 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "mango",
           "place": {
             "motion": "orchard",
@@ -516,7 +516,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "coconut",
           "place": {
             "motion": "orchard",
@@ -793,7 +793,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "paris",
           "place": {
             "motion": "pin",
@@ -828,7 +828,7 @@
           },
           "requiredMinutes": 120,
           "coinPrice": 100,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "london",
           "place": {
             "motion": "pin",
@@ -898,7 +898,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "moscow",
           "place": {
             "motion": "pin",
@@ -933,7 +933,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "tokyo",
           "place": {
             "motion": "pin",
@@ -968,7 +968,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "beijing",
           "place": {
             "motion": "pin",
@@ -1003,7 +1003,7 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "cairo",
           "place": {
             "motion": "pin",
@@ -1038,7 +1038,7 @@
           },
           "requiredMinutes": 650,
           "coinPrice": 540,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "mecca",
           "place": {
             "motion": "pin",
@@ -1108,7 +1108,7 @@
           },
           "requiredMinutes": 800,
           "coinPrice": 650,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "agra",
           "place": {
             "motion": "pin",
@@ -1143,7 +1143,7 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "new_york",
           "place": {
             "motion": "pin",
@@ -1178,7 +1178,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "san_francisco",
           "place": {
             "motion": "pin",
@@ -1213,7 +1213,7 @@
           },
           "requiredMinutes": 1200,
           "coinPrice": 950,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "mexico",
           "place": {
             "motion": "pin",
@@ -1283,7 +1283,7 @@
           },
           "requiredMinutes": 1800,
           "coinPrice": 1450,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "machu_picchu",
           "place": {
             "motion": "pin",
@@ -1318,7 +1318,7 @@
           },
           "requiredMinutes": 2100,
           "coinPrice": 1650,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "cape_town",
           "place": {
             "motion": "pin",
@@ -1353,7 +1353,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "sydney",
           "place": {
             "motion": "pin",
@@ -1388,7 +1388,7 @@
           },
           "requiredMinutes": 3000,
           "coinPrice": 2400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "antarctica",
           "place": {
             "motion": "pin",
@@ -1518,7 +1518,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "school",
             "size": 0.0278,
@@ -1594,7 +1594,7 @@
           },
           "requiredMinutes": 120,
           "coinPrice": 100,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "cruise",
             "size": 0.0481,
@@ -1670,7 +1670,7 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "cruise",
             "size": 0.0371,
@@ -1708,7 +1708,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "crawl",
             "size": 0.0296,
@@ -1747,7 +1747,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "crawl",
             "size": 0.0204,
@@ -1785,7 +1785,7 @@
           },
           "requiredMinutes": 420,
           "coinPrice": 350,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "home",
             "x": 0.55,
@@ -1817,7 +1817,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "cruise",
             "size": 0.0296,
@@ -1855,7 +1855,7 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "sidestep",
             "size": 0.0278,
@@ -1894,7 +1894,7 @@
           },
           "requiredMinutes": 750,
           "coinPrice": 620,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "perch",
             "x": 0.14,
@@ -1958,7 +1958,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "dash",
             "size": 0.0555,
@@ -1998,7 +1998,7 @@
           },
           "requiredMinutes": 1200,
           "coinPrice": 950,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "pass",
             "size": 0.0667,
@@ -2038,7 +2038,7 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "pass",
             "size": 0.0519,
@@ -2078,7 +2078,7 @@
           },
           "requiredMinutes": 1800,
           "coinPrice": 1450,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "pass",
             "size": 0.0815,
@@ -2118,7 +2118,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "dash",
             "size": 0.0593,
@@ -2158,7 +2158,7 @@
           },
           "requiredMinutes": 3000,
           "coinPrice": 2400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "pass",
             "size": 0.1111,
@@ -2933,7 +2933,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "docked",
             "x": 0.5889,
@@ -2964,7 +2964,7 @@
           },
           "requiredMinutes": 120,
           "coinPrice": 100,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "float",
             "x": 0.13,
@@ -3034,7 +3034,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orbit",
             "size": 0.065,
@@ -3073,7 +3073,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orbit",
             "size": 0.0472,
@@ -3112,7 +3112,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "float",
             "x": 0.88,
@@ -3143,7 +3143,7 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orbit",
             "size": 0.0833,
@@ -3182,7 +3182,7 @@
           },
           "requiredMinutes": 750,
           "coinPrice": 620,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orbit",
             "size": 0.11,
@@ -3261,7 +3261,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "float",
             "x": 0.3,
@@ -3292,7 +3292,7 @@
           },
           "requiredMinutes": 1200,
           "coinPrice": 950,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "float",
             "x": 0.16,
@@ -3355,7 +3355,7 @@
           },
           "requiredMinutes": 1800,
           "coinPrice": 1450,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "orbit",
             "size": 0.06,
@@ -3394,7 +3394,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "spin",
             "x": 0.2,
@@ -3426,7 +3426,7 @@
           },
           "requiredMinutes": 3000,
           "coinPrice": 2400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "float",
             "x": 0.72,
@@ -3725,7 +3725,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 7,
             "y": 5
@@ -3788,7 +3788,7 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 7,
             "y": 7
@@ -3818,7 +3818,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 1,
             "y": 7
@@ -3848,7 +3848,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 5,
             "y": 7
@@ -3881,7 +3881,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 11,
             "y": 5
@@ -3911,7 +3911,7 @@
           },
           "requiredMinutes": 600,
           "coinPrice": 500,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 3,
             "y": 5
@@ -3971,7 +3971,7 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 9,
             "y": 5
@@ -4001,7 +4001,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 7,
             "y": 11
@@ -4061,7 +4061,7 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 9,
             "y": 7
@@ -4094,7 +4094,7 @@
           },
           "requiredMinutes": 1800,
           "coinPrice": 1450,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 5,
             "y": 1
@@ -4124,7 +4124,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 7,
             "y": 9
@@ -4154,7 +4154,7 @@
           },
           "requiredMinutes": 3000,
           "coinPrice": 2400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "tile": {
             "x": 7,
             "y": 1
@@ -5419,7 +5419,7 @@
           },
           "requiredMinutes": 60,
           "coinPrice": 50,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "penguin",
           "place": {
             "motion": "roam",
@@ -5455,7 +5455,7 @@
           },
           "requiredMinutes": 120,
           "coinPrice": 100,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "trees",
@@ -5526,7 +5526,7 @@
           },
           "requiredMinutes": 270,
           "coinPrice": 220,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "meadow",
@@ -5561,7 +5561,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "zebra",
           "place": {
             "motion": "roam",
@@ -5596,7 +5596,7 @@
           },
           "requiredMinutes": 480,
           "coinPrice": 400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "waterhole",
@@ -5667,7 +5667,7 @@
           },
           "requiredMinutes": 750,
           "coinPrice": 620,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "waterhole",
@@ -5702,7 +5702,7 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "elephant",
           "place": {
             "motion": "roam",
@@ -5738,7 +5738,7 @@
           },
           "requiredMinutes": 1050,
           "coinPrice": 850,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "trees",
@@ -5773,7 +5773,7 @@
           },
           "requiredMinutes": 1200,
           "coinPrice": 950,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "savanna",
@@ -5808,7 +5808,7 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "sprite": "lion",
           "place": {
             "motion": "roam",
@@ -5844,7 +5844,7 @@
           },
           "requiredMinutes": 1800,
           "coinPrice": 1450,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "bamboo",
@@ -5915,7 +5915,7 @@
           },
           "requiredMinutes": 3000,
           "coinPrice": 2400,
-          "adUnlockable": true,
+          "adUnlockable": false,
           "place": {
             "motion": "roam",
             "region": "rocks",
@@ -6231,7 +6231,7 @@
           },
           "requiredMinutes": 180,
           "coinPrice": 150,
-          "adUnlockable": true
+          "adUnlockable": false
         },
         {
           "id": "seasons.beach",
@@ -6255,7 +6255,7 @@
           },
           "requiredMinutes": 360,
           "coinPrice": 300,
-          "adUnlockable": true
+          "adUnlockable": false
         },
         {
           "id": "seasons.autumn",
@@ -6303,7 +6303,7 @@
           },
           "requiredMinutes": 900,
           "coinPrice": 750,
-          "adUnlockable": true
+          "adUnlockable": false
         },
         {
           "id": "seasons.winter",
@@ -6327,7 +6327,7 @@
           },
           "requiredMinutes": 1500,
           "coinPrice": 1200,
-          "adUnlockable": true
+          "adUnlockable": false
         },
         {
           "id": "seasons.aurora",
@@ -6351,7 +6351,7 @@
           },
           "requiredMinutes": 2400,
           "coinPrice": 1800,
-          "adUnlockable": true
+          "adUnlockable": false
         }
       ],
       "hidden": true

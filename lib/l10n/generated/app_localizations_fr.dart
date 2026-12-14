@@ -1861,4 +1861,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String widgetStreak(int n) {
     return 'Série de $n jours';
   }
+
+  @override
+  String get watchToUnlock => 'Regarder une vidéo pour débloquer';
+
+  @override
+  String get adNotReady =>
+      'La vidéo n\'est pas encore prête. Réessaie dans un instant.';
 }

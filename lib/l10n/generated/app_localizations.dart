@@ -3373,6 +3373,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n}-day streak'**
   String widgetStreak(int n);
+
+  /// Button: unlock an item by watching a rewarded video ad.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a video to unlock'**
+  String get watchToUnlock;
+
+  /// No description provided for @adNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The video isn\'t ready yet. Try again in a moment.'**
+  String get adNotReady;
 }
 
 class _AppLocalizationsDelegate

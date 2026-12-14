@@ -1175,9 +1175,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get soundFire => 'Şömine';
 
   @override
-  String get soundUnderwater => 'Su altı';
-
-  @override
   String get soundSpace => 'Uzay';
 
   @override
@@ -1191,9 +1188,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get soundPiano => 'Sakin piyano';
-
-  @override
-  String get soundLofi => 'Lo-fi ritimler';
 
   @override
   String get soundPad => 'Ambiyans';

@@ -1187,9 +1187,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get soundFire => 'Chimenea';
 
   @override
-  String get soundUnderwater => 'Bajo el agua';
-
-  @override
   String get soundSpace => 'Espacio';
 
   @override
@@ -1203,9 +1200,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get soundPiano => 'Piano tranquilo';
-
-  @override
-  String get soundLofi => 'Ritmos lo-fi';
 
   @override
   String get soundPad => 'Ambiental';

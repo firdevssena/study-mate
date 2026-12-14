@@ -1150,9 +1150,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get soundFire => '壁炉';
 
   @override
-  String get soundUnderwater => '水下';
-
-  @override
   String get soundSpace => '太空';
 
   @override
@@ -1166,9 +1163,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get soundPiano => '舒缓钢琴';
-
-  @override
-  String get soundLofi => 'Lo-fi 节拍';
 
   @override
   String get soundPad => '氛围音乐';

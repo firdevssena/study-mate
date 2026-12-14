@@ -2186,12 +2186,6 @@ abstract class AppLocalizations {
   /// **'Fireplace'**
   String get soundFire;
 
-  /// No description provided for @soundUnderwater.
-  ///
-  /// In en, this message translates to:
-  /// **'Underwater'**
-  String get soundUnderwater;
-
   /// No description provided for @soundSpace.
   ///
   /// In en, this message translates to:
@@ -2221,12 +2215,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calm piano'**
   String get soundPiano;
-
-  /// No description provided for @soundLofi.
-  ///
-  /// In en, this message translates to:
-  /// **'Lo-fi beats'**
-  String get soundLofi;
 
   /// No description provided for @soundPad.
   ///

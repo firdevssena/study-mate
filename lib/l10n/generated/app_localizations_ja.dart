@@ -1150,9 +1150,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get soundFire => '暖炉';
 
   @override
-  String get soundUnderwater => '水中';
-
-  @override
   String get soundSpace => '宇宙';
 
   @override
@@ -1166,9 +1163,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get soundPiano => '静かなピアノ';
-
-  @override
-  String get soundLofi => 'ローファイビート';
 
   @override
   String get soundPad => 'アンビエント';

@@ -1150,9 +1150,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get soundFire => '벽난로';
 
   @override
-  String get soundUnderwater => '물속';
-
-  @override
   String get soundSpace => '우주';
 
   @override
@@ -1166,9 +1163,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get soundPiano => '잔잔한 피아노';
-
-  @override
-  String get soundLofi => '로파이 비트';
 
   @override
   String get soundPad => '앰비언트';

@@ -11,7 +11,7 @@ import '../../catalog/domain/catalog.dart' show SceneType;
 import '../../world/application/ambient_sound.dart';
 
 /// What plays during a focus session. [world] follows the current world
-/// (rain in town, the forest in the orchard, bubbles in the aquarium…).
+/// (rain in town, the forest in the orchard, waves in the aquarium…).
 enum FocusSound {
   off(null, Icons.volume_off_rounded),
   world(null, Icons.public_rounded),
@@ -19,27 +19,25 @@ enum FocusSound {
   forest('assets/audio/focus/forest.m4a', Icons.forest_rounded),
   ocean('assets/audio/focus/ocean.m4a', Icons.waves_rounded),
   fire('assets/audio/focus/fire.m4a', Icons.local_fire_department_rounded),
-  underwater('assets/audio/focus/underwater.m4a', Icons.bubble_chart_rounded),
   space('assets/audio/focus/space.m4a', Icons.rocket_launch_rounded),
   brown('assets/audio/focus/brown.m4a', Icons.graphic_eq_rounded),
   cafe('assets/audio/rooms/cafe.wav', Icons.local_cafe_rounded),
   cabin('assets/audio/rooms/cabin.wav', Icons.flight_rounded),
   piano('assets/audio/focus/piano.m4a', Icons.piano_rounded),
-  lofi('assets/audio/focus/lofi.m4a', Icons.headphones_rounded),
   pad('assets/audio/focus/pad.m4a', Icons.nights_stay_rounded);
 
   const FocusSound(this.asset, this.icon);
   final String? asset;
   final IconData icon;
 
-  static const nature = [rain, forest, ocean, fire, underwater, space, brown, cafe, cabin];
-  static const music = [piano, lofi, pad];
+  static const nature = [rain, forest, ocean, fire, space, brown, cafe, cabin];
+  static const music = [piano, pad];
 
   /// The sound that suits a world.
   static FocusSound forScene(SceneType t) => switch (t) {
         SceneType.isoGrid => rain,
         SceneType.orchard || SceneType.park => forest,
-        SceneType.underwater => underwater,
+        SceneType.underwater => ocean,
         SceneType.space => space,
         SceneType.worldTour => cabin,
       };
@@ -56,13 +54,11 @@ enum FocusSound {
       forest => l.soundForest,
       ocean => l.soundOcean,
       fire => l.soundFire,
-      underwater => l.soundUnderwater,
       space => l.soundSpace,
       brown => l.soundBrown,
       cafe => l.soundCafe,
       cabin => l.soundCabin,
       piano => l.soundPiano,
-      lofi => l.soundLofi,
       pad => l.soundPad,
     };
   }

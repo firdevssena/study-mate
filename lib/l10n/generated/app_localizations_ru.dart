@@ -1186,9 +1186,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get soundFire => 'Камин';
 
   @override
-  String get soundUnderwater => 'Под водой';
-
-  @override
   String get soundSpace => 'Космос';
 
   @override
@@ -1202,9 +1199,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get soundPiano => 'Спокойное фортепиано';
-
-  @override
-  String get soundLofi => 'Lo-fi биты';
 
   @override
   String get soundPad => 'Эмбиент';

@@ -1190,9 +1190,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get soundFire => 'Perapian';
 
   @override
-  String get soundUnderwater => 'Bawah air';
-
-  @override
   String get soundSpace => 'Luar angkasa';
 
   @override
@@ -1206,9 +1203,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get soundPiano => 'Piano tenang';
-
-  @override
-  String get soundLofi => 'Ketukan lo-fi';
 
   @override
   String get soundPad => 'Ambient';

@@ -1172,9 +1172,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get soundFire => 'مدفأة';
 
   @override
-  String get soundUnderwater => 'تحت الماء';
-
-  @override
   String get soundSpace => 'الفضاء';
 
   @override
@@ -1188,9 +1185,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get soundPiano => 'بيانو هادئ';
-
-  @override
-  String get soundLofi => 'إيقاعات لو-فاي';
 
   @override
   String get soundPad => 'موسيقى محيطية';

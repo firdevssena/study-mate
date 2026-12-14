@@ -113,10 +113,10 @@ void main() {
     // The speaker opens the sound picker; the choice is remembered.
     await tester.tap(find.byTooltip('Odak sesi'));
     await settle(2);
-    await tester.tap(find.text('Lo-fi ritimler'));
+    await tester.tap(find.text('Sakin piyano'));
     await settle(2);
-    expect(prefs.getString('focus.sound'), 'lofi');
-    Navigator.of(tester.element(find.text('Lo-fi ritimler'))).pop();
+    expect(prefs.getString('focus.sound'), 'piano');
+    Navigator.of(tester.element(find.text('Sakin piyano'))).pop();
     await settle(2);
 
     // Minimise to the world; a button brings focus mode back.

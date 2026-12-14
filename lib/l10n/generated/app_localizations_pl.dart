@@ -1180,9 +1180,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get soundFire => 'Kominek';
 
   @override
-  String get soundUnderwater => 'Pod wodą';
-
-  @override
   String get soundSpace => 'Kosmos';
 
   @override
@@ -1196,9 +1193,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get soundPiano => 'Spokojne pianino';
-
-  @override
-  String get soundLofi => 'Lo-fi';
 
   @override
   String get soundPad => 'Ambient';

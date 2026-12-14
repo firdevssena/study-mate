@@ -1177,9 +1177,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get soundFire => 'अलाव';
 
   @override
-  String get soundUnderwater => 'पानी के नीचे';
-
-  @override
   String get soundSpace => 'अंतरिक्ष';
 
   @override
@@ -1193,9 +1190,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get soundPiano => 'शांत पियानो';
-
-  @override
-  String get soundLofi => 'लो-फ़ाई बीट्स';
 
   @override
   String get soundPad => 'एम्बिएंट';

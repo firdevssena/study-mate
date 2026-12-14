@@ -1827,4 +1827,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Doorgaan als gast';
+
+  @override
+  String get faceMood => 'Gezichtsuitdrukking';
+
+  @override
+  String get moodSmile => 'Glimlach';
+
+  @override
+  String get moodGrin => 'Grijns';
+
+  @override
+  String get moodWink => 'Knipoog';
+
+  @override
+  String get moodSurprised => 'Verrast';
+
+  @override
+  String get moodSleepy => 'Slaperig';
+
+  @override
+  String get moodCalm => 'Kalm';
 }

@@ -1772,4 +1772,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'ゲストとして続ける';
+
+  @override
+  String get faceMood => '表情';
+
+  @override
+  String get moodSmile => 'にっこり';
+
+  @override
+  String get moodGrin => '大笑い';
+
+  @override
+  String get moodWink => 'ウインク';
+
+  @override
+  String get moodSurprised => 'びっくり';
+
+  @override
+  String get moodSleepy => 'ねむい';
+
+  @override
+  String get moodCalm => 'おだやか';
 }

@@ -1769,4 +1769,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get continueAsGuest => '以访客身份继续';
+
+  @override
+  String get faceMood => '表情';
+
+  @override
+  String get moodSmile => '微笑';
+
+  @override
+  String get moodGrin => '大笑';
+
+  @override
+  String get moodWink => '眨眼';
+
+  @override
+  String get moodSurprised => '惊讶';
+
+  @override
+  String get moodSleepy => '困倦';
+
+  @override
+  String get moodCalm => '平静';
 }

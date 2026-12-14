@@ -17,7 +17,14 @@ BASE = os.path.join(ROOT, 'assets/wardrobe')
 RAW = os.path.join(BASE, 'raw')
 SCALE = {'portrait': 0.5, 'cafe': 0.75, 'cabin': 0.75}
 
-meta = json.load(open(os.path.join(RAW, 'meta.json')))
+# Runs split with seats=a-b leave one meta file each; merge their seats.
+meta = {}
+for name in sorted(n for n in os.listdir(RAW) if n.startswith('meta') and n.endswith('.json')):
+    for scene, m in json.load(open(os.path.join(RAW, name))).items():
+        if scene not in meta:
+            meta[scene] = m
+        else:
+            meta[scene]['seats'] = [a or b for a, b in zip(meta[scene]['seats'], m['seats'])]
 count = 0
 for scene, m in meta.items():
     W, H = m['width'], m['height']

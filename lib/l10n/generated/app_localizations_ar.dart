@@ -1803,4 +1803,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'المتابعة كضيف';
+
+  @override
+  String get faceMood => 'تعبير الوجه';
+
+  @override
+  String get moodSmile => 'ابتسامة';
+
+  @override
+  String get moodGrin => 'ضحكة';
+
+  @override
+  String get moodWink => 'غمزة';
+
+  @override
+  String get moodSurprised => 'متفاجئ';
+
+  @override
+  String get moodSleepy => 'نعسان';
+
+  @override
+  String get moodCalm => 'هادئ';
 }

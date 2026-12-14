@@ -34,6 +34,13 @@ void main() {
     expect(Character.decode(odd.encode()), odd);
   });
 
+  test('a mood survives its code; codes from before moods smile', () {
+    const sleepy = Character(mood: Mood.sleepy);
+    expect(Character.decode(sleepy.encode())!.mood, Mood.sleepy);
+    expect(const Character().encode().length, 'cust2:'.length + 34);
+    expect(Character.decode(const Character().encode())!.mood, Mood.smile);
+  });
+
   test('layers stack body first, accessories last, with the right tints', () {
     const c = Character(
       hair: HairStyle.bun,
@@ -46,12 +53,13 @@ void main() {
       'top',
       'skin',
       'base',
-      'brows',
+      'expr_smile',
+      'brows_smile',
       'hair_bun',
       'face_beard',
       'head_cap',
     ]);
-    expect(c.layers()[6].$2, c.hairTint); // a beard matches the hair
+    expect(c.layers()[7].$2, c.hairTint); // a beard matches the hair
     final bald = const Character(hair: HairStyle.none).layers();
     expect(bald.any((l) => l.$1.startsWith('hair_')), isFalse);
   });
@@ -70,7 +78,7 @@ void main() {
         if (f != FaceItem.none) 'face_${f.name}',
       for (final o in Outfit.values)
         if (o != Outfit.none) 'outfit_${o.name}',
-      'brows',
+      for (final m in Mood.values) ...['expr_${m.name}', 'brows_${m.name}'],
     };
     for (final scene in ['portrait', 'cafe', 'cabin']) {
       final j =
@@ -85,7 +93,10 @@ void main() {
         if (scene == 'portrait') {
           expect(layers, containsAll(wanted));
         } else {
-          expect(layers, containsAll(['skin', 'hair_short', 'head_cap']));
+          expect(
+            layers,
+            containsAll(['skin', 'hair_short', 'head_cap', 'expr_smile']),
+          );
         }
         for (final l in (s['layers']! as Map).values) {
           expect(File((l as Map)['asset'] as String).existsSync(), isTrue);

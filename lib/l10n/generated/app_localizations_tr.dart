@@ -1815,4 +1815,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Misafir olarak devam et';
+
+  @override
+  String get faceMood => 'Yüz ifadesi';
+
+  @override
+  String get moodSmile => 'Gülümseme';
+
+  @override
+  String get moodGrin => 'Kahkaha';
+
+  @override
+  String get moodWink => 'Göz kırpma';
+
+  @override
+  String get moodSurprised => 'Şaşkın';
+
+  @override
+  String get moodSleepy => 'Uykulu';
+
+  @override
+  String get moodCalm => 'Sakin';
 }

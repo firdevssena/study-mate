@@ -47,6 +47,9 @@ enum FaceItem {
 
 enum Outfit { none, hoodie, collar, jacket, tie, scarf }
 
+/// The face: eyes, mouth and brows together.
+enum Mood { smile, grin, wink, surprised, sleepy, calm }
+
 abstract final class Swatches {
   static const skin = [
     Color(0xFFFBE3D0),
@@ -103,6 +106,7 @@ class Character {
     this.face = FaceItem.none,
     this.outfit = Outfit.none,
     this.accentColor = const Color(0xFFE06A60),
+    this.mood = Mood.smile,
   });
 
   /// From the old palette indices (codes saved before colours were free).
@@ -131,6 +135,7 @@ class Character {
   final HeadItem head;
   final FaceItem face;
   final Outfit outfit;
+  final Mood mood;
 
   static const prefix = 'cust:';
   static const prefix2 = 'cust2:';
@@ -145,6 +150,7 @@ class Character {
     FaceItem? face,
     Outfit? outfit,
     Color? accentColor,
+    Mood? mood,
   }) => Character(
     skinColor: skinColor ?? this.skinColor,
     hair: hair ?? this.hair,
@@ -155,12 +161,14 @@ class Character {
     face: face ?? this.face,
     outfit: outfit ?? this.outfit,
     accentColor: accentColor ?? this.accentColor,
+    mood: mood ?? this.mood,
   );
 
   static String _hex(Color c) =>
       (c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
 
-  /// `cust2:` + five RGB colours (6 hex digits each) + four style digits.
+  /// `cust2:` + five RGB colours (6 hex digits each) + four style digits,
+  /// and a fifth for the mood unless it is the usual smile (older codes).
   String encode() =>
       prefix2 +
       [skinColor, hairTint, topColor, legsColor, accentColor].map(_hex).join() +
@@ -169,12 +177,13 @@ class Character {
         head.index,
         face.index,
         outfit.index,
+        if (mood != Mood.smile) mood.index,
       ].map((n) => n.toRadixString(36)).join();
 
   static Character? decode(String s) {
     if (s.startsWith(prefix2)) {
       final body = s.substring(prefix2.length);
-      if (body.length != 34) return null;
+      if (body.length != 34 && body.length != 35) return null;
       final cs = <Color>[];
       for (var i = 0; i < 5; i++) {
         final v = int.tryParse(body.substring(i * 6, i * 6 + 6), radix: 16);
@@ -189,7 +198,8 @@ class Character {
           d[0] >= HairStyle.values.length ||
           d[1] >= HeadItem.values.length ||
           d[2] >= FaceItem.values.length ||
-          d[3] >= Outfit.values.length) {
+          d[3] >= Outfit.values.length ||
+          (d.length > 4 && d[4] >= Mood.values.length)) {
         return null;
       }
       return Character(
@@ -202,6 +212,7 @@ class Character {
         head: HeadItem.values[d[1]],
         face: FaceItem.values[d[2]],
         outfit: Outfit.values[d[3]],
+        mood: d.length > 4 ? Mood.values[d[4]] : Mood.smile,
       );
     }
     if (!s.startsWith(prefix) || s.length != prefix.length + 8) return null;
@@ -289,6 +300,7 @@ class Character {
       face: rnd.nextDouble() < 0.6 ? FaceItem.none : pick(FaceItem.values),
       outfit: rnd.nextDouble() < 0.5 ? Outfit.none : pick(Outfit.values),
       accentColor: pick(Swatches.accessory),
+      mood: pick(Mood.values),
     );
   }
 
@@ -306,7 +318,8 @@ class Character {
       ),
     ('skin', skinColor),
     ('base', null),
-    ('brows', hairTint),
+    ('expr_${mood.name}', null),
+    ('brows_${mood.name}', hairTint),
     if (hair != HairStyle.none) ('hair_${hair.name}', hairTint),
     if (face != FaceItem.none)
       (

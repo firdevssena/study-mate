@@ -532,5 +532,12 @@
   "signInWithGoogle": "Google ile giriş yap",
   "orGuest": "ya da hesapsız katıl",
   "guestNameHint": "Odada görünecek adın",
-  "continueAsGuest": "Misafir olarak devam et"
+  "continueAsGuest": "Misafir olarak devam et",
+  "faceMood": "Yüz ifadesi",
+  "moodSmile": "Gülümseme",
+  "moodGrin": "Kahkaha",
+  "moodWink": "Göz kırpma",
+  "moodSurprised": "Şaşkın",
+  "moodSleepy": "Uykulu",
+  "moodCalm": "Sakin"
 }

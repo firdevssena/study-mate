@@ -532,5 +532,12 @@
   "signInWithGoogle": "Google से साइन इन करें",
   "orGuest": "या बिना खाते के जुड़ें",
   "guestNameHint": "कमरे में आपका नाम",
-  "continueAsGuest": "मेहमान के रूप में जारी रखें"
+  "continueAsGuest": "मेहमान के रूप में जारी रखें",
+  "faceMood": "चेहरे का भाव",
+  "moodSmile": "मुस्कान",
+  "moodGrin": "हँसी",
+  "moodWink": "आँख मारना",
+  "moodSurprised": "हैरान",
+  "moodSleepy": "उनींदा",
+  "moodCalm": "शांत"
 }

@@ -532,5 +532,12 @@
   "signInWithGoogle": "تسجيل الدخول باستخدام Google",
   "orGuest": "أو انضم بدون حساب",
   "guestNameHint": "اسمك في الغرفة",
-  "continueAsGuest": "المتابعة كضيف"
+  "continueAsGuest": "المتابعة كضيف",
+  "faceMood": "تعبير الوجه",
+  "moodSmile": "ابتسامة",
+  "moodGrin": "ضحكة",
+  "moodWink": "غمزة",
+  "moodSurprised": "متفاجئ",
+  "moodSleepy": "نعسان",
+  "moodCalm": "هادئ"
 }

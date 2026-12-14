@@ -532,5 +532,12 @@
   "signInWithGoogle": "Logga in med Google",
   "orGuest": "eller gå med utan konto",
   "guestNameHint": "Ditt namn i rummet",
-  "continueAsGuest": "Fortsätt som gäst"
+  "continueAsGuest": "Fortsätt som gäst",
+  "faceMood": "Ansiktsuttryck",
+  "moodSmile": "Leende",
+  "moodGrin": "Flin",
+  "moodWink": "Blinkning",
+  "moodSurprised": "Förvånad",
+  "moodSleepy": "Sömnig",
+  "moodCalm": "Lugn"
 }

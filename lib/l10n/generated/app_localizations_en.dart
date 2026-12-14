@@ -1822,4 +1822,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Continue as guest';
+
+  @override
+  String get faceMood => 'Expression';
+
+  @override
+  String get moodSmile => 'Smile';
+
+  @override
+  String get moodGrin => 'Grin';
+
+  @override
+  String get moodWink => 'Wink';
+
+  @override
+  String get moodSurprised => 'Surprised';
+
+  @override
+  String get moodSleepy => 'Sleepy';
+
+  @override
+  String get moodCalm => 'Calm';
 }

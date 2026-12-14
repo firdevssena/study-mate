@@ -1822,4 +1822,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Продолжить как гость';
+
+  @override
+  String get faceMood => 'Выражение лица';
+
+  @override
+  String get moodSmile => 'Улыбка';
+
+  @override
+  String get moodGrin => 'Смех';
+
+  @override
+  String get moodWink => 'Подмигивание';
+
+  @override
+  String get moodSurprised => 'Удивление';
+
+  @override
+  String get moodSleepy => 'Сонный';
+
+  @override
+  String get moodCalm => 'Спокойный';
 }

@@ -532,5 +532,12 @@
   "signInWithGoogle": "Войти через Google",
   "orGuest": "или войти без аккаунта",
   "guestNameHint": "Твоё имя в комнате",
-  "continueAsGuest": "Продолжить как гость"
+  "continueAsGuest": "Продолжить как гость",
+  "faceMood": "Выражение лица",
+  "moodSmile": "Улыбка",
+  "moodGrin": "Смех",
+  "moodWink": "Подмигивание",
+  "moodSurprised": "Удивление",
+  "moodSleepy": "Сонный",
+  "moodCalm": "Спокойный"
 }

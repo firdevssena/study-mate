@@ -532,5 +532,12 @@
   "signInWithGoogle": "Entrar com Google",
   "orGuest": "ou participe sem conta",
   "guestNameHint": "Seu nome na sala",
-  "continueAsGuest": "Continuar como convidado"
+  "continueAsGuest": "Continuar como convidado",
+  "faceMood": "Expressão",
+  "moodSmile": "Sorriso",
+  "moodGrin": "Gargalhada",
+  "moodWink": "Piscadela",
+  "moodSurprised": "Surpreso",
+  "moodSleepy": "Sonolento",
+  "moodCalm": "Calmo"
 }

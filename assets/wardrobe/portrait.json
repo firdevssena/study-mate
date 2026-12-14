@@ -14,9 +14,9 @@
      "asset": "assets/wardrobe/portrait/0_base.png",
      "rect": [
       0.465,
-      0.32167,
+      0.36833,
       0.205,
-      0.11167
+      0.055
      ]
     },
     "skin": {
@@ -46,13 +46,112 @@
       0.135
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/portrait/0_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/portrait/0_expr_smile.png",
      "rect": [
       0.48667,
       0.28167,
       0.16667,
-      0.03333
+      0.15167
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/portrait/0_brows_smile.png",
+     "rect": [
+      0.48667,
+      0.28167,
+      0.16667,
+      0.15167
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/portrait/0_expr_grin.png",
+     "rect": [
+      0.48667,
+      0.275,
+      0.16667,
+      0.17667
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/portrait/0_brows_grin.png",
+     "rect": [
+      0.48667,
+      0.275,
+      0.16667,
+      0.17667
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/portrait/0_expr_wink.png",
+     "rect": [
+      0.48667,
+      0.28167,
+      0.16667,
+      0.15167
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/portrait/0_brows_wink.png",
+     "rect": [
+      0.48667,
+      0.28167,
+      0.16667,
+      0.15167
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/portrait/0_expr_surprised.png",
+     "rect": [
+      0.48667,
+      0.25833,
+      0.16667,
+      0.19167
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/portrait/0_brows_surprised.png",
+     "rect": [
+      0.48667,
+      0.25833,
+      0.16667,
+      0.19167
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/portrait/0_expr_sleepy.png",
+     "rect": [
+      0.48667,
+      0.28833,
+      0.16667,
+      0.145
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/portrait/0_brows_sleepy.png",
+     "rect": [
+      0.48667,
+      0.28833,
+      0.16667,
+      0.145
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/portrait/0_expr_calm.png",
+     "rect": [
+      0.48667,
+      0.28167,
+      0.16667,
+      0.15
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/portrait/0_brows_calm.png",
+     "rect": [
+      0.48667,
+      0.28167,
+      0.16667,
+      0.15
      ]
     },
     "hair_short": {

@@ -3325,6 +3325,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue as guest'**
   String get continueAsGuest;
+
+  /// No description provided for @faceMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Expression'**
+  String get faceMood;
+
+  /// No description provided for @moodSmile.
+  ///
+  /// In en, this message translates to:
+  /// **'Smile'**
+  String get moodSmile;
+
+  /// No description provided for @moodGrin.
+  ///
+  /// In en, this message translates to:
+  /// **'Grin'**
+  String get moodGrin;
+
+  /// No description provided for @moodWink.
+  ///
+  /// In en, this message translates to:
+  /// **'Wink'**
+  String get moodWink;
+
+  /// No description provided for @moodSurprised.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprised'**
+  String get moodSurprised;
+
+  /// No description provided for @moodSleepy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleepy'**
+  String get moodSleepy;
+
+  /// No description provided for @moodCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get moodCalm;
 }
 
 class _AppLocalizationsDelegate

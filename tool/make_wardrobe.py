@@ -7,7 +7,9 @@ Usage (Blender 4.x, background), after make_cafe.py and make_cabin.py:
     python3 tool/pack_wardrobe.py
 
 Layers (white ones are tinted in the app, the rest keep their colours):
-  base        eyes, mouth and shoes           fixed
+  base        cheeks and shoes                fixed
+  expr_<e>    eyes and mouth for a mood       fixed
+  brows_<e>   brows for that mood             hair colour
   skin        head, neck, hands               skin colour
   top, legs   clothes                         chosen colours
   hair_<s>    short, long, bun, curly, bob, ponytail     hair colour
@@ -38,6 +40,7 @@ HAIRS = ['short', 'long', 'bun', 'curly', 'bob', 'ponytail', 'spiky', 'braids', 
 HEADS = ['cap', 'beanie', 'headphones', 'bow', 'beret', 'bandana', 'flower', 'crown']
 FACES = ['glasses', 'sunglasses', 'beard', 'round', 'mustache', 'earrings', 'freckles']
 OUTFITS = ['hoodie', 'collar', 'jacket', 'tie', 'scarf']
+EXPRESSIONS = ['smile', 'grin', 'wink', 'surprised', 'sleepy', 'calm']
 
 
 def white():
@@ -69,23 +72,68 @@ def person_parts(x, y, f, table=True):
     hz = hip + 0.36
     add('skin', box((0.035, 0.035, 0.04), (x, y + f * 0.01, hz - 0.11), w, 0.01))
     add('skin', box((0.17, 0.16, 0.17), (x, y + f * 0.03, hz), w, 0.045, rot=(f * 10, 0, 0)))
-    eye = mat('eye', '2B2B33')
-    for dx in (-0.035, 0.035):
-        add('base', ball(0.012, (x + dx, y + f * 0.115, hz + 0.01), eye))
-    # A gentle smile: a short middle with both corners curving up.
-    mouth = mat('mouth', 'A8564A')
-    add('base', box((0.02, 0.008, 0.008), (x, y + f * 0.113, hz - 0.04), mouth, 0.003))
-    for dx in (-1, 1):
-        add('base', box((0.016, 0.008, 0.008), (x + dx * 0.0155, y + f * 0.113, hz - 0.0365), mouth, 0.003,
-                        rot=(0, -dx * 28, 0)))
-    # A softer, more lifelike face: nose, ears, cheeks and brows.
+    # Eyes, mouth and brows come from expression() as their own layers.
+    # A softer, more lifelike face: nose, ears and cheeks.
     add('skin', box((0.026, 0.022, 0.034), (x, y + f * 0.118, hz - 0.008), w, 0.01))
     for dx in (-1, 1):
         add('skin', box((0.022, 0.04, 0.05), (x + dx * 0.092, y + f * 0.03, hz), w, 0.01))
         add('base', ball(0.012, (x + dx * 0.055, y + f * 0.112, hz - 0.022), mat('cheek', 'E89A8C')))
-        add('brows', box((0.036, 0.008, 0.009), (x + dx * 0.036, y + f * 0.116, hz + 0.042), w, 0.003,
-                         rot=(0, dx * 7, 0)))  # inner ends low would look cross
+    del parts['brows']
     return parts, hz
+
+
+def expression(kind, x, y, f, hz):
+    """Eyes and mouth (fixed colours), and brows (hair colour), for a mood."""
+    eye, mouth, w = mat('eye', '2B2B33'), mat('mouth', 'A8564A'), white()
+    ey, my = y + f * 0.115, y + f * 0.113
+    face, brows = [], []
+
+    def open_eye(dx, r=0.012):
+        face.append(ball(r, (x + dx, ey, hz + 0.01), eye))
+
+    def happy_eye(dx):  # a little upside-down V
+        for s in (-1, 1):
+            face.append(box((0.017, 0.008, 0.006), (x + dx + s * 0.0065, ey, hz + 0.012), eye, 0.002,
+                            rot=(0, s * 35, 0)))
+
+    def shut_eye(dx):  # a flat, sleepy line
+        face.append(box((0.026, 0.008, 0.006), (x + dx, ey, hz + 0.006), eye, 0.002))
+
+    def smile(wide=1.0):
+        face.append(box((0.02 * wide, 0.008, 0.008), (x, my, hz - 0.04), mouth, 0.003))
+        for s in (-1, 1):
+            face.append(box((0.016, 0.008, 0.008), (x + s * (0.0155 * wide), my, hz - 0.0365), mouth, 0.003,
+                            rot=(0, -s * 28, 0)))
+
+    def brow(dz=0.0, tilt=7):
+        for s in (-1, 1):
+            brows.append(box((0.036, 0.008, 0.009), (x + s * 0.036, y + f * 0.116, hz + 0.042 + dz), w, 0.003,
+                             rot=(0, s * tilt, 0)))
+
+    if kind == 'smile':
+        open_eye(-0.035), open_eye(0.035), smile(), brow()
+    elif kind == 'grin':
+        happy_eye(-0.035), happy_eye(0.035)
+        face.append(box((0.05, 0.008, 0.024), (x, my, hz - 0.042), mat('mouthIn', '6E2A2A'), 0.008))
+        face.append(box((0.04, 0.009, 0.007), (x, my + f * 0.001, hz - 0.034), mat('teeth', 'F6F2EC'), 0.002))
+        brow(0.004)
+    elif kind == 'wink':
+        open_eye(-0.035), happy_eye(0.035), smile(), brow()
+    elif kind == 'surprised':
+        open_eye(-0.035, 0.014), open_eye(0.035, 0.014)
+        o = cyl(0.012, 0.008, (x, my, hz - 0.042), mat('mouthIn', '6E2A2A'))
+        o.rotation_euler.x = math.radians(90)
+        face.append(o)
+        brow(0.014, 0)
+    elif kind == 'sleepy':
+        shut_eye(-0.035), shut_eye(0.035)
+        face.append(box((0.022, 0.008, 0.007), (x, my, hz - 0.04), mouth, 0.003))
+        brow(-0.004, 3)
+    elif kind == 'calm':
+        open_eye(-0.035), open_eye(0.035)
+        face.append(box((0.03, 0.008, 0.007), (x, my, hz - 0.039), mouth, 0.003))
+        brow()
+    return face, brows
 
 
 def hair(style, x, y, f, hz):
@@ -288,6 +336,12 @@ def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=(), desk=None):
 
     for g, objs in parts.items():
         shoot(g, set(objs))
+    for k in EXPRESSIONS:
+        face, brows = expression(k, x, y, f, hz)
+        shoot(f'expr_{k}', set(face), face)
+        shoot(f'brows_{k}', set(brows), brows)
+        for o in face + brows:
+            bpy.data.objects.remove(o, do_unlink=True)
     for group, kinds, make in (('hair', HAIRS, hair), ('head', HEADS, head_acc), ('face', FACES, face_acc),
                                ('outfit', OUTFITS, outfit)):
         for k in kinds:
@@ -308,6 +362,15 @@ def render_seat(s, cam, scenery, key, x, y, f, table=True, desks=(), desk=None):
     return {'head': [round(head.x, 4), round(1 - head.y, 4)], 'layers': layers}
 
 
+def _wanted(i):
+    """`seats=a-b` renders only seats a..b-1 (to split a long run)."""
+    for a in sys.argv:
+        if a.startswith('seats='):
+            lo, hi = map(int, a[6:].split('-'))
+            return lo <= i < hi
+    return True
+
+
 def meshes(s):
     return [o for o in s.objects if o.type in ('MESH', 'FONT')]
 
@@ -324,7 +387,7 @@ def do_cafe():
     for (x, y, f) in cafe.SEATS:
         cafe.chair(x, y, f)
     scenery = meshes(s)
-    seats = [render_seat(s, cam, scenery, f'cafe{i}', x, y, f, desks=cafe.DESKS)
+    seats = [render_seat(s, cam, scenery, f'cafe{i}', x, y, f, desks=cafe.DESKS) if _wanted(i) else None
              for i, (x, y, f) in enumerate(cafe.SEATS)]
     # Back to front: farther from the camera (larger y - x) first.
     order = sorted(range(len(cafe.SEATS)), key=lambda i: -(cafe.SEATS[i][1] - cafe.SEATS[i][0]))
@@ -340,7 +403,7 @@ def do_cabin():
     for p in cabin.windows:
         p.is_holdout = True
     seats = [render_seat(s, cam, scenery, f'cabin{i}', x, y, -1, desks=cafe.DESKS,
-                         desk=lambda k, x=x, y=y: cabin.desk(k, x, y))
+                         desk=lambda k, x=x, y=y: cabin.desk(k, x, y)) if _wanted(i) else None
              for i, (x, y) in enumerate(cabin.SEATS)]
     order = sorted(range(len(cabin.SEATS)), key=lambda i: (-cabin.SEATS[i][1], cabin.SEATS[i][0]))
     out = {'width': cafe.W, 'height': cafe.H, 'seats': seats, 'order': order}
@@ -380,7 +443,8 @@ def main():
             meta['cafe'] = do_cafe()
         if 'portrait-only' not in sys.argv:
             meta['cabin'] = do_cabin()
-    with open(os.path.join(OUT, 'raw', 'meta.json'), 'w') as fh:
+    part = next((a[6:] for a in sys.argv if a.startswith('seats=')), '')
+    with open(os.path.join(OUT, 'raw', f'meta{part}.json'), 'w') as fh:
         json.dump(meta, fh, indent=1)
     print('WARDROBE DONE')
 

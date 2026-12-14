@@ -105,6 +105,16 @@ class _CharacterScreenState extends ConsumerState<CharacterScreen> {
                 children: [
                   _Pane([
                     _Section(
+                      l.faceMood,
+                      _Options<Mood>(
+                        values: Mood.values,
+                        selected: c.mood,
+                        label: (v) => _moodName(l, v),
+                        preview: (v) => c.copyWith(mood: v),
+                        onSelected: (v) => set(c.copyWith(mood: v)),
+                      ),
+                    ),
+                    _Section(
                       l.skinTone,
                       _Swatches(
                         colors: Swatches.skin,
@@ -215,6 +225,15 @@ class _CharacterScreenState extends ConsumerState<CharacterScreen> {
     HairStyle.mohawk => l.hairMohawk,
     HairStyle.wavy => l.hairWavy,
     HairStyle.none => l.hairNone,
+  };
+
+  static String _moodName(AppLocalizations l, Mood v) => switch (v) {
+    Mood.smile => l.moodSmile,
+    Mood.grin => l.moodGrin,
+    Mood.wink => l.moodWink,
+    Mood.surprised => l.moodSurprised,
+    Mood.sleepy => l.moodSleepy,
+    Mood.calm => l.moodCalm,
   };
 
   static String _headName(AppLocalizations l, HeadItem v) => switch (v) {

@@ -532,5 +532,12 @@
   "signInWithGoogle": "Masuk dengan Google",
   "orGuest": "atau gabung tanpa akun",
   "guestNameHint": "Namamu di ruangan",
-  "continueAsGuest": "Lanjut sebagai tamu"
+  "continueAsGuest": "Lanjut sebagai tamu",
+  "faceMood": "Ekspresi",
+  "moodSmile": "Senyum",
+  "moodGrin": "Tertawa",
+  "moodWink": "Kedip",
+  "moodSurprised": "Terkejut",
+  "moodSleepy": "Mengantuk",
+  "moodCalm": "Tenang"
 }

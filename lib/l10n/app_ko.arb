@@ -532,5 +532,12 @@
   "signInWithGoogle": "Google로 로그인",
   "orGuest": "또는 계정 없이 참여",
   "guestNameHint": "방에서 보일 이름",
-  "continueAsGuest": "게스트로 계속하기"
+  "continueAsGuest": "게스트로 계속하기",
+  "faceMood": "표정",
+  "moodSmile": "미소",
+  "moodGrin": "함박웃음",
+  "moodWink": "윙크",
+  "moodSurprised": "깜짝",
+  "moodSleepy": "졸림",
+  "moodCalm": "차분함"
 }

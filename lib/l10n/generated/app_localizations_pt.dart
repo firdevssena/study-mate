@@ -1826,4 +1826,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Continuar como convidado';
+
+  @override
+  String get faceMood => 'Expressão';
+
+  @override
+  String get moodSmile => 'Sorriso';
+
+  @override
+  String get moodGrin => 'Gargalhada';
+
+  @override
+  String get moodWink => 'Piscadela';
+
+  @override
+  String get moodSurprised => 'Surpreso';
+
+  @override
+  String get moodSleepy => 'Sonolento';
+
+  @override
+  String get moodCalm => 'Calmo';
 }

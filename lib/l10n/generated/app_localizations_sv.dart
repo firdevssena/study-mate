@@ -1814,4 +1814,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Fortsätt som gäst';
+
+  @override
+  String get faceMood => 'Ansiktsuttryck';
+
+  @override
+  String get moodSmile => 'Leende';
+
+  @override
+  String get moodGrin => 'Flin';
+
+  @override
+  String get moodWink => 'Blinkning';
+
+  @override
+  String get moodSurprised => 'Förvånad';
+
+  @override
+  String get moodSleepy => 'Sömnig';
+
+  @override
+  String get moodCalm => 'Lugn';
 }

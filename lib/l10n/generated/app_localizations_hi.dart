@@ -1812,4 +1812,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'मेहमान के रूप में जारी रखें';
+
+  @override
+  String get faceMood => 'चेहरे का भाव';
+
+  @override
+  String get moodSmile => 'मुस्कान';
+
+  @override
+  String get moodGrin => 'हँसी';
+
+  @override
+  String get moodWink => 'आँख मारना';
+
+  @override
+  String get moodSurprised => 'हैरान';
+
+  @override
+  String get moodSleepy => 'उनींदा';
+
+  @override
+  String get moodCalm => 'शांत';
 }

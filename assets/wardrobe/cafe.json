@@ -27,9 +27,9 @@
      "asset": "assets/wardrobe/cafe/0_base.png",
      "rect": [
       0.52706,
-      0.47849,
+      0.48387,
       0.00765,
-      0.08468
+      0.0793
      ]
     },
     "skin": {
@@ -59,13 +59,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/0_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/0_expr_smile.png",
      "rect": [
       0.53,
       0.47446,
       0.00353,
-      0.00403
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/0_brows_smile.png",
+     "rect": [
+      0.53,
+      0.47446,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/0_expr_grin.png",
+     "rect": [
+      0.52588,
+      0.4711,
+      0.00765,
+      0.01075
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/0_brows_grin.png",
+     "rect": [
+      0.52588,
+      0.4711,
+      0.00765,
+      0.01075
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/0_expr_wink.png",
+     "rect": [
+      0.53,
+      0.47446,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/0_brows_wink.png",
+     "rect": [
+      0.53,
+      0.47446,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/0_expr_surprised.png",
+     "rect": [
+      0.52235,
+      0.46841,
+      0.01118,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/0_brows_surprised.png",
+     "rect": [
+      0.52235,
+      0.46841,
+      0.01118,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/0_expr_sleepy.png",
+     "rect": [
+      0.53059,
+      0.47581,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/0_brows_sleepy.png",
+     "rect": [
+      0.53059,
+      0.47581,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/0_expr_calm.png",
+     "rect": [
+      0.53,
+      0.47446,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/0_brows_calm.png",
+     "rect": [
+      0.53,
+      0.47446,
+      0.00353,
+      0.00739
      ]
     },
     "hair_short": {
@@ -242,19 +341,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/0_face_glasses.png",
      "rect": [
-      0.53176,
-      0.47715,
-      0.00353,
-      0.00874
+      0.53059,
+      0.47581,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/0_face_sunglasses.png",
      "rect": [
-      0.53118,
-      0.47715,
-      0.00412,
-      0.00874
+      0.53059,
+      0.47581,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -270,9 +369,9 @@
      "asset": "assets/wardrobe/cafe/0_face_round.png",
      "rect": [
       0.53118,
-      0.47715,
+      0.47581,
       0.00412,
-      0.00739
+      0.00874
      ]
     },
     "face_earrings": {
@@ -386,9 +485,9 @@
      "asset": "assets/wardrobe/cafe/1_base.png",
      "rect": [
       0.56941,
-      0.5047,
+      0.50941,
       0.00765,
-      0.08468
+      0.07997
      ]
     },
     "skin": {
@@ -418,13 +517,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/1_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/1_expr_smile.png",
      "rect": [
       0.57235,
       0.5,
       0.00353,
-      0.0047
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/1_brows_smile.png",
+     "rect": [
+      0.57235,
+      0.5,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/1_expr_grin.png",
+     "rect": [
+      0.56765,
+      0.49664,
+      0.00824,
+      0.01075
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/1_brows_grin.png",
+     "rect": [
+      0.56765,
+      0.49664,
+      0.00824,
+      0.01075
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/1_expr_wink.png",
+     "rect": [
+      0.57235,
+      0.5,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/1_brows_wink.png",
+     "rect": [
+      0.57235,
+      0.5,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/1_expr_surprised.png",
+     "rect": [
+      0.56471,
+      0.49395,
+      0.01118,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/1_brows_surprised.png",
+     "rect": [
+      0.56471,
+      0.49395,
+      0.01118,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/1_expr_sleepy.png",
+     "rect": [
+      0.57294,
+      0.50134,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/1_brows_sleepy.png",
+     "rect": [
+      0.57294,
+      0.50134,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/1_expr_calm.png",
+     "rect": [
+      0.57235,
+      0.5,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/1_brows_calm.png",
+     "rect": [
+      0.57235,
+      0.5,
+      0.00353,
+      0.00739
      ]
     },
     "hair_short": {
@@ -601,19 +799,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/1_face_glasses.png",
      "rect": [
-      0.57412,
-      0.50269,
-      0.00412,
-      0.00874
+      0.57353,
+      0.50134,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/1_face_sunglasses.png",
      "rect": [
-      0.57412,
-      0.50269,
-      0.00412,
-      0.00874
+      0.57353,
+      0.50134,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -628,10 +826,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/1_face_round.png",
      "rect": [
-      0.57412,
-      0.50269,
-      0.00353,
-      0.00739
+      0.57353,
+      0.50134,
+      0.00412,
+      0.00874
      ]
     },
     "face_earrings": {
@@ -745,9 +943,9 @@
      "asset": "assets/wardrobe/cafe/2_base.png",
      "rect": [
       0.61235,
-      0.53024,
+      0.53495,
       0.02118,
-      0.09005
+      0.08535
      ]
     },
     "skin": {
@@ -777,13 +975,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/2_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/2_expr_smile.png",
      "rect": [
       0.61471,
       0.52554,
       0.00412,
-      0.0047
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/2_brows_smile.png",
+     "rect": [
+      0.61471,
+      0.52554,
+      0.00412,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/2_expr_grin.png",
+     "rect": [
+      0.61,
+      0.52218,
+      0.00824,
+      0.01142
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/2_brows_grin.png",
+     "rect": [
+      0.61,
+      0.52218,
+      0.00824,
+      0.01142
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/2_expr_wink.png",
+     "rect": [
+      0.61471,
+      0.52554,
+      0.00412,
+      0.00806
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/2_brows_wink.png",
+     "rect": [
+      0.61471,
+      0.52554,
+      0.00412,
+      0.00806
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/2_expr_surprised.png",
+     "rect": [
+      0.60706,
+      0.51949,
+      0.01176,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/2_brows_surprised.png",
+     "rect": [
+      0.60706,
+      0.51949,
+      0.01176,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/2_expr_sleepy.png",
+     "rect": [
+      0.61588,
+      0.52688,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/2_brows_sleepy.png",
+     "rect": [
+      0.61588,
+      0.52688,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/2_expr_calm.png",
+     "rect": [
+      0.61471,
+      0.52554,
+      0.00412,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/2_brows_calm.png",
+     "rect": [
+      0.61471,
+      0.52554,
+      0.00412,
+      0.00739
      ]
     },
     "hair_short": {
@@ -960,19 +1257,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/2_face_glasses.png",
      "rect": [
-      0.61647,
-      0.52823,
-      0.00412,
-      0.00874
+      0.61588,
+      0.52688,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/2_face_sunglasses.png",
      "rect": [
-      0.61647,
-      0.52823,
-      0.00412,
-      0.00874
+      0.61588,
+      0.52688,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -987,10 +1284,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/2_face_round.png",
      "rect": [
-      0.61647,
-      0.52823,
-      0.00353,
-      0.00739
+      0.61588,
+      0.52755,
+      0.00412,
+      0.00806
      ]
     },
     "face_earrings": {
@@ -1104,9 +1401,9 @@
      "asset": "assets/wardrobe/cafe/3_base.png",
      "rect": [
       0.58765,
-      0.43347,
+      0.43616,
       0.01471,
-      0.01411
+      0.01142
      ]
     },
     "skin": {
@@ -1136,13 +1433,112 @@
       0.00739
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/3_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/3_expr_smile.png",
      "rect": [
       0.58882,
       0.43011,
       0.01176,
-      0.00806
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/3_brows_smile.png",
+     "rect": [
+      0.58882,
+      0.43011,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/3_expr_grin.png",
+     "rect": [
+      0.58882,
+      0.42944,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/3_brows_grin.png",
+     "rect": [
+      0.58882,
+      0.42944,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/3_expr_wink.png",
+     "rect": [
+      0.58882,
+      0.43011,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/3_brows_wink.png",
+     "rect": [
+      0.58882,
+      0.43011,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/3_expr_surprised.png",
+     "rect": [
+      0.58882,
+      0.42809,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/3_brows_surprised.png",
+     "rect": [
+      0.58882,
+      0.42809,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/3_expr_sleepy.png",
+     "rect": [
+      0.58882,
+      0.43078,
+      0.01176,
+      0.01478
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/3_brows_sleepy.png",
+     "rect": [
+      0.58882,
+      0.43078,
+      0.01176,
+      0.01478
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/3_expr_calm.png",
+     "rect": [
+      0.58882,
+      0.43011,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/3_brows_calm.png",
+     "rect": [
+      0.58882,
+      0.43011,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {
@@ -1472,9 +1868,9 @@
      "asset": "assets/wardrobe/cafe/4_base.png",
      "rect": [
       0.63,
-      0.45901,
+      0.46237,
       0.01471,
-      0.01411
+      0.01075
      ]
     },
     "skin": {
@@ -1504,13 +1900,112 @@
       0.00739
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/4_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/4_expr_smile.png",
      "rect": [
       0.63118,
       0.45632,
       0.01176,
-      0.00739
+      0.01546
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/4_brows_smile.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/4_expr_grin.png",
+     "rect": [
+      0.63176,
+      0.45699,
+      0.01118,
+      0.0168
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/4_brows_grin.png",
+     "rect": [
+      0.63176,
+      0.45699,
+      0.01118,
+      0.0168
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/4_expr_wink.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/4_brows_wink.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/4_expr_surprised.png",
+     "rect": [
+      0.63176,
+      0.45766,
+      0.01118,
+      0.01478
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/4_brows_surprised.png",
+     "rect": [
+      0.63176,
+      0.45766,
+      0.01118,
+      0.01478
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/4_expr_sleepy.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/4_brows_sleepy.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/4_expr_calm.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/4_brows_calm.png",
+     "rect": [
+      0.63118,
+      0.45632,
+      0.01176,
+      0.01546
      ]
     },
     "hair_short": {
@@ -1840,9 +2335,9 @@
      "asset": "assets/wardrobe/cafe/5_base.png",
      "rect": [
       0.65882,
-      0.48522,
+      0.4879,
       0.02824,
-      0.10417
+      0.10148
      ]
     },
     "skin": {
@@ -1872,13 +2367,112 @@
       0.04973
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/5_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/5_expr_smile.png",
      "rect": [
       0.67353,
       0.48118,
       0.01176,
-      0.00874
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/5_brows_smile.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/5_expr_grin.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01815
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/5_brows_grin.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01815
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/5_expr_wink.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/5_brows_wink.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/5_expr_surprised.png",
+     "rect": [
+      0.67353,
+      0.47917,
+      0.01176,
+      0.01949
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/5_brows_surprised.png",
+     "rect": [
+      0.67353,
+      0.47917,
+      0.01176,
+      0.01949
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/5_expr_sleepy.png",
+     "rect": [
+      0.67353,
+      0.48185,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/5_brows_sleepy.png",
+     "rect": [
+      0.67353,
+      0.48185,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/5_expr_calm.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/5_brows_calm.png",
+     "rect": [
+      0.67353,
+      0.48118,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {
@@ -2208,9 +2802,9 @@
      "asset": "assets/wardrobe/cafe/6_base.png",
      "rect": [
       0.26588,
-      0.53763,
+      0.54234,
       0.00706,
-      0.08401
+      0.0793
      ]
     },
     "skin": {
@@ -2240,13 +2834,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/6_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/6_expr_smile.png",
      "rect": [
       0.26824,
       0.53293,
       0.00412,
-      0.00403
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/6_brows_smile.png",
+     "rect": [
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/6_expr_grin.png",
+     "rect": [
+      0.26353,
+      0.52957,
+      0.00882,
+      0.01075
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/6_brows_grin.png",
+     "rect": [
+      0.26353,
+      0.52957,
+      0.00882,
+      0.01075
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/6_expr_wink.png",
+     "rect": [
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00739
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/6_brows_wink.png",
+     "rect": [
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00739
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/6_expr_surprised.png",
+     "rect": [
+      0.26059,
+      0.52688,
+      0.01176,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/6_brows_surprised.png",
+     "rect": [
+      0.26059,
+      0.52688,
+      0.01176,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/6_expr_sleepy.png",
+     "rect": [
+      0.26941,
+      0.53427,
+      0.00235,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/6_brows_sleepy.png",
+     "rect": [
+      0.26941,
+      0.53427,
+      0.00235,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/6_expr_calm.png",
+     "rect": [
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/6_brows_calm.png",
+     "rect": [
+      0.26824,
+      0.53293,
+      0.00412,
+      0.00739
      ]
     },
     "hair_short": {
@@ -2423,19 +3116,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/6_face_glasses.png",
      "rect": [
-      0.27,
-      0.53562,
-      0.00412,
-      0.00874
+      0.26941,
+      0.53427,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/6_face_sunglasses.png",
      "rect": [
-      0.27,
-      0.53562,
-      0.00412,
-      0.00874
+      0.26941,
+      0.53427,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -2450,10 +3143,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/6_face_round.png",
      "rect": [
-      0.27,
-      0.53562,
-      0.00353,
-      0.00739
+      0.26941,
+      0.53427,
+      0.00412,
+      0.00874
      ]
     },
     "face_earrings": {
@@ -2567,9 +3260,9 @@
      "asset": "assets/wardrobe/cafe/7_base.png",
      "rect": [
       0.30824,
-      0.56317,
+      0.56788,
       0.02118,
-      0.09005
+      0.08535
      ]
     },
     "skin": {
@@ -2599,13 +3292,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/7_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/7_expr_smile.png",
      "rect": [
       0.31059,
       0.55847,
       0.00412,
-      0.0047
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/7_brows_smile.png",
+     "rect": [
+      0.31059,
+      0.55847,
+      0.00412,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/7_expr_grin.png",
+     "rect": [
+      0.30588,
+      0.55511,
+      0.00882,
+      0.01142
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/7_brows_grin.png",
+     "rect": [
+      0.30588,
+      0.55511,
+      0.00882,
+      0.01142
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/7_expr_wink.png",
+     "rect": [
+      0.31059,
+      0.55847,
+      0.00412,
+      0.00806
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/7_brows_wink.png",
+     "rect": [
+      0.31059,
+      0.55847,
+      0.00412,
+      0.00806
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/7_expr_surprised.png",
+     "rect": [
+      0.30294,
+      0.55242,
+      0.01176,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/7_brows_surprised.png",
+     "rect": [
+      0.30294,
+      0.55242,
+      0.01176,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/7_expr_sleepy.png",
+     "rect": [
+      0.31176,
+      0.55981,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/7_brows_sleepy.png",
+     "rect": [
+      0.31176,
+      0.55981,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/7_expr_calm.png",
+     "rect": [
+      0.31059,
+      0.55847,
+      0.00412,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/7_brows_calm.png",
+     "rect": [
+      0.31059,
+      0.55847,
+      0.00412,
+      0.00739
      ]
     },
     "hair_short": {
@@ -2782,19 +3574,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/7_face_glasses.png",
      "rect": [
-      0.31235,
-      0.56116,
-      0.00412,
-      0.00874
+      0.31176,
+      0.55981,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/7_face_sunglasses.png",
      "rect": [
-      0.31235,
-      0.56116,
-      0.00412,
-      0.00874
+      0.31176,
+      0.55981,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -2809,10 +3601,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/7_face_round.png",
      "rect": [
-      0.31235,
-      0.56116,
-      0.00353,
-      0.00739
+      0.31176,
+      0.55981,
+      0.00412,
+      0.00874
      ]
     },
     "face_earrings": {
@@ -2926,9 +3718,9 @@
      "asset": "assets/wardrobe/cafe/8_base.png",
      "rect": [
       0.32588,
-      0.49194,
+      0.4953,
       0.01471,
-      0.01411
+      0.01075
      ]
     },
     "skin": {
@@ -2958,13 +3750,112 @@
       0.00739
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/8_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/8_expr_smile.png",
      "rect": [
       0.32706,
       0.48858,
       0.01176,
-      0.00806
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/8_brows_smile.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/8_expr_grin.png",
+     "rect": [
+      0.32706,
+      0.4879,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/8_brows_grin.png",
+     "rect": [
+      0.32706,
+      0.4879,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/8_expr_wink.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/8_brows_wink.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/8_expr_surprised.png",
+     "rect": [
+      0.32706,
+      0.48656,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/8_brows_surprised.png",
+     "rect": [
+      0.32706,
+      0.48656,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/8_expr_sleepy.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/8_brows_sleepy.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/8_expr_calm.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/8_brows_calm.png",
+     "rect": [
+      0.32706,
+      0.48858,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {
@@ -3294,9 +4185,9 @@
      "asset": "assets/wardrobe/cafe/9_base.png",
      "rect": [
       0.35471,
-      0.51815,
+      0.52083,
       0.02824,
-      0.10349
+      0.10081
      ]
     },
     "skin": {
@@ -3326,13 +4217,112 @@
       0.04906
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/9_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/9_expr_smile.png",
      "rect": [
       0.36941,
       0.51411,
       0.01176,
-      0.00806
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/9_brows_smile.png",
+     "rect": [
+      0.36941,
+      0.51411,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/9_expr_grin.png",
+     "rect": [
+      0.36941,
+      0.51344,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/9_brows_grin.png",
+     "rect": [
+      0.36941,
+      0.51344,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/9_expr_wink.png",
+     "rect": [
+      0.36941,
+      0.51411,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/9_brows_wink.png",
+     "rect": [
+      0.36941,
+      0.51411,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/9_expr_surprised.png",
+     "rect": [
+      0.36941,
+      0.5121,
+      0.01176,
+      0.01949
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/9_brows_surprised.png",
+     "rect": [
+      0.36941,
+      0.5121,
+      0.01176,
+      0.01949
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/9_expr_sleepy.png",
+     "rect": [
+      0.36941,
+      0.51478,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/9_brows_sleepy.png",
+     "rect": [
+      0.36941,
+      0.51478,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/9_expr_calm.png",
+     "rect": [
+      0.36941,
+      0.51411,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/9_brows_calm.png",
+     "rect": [
+      0.36941,
+      0.51411,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {
@@ -3662,9 +4652,9 @@
      "asset": "assets/wardrobe/cafe/10_base.png",
      "rect": [
       0.45882,
-      0.65457,
+      0.65927,
       0.00765,
-      0.08468
+      0.07997
      ]
     },
     "skin": {
@@ -3694,13 +4684,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/10_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/10_expr_smile.png",
      "rect": [
       0.46176,
       0.64987,
       0.00353,
-      0.00403
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/10_brows_smile.png",
+     "rect": [
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/10_expr_grin.png",
+     "rect": [
+      0.45706,
+      0.64651,
+      0.00824,
+      0.01075
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/10_brows_grin.png",
+     "rect": [
+      0.45706,
+      0.64651,
+      0.00824,
+      0.01075
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/10_expr_wink.png",
+     "rect": [
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/10_brows_wink.png",
+     "rect": [
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/10_expr_surprised.png",
+     "rect": [
+      0.45353,
+      0.64382,
+      0.01176,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/10_brows_surprised.png",
+     "rect": [
+      0.45353,
+      0.64382,
+      0.01176,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/10_expr_sleepy.png",
+     "rect": [
+      0.46235,
+      0.65121,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/10_brows_sleepy.png",
+     "rect": [
+      0.46235,
+      0.65121,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/10_expr_calm.png",
+     "rect": [
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/10_brows_calm.png",
+     "rect": [
+      0.46176,
+      0.64987,
+      0.00353,
+      0.00739
      ]
     },
     "hair_short": {
@@ -3877,19 +4966,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/10_face_glasses.png",
      "rect": [
-      0.46294,
-      0.65255,
-      0.00412,
-      0.00874
+      0.46235,
+      0.65121,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/10_face_sunglasses.png",
      "rect": [
-      0.46294,
-      0.65255,
-      0.00412,
-      0.00874
+      0.46235,
+      0.65121,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -3904,10 +4993,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/10_face_round.png",
      "rect": [
-      0.46294,
-      0.65255,
-      0.00412,
-      0.00739
+      0.46235,
+      0.65121,
+      0.00471,
+      0.00874
      ]
     },
     "face_earrings": {
@@ -4021,9 +5110,9 @@
      "asset": "assets/wardrobe/cafe/11_base.png",
      "rect": [
       0.50118,
-      0.68011,
+      0.68481,
       0.02176,
-      0.09005
+      0.08535
      ]
     },
     "skin": {
@@ -4053,13 +5142,112 @@
       0.04637
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/11_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/11_expr_smile.png",
      "rect": [
       0.50412,
       0.6754,
       0.00353,
-      0.0047
+      0.00739
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/11_brows_smile.png",
+     "rect": [
+      0.50412,
+      0.6754,
+      0.00353,
+      0.00739
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/11_expr_grin.png",
+     "rect": [
+      0.49941,
+      0.67204,
+      0.00824,
+      0.01142
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/11_brows_grin.png",
+     "rect": [
+      0.49941,
+      0.67204,
+      0.00824,
+      0.01142
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/11_expr_wink.png",
+     "rect": [
+      0.50412,
+      0.6754,
+      0.00353,
+      0.00806
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/11_brows_wink.png",
+     "rect": [
+      0.50412,
+      0.6754,
+      0.00353,
+      0.00806
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/11_expr_surprised.png",
+     "rect": [
+      0.49647,
+      0.66935,
+      0.01118,
+      0.01411
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/11_brows_surprised.png",
+     "rect": [
+      0.49647,
+      0.66935,
+      0.01118,
+      0.01411
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/11_expr_sleepy.png",
+     "rect": [
+      0.50471,
+      0.67675,
+      0.00294,
+      0.00672
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/11_brows_sleepy.png",
+     "rect": [
+      0.50471,
+      0.67675,
+      0.00294,
+      0.00672
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/11_expr_calm.png",
+     "rect": [
+      0.50412,
+      0.6754,
+      0.00353,
+      0.00739
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/11_brows_calm.png",
+     "rect": [
+      0.50412,
+      0.6754,
+      0.00353,
+      0.00739
      ]
     },
     "hair_short": {
@@ -4236,19 +5424,19 @@
     "face_glasses": {
      "asset": "assets/wardrobe/cafe/11_face_glasses.png",
      "rect": [
-      0.50529,
-      0.67809,
-      0.00412,
-      0.00874
+      0.50471,
+      0.67675,
+      0.00471,
+      0.01008
      ]
     },
     "face_sunglasses": {
      "asset": "assets/wardrobe/cafe/11_face_sunglasses.png",
      "rect": [
-      0.50529,
-      0.67809,
-      0.00412,
-      0.00874
+      0.50471,
+      0.67675,
+      0.00471,
+      0.01008
      ]
     },
     "face_beard": {
@@ -4263,10 +5451,10 @@
     "face_round": {
      "asset": "assets/wardrobe/cafe/11_face_round.png",
      "rect": [
-      0.50529,
-      0.67809,
-      0.00412,
-      0.00739
+      0.50471,
+      0.67675,
+      0.00471,
+      0.00874
      ]
     },
     "face_earrings": {
@@ -4380,9 +5568,9 @@
      "asset": "assets/wardrobe/cafe/12_base.png",
      "rect": [
       0.51941,
-      0.60887,
+      0.61223,
       0.01471,
-      0.01411
+      0.01075
      ]
     },
     "skin": {
@@ -4412,13 +5600,112 @@
       0.00739
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/12_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/12_expr_smile.png",
      "rect": [
       0.52059,
       0.60551,
       0.01176,
-      0.00806
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/12_brows_smile.png",
+     "rect": [
+      0.52059,
+      0.60551,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/12_expr_grin.png",
+     "rect": [
+      0.52059,
+      0.60484,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/12_brows_grin.png",
+     "rect": [
+      0.52059,
+      0.60484,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/12_expr_wink.png",
+     "rect": [
+      0.52059,
+      0.60551,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/12_brows_wink.png",
+     "rect": [
+      0.52059,
+      0.60551,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/12_expr_surprised.png",
+     "rect": [
+      0.52059,
+      0.60349,
+      0.01176,
+      0.01882
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/12_brows_surprised.png",
+     "rect": [
+      0.52059,
+      0.60349,
+      0.01176,
+      0.01882
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/12_expr_sleepy.png",
+     "rect": [
+      0.52059,
+      0.60618,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/12_brows_sleepy.png",
+     "rect": [
+      0.52059,
+      0.60618,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/12_expr_calm.png",
+     "rect": [
+      0.52059,
+      0.60551,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/12_brows_calm.png",
+     "rect": [
+      0.52059,
+      0.60551,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {
@@ -4748,9 +6035,9 @@
      "asset": "assets/wardrobe/cafe/13_base.png",
      "rect": [
       0.54765,
-      0.63508,
+      0.63777,
       0.02882,
-      0.10417
+      0.10148
      ]
     },
     "skin": {
@@ -4780,13 +6067,112 @@
       0.04906
      ]
     },
-    "brows": {
-     "asset": "assets/wardrobe/cafe/13_brows.png",
+    "expr_smile": {
+     "asset": "assets/wardrobe/cafe/13_expr_smile.png",
      "rect": [
       0.56294,
       0.63105,
       0.01176,
-      0.00874
+      0.01613
+     ]
+    },
+    "brows_smile": {
+     "asset": "assets/wardrobe/cafe/13_brows_smile.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_grin": {
+     "asset": "assets/wardrobe/cafe/13_expr_grin.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01815
+     ]
+    },
+    "brows_grin": {
+     "asset": "assets/wardrobe/cafe/13_brows_grin.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01815
+     ]
+    },
+    "expr_wink": {
+     "asset": "assets/wardrobe/cafe/13_expr_wink.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_wink": {
+     "asset": "assets/wardrobe/cafe/13_brows_wink.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01613
+     ]
+    },
+    "expr_surprised": {
+     "asset": "assets/wardrobe/cafe/13_expr_surprised.png",
+     "rect": [
+      0.56294,
+      0.62903,
+      0.01176,
+      0.01949
+     ]
+    },
+    "brows_surprised": {
+     "asset": "assets/wardrobe/cafe/13_brows_surprised.png",
+     "rect": [
+      0.56294,
+      0.62903,
+      0.01176,
+      0.01949
+     ]
+    },
+    "expr_sleepy": {
+     "asset": "assets/wardrobe/cafe/13_expr_sleepy.png",
+     "rect": [
+      0.56294,
+      0.63172,
+      0.01176,
+      0.01546
+     ]
+    },
+    "brows_sleepy": {
+     "asset": "assets/wardrobe/cafe/13_brows_sleepy.png",
+     "rect": [
+      0.56294,
+      0.63172,
+      0.01176,
+      0.01546
+     ]
+    },
+    "expr_calm": {
+     "asset": "assets/wardrobe/cafe/13_expr_calm.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01613
+     ]
+    },
+    "brows_calm": {
+     "asset": "assets/wardrobe/cafe/13_brows_calm.png",
+     "rect": [
+      0.56294,
+      0.63105,
+      0.01176,
+      0.01613
      ]
     },
     "hair_short": {

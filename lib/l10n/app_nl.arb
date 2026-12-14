@@ -532,5 +532,12 @@
   "signInWithGoogle": "Inloggen met Google",
   "orGuest": "of doe mee zonder account",
   "guestNameHint": "Je naam in de kamer",
-  "continueAsGuest": "Doorgaan als gast"
+  "continueAsGuest": "Doorgaan als gast",
+  "faceMood": "Gezichtsuitdrukking",
+  "moodSmile": "Glimlach",
+  "moodGrin": "Grijns",
+  "moodWink": "Knipoog",
+  "moodSurprised": "Verrast",
+  "moodSleepy": "Slaperig",
+  "moodCalm": "Kalm"
 }

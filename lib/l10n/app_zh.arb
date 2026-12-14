@@ -532,5 +532,12 @@
   "signInWithGoogle": "使用 Google 登录",
   "orGuest": "或无需账号加入",
   "guestNameHint": "你在房间里的名字",
-  "continueAsGuest": "以访客身份继续"
+  "continueAsGuest": "以访客身份继续",
+  "faceMood": "表情",
+  "moodSmile": "微笑",
+  "moodGrin": "大笑",
+  "moodWink": "眨眼",
+  "moodSurprised": "惊讶",
+  "moodSleepy": "困倦",
+  "moodCalm": "平静"
 }

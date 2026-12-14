@@ -1772,4 +1772,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get continueAsGuest => '게스트로 계속하기';
+
+  @override
+  String get faceMood => '표정';
+
+  @override
+  String get moodSmile => '미소';
+
+  @override
+  String get moodGrin => '함박웃음';
+
+  @override
+  String get moodWink => '윙크';
+
+  @override
+  String get moodSurprised => '깜짝';
+
+  @override
+  String get moodSleepy => '졸림';
+
+  @override
+  String get moodCalm => '차분함';
 }

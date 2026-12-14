@@ -532,5 +532,12 @@
   "signInWithGoogle": "Googleでサインイン",
   "orGuest": "またはアカウントなしで参加",
   "guestNameHint": "部屋での表示名",
-  "continueAsGuest": "ゲストとして続ける"
+  "continueAsGuest": "ゲストとして続ける",
+  "faceMood": "表情",
+  "moodSmile": "にっこり",
+  "moodGrin": "大笑い",
+  "moodWink": "ウインク",
+  "moodSurprised": "びっくり",
+  "moodSleepy": "ねむい",
+  "moodCalm": "おだやか"
 }

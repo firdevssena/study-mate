@@ -1829,4 +1829,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get continueAsGuest => 'Lanjut sebagai tamu';
+
+  @override
+  String get faceMood => 'Ekspresi';
+
+  @override
+  String get moodSmile => 'Senyum';
+
+  @override
+  String get moodGrin => 'Tertawa';
+
+  @override
+  String get moodWink => 'Kedip';
+
+  @override
+  String get moodSurprised => 'Terkejut';
+
+  @override
+  String get moodSleepy => 'Mengantuk';
+
+  @override
+  String get moodCalm => 'Tenang';
 }

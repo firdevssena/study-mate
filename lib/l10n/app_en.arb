@@ -1042,5 +1042,12 @@
   "signInWithGoogle": "Sign in with Google",
   "orGuest": "or join without an account",
   "guestNameHint": "Your name in the room",
-  "continueAsGuest": "Continue as guest"
+  "continueAsGuest": "Continue as guest",
+  "faceMood": "Expression",
+  "moodSmile": "Smile",
+  "moodGrin": "Grin",
+  "moodWink": "Wink",
+  "moodSurprised": "Surprised",
+  "moodSleepy": "Sleepy",
+  "moodCalm": "Calm"
 }

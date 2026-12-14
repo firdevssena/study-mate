@@ -47,9 +47,9 @@ class _IntroScreenState extends State<IntroScreen> {
     final last = current == pages.length - 1;
     // Each page has its own deep backdrop; they blend while swiping.
     const tints = [
-      [Color(0xFF3A6B50), Color(0xFF24493A)],
-      [Color(0xFF2F5E6E), Color(0xFF1E3F4C)],
-      [Color(0xFF6B4A3A), Color(0xFF3F2B22)],
+      [Color(0xFF2462AA), Color(0xFF12326E)],
+      [Color(0xFF2A6E9E), Color(0xFF153E64)],
+      [Color(0xFF3B5BA6), Color(0xFF1C2A66)],
     ];
     final lo = _page.floor().clamp(0, tints.length - 1);
     final hi = (lo + 1).clamp(0, tints.length - 1);
@@ -58,7 +58,7 @@ class _IntroScreenState extends State<IntroScreen> {
       for (var j = 0; j < 2; j++) Color.lerp(tints[lo][j], tints[hi][j], k)!,
     ];
     const sheet = Color(0xFFFBF7F0);
-    const brand = Color(0xFF3A6B50);
+    const brand = Color(0xFF1F5598);
     final text = Theme.of(context).textTheme;
     return Scaffold(
       backgroundColor: colors.first,
@@ -440,7 +440,7 @@ class _WiltArt extends StatelessWidget {
             ),
             child: const Icon(
               Icons.arrow_forward_rounded,
-              color: Color(0xFF3A6B50),
+              color: Color(0xFF1F5598),
               size: 26,
             ),
           ),

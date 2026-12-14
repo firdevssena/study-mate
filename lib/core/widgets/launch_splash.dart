@@ -14,9 +14,9 @@ class LaunchSplash extends StatefulWidget {
   final Widget child;
 
   static const gradient = [
-    Color(0xFF2896DC),
-    Color(0xFF1E6FB8),
-    Color(0xFF14328C),
+    Color(0xFF2E74BE),
+    Color(0xFF1F5598),
+    Color(0xFF12326E),
   ];
 
   @override

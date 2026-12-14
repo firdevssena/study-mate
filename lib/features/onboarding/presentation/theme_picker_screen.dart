@@ -52,7 +52,7 @@ class _ThemePickerScreenState extends ConsumerState<ThemePickerScreen> {
     final current = ref.watch(settingsProvider).selectedThemeId;
     final picked = _picked ?? current;
     final text = Theme.of(context).textTheme;
-    const brand = Color(0xFF3A6B50);
+    const brand = Color(0xFF1F5598);
 
     return Scaffold(
       appBar: widget.isOnboarding ? null : AppBar(title: Text(l.changeTheme)),

@@ -52,46 +52,55 @@ def _leaf(d, cx, cy, length, width, angle, fill, rib=None, k=1):
             d.line([(bx, by), (ex, ey)], fill=rib, width=round(4 * k))
 
 
-SEA_TOP, SEA_BOTTOM = (40, 150, 220), (20, 50, 140)
+SEA_TOP, SEA_BOTTOM = (36, 98, 170), (18, 50, 110)
 ARC0, ARC1 = (255, 230, 140), (255, 255, 255)
 CORAL, CORAL_DARK = (255, 140, 110), (235, 105, 90)
 MINT = (110, 220, 190)
 
 
 def emblem(size, glow=True):
-    """A coral planet inside a focus ring, a sprout on top and a small friend
-    planet travelling along the ring: focusing together."""
+    """A cream stopwatch whose face is a little green-and-blue world, with a
+    gold progress ring and one dark hand."""
     k = 4
     big = size * k
     im = Image.new('RGBA', (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    cx, cy = big / 2, big * 0.53
-    R, w = big * 0.32, round(big * 0.04)
-    d.arc([cx - R, cy - R, cx + R, cy + R], 0, 360, fill=(255, 255, 255, 55), width=w)
-    n = 270
-    for i in range(n):
-        t = i / n
-        col = tuple(round(ARC0[j] + (ARC1[j] - ARC0[j]) * t) for j in range(3)) + (255,)
-        d.arc([cx - R, cy - R, cx + R, cy + R], -90 + i, -90 + i + 1.5, fill=col, width=w)
-    r = big * 0.18
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=CORAL + (255,))
-    d.chord([cx - r, cy - r, cx + r, cy + r], 20, 160, fill=CORAL_DARK + (255,))
-    # Sprout.
-    d.line([(cx, cy - r + big * 0.01), (cx, cy - r - big * 0.06)], fill=(255, 255, 255, 255), width=round(big * 0.018))
-    _leaf(d, cx, cy - r - big * 0.05, big * 0.12, big * 0.07, 45, (150, 240, 170, 255), None, k)
-    _leaf(d, cx, cy - r - big * 0.04, big * 0.09, big * 0.055, -50, (110, 210, 150, 255), None, k)
-    # The friend: a small mint planet riding the ring where the sweep ends.
-    a = math.radians(-90 + n)
-    x, y = cx + R * math.cos(a), cy + R * math.sin(a)
-    fr = big * 0.07
-    d.ellipse([x - fr, y - fr, x + fr, y + fr], fill=MINT + (255,), outline=(255, 255, 255, 255), width=round(big * 0.012))
+    u = big / 1024  # designed on a 1024 grid
+
+    def P(v):
+        return v * u
+
+    cream = CREAM + (255,)
+    cx, cy, r = 512, 560, 300
+    d.rounded_rectangle([P(cx - 46), P(cy - r - 120), P(cx + 46), P(cy - r - 40)], P(18), fill=cream)
+    d.rounded_rectangle([P(cx - 80), P(cy - r - 150), P(cx + 80), P(cy - r - 100)], P(22), fill=cream)
+    a = math.radians(-45)
+    bx, by = cx + math.sin(a) * (r + 40), cy - math.cos(a) * (r + 40)
+    d.ellipse([P(bx - 34), P(by - 34), P(bx + 34), P(by + 34)], fill=cream)
+    d.ellipse([P(cx - r), P(cy - r), P(cx + r), P(cy + r)], fill=cream)
+    d.ellipse([P(cx - 205), P(cy - 205), P(cx + 205), P(cy + 205)], fill=(70, 160, 220, 255))
+    for x, y, rr in ((-70, -60, 90), (80, 50, 70), (-20, 110, 45)):
+        d.ellipse([P(cx + x - rr), P(cy + y - rr), P(cx + x + rr), P(cy + y + rr)], fill=(110, 196, 120, 255))
+    # Gold ring from 12 o'clock round to 10 o'clock, with rounded ends.
+    gold, rr, w = (255, 196, 80, 255), 262, 30
+    d.arc([P(cx - rr), P(cy - rr), P(cx + rr), P(cy + rr)], -90, 210, fill=gold, width=round(P(w)))
+    for ang in (0, 300):
+        t = math.radians(ang)
+        x, y = cx + math.sin(t) * (rr - w / 2), cy - math.cos(t) * (rr - w / 2)
+        d.ellipse([P(x - w / 2), P(y - w / 2), P(x + w / 2), P(y + w / 2)], fill=gold)
+    ink, hw = (40, 50, 70, 255), 22
+    t = math.radians(300)
+    x, y = cx + math.sin(t) * 175, cy - math.cos(t) * 175
+    d.line([(P(cx), P(cy)), (P(x), P(y))], fill=ink, width=round(P(hw)))
+    d.ellipse([P(x - hw / 2), P(y - hw / 2), P(x + hw / 2), P(y + hw / 2)], fill=ink)
+    d.ellipse([P(cx - hw), P(cy - hw), P(cx + hw), P(cy + hw)], fill=ink)
     out = im.resize((size, size), Image.LANCZOS)
     if not glow:
         return out
     sh = Image.new('RGBA', (size, size), (0, 10, 40, 0))
-    sh.putalpha(out.getchannel('A').point(lambda v: v * 0.35))
+    sh.putalpha(out.getchannel('A').point(lambda v: v * 0.3))
     g = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(size * 0.02)), (0, round(size * 0.02)))
+    g.alpha_composite(sh.filter(ImageFilter.GaussianBlur(size * 0.02)), (0, round(size * 0.015)))
     g.alpha_composite(out)
     return g
 
@@ -102,7 +111,7 @@ def _night(n):
     px = bg.load()
     for y in range(n):
         for x in range(n):
-            t = min(1, max(0, (x * 0.5 + y) / (n * 1.5)))
+            t = y / n
             px[x, y] = tuple(round(SEA_TOP[i] + (SEA_BOTTOM[i] - SEA_TOP[i]) * t) for i in range(3)) + (255,)
     return bg
 
@@ -121,7 +130,8 @@ def logo(size=600):
     disc = _night(size)
     disc.putalpha(mask.resize((size, size), Image.LANCZOS))
     im.alpha_composite(disc)
-    im.alpha_composite(emblem(size))
+    e = round(size * 0.94)
+    im.alpha_composite(emblem(e), ((size - e) // 2, (size - e) // 2 - round(size * 0.02)))
     return im
 
 

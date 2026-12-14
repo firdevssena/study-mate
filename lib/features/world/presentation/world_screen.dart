@@ -91,7 +91,24 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
   // Which way new scenery faces (0-3), set with the turn button.
   int _placeDir = 0;
 
+  /// The world as it was when editing began; put back if the player
+  /// leaves (another tab, another world) without tapping Done.
+  ({String themeId, ({String? plan, String? layout}) saved})? _draft;
+  late final _progress = ref.read(progressServiceProvider);
+
+  /// Done: keep the changes.
+  void _finishEdit() => _draft = null;
+
+  /// Editing ended some other way: undo it.
+  void _undoUnfinishedEdit() {
+    final d = _draft;
+    if (d == null) return;
+    _draft = null;
+    unawaited(_progress.cancelEdit(d.themeId, d.saved));
+  }
+
   void _stopBuilding() => setState(() {
+    _finishEdit();
     _building = false;
     _tool = null;
     _cursor = null;
@@ -161,6 +178,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
 
   @override
   void dispose() {
+    _undoUnfinishedEdit();
     _tick?.cancel();
     super.dispose();
   }
@@ -209,6 +227,21 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
       } else if (LayoutRules.canRenovate(s.theme)) {
         _renovating = true;
       }
+    }
+    // Leaving this tab mid-edit counts as leaving without Done.
+    if (!TickerMode.valuesOf(context).enabled && (_building || _renovating)) {
+      _building = false;
+      _renovating = false;
+      _picked = null;
+      _tool = null;
+      _cursor = null;
+    }
+    if (_building || _renovating) {
+      if (_draft == null && snap.value != null) {
+        _draft = (themeId: snap.value!.theme.id, saved: _progress.beginEdit(snap.value!.theme.id));
+      }
+    } else if (_draft != null) {
+      _undoUnfinishedEdit();
     }
     final active = timer.active;
     final phase = active?.phase ?? timer.nextPhase;
@@ -420,6 +453,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                       .resetLayout(snap.value!.theme.id);
                 },
                 onDone: () => setState(() {
+                  _finishEdit();
                   _renovating = false;
                   _picked = null;
                 }),

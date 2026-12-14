@@ -224,6 +224,22 @@ class ProgressService {
     await prefs.setString(_layoutKey(t.id), LayoutRules.encode(layout));
   }
 
+  /// The world's arrangement as saved now, to put back with [cancelEdit]
+  /// if the player leaves without finishing.
+  ({String? plan, String? layout}) beginEdit(String themeId) {
+    final prefs = _ref.read(sharedPreferencesProvider);
+    return (plan: prefs.getString(_planKey(themeId)), layout: prefs.getString(_layoutKey(themeId)));
+  }
+
+  /// Undoes every move made since [beginEdit] returned [draft].
+  Future<void> cancelEdit(String themeId, ({String? plan, String? layout}) draft) async {
+    final prefs = _ref.read(sharedPreferencesProvider);
+    Future<void> put(String key, String? v) => v == null ? prefs.remove(key) : prefs.setString(key, v);
+    await put(_planKey(themeId), draft.plan);
+    await put(_layoutKey(themeId), draft.layout);
+    _changed();
+  }
+
   /// Swaps two items' spots in [themeId].
   Future<void> swapSpots(String themeId, String a, String b) async {
     final next = LayoutRules.swap(layoutOf(themeId), a, b);

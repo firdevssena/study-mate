@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Rewarded video ads (Google AdMob): the only ads in the app. A player
 /// may choose to watch one to open certain items (`adUnlockable` in the
@@ -84,5 +85,90 @@ class Ads {
     );
     await ad.show(onUserEarnedReward: (_, _) => earned = true);
     return done.future;
+  }
+}
+
+const _testBannerAndroid = 'ca-app-pub-3940256099942544/9214589741';
+const _testBannerIos = 'ca-app-pub-3940256099942544/2435281174';
+
+// Real banner unit ids from AdMob; empty means use the test ids.
+const _bannerAndroid = '';
+const _bannerIos = '';
+
+String get _bannerId {
+  final real = Platform.isIOS ? _bannerIos : _bannerAndroid;
+  if (kReleaseMode && real.isNotEmpty) return real;
+  return Platform.isIOS ? _testBannerIos : _testBannerAndroid;
+}
+
+/// A quiet banner at the end of a browsing screen (stats, leaderboard);
+/// never in a world or while focusing. Takes no room until one loads.
+class AdBanner extends StatefulWidget {
+  const AdBanner({super.key, this.padding = const EdgeInsets.symmetric(vertical: 8)});
+  final EdgeInsets padding;
+
+  @override
+  State<AdBanner> createState() => _AdBannerState();
+}
+
+class _AdBannerState extends State<AdBanner> {
+  BannerAd? _ad;
+  bool _loaded = false;
+  int? _width;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!Ads.supported) return;
+    final w = MediaQuery.sizeOf(context).width.truncate() - 32;
+    if (w == _width || w <= 0) return;
+    _width = w;
+    _load(w);
+  }
+
+  Future<void> _load(int width) async {
+    await Ads.prepare();
+    final size = AdSize.getInlineAdaptiveBannerAdSize(width, 60);
+    if (!mounted) return;
+    await _ad?.dispose();
+    final ad = BannerAd(
+      adUnitId: _bannerId,
+      size: size,
+      request: const AdRequest(nonPersonalizedAds: true),
+      listener: BannerAdListener(
+        onAdLoaded: (_) {
+          if (mounted) setState(() => _loaded = true);
+        },
+        onAdFailedToLoad: (ad, _) {
+          ad.dispose();
+          if (identical(_ad, ad)) _ad = null;
+          if (mounted) setState(() => _loaded = false);
+        },
+      ),
+    );
+    _ad = ad;
+    _loaded = false;
+    await ad.load();
+  }
+
+  @override
+  void dispose() {
+    _ad?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ad = _ad;
+    if (!_loaded || ad == null) return const SizedBox.shrink();
+    return Padding(
+      padding: widget.padding,
+      child: Center(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: SizedBox(width: ad.size.width.toDouble(), height: 60, child: AdWidget(ad: ad)),
+        ),
+      ),
+    );
   }
 }

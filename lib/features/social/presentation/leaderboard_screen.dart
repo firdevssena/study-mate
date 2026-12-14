@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ads.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
 import '../../avatar/application/character_controller.dart';
@@ -113,6 +114,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
                     ),
                   ),
                 ],
+                const AdBanner(padding: EdgeInsets.only(top: 20)),
               ],
             ),
     );

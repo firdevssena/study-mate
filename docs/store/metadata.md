@@ -49,7 +49,7 @@ ODAK İÇİN
 • Seri, günlük ve haftalık istatistikler
 • Kendi karakterini tasarla
 
-Ücretsiz ve araya giren reklam yok; bazı objeleri istersen kısa bir video izleyerek açabilirsin. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
+Ücretsiz. Odaklanırken ve dünyalarda reklam yok; istatistik sayfasının sonunda küçük bir reklam var, bazı objeleri istersen kısa bir video izleyerek açabilirsin. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
 
 ## English
 
@@ -88,7 +88,7 @@ BUILT FOR FOCUS
 • Streaks, daily and weekly stats
 • Design your own character
 
-Free with no interrupting ads; you can choose to watch a short video to unlock some items. Use it without an account; friend features only need Sign in with Apple.
+Free. No ads while you focus or in your worlds; a small ad sits at the end of the stats page, and you can choose to watch a short video to unlock some items. Use it without an account; friend features only need Sign in with Apple.
 
 ## Uygulama Gizliliği (App Privacy) cevapları
 

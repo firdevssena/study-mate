@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ads.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
@@ -107,6 +108,8 @@ class StatsScreen extends ConsumerWidget {
                 child: _HourChart(values: s.byHour),
               ),
             ],
+            // At the very end, out of the way.
+            const AdBanner(padding: EdgeInsets.only(top: 16)),
           ],
         ),
       ),

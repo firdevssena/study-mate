@@ -194,6 +194,25 @@ void drawLockTag(Canvas canvas, EmojiCache emoji, String label, double cx, doubl
         ..color = const Color(0xFF5A3A0E));
   canvas.drawRRect(body, Paint()..color = const Color(0xFF5A3A0E));
   canvas.drawCircle(body.center, badge * 0.035, Paint()..color = const Color(0xFFFFD978));
+  // "...|ad": a video can open it, shown by a small red play mark.
+  if (label.endsWith('|ad')) drawVideoMark(canvas, bc + Offset(badge * 0.5, badge * 0.32), badge * 0.36);
+}
+
+/// A red "play" disc: this item can be opened by watching a video.
+void drawVideoMark(Canvas canvas, Offset c, double r) {
+  canvas.drawCircle(c, r + 1.2, Paint()..color = Colors.white);
+  canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = ui.Gradient.linear(c - Offset(0, r), c + Offset(0, r),
+            [const Color(0xFFFF5A52), const Color(0xFFD9262B)]));
+  final t = Path()
+    ..moveTo(c.dx - r * 0.32, c.dy - r * 0.45)
+    ..lineTo(c.dx + r * 0.5, c.dy)
+    ..lineTo(c.dx - r * 0.32, c.dy + r * 0.45)
+    ..close();
+  canvas.drawPath(t, Paint()..color = Colors.white);
 }
 
 /// The full tag: a dark glass capsule with a gold padlock badge, the focus

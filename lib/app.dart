@@ -93,7 +93,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/world',
         builder: (_, state) =>
-            WorldScreen(edit: state.uri.queryParameters['edit'] == '1'),
+            WorldScreen(
+              edit: state.uri.queryParameters['edit'] == '1',
+              view: state.uri.queryParameters['view'],
+            ),
       ),
       GoRoute(
         path: '/themes',
@@ -149,7 +152,11 @@ class StudyMateApp extends ConsumerWidget {
       theme: AppTheme.light(settings.palette),
       darkTheme: AppTheme.dark(settings.palette),
       themeMode: settings.themeMode,
-      locale: settings.locale,
+      // tool/store_shots.sh can force a language for store screenshots
+      // (--dart-define=SHOT_LOCALE=en); normal builds use the setting.
+      locale: const String.fromEnvironment('SHOT_LOCALE').isEmpty
+          ? settings.locale
+          : Locale(const String.fromEnvironment('SHOT_LOCALE')),
       supportedLocales: AppLocalizations.supportedLocales,
       // Material/Cupertino now live in their own packages; the generated
       // AppLocalizations.localizationsDelegates still points at the old ones.

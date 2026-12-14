@@ -308,8 +308,10 @@ def main():
     raw, out = sys.argv[1], sys.argv[2]
     for lang, tx in TEXT.items():
         os.makedirs(os.path.join(out, lang), exist_ok=True)
+        # App screenshots in that language when there are any (raw_en/...).
+        shots = f'{raw}_{lang}' if os.path.isdir(f'{raw}_{lang}') else raw
         for n, fn in enumerate((f1, f2, f3, f4, f5, f6), 1):
-            fn(raw, tx).convert('RGB').save(os.path.join(out, lang, f'{n}.png'))
+            fn(shots, tx).convert('RGB').save(os.path.join(out, lang, f'{n}.png'))
     print('frames written')
 
 

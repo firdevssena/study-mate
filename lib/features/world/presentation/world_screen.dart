@@ -27,7 +27,10 @@ import 'world_scene_view.dart';
 /// "My World": the selected world full screen (no timer). The tabs on top
 /// browse other worlds without switching; a button switches.
 class WorldScreen extends ConsumerStatefulWidget {
-  const WorldScreen({super.key, this.edit = false});
+  const WorldScreen({super.key, this.edit = false, this.view});
+
+  /// Show this world first (a theme id), without choosing it.
+  final String? view;
 
   /// Open straight into arranging (or building, for free-build worlds).
   final bool edit;
@@ -37,7 +40,7 @@ class WorldScreen extends ConsumerStatefulWidget {
 }
 
 class _WorldScreenState extends ConsumerState<WorldScreen> {
-  String? _viewing;
+  late String? _viewing = widget.view;
   Timer? _tick;
 
   /// Arranging the world: the item picked to move, if any.

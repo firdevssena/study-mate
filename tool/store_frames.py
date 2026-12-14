@@ -35,6 +35,8 @@ TEXT = {
         'badges': ('Reklam\nyok', '17 dil\ndesteği'),
         'city': ('İstanbul', 'Pasaportuna yeni damga · 25 dk odak'),
         'coffee': ('Asude sana kahve yolladı', 'Molada bir kahveye ne dersin?'),
+        'cafe': ('Online kafede çalış', 'Arkadaşlarınla aynı masada odaklan'),
+        'fly': ('Online birlikte uç', 'Aynı uçakta, aynı rotada çalışın'),
         'moods': ['Gülümseme', 'Kahkaha', 'Göz kırpma'],
         'passport': ('19 şehir · 7 kıta', 'Her seans yeni bir uçuş'),
     },
@@ -49,6 +51,8 @@ TEXT = {
         'badges': ('No\nads', '17\nlanguages'),
         'city': ('Istanbul', 'New passport stamp · 25 min focus'),
         'coffee': ('Asude sent you a coffee', 'How about a coffee break?'),
+        'cafe': ('Study in an online café', 'Focus at the same table as friends'),
+        'fly': ('Fly together online', 'Same plane, same route, same focus'),
         'moods': ['Smile', 'Grin', 'Wink'],
         'passport': ('19 cities · 7 continents', 'Every session is a new flight'),
     },
@@ -62,6 +66,17 @@ def gradient(top, bottom, size=(W, H)):
         t = y / size[1]
         d.line([(0, y), (size[0], y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))
     return im
+
+
+def aurora(base, blobs):
+    """A modern mesh-like background: soft blurred colour blobs on a base."""
+    k = 8
+    sm = Image.new('RGB', (W // k, H // k), base)
+    d = ImageDraw.Draw(sm)
+    for (x, y, r, c) in blobs:
+        d.ellipse(((x - r) / k, (y - r) / k, (x + r) / k, (y + r) / k), fill=c)
+    sm = sm.filter(ImageFilter.GaussianBlur(60))
+    return sm.resize((W, H), Image.BICUBIC)
 
 
 def rounded(im, r):
@@ -192,27 +207,27 @@ def laurel(im, cx, cy, side, c):
 
 
 def f1(raw, tx):
-    im = gradient((224, 238, 252), (126, 176, 232)).convert('RGBA')
+    im = aurora((12, 22, 52), [(1100, 300, 700, (40, 90, 200)), (200, 2400, 800, (30, 120, 170)), (1200, 2500, 600, (90, 60, 190))]).convert('RGBA')
     d = ImageDraw.Draw(im)
-    y = headline(d, tx[1][0], 90, 170, 124)
+    y = headline(d, tx[1][0], 90, 170, 124, color=(255, 255, 255))
     f = font(56, 'medium')
     for line in tx[1][1].split('\n'):
-        d.text((92, y + 30), line, font=f, fill=SUB)
+        d.text((92, y + 30), line, font=f, fill=(190, 206, 236))
         y += 72
     place(im, phone(f'{raw}/1.png', 900), 660, 800, angle=-12)
     icons = [i_watch, i_globe, i_people, i_lock, i_grid]
     y = 1500
     for ic, label in zip(icons, tx['features']):
         d = ImageDraw.Draw(im)
-        d.ellipse((90, y, 220, y + 130), fill=(255, 255, 255))
+        d.ellipse((90, y, 220, y + 130), fill=(255, 255, 255, 235))
         ic(d, 155, y + 65, (36, 98, 170), 1.25)
-        d.text((250, y + 30), label, font=font(52, 'demi'), fill=INK)
+        d.text((250, y + 30), label, font=font(52, 'demi'), fill=(255, 255, 255))
         y += 190
     return im
 
 
 def f2(raw, tx):
-    im = gradient((214, 242, 236), (120, 196, 214)).convert('RGBA')
+    im = aurora((244, 248, 252), [(150, 300, 650, (178, 236, 226)), (1250, 900, 700, (190, 214, 255)), (300, 2500, 800, (206, 240, 232)), (1200, 2700, 600, (214, 206, 255))]).convert('RGBA')
     d = ImageDraw.Draw(im)
     headline(d, tx[2][0], 0, 160, 124, center=True)
     for k, label in enumerate(tx['badges']):
@@ -253,16 +268,18 @@ def f3(raw, tx):
 
 
 def f4(raw, tx):
-    im = gradient((250, 238, 226), (238, 214, 192)).convert('RGBA')
+    im = aurora((252, 248, 244), [(150, 400, 700, (255, 222, 196)), (1250, 1300, 700, (255, 206, 214)), (300, 2600, 800, (255, 236, 200))]).convert('RGBA')
     d = ImageDraw.Draw(im)
     headline(d, tx[4][0], 0, 160, 124, center=True)
     place(im, phone(f'{raw}/4.png', 900), (W - 900) // 2, 620)
-    card(im, 70, 2000, W - 140, tx['coffee'][0], tx['coffee'][1], accent=(176, 112, 74), icon=i_cup)
+    card(im, 70, 2030, W - 140, tx['cafe'][0], tx['cafe'][1], accent=(176, 112, 74), icon=i_cup)
+    card(im, 70, 2270, W - 140, tx['fly'][0], tx['fly'][1], accent=(36, 98, 170), icon=i_plane)
+    card(im, 70, 1180, W - 140, tx['coffee'][0], tx['coffee'][1], accent=(214, 120, 90), icon=i_people)
     return im
 
 
 def f5(raw, tx):
-    im = gradient((236, 232, 250), (170, 158, 226)).convert('RGBA')
+    im = aurora((248, 246, 255), [(1200, 300, 700, (222, 208, 255)), (100, 1500, 700, (200, 222, 255)), (1100, 2600, 800, (255, 214, 238))]).convert('RGBA')
     d = ImageDraw.Draw(im)
     headline(d, tx[5][0], 0, 160, 124, center=True)
     place(im, phone(f'{raw}/5.png', 900), (W - 900) // 2, 620)
@@ -279,7 +296,7 @@ def f5(raw, tx):
 
 
 def f6(raw, tx):
-    im = gradient((252, 236, 222), (236, 186, 160)).convert('RGBA')
+    im = aurora((253, 249, 243), [(200, 300, 700, (255, 226, 190)), (1200, 1400, 700, (255, 200, 190)), (400, 2700, 800, (210, 228, 255))]).convert('RGBA')
     d = ImageDraw.Draw(im)
     headline(d, tx[6][0], 0, 200, 124, center=True)
     place(im, phone(f'{raw}/6.png', 900), (W - 900) // 2, 560)

@@ -18,7 +18,7 @@ const _looks = <String, (List<Color>, String)>{
   ),
   'aquarium': (
     [Color(0xFFE6F6F5), Color(0xFFC9EAE8), Color(0xFF23706E)],
-    'assets/worlds/aquarium/tropical.png',
+    'assets/worlds/aquarium/goldfish.png',
   ),
   'space_station': (
     [Color(0xFFEEEBF8), Color(0xFFDAD4F0), Color(0xFF4B3F86)],

@@ -480,7 +480,7 @@ class SocialController extends Notifier<SocialState> {
   CloudBackup get _cloud =>
       _backup ??= CloudBackup(ref.read(databaseProvider), ref.read(sharedPreferencesProvider));
 
-  /// A new phone gets its progress back; otherwise the copy is refreshed.
+  /// Merges progress with the account's other devices (phone, tablet).
   Future<void> _syncBackup(String uid) async {
     try {
       if (await _cloud.sync(uid)) ref.invalidate(progressProvider);
@@ -491,7 +491,7 @@ class SocialController extends Notifier<SocialState> {
     final r = _remote;
     final uid = r?.uid;
     if (r == null || uid == null || r.isGuest) return;
-    unawaited(_cloud.upload(uid).catchError((_) {}));
+    unawaited(_syncBackup(uid));
   }
 
   final _live = <StreamSubscription<Object?>>[];
@@ -580,6 +580,8 @@ class SocialController extends Notifier<SocialState> {
       onResume: () {
         _foreground = true;
         _pushPresence();
+        // Pick up what was done on another device meanwhile.
+        _uploadBackup();
       },
       onPause: () {
         _foreground = false;

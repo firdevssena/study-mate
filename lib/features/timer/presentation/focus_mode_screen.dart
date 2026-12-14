@@ -1,3 +1,4 @@
+import '../../../core/system_ui.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
@@ -94,7 +95,7 @@ class _FocusModeScreenState extends ConsumerState<FocusModeScreen>
     _ticker.dispose();
     _second?.cancel();
     _clock.dispose();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    applyDefaultSystemUi();
     super.dispose();
   }
 

@@ -49,7 +49,7 @@ class FreeSceneRules {
   const FreeSceneRules._();
 
   /// Performance budget: moving things on screen at once.
-  static const maxMovingObjects = 25;
+  static const maxMovingObjects = 30;
 
   /// The aquarium's fish are small and cheap to draw, so it holds more; the zoo has many herds.
   static int maxMovingFor(SceneType type) =>

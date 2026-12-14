@@ -119,6 +119,20 @@ class TourRenderer extends FreeRenderer {
         [for (final s in stops) ((geo(0, s.$1).dy - top) / (bottom - top)).clamp(0.0, 1.0)]);
   }
 
+  /// A colour matrix that raises saturation [s] and contrast [k], so the
+  /// muted satellite photo reads bright and lively.
+  static List<double> _vivid(double s, double k) {
+    const lr = 0.2126, lg = 0.7152, lb = 0.0722;
+    final a = (1 - s) * lr, b = (1 - s) * lg, c = (1 - s) * lb;
+    final off = 128 * (1 - k) + 6;
+    return [
+      k * (a + s), k * b, k * c, 0, off,
+      k * a, k * (b + s), k * c, 0, off,
+      k * a, k * b, k * (c + s), 0, off,
+      0, 0, 0, 1, 0,
+    ];
+  }
+
   ui.Picture _recordLand(TourMap map) {
     final rec = ui.PictureRecorder();
     final canvas = Canvas(rec);
@@ -128,7 +142,9 @@ class TourRenderer extends FreeRenderer {
     if (photo != null) {
       // Realistic relief and sea-floor imagery, with soft white borders.
       canvas.drawImageRect(photo, Offset.zero & Size(photo.width.toDouble(), photo.height.toDouble()), rect,
-          Paint()..filterQuality = FilterQuality.medium);
+          Paint()
+            ..filterQuality = FilterQuality.medium
+            ..colorFilter = ColorFilter.matrix(_vivid(1.5, 1.12)));
       canvas.drawPath(
           _all(map.borders, close: false),
           Paint()

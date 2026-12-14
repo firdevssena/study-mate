@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/system_ui.dart';
 import 'core/providers.dart';
 import 'data/legacy_ids.dart';
 import 'features/social/application/social_controller.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
       return true;
     };
   } catch (_) {}
+  applyDefaultSystemUi();
   runApp(
     ProviderScope(
       overrides: [

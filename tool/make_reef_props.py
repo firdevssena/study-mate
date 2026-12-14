@@ -279,8 +279,52 @@ def table_coral():
         ball((0.72 * math.cos(a), 0.6 * math.sin(a), 0.62), 0.04, mat('polyp', '#e8f6d8', 0.5))
 
 
+def shell_house():
+    """A cosy house in a spiral sea shell: whorls rising to a point, a round
+    door, porthole windows and a little kelp garden."""
+    rockbase(0.7)
+    shell = mat('conch', '#f3c9a4', 0.45, noise=0.25, scale=30, sss=0.15)
+    stripe = mat('conchband', '#e08c6a', 0.5, noise=0.2)
+    n = 9
+    for i in range(n):
+        t = i / (n - 1)
+        r = 0.62 * (1 - t) + 0.08
+        a = i * 2.1
+        x, y = 0.12 * math.cos(a) * (1 - t), 0.12 * math.sin(a) * (1 - t)
+        o = ball((x, y, 0.45 + t * 1.45), r, shell if i % 2 == 0 else stripe, (1.0, 1.0, 0.62))
+        displace(o, 'CLOUDS', 0.2, 0.02)
+    # Spiral ridge spikes.
+    for i in range(14):
+        t = i / 13
+        a = i * 1.3
+        r = 0.6 * (1 - t) + 0.08
+        ball((r * math.cos(a), r * math.sin(a), 0.5 + t * 1.3), 0.06, mat('spike', '#fbe6d0', 0.4), (1, 1, 1.6))
+    # Door and windows on the front (-Y).
+    door = mat('door', '#7a4a2a', 0.6, noise=0.3)
+    ball((0, -0.66, 0.45), 0.36, frame_ := mat('doorframe', '#c9a27a', 0.5), (0.75, 0.2, 1.05))
+    ball((0, -0.71, 0.45), 0.3, door, (0.75, 0.2, 1.05))
+    ball((0.12, -0.78, 0.42), 0.035, mat('knob', '#e8c060', 0.2, 1.0))
+    frame = mat('frame', '#c9a27a', 0.5)
+    glass = mat('glass', '#9fe6ff', 0.05, emit=0.6)
+    for (x, z) in ((-0.32, 0.95), (0.3, 1.15), (0.0, 1.55)):
+        ball((x, -0.5 + abs(x) * 0.25 - (z - 0.9) * 0.18, z), 0.12, frame, (1, 0.35, 1))
+        ball((x, -0.53 + abs(x) * 0.25 - (z - 0.9) * 0.18, z), 0.085, glass, (1, 0.35, 1))
+    # Chimney with a bubble on top.
+    cyl((0.0, 0.0, 1.95), 0.07, 0.3, mat('chimney', '#b86a4a', 0.6), 16)
+    ball((0.02, 0.0, 2.22), 0.06, mat('bubble', '#dff8ff', 0.05, emit=0.3))
+    # A little garden: two kelp blades and pebbles by the door.
+    for x in (-0.55, 0.55):
+        cyl((x, -0.45, 0.3), 0.03, 0.55, mat('gardenkelp', '#3f9a4a', 0.6), 8)
+        ball((x, -0.45, 0.6), 0.09, mat('gardenkelp', '#3f9a4a', 0.6), (0.6, 0.6, 1.3))
+    for i in range(6):
+        rnd = random.Random(i)
+        ball((rnd.uniform(-0.3, 0.3), -0.85 + rnd.uniform(-0.05, 0.05), 0.04), 0.05,
+             mat('pebble', '#e9e2d0', 0.8), (1.2, 1, 0.5))
+
+
 PROPS = {'brain_coral': brain_coral, 'sea_fan': sea_fan, 'kelp': kelp, 'chest': chest,
-         'amphora': amphora, 'clam': clam, 'sponge': sponge, 'table_coral': table_coral}
+         'amphora': amphora, 'clam': clam, 'sponge': sponge, 'table_coral': table_coral,
+         'shell_house': shell_house}
 
 
 def stage():

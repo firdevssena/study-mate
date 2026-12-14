@@ -391,7 +391,7 @@ class UnderwaterRenderer extends FreeRenderer {
             _body(canvas, p, c, r, t, f, wiggle: true);
         }
       case PlotStatus.built:
-        if (!a.free && f.animate) {
+        if (!a.free && f.animate && place.motion != 'home') {
           // Not moving on its own (octopus on its rock): breathe a little.
           _body(canvas, p, c + Offset(0, 4 * math.sin(t * 1.2)), r, t, f, facing: a.facing);
         } else {

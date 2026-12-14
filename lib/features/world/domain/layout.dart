@@ -26,7 +26,7 @@ class LayoutRules {
   /// stays on the sea floor, a planet keeps orbiting).
   static String _family(Level l) => switch (l.place?.motion) {
     null => 'tile',
-    'crawl' || 'sidestep' || 'perch' => 'floor',
+    'crawl' || 'sidestep' || 'perch' || 'home' => 'floor',
     'cruise' || 'dash' || 'pass' || 'school' => 'water',
     'float' || 'pulse' || 'spin' || 'docked' || 'station' => 'space',
     final m => m,

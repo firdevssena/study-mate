@@ -1483,7 +1483,7 @@
           "adUnlockable": false,
           "place": {
             "motion": "school",
-            "size": 0.0417,
+            "size": 0.0278,
             "zone": [
               0.08,
               0.92,
@@ -1521,7 +1521,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "school",
-            "size": 0.0417,
+            "size": 0.0278,
             "zone": [
               0.08,
               0.92,
@@ -1535,8 +1535,46 @@
           "sprite": "tropical"
         },
         {
+          "id": "aquarium.clownfish",
+          "emoji": "🐠",
+          "name": {
+            "tr": "Palyaço Balığı",
+            "en": "Clownfish",
+            "de": "Clownfisch",
+            "es": "Pez payaso",
+            "fr": "Poisson-clown",
+            "it": "Pesce pagliaccio",
+            "pt": "Peixe-palhaço",
+            "ru": "Рыба-клоун",
+            "ar": "سمكة المهرج",
+            "hi": "क्लाउनफ़िश",
+            "ja": "カクレクマノミ",
+            "ko": "흰동가리",
+            "zh": "小丑鱼",
+            "id": "Ikan badut"
+          },
+          "requiredMinutes": 90,
+          "coinPrice": 75,
+          "adUnlockable": true,
+          "place": {
+            "motion": "cruise",
+            "size": 0.026,
+            "zone": [
+              0.1,
+              0.9,
+              0.4,
+              0.58
+            ],
+            "seed": 51,
+            "x": 0.36,
+            "y": 0.72
+          },
+          "sprite": "clownfish",
+          "order": 2
+        },
+        {
           "id": "aquarium.seal",
-          "order": 2,
+          "order": 3,
           "emoji": "🦭",
           "name": {
             "tr": "Fok",
@@ -1559,7 +1597,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "cruise",
-            "size": 0.0722,
+            "size": 0.0481,
             "zone": [
               0.1,
               0.9,
@@ -1573,8 +1611,46 @@
           "sprite": "seal"
         },
         {
+          "id": "aquarium.blue_tang",
+          "emoji": "🐟",
+          "name": {
+            "tr": "Mavi Cerrah Balığı",
+            "en": "Blue Tang",
+            "de": "Paletten-Doktorfisch",
+            "es": "Pez cirujano azul",
+            "fr": "Chirurgien bleu",
+            "it": "Pesce chirurgo blu",
+            "pt": "Cirurgião-patela",
+            "ru": "Голубой хирург",
+            "ar": "سمكة الجراح الزرقاء",
+            "hi": "ब्लू टैंग",
+            "ja": "ナンヨウハギ",
+            "ko": "블루탱",
+            "zh": "蓝倒吊",
+            "id": "Ikan botana biru"
+          },
+          "requiredMinutes": 150,
+          "coinPrice": 120,
+          "adUnlockable": true,
+          "place": {
+            "motion": "cruise",
+            "size": 0.03,
+            "zone": [
+              0.1,
+              0.9,
+              0.3,
+              0.52
+            ],
+            "seed": 52,
+            "x": 0.5,
+            "y": 0.72
+          },
+          "sprite": "blue_tang",
+          "order": 4
+        },
+        {
           "id": "aquarium.blowfish",
-          "order": 3,
+          "order": 5,
           "emoji": "🐡",
           "name": {
             "tr": "Balon Balığı",
@@ -1597,7 +1673,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "cruise",
-            "size": 0.0556,
+            "size": 0.0371,
             "zone": [
               0.15,
               0.85,
@@ -1612,7 +1688,7 @@
         },
         {
           "id": "aquarium.lobster",
-          "order": 4,
+          "order": 6,
           "emoji": "🦞",
           "name": {
             "tr": "Istakoz",
@@ -1635,7 +1711,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "crawl",
-            "size": 0.0444,
+            "size": 0.0296,
             "zone": [
               0.3,
               0.8,
@@ -1651,7 +1727,7 @@
         },
         {
           "id": "aquarium.shrimp",
-          "order": 5,
+          "order": 7,
           "emoji": "🦐",
           "name": {
             "tr": "Karides",
@@ -1674,7 +1750,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "crawl",
-            "size": 0.0306,
+            "size": 0.0204,
             "zone": [
               0.12,
               0.5,
@@ -1689,8 +1765,39 @@
           "sprite": "shrimp"
         },
         {
+          "id": "aquarium.shell_house",
+          "emoji": "🐚",
+          "name": {
+            "tr": "Deniz Kabuğu Ev",
+            "en": "Shell House",
+            "de": "Muschelhaus",
+            "es": "Casa caracola",
+            "fr": "Maison coquillage",
+            "it": "Casa conchiglia",
+            "pt": "Casa de concha",
+            "ru": "Дом-ракушка",
+            "ar": "بيت الصدفة",
+            "hi": "सीप का घर",
+            "ja": "貝殻のおうち",
+            "ko": "조개껍데기 집",
+            "zh": "贝壳小屋",
+            "id": "Rumah kerang"
+          },
+          "requiredMinutes": 420,
+          "coinPrice": 350,
+          "adUnlockable": true,
+          "place": {
+            "motion": "home",
+            "x": 0.55,
+            "y": 0.6,
+            "size": 0.07
+          },
+          "sprite": "shell_house",
+          "order": 8
+        },
+        {
           "id": "aquarium.nautilus",
-          "order": 6,
+          "order": 9,
           "emoji": "🐚",
           "name": {
             "tr": "Nautilus",
@@ -1713,7 +1820,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "cruise",
-            "size": 0.0444,
+            "size": 0.0296,
             "zone": [
               0.15,
               0.85,
@@ -1728,7 +1835,7 @@
         },
         {
           "id": "aquarium.crab",
-          "order": 7,
+          "order": 10,
           "emoji": "🦀",
           "name": {
             "tr": "Yengeç",
@@ -1751,7 +1858,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "sidestep",
-            "size": 0.0417,
+            "size": 0.0278,
             "zone": [
               0.5,
               0.92,
@@ -1767,7 +1874,7 @@
         },
         {
           "id": "aquarium.moray",
-          "order": 8,
+          "order": 11,
           "emoji": "🐍",
           "name": {
             "tr": "Müren",
@@ -1792,14 +1899,14 @@
             "motion": "perch",
             "x": 0.14,
             "y": 0.6,
-            "size": 0.0667,
+            "size": 0.0445,
             "period": 14
           },
           "sprite": "moray"
         },
         {
           "id": "aquarium.octopus",
-          "order": 9,
+          "order": 12,
           "emoji": "🐙",
           "name": {
             "tr": "Ahtapot",
@@ -1824,14 +1931,14 @@
             "motion": "perch",
             "x": 0.8,
             "y": 0.49,
-            "size": 0.0611,
+            "size": 0.0407,
             "period": 12
           },
           "sprite": "octopus"
         },
         {
           "id": "aquarium.swordfish",
-          "order": 10,
+          "order": 13,
           "emoji": "🗡️",
           "name": {
             "tr": "Kılıç Balığı",
@@ -1854,7 +1961,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "dash",
-            "size": 0.0833,
+            "size": 0.0555,
             "zone": [
               0,
               1,
@@ -1871,7 +1978,7 @@
         },
         {
           "id": "aquarium.shark",
-          "order": 11,
+          "order": 14,
           "emoji": "🦈",
           "name": {
             "tr": "Köpek Balığı",
@@ -1894,7 +2001,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "pass",
-            "size": 0.1,
+            "size": 0.0667,
             "zone": [
               0,
               1,
@@ -1911,7 +2018,7 @@
         },
         {
           "id": "aquarium.turtle",
-          "order": 12,
+          "order": 15,
           "emoji": "🐢",
           "name": {
             "tr": "Kaplumbağa",
@@ -1934,7 +2041,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "pass",
-            "size": 0.0778,
+            "size": 0.0519,
             "zone": [
               0,
               1,
@@ -1951,7 +2058,7 @@
         },
         {
           "id": "aquarium.orca",
-          "order": 13,
+          "order": 16,
           "emoji": "🐋",
           "name": {
             "tr": "Katil Balina",
@@ -1974,7 +2081,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "pass",
-            "size": 0.1222,
+            "size": 0.0815,
             "zone": [
               0,
               1,
@@ -1991,7 +2098,7 @@
         },
         {
           "id": "aquarium.dolphin",
-          "order": 14,
+          "order": 17,
           "emoji": "🐬",
           "name": {
             "tr": "Yunus",
@@ -2014,7 +2121,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "dash",
-            "size": 0.0889,
+            "size": 0.0593,
             "zone": [
               0,
               1,
@@ -2031,7 +2138,7 @@
         },
         {
           "id": "aquarium.whale",
-          "order": 15,
+          "order": 18,
           "emoji": "🐳",
           "name": {
             "tr": "Balina",
@@ -2054,7 +2161,7 @@
           "adUnlockable": true,
           "place": {
             "motion": "pass",
-            "size": 0.1667,
+            "size": 0.1111,
             "zone": [
               0,
               1,
@@ -2074,16 +2181,16 @@
       "ambientSound": "assets/audio/underwater.mp3",
       "scene": {
         "size": {
-          "w": 1800,
+          "w": 2700,
           "h": 1100
         },
         "assetDir": "assets/worlds/aquarium",
         "seed": 11,
         "colors": {
-          "top": "#8EEAF0",
-          "bottom": "#1A7FB0",
-          "sand": "#E8D2A0",
-          "sandDark": "#C9AE78",
+          "top": "#5EE6F2",
+          "bottom": "#0B67B4",
+          "sand": "#F3DCA6",
+          "sandDark": "#D6B67A",
           "rock": "#5B6B7A"
         },
         "decorations": [
@@ -2091,21 +2198,21 @@
             "type": "rock",
             "x": 0.8,
             "y": 0.59,
-            "size": 0.1444,
+            "size": 0.0963,
             "sprite": "rock"
           },
           {
             "type": "rock",
             "x": 0.12,
             "y": 0.66,
-            "size": 0.0889,
+            "size": 0.0593,
             "sprite": "rock"
           },
           {
             "type": "coral",
             "x": 0.3,
             "y": 0.66,
-            "size": 0.05,
+            "size": 0.0333,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -2113,7 +2220,7 @@
             "type": "coral",
             "x": 0.62,
             "y": 0.68,
-            "size": 0.0444,
+            "size": 0.0296,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -2121,7 +2228,7 @@
             "type": "kelp",
             "x": 0.06,
             "y": 0.68,
-            "size": 0.0417,
+            "size": 0.0278,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2129,7 +2236,7 @@
             "type": "kelp",
             "x": 0.42,
             "y": 0.7,
-            "size": 0.0383,
+            "size": 0.0255,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2137,7 +2244,7 @@
             "type": "kelp",
             "x": 0.93,
             "y": 0.7,
-            "size": 0.0433,
+            "size": 0.0289,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2145,7 +2252,7 @@
             "type": "kelp",
             "x": 0.68,
             "y": 0.66,
-            "size": 0.0367,
+            "size": 0.0245,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2153,7 +2260,7 @@
             "type": "shell",
             "x": 0.52,
             "y": 0.75,
-            "size": 0.0222,
+            "size": 0.0148,
             "emoji": "🐚",
             "sprite": "shell"
           },
@@ -2161,20 +2268,20 @@
             "type": "anemone",
             "x": 0.2,
             "y": 0.69,
-            "size": 0.05
+            "size": 0.0333
           },
           {
             "type": "rock",
             "x": 0.46,
             "y": 0.68,
-            "size": 0.1111,
+            "size": 0.0741,
             "sprite": "rock"
           },
           {
             "type": "coral",
             "x": 0.08,
             "y": 0.67,
-            "size": 0.05,
+            "size": 0.0333,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -2182,7 +2289,7 @@
             "type": "coral",
             "x": 0.87,
             "y": 0.67,
-            "size": 0.0556,
+            "size": 0.0371,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -2190,7 +2297,7 @@
             "type": "coral",
             "x": 0.5,
             "y": 0.7,
-            "size": 0.0389,
+            "size": 0.0259,
             "emoji": "🪸",
             "sprite": "coral"
           },
@@ -2198,7 +2305,7 @@
             "type": "kelp",
             "x": 0.25,
             "y": 0.69,
-            "size": 0.04,
+            "size": 0.0267,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2206,7 +2313,7 @@
             "type": "kelp",
             "x": 0.56,
             "y": 0.67,
-            "size": 0.0375,
+            "size": 0.025,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2214,7 +2321,7 @@
             "type": "kelp",
             "x": 0.78,
             "y": 0.71,
-            "size": 0.0408,
+            "size": 0.0272,
             "sprite": "kelp",
             "emoji": "🌿"
           },
@@ -2222,7 +2329,7 @@
             "type": "shell",
             "x": 0.15,
             "y": 0.76,
-            "size": 0.0222,
+            "size": 0.0148,
             "emoji": "🐚",
             "sprite": "shell"
           },
@@ -2230,7 +2337,7 @@
             "type": "shell",
             "x": 0.83,
             "y": 0.77,
-            "size": 0.0194,
+            "size": 0.0129,
             "emoji": "🐚",
             "sprite": "shell"
           },
@@ -2238,13 +2345,13 @@
             "type": "anemone",
             "x": 0.74,
             "y": 0.7,
-            "size": 0.0444
+            "size": 0.0296
           },
           {
             "type": "kelp",
             "x": 0.025,
             "y": 0.68,
-            "size": 0.045,
+            "size": 0.03,
             "emoji": "🌿",
             "sprite": "kelp"
           },
@@ -2252,7 +2359,7 @@
             "type": "kelp",
             "x": 0.975,
             "y": 0.67,
-            "size": 0.05,
+            "size": 0.0333,
             "emoji": "🌿",
             "sprite": "kelp"
           },
@@ -2260,7 +2367,7 @@
             "type": "kelp",
             "x": 0.53,
             "y": 0.665,
-            "size": 0.035,
+            "size": 0.0233,
             "emoji": "🌿",
             "sprite": "kelp"
           },
@@ -2268,7 +2375,7 @@
             "type": "table_coral",
             "x": 0.175,
             "y": 0.645,
-            "size": 0.07,
+            "size": 0.0467,
             "emoji": "🪸",
             "sprite": "table_coral"
           },
@@ -2276,7 +2383,7 @@
             "type": "sea_fan",
             "x": 0.66,
             "y": 0.67,
-            "size": 0.065,
+            "size": 0.0433,
             "emoji": "🪸",
             "sprite": "sea_fan"
           },
@@ -2284,7 +2391,7 @@
             "type": "brain_coral",
             "x": 0.36,
             "y": 0.715,
-            "size": 0.06,
+            "size": 0.04,
             "emoji": "🪸",
             "sprite": "brain_coral"
           },
@@ -2292,7 +2399,7 @@
             "type": "sponge",
             "x": 0.72,
             "y": 0.735,
-            "size": 0.045,
+            "size": 0.03,
             "emoji": "🧽",
             "sprite": "sponge"
           },
@@ -2300,7 +2407,7 @@
             "type": "chest",
             "x": 0.58,
             "y": 0.765,
-            "size": 0.06,
+            "size": 0.04,
             "emoji": "💰",
             "sprite": "chest"
           },
@@ -2308,7 +2415,7 @@
             "type": "amphora",
             "x": 0.24,
             "y": 0.775,
-            "size": 0.06,
+            "size": 0.04,
             "emoji": "🏺",
             "sprite": "amphora"
           },
@@ -2316,9 +2423,71 @@
             "type": "clam",
             "x": 0.9,
             "y": 0.75,
-            "size": 0.05,
+            "size": 0.0333,
             "emoji": "🦪",
             "sprite": "clam"
+          },
+          {
+            "type": "kelp",
+            "x": 0.33,
+            "y": 0.69,
+            "size": 0.035,
+            "sprite": "kelp"
+          },
+          {
+            "type": "kelp",
+            "x": 0.71,
+            "y": 0.68,
+            "size": 0.032,
+            "sprite": "kelp"
+          },
+          {
+            "type": "coral",
+            "x": 0.38,
+            "y": 0.69,
+            "size": 0.034,
+            "sprite": "coral"
+          },
+          {
+            "type": "coral",
+            "x": 0.95,
+            "y": 0.68,
+            "size": 0.036,
+            "sprite": "coral"
+          },
+          {
+            "type": "brain_coral",
+            "x": 0.9,
+            "y": 0.72,
+            "size": 0.038,
+            "sprite": "brain_coral"
+          },
+          {
+            "type": "sea_fan",
+            "x": 0.04,
+            "y": 0.67,
+            "size": 0.045,
+            "sprite": "sea_fan"
+          },
+          {
+            "type": "rock",
+            "x": 0.97,
+            "y": 0.62,
+            "size": 0.08,
+            "sprite": "rock"
+          },
+          {
+            "type": "anemone",
+            "x": 0.44,
+            "y": 0.71,
+            "size": 0.03
+          },
+          {
+            "type": "sponge",
+            "x": 0.11,
+            "y": 0.73,
+            "size": 0.032,
+            "sprite": "sponge"
           }
         ],
         "regions": [
@@ -2351,7 +2520,7 @@
             "type": "rock",
             "x": 0.71,
             "y": 0.555,
-            "rx": 0.0111,
+            "rx": 0.0074,
             "ry": 0.012
           }
         ],

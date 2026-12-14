@@ -156,7 +156,7 @@ void main() {
     });
   });
 
-  test('no more than 25 moving things at once, even fully built', () {
+  test('no more than 30 moving things at once, even fully built', () {
     for (final t in [space, sea]) {
       final n = FreeSceneRules.movingObjectCount(allBuilt(t));
       expect(n, lessThanOrEqualTo(FreeSceneRules.maxMovingObjects), reason: t.id);

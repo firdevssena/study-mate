@@ -9,27 +9,28 @@ import '../../../core/widgets/polish.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../settings/application/settings_controller.dart';
 
-/// How each world's card looks: its colours and a hero picture.
+/// How each world's card looks: a soft pastel wash (light, deeper), an ink
+/// colour for its text and accents, and a hero picture.
 const _looks = <String, (List<Color>, String)>{
   'countries': (
-    [Color(0xFF7CC3F0), Color(0xFF3B7FC4)],
-    'assets/worlds/countries/landmark_paris.png',
+    [Color(0xFFEAF3FB), Color(0xFFD3E5F5), Color(0xFF2E5F8A)],
+    'assets/worlds/countries/landmark_london.png',
   ),
   'aquarium': (
-    [Color(0xFF4FC1D9), Color(0xFF1E6F96)],
-    'assets/worlds/aquarium/turtle.png',
+    [Color(0xFFE6F6F5), Color(0xFFC9EAE8), Color(0xFF23706E)],
+    'assets/worlds/aquarium/tropical.png',
   ),
   'space_station': (
-    [Color(0xFF5A4C9C), Color(0xFF1B1638)],
-    'assets/worlds/space_station/saturn.png',
+    [Color(0xFFEEEBF8), Color(0xFFDAD4F0), Color(0xFF4B3F86)],
+    'assets/worlds/space_station/module.png',
   ),
   'town': (
-    [Color(0xFFF2B880), Color(0xFFC9714A)],
-    'assets/worlds/town/bakery.png',
+    [Color(0xFFFCF0E6), Color(0xFFF5DDCB), Color(0xFF9A5434)],
+    'assets/worlds/town/house.png',
   ),
   'zoo': (
-    [Color(0xFFB7D96B), Color(0xFF5E9B3E)],
-    'assets/worlds/zoo/giraffe.png',
+    [Color(0xFFEFF5E4), Color(0xFFDCEBC8), Color(0xFF4E7334)],
+    'assets/worlds/zoo/panda.png',
   ),
 };
 
@@ -168,60 +169,73 @@ class _WorldCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors =
-        look?.$1 ?? [AppColors.sage, AppColors.sage.withValues(alpha: 0.7)];
+        look?.$1 ??
+        [
+          AppColors.sage.withValues(alpha: 0.15),
+          AppColors.sage.withValues(alpha: 0.3),
+          AppColors.sage,
+        ];
+    final ink = colors[2];
     final card = Semantics(
       button: true,
       selected: selected,
       child: GestureDetector(
         onTap: onTap,
         child: AnimatedScale(
-          scale: selected ? 1 : 0.97,
+          scale: selected ? 1 : 0.98,
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            height: 124,
+            height: 128,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(26),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: colors,
+                colors: [colors[0], colors[1]],
               ),
               border: Border.all(
-                color: selected ? Colors.white : Colors.transparent,
-                width: 3,
+                color: selected ? ink.withValues(alpha: 0.85) : Colors.white,
+                width: selected ? 2.5 : 1.5,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: colors.last.withValues(alpha: selected ? 0.55 : 0.25),
-                  blurRadius: selected ? 22 : 12,
+                  color: ink.withValues(alpha: selected ? 0.22 : 0.08),
+                  blurRadius: selected ? 24 : 14,
                   offset: const Offset(0, 8),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(21),
+              borderRadius: BorderRadius.circular(24),
               child: Stack(
                 children: [
-                  // A soft light in the corner the picture sits in.
+                  // A soft white stage the picture stands on.
                   Positioned(
-                    right: -40,
-                    top: -40,
-                    child: Container(
-                      width: 180,
-                      height: 180,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.14),
+                    right: 14,
+                    top: 12,
+                    bottom: 12,
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            colors: [
+                              Colors.white.withValues(alpha: 0.95),
+                              Colors.white.withValues(alpha: 0.35),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
                   Positioned(
-                    right: 6,
-                    top: 6,
-                    bottom: 6,
-                    width: 118,
+                    right: 14,
+                    top: 16,
+                    bottom: 16,
+                    width: 104,
                     child: look == null
                         ? Center(
                             child: Text(
@@ -241,7 +255,7 @@ class _WorldCard extends StatelessWidget {
                           ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 132, 16),
+                    padding: const EdgeInsets.fromLTRB(22, 16, 136, 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -250,24 +264,23 @@ class _WorldCard extends StatelessWidget {
                           name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 19,
                             fontWeight: FontWeight.w800,
-                            shadows: [
-                              Shadow(color: Color(0x40000000), blurRadius: 6),
-                            ],
+                            letterSpacing: -0.2,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 5),
                         Text(
                           description,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.9),
+                            color: const Color(0xFF3D4148)
+                                .withValues(alpha: 0.75),
                             fontSize: 13,
-                            height: 1.3,
+                            height: 1.35,
                           ),
                         ),
                       ],
@@ -283,14 +296,14 @@ class _WorldCard extends StatelessWidget {
                       child: Container(
                         width: 28,
                         height: 28,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: ink,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
+                        child: const Icon(
                           Icons.check_rounded,
-                          size: 20,
-                          color: colors.last,
+                          size: 18,
+                          color: Colors.white,
                         ),
                       ),
                     ),

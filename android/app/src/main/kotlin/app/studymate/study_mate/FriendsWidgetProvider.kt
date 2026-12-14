@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.view.View
 import android.widget.RemoteViews
@@ -30,6 +31,8 @@ class FriendsWidgetProvider : AppWidgetProvider() {
             Triple(R.id.friend_row_3, R.id.friend_dot_3, Pair(R.id.friend_name_3, R.id.friend_status_3)),
         )
 
+        private val FACES = listOf(R.id.friend_face_0, R.id.friend_face_1, R.id.friend_face_2, R.id.friend_face_3)
+
         /** Redraws every friends widget from the stored data. */
         fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
@@ -53,6 +56,16 @@ class FriendsWidgetProvider : AppWidgetProvider() {
                 }
                 v.setViewVisibility(row, View.VISIBLE)
                 v.setTextViewText(text.first, f.optString("name"))
+                val face = FACES[i]
+                val bmp = f.optString("avatar").takeIf { it.isNotEmpty() }?.let {
+                    try { BitmapFactory.decodeFile(it) } catch (_: Exception) { null }
+                }
+                if (bmp != null) {
+                    v.setImageViewBitmap(face, bmp)
+                    v.setViewVisibility(face, View.VISIBLE)
+                } else {
+                    v.setViewVisibility(face, View.GONE)
+                }
                 v.setTextViewText(text.second, f.optString("status"))
                 v.setTextColor(dot, when (f.optString("state")) {
                     "focusing", "inRoom" -> Color.parseColor("#FFC24D")

@@ -278,8 +278,13 @@ struct FriendsView: View {
         ForEach(rows, id: \.self) { f in
           HStack(spacing: 9) {
             ZStack(alignment: .bottomTrailing) {
-              Circle().fill(.white.opacity(0.16)).frame(width: 28, height: 28)
-                .overlay(Text(String(f.name.prefix(1)).uppercased()).font(.subheadline.weight(.bold)))
+              if let path = f.avatar, let img = UIImage(contentsOfFile: path) {
+                Image(uiImage: img).resizable().scaledToFill()
+                  .frame(width: 30, height: 30).clipShape(Circle())
+              } else {
+                Circle().fill(.white.opacity(0.16)).frame(width: 30, height: 30)
+                  .overlay(Text(String(f.name.prefix(1)).uppercased()).font(.subheadline.weight(.bold)))
+              }
               Circle().fill(dot(f.state)).frame(width: 9, height: 9)
                 .overlay(Circle().stroke(Color(red: 0.12, green: 0.18, blue: 0.36), lineWidth: 1.5))
             }

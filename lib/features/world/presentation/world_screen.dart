@@ -88,6 +88,9 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
   TownTool? _tool;
   TilePos? _cursor;
 
+  // Which way new scenery faces (0-3), set with the turn button.
+  int _placeDir = 0;
+
   void _stopBuilding() => setState(() {
     _building = false;
     _tool = null;
@@ -118,7 +121,9 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
               .selectLevel(s.theme.id, levelId);
         }
       case DecorTool(:final kind):
-        await _savePlan(s, plan.putDecor(kind, t));
+        // The piece just put down is the one the turn button turns.
+        setState(() => _cursor = t);
+        await _savePlan(s, plan.putDecor(kind, t, dir: _placeDir));
       case GroundTool(:final kind):
         await _savePlan(s, plan.paint(kind, t));
       case EraseTool():
@@ -364,6 +369,7 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                   _tool = t;
                   _cursor = null;
                 }),
+                canTurnTool: _tool is DecorTool,
                 onLocked: (level) {
                   final plot = sceneFromSnapshot(snap.value!).plotFor(level.id);
                   if (plot != null) {
@@ -376,6 +382,8 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
                 },
                 onTurn: () {
                   final s = snap.value!;
+                  // While putting scenery down, later pieces face the same way.
+                  if (_tool is DecorTool) setState(() => _placeDir = (_placeDir + 1) % 4);
                   if (_cursor case final c? when s.plan != null) {
                     _savePlan(s, s.plan!.turn(c));
                   }

@@ -29,7 +29,9 @@ import UserNotifications
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "StudyMateStrict") else { return }
     let surfaces = FlutterMethodChannel(name: "study_mate/surfaces", binaryMessenger: registrar.messenger())
     surfaces.setMethodCallHandler { call, result in
-      if call.method == "update", let json = call.arguments as? String {
+      if call.method == "sharedDir" {
+        result(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SurfaceData.group)?.path)
+      } else if call.method == "update", let json = call.arguments as? String {
         FocusSurfaces.update(json)
         result(nil)
       } else {

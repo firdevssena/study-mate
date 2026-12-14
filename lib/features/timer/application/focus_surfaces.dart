@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io' show Platform;
+import 'dart:io' show File, Platform;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +16,7 @@ import '../../stats/presentation/stats_screen.dart' show statsProvider;
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
 import 'timer_controller.dart';
+import 'widget_avatars.dart';
 
 /// The timer outside the app: the lock screen (a Live Activity on iPhone, an
 /// ongoing countdown notification on Android) and the home screen widgets.
@@ -25,6 +26,16 @@ class FocusSurfaces {
 
   static bool get _supported =>
       !Platform.environment.containsKey('FLUTTER_TEST') && (Platform.isIOS || Platform.isAndroid);
+
+  /// A folder the home screen widgets can read (the App Group on iPhone).
+  static Future<String?> sharedDir() async {
+    if (!_supported) return null;
+    try {
+      return await _channel.invokeMethod<String>('sharedDir');
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// [data] is stored for the widgets and, while a session runs, shown on
   /// the lock screen.
@@ -49,6 +60,7 @@ class FocusSurfacesHost extends ConsumerStatefulWidget {
 
 class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
   String? _last;
+  String? _dir;
 
   @override
   void initState() {
@@ -56,6 +68,8 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // Android needs the notification channel set up before posting.
       await ref.read(sessionNotifierProvider).init().catchError((_) {});
+      final dir = await FocusSurfaces.sharedDir();
+      if (mounted) setState(() => _dir = dir);
       _push();
     });
   }
@@ -99,6 +113,8 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
             'name': f.nickname,
             'status': friendStatus(l, f),
             'state': f.presence.name,
+            if (_dir case final d? when File(WidgetAvatarStage.fileFor(d, f.avatar)).existsSync())
+              'avatar': WidgetAvatarStage.fileFor(d, f.avatar),
           },
       ],
     };
@@ -116,7 +132,25 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
     ref.listen(statsProvider, (_, _) => _push());
     ref.listen(progressProvider, (_, _) => _push());
     ref.listen(socialProvider.select((s) => s.friends), (_, _) => _push());
-    return widget.child;
+    final friends = ref.watch(socialProvider.select((s) => s.friends));
+    return Stack(
+      children: [
+        // Painted under the app, only to save friends' faces for the widget.
+        Positioned(
+          left: 0,
+          top: 0,
+          child: WidgetAvatarStage(
+            dir: _dir,
+            avatars: [for (final f in _friendsByPresence(friends).take(4)) f.avatar],
+            onSaved: () {
+              _last = null;
+              _push();
+            },
+          ),
+        ),
+        Positioned.fill(child: widget.child),
+      ],
+    );
   }
 }
 

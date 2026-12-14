@@ -55,6 +55,7 @@ class TownBuilderPanel extends StatefulWidget {
     required this.onTool,
     required this.onLocked,
     required this.onTurn,
+    this.canTurnTool = false,
     required this.onRemove,
     required this.onDone,
   });
@@ -67,6 +68,9 @@ class TownBuilderPanel extends StatefulWidget {
   final ValueChanged<TownTool?> onTool;
   final ValueChanged<Level> onLocked;
   final VoidCallback onTurn, onRemove, onDone;
+
+  /// Scenery is being put down: the turn button sets which way it faces.
+  final bool canTurnTool;
 
   @override
   State<TownBuilderPanel> createState() => _TownBuilderPanelState();
@@ -247,12 +251,13 @@ class _TownBuilderPanelState extends State<TownBuilderPanel> {
                     ),
                   ),
                 ),
-                if (widget.cursorThing != null && tool == null) ...[
+                if (widget.canTurnTool || (widget.cursorThing != null && tool == null))
                   IconButton.filledTonal(
                     tooltip: l.townTurn,
                     onPressed: widget.onTurn,
-                    icon: const Icon(Icons.flip),
+                    icon: const Icon(Icons.rotate_90_degrees_cw_outlined),
                   ),
+                if (widget.cursorThing != null && tool == null) ...[
                   IconButton.filledTonal(
                     tooltip: l.townRemove,
                     onPressed: widget.onRemove,

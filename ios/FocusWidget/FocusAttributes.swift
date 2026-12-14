@@ -25,6 +25,7 @@ struct FriendRow: Codable, Hashable {
   var name: String
   var status: String
   var state: String
+  var avatar: String?
 }
 
 struct SurfaceData: Codable {

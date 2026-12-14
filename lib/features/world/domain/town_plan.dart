@@ -141,14 +141,15 @@ class TownPlan {
   TownPlan unplace(String levelId) => _with(items: {...items}..remove(levelId));
 
   /// A tree, fence, … on [t]; nothing happens on a building.
-  TownPlan putDecor(String kind, TilePos t) {
+  /// [dir] turns it (0-3); without, a piece already there keeps its turn.
+  TownPlan putDecor(String kind, TilePos t, {int? dir}) {
     if (itemAt(t) != null) return this;
     final old = decorAt(t);
     final ground = kind == 'dock' ? this.ground : _groundWithout(t);
     return _with(
       decor: [
         ..._decorWithout(t),
-        (kind: kind, x: t.x, y: t.y, dir: old?.dir ?? 0),
+        (kind: kind, x: t.x, y: t.y, dir: (dir ?? old?.dir ?? 0) % 4),
       ],
       ground: ground,
     );

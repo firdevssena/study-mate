@@ -32,7 +32,9 @@ class MainActivity : FlutterActivity() {
         }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "study_mate/surfaces")
             .setMethodCallHandler { call, result ->
-                if (call.method == "update") {
+                if (call.method == "sharedDir") {
+                    result.success(filesDir.absolutePath)
+                } else if (call.method == "update") {
                     (call.arguments as? String)?.let {
                         FocusWidgetProvider.update(this, it)
                         FocusNotification.update(this, it)

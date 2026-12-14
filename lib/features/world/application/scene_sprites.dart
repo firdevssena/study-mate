@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../catalog/data/catalog_repository.dart';
 import '../../catalog/domain/catalog.dart';
+import '../domain/town_plan.dart';
 
 /// Every sprite name a theme's scene may use (see assets/worlds/README.md).
 Set<String> spriteNamesFor(StudyTheme theme) {
@@ -21,6 +22,9 @@ Set<String> spriteNamesFor(StudyTheme theme) {
     for (final l in theme.levels)
       if (l.sprite case final b?) ...[b, '${b}_foundation', '${b}_half', '${b}_wilted', '${b}_swim', '${b}_walk', if (theme.freeBuild) for (final r in [1, 2, 3]) '${b}_r$r'],
     for (final d in iso?.decorations ?? const <SceneDecoration>[]) ?d.sprite,
+    if (theme.freeBuild)
+      for (final k in TownPlan.decorKinds)
+        for (final r in [1, 2, 3]) '${k}_r$r',
     for (final a in theme.ambient)
       for (final n in a.sprites)
         for (final suffix in ['', '_walk', '_swim', '_wave', '_toward']) 'ambient/$n$suffix',

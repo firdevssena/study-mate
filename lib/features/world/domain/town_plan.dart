@@ -9,7 +9,7 @@ import 'dart:math' as math;
 import '../../catalog/domain/catalog.dart';
 
 typedef Spot = ({int x, int y, int dir});
-typedef DecorPiece = ({String kind, int x, int y, bool flip});
+typedef DecorPiece = ({String kind, int x, int y, int dir});
 
 /// What a tile holds, for taps while building.
 sealed class TownThing {
@@ -148,7 +148,7 @@ class TownPlan {
     return _with(
       decor: [
         ..._decorWithout(t),
-        (kind: kind, x: t.x, y: t.y, flip: old?.flip ?? false),
+        (kind: kind, x: t.x, y: t.y, dir: old?.dir ?? 0),
       ],
       ground: ground,
     );
@@ -176,7 +176,7 @@ class TownPlan {
     return _with(decor: _decorWithout(t), ground: _groundWithout(t));
   }
 
-  /// Turns a building on [t] a quarter turn (four ways); scenery flips.
+  /// Turns a building on [t] a quarter turn (four ways), scenery too.
   TownPlan turn(TilePos t) {
     if (itemAt(t) case final id?) {
       final s = items[id]!;
@@ -186,7 +186,7 @@ class TownPlan {
       return _with(
         decor: [
           ..._decorWithout(t),
-          (kind: d.kind, x: d.x, y: d.y, flip: !d.flip),
+          (kind: d.kind, x: d.x, y: d.y, dir: (d.dir + 1) % 4),
         ],
       );
     }
@@ -229,7 +229,7 @@ class TownPlan {
       decor: [
         for (final d in spec.decorations)
           if (!d.isGround && d.at != null && _decorLook.containsKey(d.type))
-            (kind: d.type, x: d.at!.x, y: d.at!.y, flip: false),
+            (kind: d.type, x: d.at!.x, y: d.at!.y, dir: 0),
       ],
       ground: {
         for (final d in spec.decorations)
@@ -321,7 +321,7 @@ class TownPlan {
               sprite: d.kind,
               emoji: decorEmoji(d.kind),
               anim: _decorLook[d.kind]?.$2,
-              mirror: d.flip,
+              facing: d.dir,
             ),
         ],
         regions: regions,
@@ -428,7 +428,7 @@ class TownPlan {
         e.key: [e.value.x, e.value.y, e.value.dir],
     },
     'decor': [
-      for (final d in decor) [d.kind, d.x, d.y, d.flip ? 1 : 0],
+      for (final d in decor) [d.kind, d.x, d.y, d.dir],
     ],
     'ground': [
       for (final e in ground.entries) [e.value, e.key.x, e.key.y],
@@ -454,7 +454,7 @@ class TownPlan {
               kind: (d as List)[0] as String,
               x: d[1] as int,
               y: d[2] as int,
-              flip: d[3] == 1,
+              dir: ((d.length > 3 ? d[3] as int? : null) ?? 0) % 4,
             ),
         ],
         ground: {

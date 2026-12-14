@@ -140,8 +140,11 @@ class IsoRenderer extends SceneRenderer {
     );
 
     final groundSprite = sprites[s.groundSprite];
-    for (var y = 0; y < s.gridH; y++) {
-      for (var x = 0; x < s.gridW; x++) {
+    // Grass tiles run on past the grid, so no seam frames the map when
+    // zoomed all the way out.
+    final pad = groundSprite == null ? 0 : 12;
+    for (var y = -pad; y < s.gridH + pad; y++) {
+      for (var x = -pad; x < s.gridW + pad; x++) {
         final (cx, cy) = g.center(x.toDouble(), y.toDouble());
         if (groundSprite != null) {
           _tileSprite(canvas, groundSprite, cx, cy);
@@ -271,8 +274,20 @@ class IsoRenderer extends SceneRenderer {
           canvas.save();
           canvas.translate(cx, g.baseY(cy));
           canvas.rotate(sway);
-          if (d.mirror) canvas.scale(-1, 1);
-          _thing(canvas, sprites[d.sprite], d.emoji ?? '•', 0, 0, s);
+          // A turned piece has its own render per quarter turn; without
+          // one it is mirrored on odd turns. Renders keep the base's scale.
+          final base = sprites[d.sprite];
+          final turned =
+              d.facing == 0 ? null : sprites['${d.sprite}_r${d.facing}'];
+          var img = base;
+          var size = s;
+          if (turned != null) {
+            img = turned;
+            if (base != null) size = s * turned.width / base.width;
+          } else if (d.facing.isOdd) {
+            canvas.scale(-1, 1);
+          }
+          _thing(canvas, img, d.emoji ?? '•', 0, 0, size);
           canvas.restore();
         },
       ));

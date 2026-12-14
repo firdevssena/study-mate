@@ -318,17 +318,30 @@ THINGS = {
     'ground_grass': lambda: tile('grass'), 'path': lambda: tile('path'), 'water': lambda: tile('water'),
 }
 
+TURNABLE = ['tree', 'pine', 'flowers', 'rock', 'fence', 'kennel', 'dock']
+
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, build in THINGS.items():
-        if ONLY and name not in ONLY:
+    # Scenery the player can turn also gets <name>_r1.._r3, a further
+    # quarter turn each (clockwise from above), like the buildings.
+    jobs = [(n, b, 0) for n, b in THINGS.items()]
+    jobs += [(n, THINGS[n], k) for n in TURNABLE for k in (1, 2, 3)]
+    for base, build, turn in jobs:
+        if ONLY and base not in ONLY:
             continue
+        name = base if turn == 0 else f'{base}_r{turn}'
         T.stage()
         T._mats.clear()
         T.GLASS = T.plain('glass', '#25364a', 0.08, 0.0, coat=1.0)
         T.FRAME = T.plain('frame', '#f4f1ea', 0.5)
         build()
+        if turn:
+            from mathutils import Matrix
+            rz = Matrix.Rotation(math.radians(-90 * turn), 4, 'Z')
+            bpy.context.view_layer.update()
+            for o in [o for o in bpy.data.objects if o.parent is None and o.type != 'CAMERA' and o.type != 'LIGHT']:
+                o.matrix_world = rz @ o.matrix_world
         T.camera_and_light()
         sc = bpy.context.scene
         sc.render.filepath = os.path.join(OUT, f'{name}.png')

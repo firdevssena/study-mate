@@ -74,7 +74,7 @@ class SceneDecoration {
     this.emoji,
     this.anim,
     this.color,
-    this.mirror = false,
+    this.facing = 0,
   });
 
   factory SceneDecoration.fromJson(Map<String, Object?> j) => SceneDecoration(
@@ -99,8 +99,9 @@ class SceneDecoration {
   /// `#RRGGBB`, used for flat ground when there is no sprite.
   final String? color;
 
-  /// Drawn mirrored (facing the other way).
-  final bool mirror;
+  /// Quarter turns the player gave it (0-3); the scene draws the
+  /// `<sprite>_r<facing>` render, or the sprite mirrored on odd turns.
+  final int facing;
 
   bool get isGround => rect != null;
 }

@@ -34,7 +34,8 @@ for name in [n + t for n in NAMES for t in ('', '_r1', '_r2', '_r3')]:
 DECOS = ['tree', 'pine', 'flowers', 'rock', 'fence', 'kennel', 'dock']
 TILES = ['ground_grass', 'path', 'water']
 deco_src = Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/tdeco')
-for name in DECOS:
+base_px = {}
+for name in [n + t for n in DECOS for t in ('', '_r1', '_r2', '_r3')]:
     if not (deco_src / f'{name}.png').exists():
         continue
     im = Image.open(deco_src / f'{name}.png').convert('RGBA')
@@ -44,7 +45,12 @@ for name in DECOS:
     metres = im.width * info['width_m'] / 1100
     # A plot (14.14 m across its diamond) is drawn 0.98 of a tile wide.
     size = metres * 0.98 / (10 * 2 ** 0.5) / 1.6
-    im.resize((220, round(im.height * 220 / im.width)), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
+    # Turned renders keep the unturned one's pixels per metre (the scene
+    # scales them by their width over the base's).
+    base = name.split('_r')[0] if '_r' in name else name
+    w = 220 if base == name else round(220 * im.width / base_px[base])
+    base_px.setdefault(name, im.width)
+    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out / f'{name}.png', optimize=True)
     print(name, f'size {size:.3f}')
 for name in TILES:
     if not (deco_src / f'{name}.png').exists():

@@ -141,7 +141,9 @@ class _WorldScreenState extends ConsumerState<WorldScreen> {
             await _savePlan(s, plan.place(chosen.levelId, t));
           } else if (plan.decorAt(c) case final d?) {
             var next = plan.erase(c).putDecor(d.kind, t);
-            if (d.flip) next = next.turn(t);
+            for (var i = 0; i < d.dir; i++) {
+              next = next.turn(t);
+            }
             await _savePlan(s, next);
           }
         } else if (here is ItemThing || here is DecorThing) {

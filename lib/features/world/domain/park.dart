@@ -127,8 +127,10 @@ class Roam {
 
   /// Pushes overlapping animals apart. Positions are normalised; [w] and
   /// [h] make distances real (scene units); [radii] are in scene units.
+  /// A point marked [fixed] (standing still) is not moved by one that is
+  /// walking: the walker steps the whole way round it.
   static List<Pt> separate(List<Pt> pts, List<double> radii,
-      {required double w, required double h, int iterations = 3}) {
+      {required double w, required double h, int iterations = 4, List<bool>? fixed}) {
     final out = [for (final p in pts) (p.$1 * w, p.$2 * h)];
     for (var it = 0; it < iterations; it++) {
       for (var i = 0; i < out.length; i++) {
@@ -139,9 +141,11 @@ class Roam {
           if (dist >= min) continue;
           // Same spot: split sideways in a fixed direction.
           final (ux, uy) = dist < 1e-6 ? (1.0, 0.0) : (dx / dist, dy / dist);
-          final push = (min - dist) / 2;
-          out[i] = (out[i].$1 - ux * push, out[i].$2 - uy * push);
-          out[j] = (out[j].$1 + ux * push, out[j].$2 + uy * push);
+          final fi = fixed?[i] ?? false, fj = fixed?[j] ?? false;
+          final share = fi == fj ? (0.5, 0.5) : fi ? (0.0, 1.0) : (1.0, 0.0);
+          final gap = min - dist;
+          out[i] = (out[i].$1 - ux * gap * share.$1, out[i].$2 - uy * gap * share.$1);
+          out[j] = (out[j].$1 + ux * gap * share.$2, out[j].$2 + uy * gap * share.$2);
         }
       }
     }

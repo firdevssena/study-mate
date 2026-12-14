@@ -199,13 +199,16 @@ class FreeSceneRules {
         if (plot.level.place case final p?) ...actors(plot, p, t, animate: animate, spec: spec),
     ];
     if (scene.type == SceneType.park && spec != null) {
-      final idx = [for (var i = 0; i < all.length; i++) if (all[i].state != null) i];
+      // Every animal counts, locked ghosts and resting ones too; those
+      // that stand still keep their spot and the walkers go round them.
+      final idx = [for (var i = 0; i < all.length; i++) i];
       if (idx.length > 1) {
         final moved = Roam.separate(
           [for (final i in idx) (all[i].x, all[i].y)],
-          [for (final i in idx) all[i].size * spec.width * 0.4],
+          [for (final i in idx) all[i].size * spec.width * 0.45],
           w: spec.width,
           h: spec.height,
+          fixed: [for (final i in idx) !all[i].free],
         );
         for (var j = 0; j < idx.length; j++) {
           final a = all[idx[j]];

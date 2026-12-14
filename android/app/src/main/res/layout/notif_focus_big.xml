@@ -5,8 +5,8 @@
     android:background="@drawable/notif_bg"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:paddingTop="14dp"
-    android:paddingBottom="16dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="10dp">
 
     <TextView
         android:id="@+id/n_title"
@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:maxLines="1"
         android:textColor="#FFFFFF"
-        android:textSize="16sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 
     <Chronometer
@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:textColor="#FFD27A"
-        android:textSize="52sp" />
+        android:textSize="36sp" />
 
     <TextView
         android:id="@+id/n_static"
@@ -31,7 +31,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-medium"
         android:textColor="#FFD27A"
-        android:textSize="52sp"
+        android:textSize="36sp"
         android:visibility="gone" />
 
     <TextView
@@ -40,5 +40,5 @@
         android:layout_height="wrap_content"
         android:maxLines="1"
         android:textColor="#B9C6E8"
-        android:textSize="13sp" />
+        android:textSize="12sp" />
 </LinearLayout>

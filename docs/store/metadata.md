@@ -49,7 +49,7 @@ ODAK İÇİN
 • Seri, günlük ve haftalık istatistikler
 • Kendi karakterini tasarla
 
-Reklam yok. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
+Ücretsiz; yalnızca istatistik ekranında küçük, kişiselleştirilmemiş bir reklam var. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
 
 ## English
 
@@ -88,7 +88,7 @@ BUILT FOR FOCUS
 • Streaks, daily and weekly stats
 • Design your own character
 
-No ads. Use it without an account; friend features only need Sign in with Apple.
+Free; a small, non-personalised ad appears only on the stats screen. Use it without an account; friend features only need Sign in with Apple.
 
 ## Uygulama Gizliliği (App Privacy) cevapları
 
@@ -101,7 +101,17 @@ amaç **Uygulama İşlevselliği**, **kimliğe bağlı: Evet**, **izleme (tracki
 | Kullanıcı İçeriği | Diğer Kullanıcı İçeriği | Takma ad, avatar, arkadaş listesi |
 | Kullanıcı İçeriği | E-postalar veya Metin Mesajları | Arkadaşlara dürtme/kısa mesaj |
 
-İşaretleme: e-posta adresi, ad, konum, kullanım verisi, tanılama, reklam verisi. Odak geçmişi yalnızca cihazda tutuluyor.
+Reklam (Google AdMob SDK) için ayrıca işaretle — amaç **Üçüncü Taraf Reklamcılık**,
+**kimliğe bağlı: Hayır**, **izleme: Hayır** (reklamlar kişiselleştirilmemiş, IDFA istenmiyor):
+
+| Kategori | Tür |
+|---|---|
+| Tanımlayıcılar | Cihaz Kimliği |
+| Kullanım Verileri | Ürün Etkileşimi, Reklam Verileri |
+| Konum | Yaklaşık Konum |
+| Tanılama | Kilitlenme / Performans Verileri |
+
+İşaretleme: e-posta adresi, ad, kesin konum. Odak geçmişi yalnızca cihazda tutuluyor.
 
 ## İnceleme notu (App Review Information → Notes)
 

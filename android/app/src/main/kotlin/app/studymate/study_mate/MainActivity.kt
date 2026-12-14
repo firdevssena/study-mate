@@ -33,7 +33,10 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "study_mate/surfaces")
             .setMethodCallHandler { call, result ->
                 if (call.method == "update") {
-                    (call.arguments as? String)?.let { FocusWidgetProvider.update(this, it) }
+                    (call.arguments as? String)?.let {
+                        FocusWidgetProvider.update(this, it)
+                        FocusNotification.update(this, it)
+                    }
                     result.success(null)
                 } else {
                     result.notImplemented()

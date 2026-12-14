@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
+import '../../progress/application/progress_service.dart';
 import '../../stats/presentation/stats_screen.dart' show statsProvider;
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
@@ -19,7 +19,6 @@ import 'timer_controller.dart';
 /// Native code draws them from what [FocusSurfacesHost] sends here.
 class FocusSurfaces {
   static const _channel = MethodChannel('study_mate/surfaces');
-  static const _lockId = 77;
 
   static bool get _supported =>
       !Platform.environment.containsKey('FLUTTER_TEST') && (Platform.isIOS || Platform.isAndroid);
@@ -33,45 +32,6 @@ class FocusSurfaces {
     } catch (_) {
       // An older phone without widgets or Live Activities: nothing to show.
     }
-    if (Platform.isAndroid) await _androidLock(data);
-  }
-
-  static Future<void> _androidLock(Map<String, Object?> d) async {
-    final plugin = FlutterLocalNotificationsPlugin();
-    try {
-      final ends = d['endsAt'] as int?;
-      final paused = d['paused'] == true;
-      if (d['active'] != true) {
-        await plugin.cancel(id: _lockId);
-        return;
-      }
-      await plugin.show(
-        id: _lockId,
-        title: d['title'] as String?,
-        body: paused ? d['pausedText'] as String? : d['subtitle'] as String?,
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            // Silent ("low") notifications are hidden on the lock screen,
-            // so this one is default importance, without sound or buzz.
-            'focus_timer',
-            'Focus timer',
-            importance: Importance.defaultImportance,
-            priority: Priority.defaultPriority,
-            ongoing: true,
-            autoCancel: false,
-            onlyAlertOnce: true,
-            playSound: false,
-            enableVibration: false,
-            visibility: NotificationVisibility.public,
-            showWhen: !paused && ends != null,
-            when: ends,
-            usesChronometer: !paused && ends != null,
-            chronometerCountDown: true,
-            category: AndroidNotificationCategory.progress,
-          ),
-        ),
-      );
-    } catch (_) {}
   }
 }
 
@@ -109,6 +69,7 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
       _ => l.phaseFocus,
     };
     final remaining = a?.remainingSeconds(now) ?? 0;
+    final level = ref.read(progressProvider).value?.selectedLevel;
     final data = <String, Object?>{
       'active': a != null,
       'focus': a?.phase == Phase.focus,
@@ -118,7 +79,9 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
       'remaining': remaining,
       'total': a?.plannedSeconds,
       'title': title,
-      'subtitle': 'Study Mate',
+      'subtitle': level != null && a?.phase == Phase.focus
+          ? l.growing(level.name.of(context.lang))
+          : 'Study Mate',
       'pausedText': l.widgetPaused,
       'idleText': l.widgetIdle,
       'todayLabel': l.statsToday,
@@ -137,6 +100,7 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
     ref.listen(timerControllerProvider.select((t) => (t.active?.id, t.active?.phase, t.active?.isPaused)),
         (_, _) => _push());
     ref.listen(statsProvider, (_, _) => _push());
+    ref.listen(progressProvider, (_, _) => _push());
     return widget.child;
   }
 }

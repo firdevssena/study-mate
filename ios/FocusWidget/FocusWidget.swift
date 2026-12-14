@@ -9,6 +9,7 @@ private let breakTint = Color(red: 0.36, green: 0.62, blue: 0.45)
 struct FocusWidgetBundle: WidgetBundle {
   var body: some Widget {
     TodayWidget()
+    FriendsWidget()
     FocusLiveActivity()
   }
 }
@@ -225,6 +226,81 @@ struct TodayView: View {
       Text(timerInterval: entry.date...end, countsDown: true)
     } else {
       Text(format(d?.remaining ?? 0))
+    }
+  }
+}
+
+// MARK: - Friends widget
+
+struct FriendsWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: "FriendsWidget", provider: TodayProvider()) { entry in
+      FriendsView(entry: entry).widgetBackground(
+        LinearGradient(
+          colors: [Color(red: 0.18, green: 0.29, blue: 0.55), Color(red: 0.09, green: 0.14, blue: 0.29)],
+          startPoint: .topLeading, endPoint: .bottomTrailing)
+      )
+    }
+    .configurationDisplayName("Study Mate · Friends")
+    .description("Who is studying right now.")
+    .supportedFamilies([.systemMedium, .systemLarge])
+  }
+}
+
+struct FriendsView: View {
+  @Environment(\.widgetFamily) var family
+  let entry: TodayEntry
+
+  var body: some View {
+    let d = entry.data
+    let all = d?.friends ?? []
+    let rows = Array(all.prefix(family == .systemLarge ? 4 : 3))
+    VStack(alignment: .leading, spacing: family == .systemLarge ? 12 : 7) {
+      HStack(spacing: 6) {
+        Image(systemName: "person.2.fill")
+        Text(d?.friendsTitle ?? "Study Mate").font(.headline)
+        Spacer()
+        let live = all.filter { $0.state == "focusing" || $0.state == "inRoom" }.count
+        if live > 0 {
+          Text("\(live)")
+            .font(.caption.weight(.bold))
+            .padding(.horizontal, 7).padding(.vertical, 2)
+            .background(Capsule().fill(Color(red: 1, green: 0.76, blue: 0.3)))
+            .foregroundStyle(Color(red: 0.12, green: 0.16, blue: 0.3))
+        }
+      }
+      .foregroundStyle(Color(red: 1, green: 0.82, blue: 0.48))
+      if rows.isEmpty {
+        Spacer(minLength: 0)
+        Text(d?.friendsEmpty ?? "").font(.subheadline).foregroundStyle(.white.opacity(0.85))
+        Spacer(minLength: 0)
+      } else {
+        ForEach(rows, id: \.self) { f in
+          HStack(spacing: 9) {
+            ZStack(alignment: .bottomTrailing) {
+              Circle().fill(.white.opacity(0.16)).frame(width: 28, height: 28)
+                .overlay(Text(String(f.name.prefix(1)).uppercased()).font(.subheadline.weight(.bold)))
+              Circle().fill(dot(f.state)).frame(width: 9, height: 9)
+                .overlay(Circle().stroke(Color(red: 0.12, green: 0.18, blue: 0.36), lineWidth: 1.5))
+            }
+            VStack(alignment: .leading, spacing: 0) {
+              Text(f.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+              Text(f.status).font(.caption).opacity(0.8).lineLimit(1)
+            }
+            Spacer(minLength: 0)
+          }
+          .foregroundStyle(.white)
+        }
+        Spacer(minLength: 0)
+      }
+    }
+  }
+
+  private func dot(_ state: String) -> Color {
+    switch state {
+    case "focusing", "inRoom": return Color(red: 1, green: 0.76, blue: 0.3)
+    case "online": return Color(red: 0.37, green: 0.83, blue: 0.54)
+    default: return Color(red: 0.49, green: 0.54, blue: 0.66)
     }
   }
 }

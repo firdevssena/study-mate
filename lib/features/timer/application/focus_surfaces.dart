@@ -9,6 +9,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n_x.dart';
 import '../../../core/providers.dart';
 import '../../progress/application/progress_service.dart';
+import '../../social/application/social_controller.dart';
+import '../../social/domain/social.dart';
+import '../../social/presentation/social_widgets.dart' show friendStatus;
 import '../../stats/presentation/stats_screen.dart' show statsProvider;
 import '../data/notification_service.dart';
 import '../domain/pomodoro.dart';
@@ -87,6 +90,17 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
       'todayLabel': l.statsToday,
       'todayMinutes': stats?.todayMinutes ?? 0,
       'streakText': l.widgetStreak(stats?.currentStreak ?? 0),
+      // The friends widget: who is studying right now first.
+      'friendsTitle': l.friendsTitle,
+      'friendsEmpty': l.inviteEmptyBody,
+      'friends': [
+        for (final f in _friendsByPresence(ref.read(socialProvider).friends).take(4))
+          {
+            'name': f.nickname,
+            'status': friendStatus(l, f),
+            'state': f.presence.name,
+          },
+      ],
     };
     // endsAt moves by a second or so between calls; compare without it.
     final key = jsonEncode({...data, 'endsAt': (data['endsAt'] as int?)?.let((v) => v ~/ 5000)});
@@ -101,8 +115,19 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
         (_, _) => _push());
     ref.listen(statsProvider, (_, _) => _push());
     ref.listen(progressProvider, (_, _) => _push());
+    ref.listen(socialProvider.select((s) => s.friends), (_, _) => _push());
     return widget.child;
   }
+}
+
+/// Studying (in a room or focusing) first, then online, then offline.
+List<Friend> _friendsByPresence(List<Friend> friends) {
+  int rank(Friend f) => switch (f.presence) {
+    Presence.inRoom || Presence.focusing => 0,
+    Presence.online => 1,
+    Presence.offline => 2,
+  };
+  return [...friends]..sort((a, b) => rank(a).compareTo(rank(b)));
 }
 
 extension<T> on T {

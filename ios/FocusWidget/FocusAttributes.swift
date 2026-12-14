@@ -19,6 +19,14 @@ struct FocusAttributes: ActivityAttributes {
 }
 
 /// What the app last sent, kept in the shared app group for the widgets.
+/// A friend on the friends widget: name, what they are doing, and
+/// `inRoom` / `focusing` / `online` / `offline`.
+struct FriendRow: Codable, Hashable {
+  var name: String
+  var status: String
+  var state: String
+}
+
 struct SurfaceData: Codable {
   var active: Bool
   var focus: Bool?
@@ -33,6 +41,9 @@ struct SurfaceData: Codable {
   var todayLabel: String?
   var todayMinutes: Int?
   var streakText: String?
+  var friendsTitle: String?
+  var friendsEmpty: String?
+  var friends: [FriendRow]?
 
   static let group = "group.app.studymate.studyMate"
   static let key = "surfaces"

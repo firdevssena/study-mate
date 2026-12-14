@@ -27,16 +27,22 @@ class FocusWidgetProvider : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, FocusWidgetProvider::class.java))
             for (id in ids) manager.updateAppWidget(id, views(context))
+            FriendsWidgetProvider.refresh(context)
         }
 
-        private fun views(context: Context): RemoteViews {
-            val v = RemoteViews(context.packageName, R.layout.focus_widget)
+        /** What the app last sent (empty before its first run). */
+        fun stored(context: Context): JSONObject {
             val json = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            val d = try {
+            return try {
                 if (json != null) JSONObject(json) else JSONObject()
             } catch (_: Exception) {
                 JSONObject()
             }
+        }
+
+        private fun views(context: Context): RemoteViews {
+            val v = RemoteViews(context.packageName, R.layout.focus_widget)
+            val d = stored(context)
             val now = System.currentTimeMillis()
             val endsAt = if (d.isNull("endsAt")) 0L else d.optLong("endsAt")
             val paused = d.optBoolean("paused")

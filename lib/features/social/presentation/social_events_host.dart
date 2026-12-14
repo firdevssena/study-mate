@@ -36,7 +36,9 @@ class SocialEventsHost extends ConsumerStatefulWidget {
 }
 
 class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with WidgetsBindingObserver {
-  var _seen = 0;
+  /// Only what arrives after this is news. Events are matched by time, not
+  /// by position: the list is rebuilt (and renumbered) on every change.
+  DateTime? _since;
   var _resumed = true;
   var _held = 0;
   var _checking = false;
@@ -54,6 +56,7 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
   @override
   void initState() {
     super.initState();
+    _since = ref.read(clockProvider)();
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -208,11 +211,16 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
   }
 
   void _onChange(SocialState? before, SocialState now) {
-    final fresh = now.events.where((e) => e.incoming && e.id > _seen).toList().reversed;
+    final since = _since ??= ref.read(clockProvider)();
+    final fresh = now.events.where((e) => e.incoming && e.at.isAfter(since)).toList()
+      ..sort((a, b) => a.at.compareTo(b.at));
     for (final e in fresh) {
-      _seen = e.id;
+      _since = e.at;
       final f = now.friend(e.friendId);
       if (f == null || e.kind == EventKind.friendAdded) continue;
+      final social = ref.read(socialProvider.notifier);
+      // Reading that chat already: the message is on screen.
+      if (e.kind == EventKind.message && social.openChat == e.friendId) continue;
       if (_focusing) {
         _held++; // waits until the session is over
         continue;
@@ -220,7 +228,9 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
       final text = eventText(context.l10n, e, f.nickname);
       if (_resumed) {
         _snack(e, f, text);
-      } else if (!NudgeRules.quietHours(ref.read(clockProvider)())) {
+      } else if (!social.isRemote && !NudgeRules.quietHours(ref.read(clockProvider)())) {
+        // Real friends reach a closed or backgrounded app by push from the
+        // server; a local one as well would come twice.
         _notify(e.id, text);
       }
     }

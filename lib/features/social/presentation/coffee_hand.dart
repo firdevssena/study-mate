@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// A hand slides in from the side holding out a steaming coffee, waits a
 /// moment and slides away: shown to both the friend who sends a coffee
 /// (from the left, handing it over) and the one who gets it (from the right).
+/// The art is a Blender render (tool/make_coffee_hand.py).
 void showCoffeeHand(BuildContext context, {required bool fromRight, String? caption}) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
@@ -30,7 +31,7 @@ class _CoffeeHand extends StatefulWidget {
 }
 
 class _CoffeeHandState extends State<_CoffeeHand> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2800))
     ..forward().whenComplete(widget.onDone);
 
   @override
@@ -39,80 +40,44 @@ class _CoffeeHandState extends State<_CoffeeHand> with SingleTickerProviderState
     super.dispose();
   }
 
-  /// 0 hidden at the edge … 1 fully held out; in, hold, out.
+  /// 0 hidden past the edge … 1 held out; in, hold, out.
   double _reach(double t) {
-    if (t < 0.25) return Curves.easeOutBack.transform(t / 0.25);
-    if (t < 0.75) return 1;
-    return 1 - Curves.easeInCubic.transform((t - 0.75) / 0.25);
+    if (t < 0.22) return Curves.easeOutCubic.transform(t / 0.22);
+    if (t < 0.78) return 1;
+    return 1 - Curves.easeInCubic.transform((t - 0.78) / 0.22);
   }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    const w = 190.0;
+    // The render is 600 x 268; shown at most about 60% of the screen wide.
+    final w = math.min(230.0, size.width * 0.6);
+    final h = w * 268 / 600;
+    final top = size.height * 0.4;
     return IgnorePointer(
       child: AnimatedBuilder(
         animation: _c,
         builder: (context, _) {
           final t = _c.value;
           final reach = _reach(t);
-          final x = -w + reach * (w + 8);
-          // A small bob while held out, and steam rising.
-          final bob = math.sin(t * math.pi * 6) * 3 * (t > 0.25 && t < 0.75 ? 1 : 0);
-          final hand = Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.identity()..scaleByDouble(widget.fromRight ? -1 : 1, 1, 1, 1),
+          final x = -w + reach * w * 0.92;
+          final held = t > 0.22 && t < 0.78;
+          final bob = held ? math.sin((t - 0.22) * math.pi * 5) * 2 : 0.0;
+          final hand = Transform.flip(
+            flipX: widget.fromRight,
             child: SizedBox(
               width: w,
-              height: 150,
+              height: h,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  // Sleeve
-                  Positioned(
-                    left: 0,
-                    top: 78,
-                    child: Container(
-                      width: 92,
-                      height: 46,
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.horizontal(right: Radius.circular(18)),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Color(0xFF5B8DEF), Color(0xFF3C6BD0)],
-                        ),
-                        boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8, offset: Offset(0, 3))],
-                      ),
-                    ),
+                  Positioned.fill(
+                    top: bob,
+                    child: Image.asset('assets/social/coffee_hand.png', fit: BoxFit.contain),
                   ),
-                  // Palm-up hand holding the cup
-                  const Positioned(
-                    left: 70,
-                    top: 62,
-                    child: Text('🫴', style: TextStyle(fontSize: 70)),
-                  ),
-                  Positioned(
-                    left: 92,
-                    top: 18 + bob,
-                    child: const Text('☕', style: TextStyle(fontSize: 52)),
-                  ),
+                  // Steam rising from the cup.
                   for (var i = 0; i < 3; i++)
-                    Positioned(
-                      left: 104.0 + i * 12,
-                      top: 6 - ((t * 3 + i / 3) % 1) * 26,
-                      child: Opacity(
-                        opacity: (1 - ((t * 3 + i / 3) % 1)) * 0.6 * reach,
-                        child: Container(
-                          width: 6,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                      ),
-                    ),
+                    _steam(w * (0.66 + i * 0.05), h * 0.05 + bob, (t * 2.5 + i / 3) % 1, reach),
                 ],
               ),
             ),
@@ -120,19 +85,19 @@ class _CoffeeHandState extends State<_CoffeeHand> with SingleTickerProviderState
           return Stack(
             children: [
               Positioned(
-                top: size.height * 0.42,
+                top: top,
                 left: widget.fromRight ? null : x,
                 right: widget.fromRight ? x : null,
                 child: hand,
               ),
               if (widget.caption != null)
                 Positioned(
-                  top: size.height * 0.42 + 150,
-                  left: 0,
-                  right: 0,
+                  top: top + h + 10,
+                  left: 24,
+                  right: 24,
                   child: Center(
                     child: Opacity(
-                      opacity: reach.clamp(0, 1),
+                      opacity: reach.clamp(0.0, 1.0),
                       child: Material(
                         color: Colors.white,
                         elevation: 3,
@@ -141,6 +106,7 @@ class _CoffeeHandState extends State<_CoffeeHand> with SingleTickerProviderState
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                           child: Text(
                             widget.caption!,
+                            textAlign: TextAlign.center,
                             style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF3B3326)),
                           ),
                         ),
@@ -154,4 +120,21 @@ class _CoffeeHandState extends State<_CoffeeHand> with SingleTickerProviderState
       ),
     );
   }
+
+  Widget _steam(double x, double y, double phase, double reach) => Positioned(
+        left: x + math.sin(phase * math.pi * 2) * 3,
+        top: y - phase * 26,
+        child: Opacity(
+          opacity: (math.sin(phase * math.pi) * 0.55 * reach).clamp(0.0, 1.0),
+          child: Container(
+            width: 5,
+            height: 12,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(3),
+              boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 2)],
+            ),
+          ),
+        ),
+      );
 }

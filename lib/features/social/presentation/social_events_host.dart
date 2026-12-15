@@ -40,6 +40,9 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
   /// Only what arrives after this is news. Events are matched by time, not
   /// by position: the list is rebuilt (and renumbered) on every change.
   DateTime? _since;
+
+  /// What was already shown, so each signal plays once.
+  final _shown = <String>{};
   var _resumed = true;
   var _held = 0;
   var _checking = false;
@@ -212,11 +215,15 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
   }
 
   void _onChange(SocialState? before, SocialState now) {
-    final since = _since ??= ref.read(clockProvider)();
-    final fresh = now.events.where((e) => e.incoming && e.at.isAfter(since)).toList()
+    // Times come from the server, the phone's clock may be a little off:
+    // anything from the last two minutes not shown yet is news, matched by
+    // what it is rather than by comparing clocks.
+    final since = (_since ??= ref.read(clockProvider)()).subtract(const Duration(minutes: 2));
+    final fresh = now.events
+        .where((e) => e.incoming && e.at.isAfter(since) && _shown.add('${e.kind.name}|${e.friendId}|${e.at.millisecondsSinceEpoch}'))
+        .toList()
       ..sort((a, b) => a.at.compareTo(b.at));
     for (final e in fresh) {
-      _since = e.at;
       final f = now.friend(e.friendId);
       if (f == null || e.kind == EventKind.friendAdded) continue;
       final social = ref.read(socialProvider.notifier);

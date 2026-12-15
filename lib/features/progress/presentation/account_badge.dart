@@ -141,23 +141,39 @@ Future<void> _offerCoinAd(BuildContext context, WidgetRef ref) async {
   ref.invalidate(coinAdReadyProvider);
 }
 
-/// The small red "play" disc beside the coins.
+/// Beside the coins: a small video-screen tag with "+25", read at a glance
+/// as "watch a video, get coins".
 class _VideoDot extends StatelessWidget {
   const _VideoDot();
 
   @override
   Widget build(BuildContext context) => Container(
-        width: 22,
-        height: 22,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
+        height: 24,
+        padding: const EdgeInsets.fromLTRB(5, 0, 7, 0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [Color(0xFFFF5A52), Color(0xFFD9262B)],
           ),
-          boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 1))],
+          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 1))],
         ),
-        child: const Icon(Icons.play_arrow_rounded, size: 16, color: Colors.white),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.smart_display_rounded, size: 16, color: Colors.white),
+            const SizedBox(width: 3),
+            Text(
+              '+${ProgressService.adCoins}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                height: 1,
+              ),
+            ),
+          ],
+        ),
       );
 }

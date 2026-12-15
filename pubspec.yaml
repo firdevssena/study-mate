@@ -88,6 +88,7 @@ flutter:
     - assets/wardrobe/cafe/
     - assets/wardrobe/cabin/
     - assets/cabin/
+    - assets/social/
     - assets/worlds/town/
     - assets/worlds/town/ambient/
     - assets/worlds/space_station/

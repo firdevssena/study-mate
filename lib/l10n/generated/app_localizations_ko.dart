@@ -1743,6 +1743,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get privacyPolicy => '개인정보 처리방침';
 
   @override
+  String get adPrivacy => '광고 개인정보 선택';
+
+  @override
   String get supportPage => '지원';
 
   @override

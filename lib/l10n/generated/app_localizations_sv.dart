@@ -1784,6 +1784,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get privacyPolicy => 'Integritetspolicy';
 
   @override
+  String get adPrivacy => 'Integritetsval för annonser';
+
+  @override
   String get supportPage => 'Support';
 
   @override

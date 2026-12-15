@@ -1793,6 +1793,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get privacyPolicy => 'Политика конфиденциальности';
 
   @override
+  String get adPrivacy => 'Настройки конфиденциальности рекламы';
+
+  @override
   String get supportPage => 'Поддержка';
 
   @override

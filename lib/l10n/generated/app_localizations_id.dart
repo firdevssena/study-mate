@@ -1800,6 +1800,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get privacyPolicy => 'Kebijakan privasi';
 
   @override
+  String get adPrivacy => 'Pilihan privasi iklan';
+
+  @override
   String get supportPage => 'Dukungan';
 
   @override

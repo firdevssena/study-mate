@@ -1805,6 +1805,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyPolicy => 'Politique de confidentialité';
 
   @override
+  String get adPrivacy => 'Choix de confidentialité des annonces';
+
+  @override
   String get supportPage => 'Assistance';
 
   @override

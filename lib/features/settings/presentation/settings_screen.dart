@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../avatar/application/character_controller.dart';
 import '../../avatar/presentation/character_view.dart';
+import '../../../core/ads.dart';
 import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../timer/domain/pomodoro.dart';
@@ -236,6 +237,16 @@ class SettingsScreen extends ConsumerWidget {
                 mode: LaunchMode.externalApplication,
               ),
             ),
+          FutureBuilder<bool>(
+            future: Ads.privacyOptionsRequired(),
+            builder: (context, snap) => snap.data == true
+                ? ListTile(
+                    leading: const Icon(Icons.ads_click_rounded),
+                    title: Text(l.adPrivacy),
+                    onTap: Ads.showPrivacyOptions,
+                  )
+                : const SizedBox.shrink(),
+          ),
           const SizedBox(height: 32),
         ],
       ),

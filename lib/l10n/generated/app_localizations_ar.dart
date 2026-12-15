@@ -1774,6 +1774,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyPolicy => 'سياسة الخصوصية';
 
   @override
+  String get adPrivacy => 'خيارات خصوصية الإعلانات';
+
+  @override
   String get supportPage => 'الدعم';
 
   @override

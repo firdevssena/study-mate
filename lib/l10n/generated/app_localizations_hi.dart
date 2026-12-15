@@ -1783,6 +1783,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get privacyPolicy => 'गोपनीयता नीति';
 
   @override
+  String get adPrivacy => 'विज्ञापन गोपनीयता विकल्प';
+
+  @override
   String get supportPage => 'सहायता';
 
   @override

@@ -1,4 +1,5 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'dart:async' show unawaited;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:firebase_core/firebase_core.dart';
@@ -14,6 +15,7 @@ import 'data/legacy_ids.dart';
 import 'features/social/application/social_controller.dart';
 import 'features/social/data/firebase_social.dart';
 import 'firebase_options.dart';
+import 'core/ads.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,4 +45,6 @@ Future<void> main() async {
       child: const StudyMateApp(),
     ),
   );
+  // Ask for ad consent once at launch (only shown where the law needs it).
+  unawaited(Ads.prepare());
 }

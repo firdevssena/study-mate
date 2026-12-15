@@ -1798,6 +1798,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get privacyPolicy => 'Privacybeleid';
 
   @override
+  String get adPrivacy => 'Privacykeuzes voor advertenties';
+
+  @override
   String get supportPage => 'Ondersteuning';
 
   @override

@@ -20,9 +20,46 @@ class Ads {
   static const _rewardedAndroid = 'ca-app-pub-3017821343173608/2786356413';
   static const _rewardedIos = 'ca-app-pub-3017821343173608/1856418122';
 
-  static bool _started = false;
+  static Future<bool>? _startup;
   static RewardedAd? _ready;
   static bool _loading = false;
+
+  /// Asks for consent where the law needs it (Google's UMP message, set up
+  /// in AdMob → Privacy & messaging), then starts the SDK. True when ads
+  /// may be requested.
+  static Future<bool> _start() async {
+    final consent = Completer<void>();
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () async {
+        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+        if (!consent.isCompleted) consent.complete();
+      },
+      (_) {
+        if (!consent.isCompleted) consent.complete();
+      },
+    );
+    await consent.future;
+    if (!await ConsentInformation.instance.canRequestAds()) return false;
+    try {
+      await MobileAds.instance.initialize();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Whether the player must be offered a way to change their ad consent.
+  static Future<bool> privacyOptionsRequired() async {
+    if (!supported) return false;
+    return await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
+        PrivacyOptionsRequirementStatus.required;
+  }
+
+  /// Opens the consent form again so the player can change their choice.
+  static void showPrivacyOptions() {
+    ConsentForm.showPrivacyOptionsForm((_) {});
+  }
 
   static bool get supported =>
       !Platform.environment.containsKey('FLUTTER_TEST') && (Platform.isIOS || Platform.isAndroid);
@@ -34,17 +71,10 @@ class Ads {
   }
 
   /// Starts the SDK and loads a video in the background; safe to repeat.
-  static Future<void> prepare() async {
-    if (!supported) return;
-    if (!_started) {
-      _started = true;
-      try {
-        await MobileAds.instance.initialize();
-      } catch (_) {
-        return;
-      }
-    }
-    if (_ready != null || _loading) return;
+  static Future<bool> prepare() async {
+    if (!supported) return false;
+    if (!await (_startup ??= _start())) return false;
+    if (_ready != null || _loading) return true;
     _loading = true;
     await RewardedAd.load(
       adUnitId: rewardedId,
@@ -58,6 +88,7 @@ class Ads {
         onAdFailedToLoad: (_) => _loading = false,
       ),
     );
+    return true;
   }
 
   /// Plays a video. True once the player has earned the reward; false if
@@ -127,7 +158,7 @@ class _AdBannerState extends State<AdBanner> {
   }
 
   Future<void> _load(int width) async {
-    await Ads.prepare();
+    if (!await Ads.prepare()) return;
     final size = AdSize.getInlineAdaptiveBannerAdSize(width, 60);
     if (!mounted) return;
     await _ad?.dispose();

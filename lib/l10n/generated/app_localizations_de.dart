@@ -1809,6 +1809,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyPolicy => 'Datenschutzerklärung';
 
   @override
+  String get adPrivacy => 'Datenschutzoptionen für Werbung';
+
+  @override
   String get supportPage => 'Support';
 
   @override

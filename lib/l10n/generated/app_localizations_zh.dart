@@ -1741,6 +1741,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyPolicy => '隐私政策';
 
   @override
+  String get adPrivacy => '广告隐私选项';
+
+  @override
   String get supportPage => '支持';
 
   @override

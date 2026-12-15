@@ -3266,6 +3266,12 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get privacyPolicy;
 
+  /// No description provided for @adPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacy;
+
   /// No description provided for @supportPage.
   ///
   /// In en, this message translates to:

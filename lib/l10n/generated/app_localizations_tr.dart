@@ -1786,6 +1786,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyPolicy => 'Gizlilik politikası';
 
   @override
+  String get adPrivacy => 'Reklam gizlilik seçenekleri';
+
+  @override
   String get supportPage => 'Destek';
 
   @override

@@ -345,7 +345,7 @@ class FirebaseSocial {
     for (final f in friends.docs) {
       await removeFriend(f.id);
     }
-    for (final sub in ['inbox', 'sent', 'blocked']) {
+    for (final sub in ['inbox', 'sent', 'blocked', 'backup']) {
       final docs = await me.collection(sub).get();
       for (final d in docs.docs) {
         await d.reference.delete();

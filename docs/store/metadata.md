@@ -49,7 +49,11 @@ ODAK İÇİN
 • Seri, günlük ve haftalık istatistikler
 • Kendi karakterini tasarla
 
-Ücretsiz. Odaklanırken ve dünyalarda reklam yok; istatistik sayfasının sonunda küçük bir reklam var, bazı objeleri istersen kısa bir video izleyerek açabilirsin. Hesap açmadan kullanabilirsin; arkadaş özellikleri için yalnızca Apple ile giriş yeterli.
+HER CİHAZDA KALDIĞIN YERDEN
+• Giriş yaptığında ilerlemen yedeklenir; telefon değişse de kaybolmaz
+• Telefonda ve tablette aynı dünyalarla devam et
+
+Ücretsiz. Odaklanırken ve dünyalarda reklam yok; istatistik sayfasının sonunda küçük bir reklam var, bazı objeleri istersen kısa bir video izleyerek açabilirsin. Hesap açmadan kullanabilirsin; arkadaş özellikleri ve cihazlar arası yedek için Apple ya da Google ile giriş yapman yeterli.
 
 ## English
 
@@ -88,7 +92,11 @@ BUILT FOR FOCUS
 • Streaks, daily and weekly stats
 • Design your own character
 
-Free. No ads while you focus or in your worlds; a small ad sits at the end of the stats page, and you can choose to watch a short video to unlock some items. Use it without an account; friend features only need Sign in with Apple.
+PICK UP ON ANY DEVICE
+• Sign in and your progress is backed up, so a new phone loses nothing
+• Carry on with the same worlds on your phone and tablet
+
+Free. No ads while you focus or in your worlds; a small ad sits at the end of the stats page, and you can choose to watch a short video to unlock some items. Use it without an account; sign in with Apple or Google for friend features and backup across devices.
 
 ## Uygulama Gizliliği (App Privacy) cevapları
 
@@ -100,6 +108,7 @@ amaç **Uygulama İşlevselliği**, **kimliğe bağlı: Evet**, **izleme (tracki
 | Tanımlayıcılar | Kullanıcı Kimliği (User ID) | Apple ile giriş hesabı |
 | Kullanıcı İçeriği | Diğer Kullanıcı İçeriği | Takma ad, avatar, arkadaş listesi |
 | Kullanıcı İçeriği | E-postalar veya Metin Mesajları | Arkadaşlara dürtme/kısa mesaj |
+| Kullanım Verileri | Diğer Kullanım Verileri | Giriş yapınca odak geçmişi ve dünyaların yedeği (cihazlar arası) |
 
 Reklam (Google AdMob SDK) için ayrıca işaretle — amaç **Üçüncü Taraf Reklamcılık**,
 **kimliğe bağlı: Hayır**, **izleme: Hayır** (reklamlar kişiselleştirilmemiş, IDFA istenmiyor):
@@ -111,8 +120,8 @@ Reklam (Google AdMob SDK) için ayrıca işaretle — amaç **Üçüncü Taraf R
 | Konum | Yaklaşık Konum |
 | Tanılama | Kilitlenme / Performans Verileri |
 
-İşaretleme: e-posta adresi, ad, kesin konum. Odak geçmişi yalnızca cihazda tutuluyor.
+İşaretleme: e-posta adresi, ad, kesin konum. Giriş yapılmazsa odak geçmişi yalnızca cihazda kalır.
 
 ## İnceleme notu (App Review Information → Notes)
 
-The app works fully without an account. Friend features (adding friends, nudges, studying together in the café) require Sign in with Apple. Users can block and report other users from a friend's profile. The café and flight rooms show sample companions when no friends are online.
+The app works fully without an account. Friend features (adding friends, nudges, studying together in the café) and the progress backup across devices require signing in with Apple or Google; any Apple ID works for testing, no demo account is needed. Users can block and report other users from a friend's profile. The café and flight rooms show sample companions when no friends are online.

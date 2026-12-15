@@ -8,7 +8,7 @@
         <!-- AdMob app id: Google's test id until the real one is set (lib/core/ads.dart). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-3017821343173608~5226843616"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

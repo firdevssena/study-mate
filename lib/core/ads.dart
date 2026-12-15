@@ -17,8 +17,8 @@ class Ads {
   static const _testRewardedIos = 'ca-app-pub-3940256099942544/1712485313';
 
   // Real rewarded unit ids from AdMob; empty means use the test ids.
-  static const _rewardedAndroid = '';
-  static const _rewardedIos = '';
+  static const _rewardedAndroid = 'ca-app-pub-3017821343173608/2786356413';
+  static const _rewardedIos = 'ca-app-pub-3017821343173608/1856418122';
 
   static bool _started = false;
   static RewardedAd? _ready;
@@ -92,8 +92,8 @@ const _testBannerAndroid = 'ca-app-pub-3940256099942544/9214589741';
 const _testBannerIos = 'ca-app-pub-3940256099942544/2435281174';
 
 // Real banner unit ids from AdMob; empty means use the test ids.
-const _bannerAndroid = '';
-const _bannerIos = '';
+const _bannerAndroid = 'ca-app-pub-3017821343173608/4674153154';
+const _bannerIos = 'ca-app-pub-3017821343173608/4291009771';
 
 String get _bannerId {
   final real = Platform.isIOS ? _bannerIos : _bannerAndroid;

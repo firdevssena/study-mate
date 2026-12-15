@@ -1865,4 +1865,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins mynt!';
   }
+
+  @override
+  String get nameNotAllowed =>
+      'Det här namnet är inte tillåtet. Välj ett annat.';
+
+  @override
+  String get termsOfUse => 'Användarvillkor';
+
+  @override
+  String get signInAgree =>
+      'Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn.';
 }

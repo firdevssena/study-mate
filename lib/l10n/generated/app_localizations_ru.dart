@@ -1873,4 +1873,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins монет!';
   }
+
+  @override
+  String get nameNotAllowed => 'Это имя недопустимо. Выберите другое.';
+
+  @override
+  String get termsOfUse => 'Условия использования';
+
+  @override
+  String get signInAgree =>
+      'Продолжая, вы принимаете Условия использования и Политику конфиденциальности.';
 }

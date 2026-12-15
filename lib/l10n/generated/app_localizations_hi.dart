@@ -1864,4 +1864,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins सिक्के!';
   }
+
+  @override
+  String get nameNotAllowed => 'यह नाम अनुमत नहीं है। कृपया कोई और नाम चुनें।';
+
+  @override
+  String get termsOfUse => 'उपयोग की शर्तें';
+
+  @override
+  String get signInAgree =>
+      'जारी रखकर आप उपयोग की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
 }

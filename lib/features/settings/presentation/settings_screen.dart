@@ -226,6 +226,7 @@ class SettingsScreen extends ConsumerWidget {
           _Header(l.settingsAbout),
           for (final (icon, label, path) in [
             (Icons.privacy_tip_outlined, l.privacyPolicy, 'privacy'),
+            (Icons.gavel_rounded, l.termsOfUse, 'terms'),
             (Icons.help_outline_rounded, l.supportPage, 'support'),
           ])
             ListTile(

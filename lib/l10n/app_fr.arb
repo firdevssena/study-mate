@@ -547,5 +547,8 @@
   "coinAdTitle": "Pièces gratuites",
   "coinAdBody": "Regarde une courte vidéo et gagne {coins} pièces. Possible une fois toutes les 3 heures.",
   "coinAdWatch": "Regarder",
-  "coinAdDone": "+{coins} pièces !"
+  "coinAdDone": "+{coins} pièces !",
+  "nameNotAllowed": "Ce nom n'est pas autorisé. Choisis-en un autre.",
+  "termsOfUse": "Conditions d'utilisation",
+  "signInAgree": "En continuant, tu acceptes les Conditions d'utilisation et la Politique de confidentialité."
 }

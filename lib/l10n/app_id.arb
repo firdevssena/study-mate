@@ -547,5 +547,8 @@
   "coinAdTitle": "Koin gratis",
   "coinAdBody": "Tonton video singkat dan dapatkan {coins} koin. Bisa sekali setiap 3 jam.",
   "coinAdWatch": "Tonton video",
-  "coinAdDone": "+{coins} koin!"
+  "coinAdDone": "+{coins} koin!",
+  "nameNotAllowed": "Nama ini tidak diizinkan. Silakan pilih yang lain.",
+  "termsOfUse": "Ketentuan penggunaan",
+  "signInAgree": "Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi."
 }

@@ -547,5 +547,8 @@
   "coinAdTitle": "Gratis munten",
   "coinAdBody": "Bekijk een korte video en krijg {coins} munten. Dit kan eens per 3 uur.",
   "coinAdWatch": "Video bekijken",
-  "coinAdDone": "+{coins} munten!"
+  "coinAdDone": "+{coins} munten!",
+  "nameNotAllowed": "Deze naam is niet toegestaan. Kies een andere.",
+  "termsOfUse": "Gebruiksvoorwaarden",
+  "signInAgree": "Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid."
 }

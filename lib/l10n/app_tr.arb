@@ -547,5 +547,8 @@
   "coinAdTitle": "Bedava coin",
   "coinAdBody": "Kısa bir video izle, {coins} coin kazan. Bunu 3 saatte bir yapabilirsin.",
   "coinAdWatch": "Video izle",
-  "coinAdDone": "+{coins} coin!"
+  "coinAdDone": "+{coins} coin!",
+  "nameNotAllowed": "Bu isme izin verilmiyor. Lütfen başka bir isim seç.",
+  "termsOfUse": "Kullanım koşulları",
+  "signInAgree": "Devam ederek Kullanım Koşulları ve Gizlilik Politikası'nı kabul etmiş olursun."
 }

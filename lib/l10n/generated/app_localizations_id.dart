@@ -1880,4 +1880,15 @@ class AppLocalizationsId extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins koin!';
   }
+
+  @override
+  String get nameNotAllowed =>
+      'Nama ini tidak diizinkan. Silakan pilih yang lain.';
+
+  @override
+  String get termsOfUse => 'Ketentuan penggunaan';
+
+  @override
+  String get signInAgree =>
+      'Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.';
 }

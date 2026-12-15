@@ -1878,4 +1878,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins moedas!';
   }
+
+  @override
+  String get nameNotAllowed => 'Este nome não é permitido. Escolha outro.';
+
+  @override
+  String get termsOfUse => 'Termos de uso';
+
+  @override
+  String get signInAgree =>
+      'Ao continuar, você aceita os Termos de uso e a Política de privacidade.';
 }

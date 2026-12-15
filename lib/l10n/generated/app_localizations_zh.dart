@@ -1820,4 +1820,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins 金币！';
   }
+
+  @override
+  String get nameNotAllowed => '此名称不可用，请换一个。';
+
+  @override
+  String get termsOfUse => '使用条款';
+
+  @override
+  String get signInAgree => '继续即表示你同意使用条款和隐私政策。';
 }

@@ -34,8 +34,8 @@ def main(lang, out):
     # Two world scenes on the right, the back one a little higher.
     size = (250, 400)
     for path, box, x, y in [
-        ('docs/store/raw/4.png', (60, 700, 1260, 2620), 735, 40),
-        ('docs/store/raw/1.png', (60, 600, 1260, 2520), 520, 80),
+        (('docs/store/raw_en/3.png' if lang == 'en' else 'docs/store/raw/4.png'), (60, 700, 1260, 2620), 735, 40),
+        (('docs/store/raw_en/1.png' if lang == 'en' else 'docs/store/raw/1.png'), (60, 600, 1260, 2520), 520, 80),
     ]:
         im, mask = card(path, box, size)
         sh = Image.new('L', (W, H), 0)
@@ -48,7 +48,7 @@ def main(lang, out):
     ImageDraw.Draw(m).rounded_rectangle((0, 0, *icon.size), 30, fill=255)
     o.paste(icon, (60, 92), m)
 
-    d.text((60, 250), 'Focus: Study Mate', font=ImageFont.truetype(BOLD, 64), fill='white')
+    d.text((60, 258), 'Focus: Study Mate', font=ImageFont.truetype(BOLD, 48), fill='white')
     f = ImageFont.truetype(REG, 30)
     words, line, y = TAG[lang].split(), '', 340
     for w in words:  # wrap to the left column

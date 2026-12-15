@@ -1067,5 +1067,8 @@
   "@coinAdBody": {"placeholders": {"coins": {"type": "int"}}},
   "coinAdWatch": "Watch video",
   "coinAdDone": "+{coins} coins!",
-  "@coinAdDone": {"placeholders": {"coins": {"type": "int"}}}
+  "@coinAdDone": {"placeholders": {"coins": {"type": "int"}}},
+  "nameNotAllowed": "This name is not allowed. Please choose another.",
+  "termsOfUse": "Terms of use",
+  "signInAgree": "By continuing you agree to the Terms of Use and Privacy Policy."
 }

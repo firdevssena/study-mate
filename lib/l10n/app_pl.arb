@@ -547,5 +547,8 @@
   "coinAdTitle": "Darmowe monety",
   "coinAdBody": "Obejrzyj krótki film i zdobądź {coins} monet. Możesz to robić raz na 3 godziny.",
   "coinAdWatch": "Obejrzyj film",
-  "coinAdDone": "+{coins} monet!"
+  "coinAdDone": "+{coins} monet!",
+  "nameNotAllowed": "Ta nazwa jest niedozwolona. Wybierz inną.",
+  "termsOfUse": "Warunki korzystania",
+  "signInAgree": "Kontynuując, akceptujesz Warunki korzystania i Politykę prywatności."
 }

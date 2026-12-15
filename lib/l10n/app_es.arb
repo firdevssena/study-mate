@@ -547,5 +547,8 @@
   "coinAdTitle": "Monedas gratis",
   "coinAdBody": "Mira un vídeo corto y consigue {coins} monedas. Puedes hacerlo una vez cada 3 horas.",
   "coinAdWatch": "Ver vídeo",
-  "coinAdDone": "¡+{coins} monedas!"
+  "coinAdDone": "¡+{coins} monedas!",
+  "nameNotAllowed": "Este nombre no está permitido. Elige otro.",
+  "termsOfUse": "Términos de uso",
+  "signInAgree": "Al continuar aceptas los Términos de uso y la Política de privacidad."
 }

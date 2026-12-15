@@ -1823,4 +1823,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coinsコイン！';
   }
+
+  @override
+  String get nameNotAllowed => 'この名前は使用できません。別の名前を選んでください。';
+
+  @override
+  String get termsOfUse => '利用規約';
+
+  @override
+  String get signInAgree => '続行すると、利用規約とプライバシーポリシーに同意したことになります。';
 }

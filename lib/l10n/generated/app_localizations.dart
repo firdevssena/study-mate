@@ -3415,6 +3415,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{coins} coins!'**
   String coinAdDone(int coins);
+
+  /// No description provided for @nameNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is not allowed. Please choose another.'**
+  String get nameNotAllowed;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @signInAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the Terms of Use and Privacy Policy.'**
+  String get signInAgree;
 }
 
 class _AppLocalizationsDelegate

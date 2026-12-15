@@ -105,7 +105,8 @@ amaç **Uygulama İşlevselliği**, **kimliğe bağlı: Evet**, **izleme (tracki
 
 | Kategori | Tür | Neden |
 |---|---|---|
-| Tanımlayıcılar | Kullanıcı Kimliği (User ID) | Apple ile giriş hesabı |
+| İletişim Bilgileri | E-posta Adresi | Apple/Google ile giriş hesabı (Firebase Auth saklar) |
+| Tanımlayıcılar | Kullanıcı Kimliği (User ID) | Apple/Google ile giriş hesabı |
 | Kullanıcı İçeriği | Diğer Kullanıcı İçeriği | Takma ad, avatar, arkadaş listesi |
 | Kullanıcı İçeriği | E-postalar veya Metin Mesajları | Arkadaşlara dürtme/kısa mesaj |
 | Kullanım Verileri | Diğer Kullanım Verileri | Giriş yapınca odak geçmişi ve dünyaların yedeği (cihazlar arası) |
@@ -120,8 +121,74 @@ Reklam (Google AdMob SDK) için ayrıca işaretle — amaç **Üçüncü Taraf R
 | Konum | Yaklaşık Konum |
 | Tanılama | Kilitlenme / Performans Verileri |
 
-İşaretleme: e-posta adresi, ad, kesin konum. Giriş yapılmazsa odak geçmişi yalnızca cihazda kalır.
+İşaretleme: gerçek ad, kesin konum, kişi listesi. Giriş yapılmazsa odak geçmişi yalnızca cihazda kalır.
 
 ## İnceleme notu (App Review Information → Notes)
 
 The app works fully without an account. Friend features (adding friends, nudges, studying together in the café) and the progress backup across devices require signing in with Apple or Google; any Apple ID works for testing, no demo account is needed. Users can block and report other users from a friend's profile. The café and flight rooms show sample companions when no friends are online.
+
+---
+
+# Google Play Console — Focus: Study Mate
+
+Paket adı: `app.studymate.study_mate` · Yüklenecek dosya: `build/app/outputs/bundle/release/app-release.aab`
+
+## Mağaza girişi (Ana mağaza girişi)
+
+- **Uygulama adı** (30): Focus: Study Mate
+- **Kısa açıklama TR** (80): Odaklan, dünyanı büyüt: kasaba, akvaryum, uzay ve arkadaşlarla birlikte çalışma.
+- **Kısa açıklama EN** (80): Focus and grow your world: a town, aquarium, space and studying with friends.
+- **Tam açıklama:** yukarıdaki Türkçe / English "Açıklama" metinleri aynen.
+- **Uygulama simgesi (512×512):** `docs/store/play/icon_512.png`
+- **Öne çıkan grafik (1024×500):** `docs/store/feature_graphic_tr.png` / `_en.png`
+- **Telefon ekran görüntüleri:** `docs/store/play/tr/1-6.png` / `play/en/1-6.png` (1080×2160; App Store'dakiler Play'in 2:1 sınırını aştığı için ayrı)
+- **Tablet (isteğe bağlı):** `docs/store/raw_ipad/` / `raw_ipad_en/`
+- **Kategori:** Verimlilik · **Etiketler:** Odaklanma, Zamanlayıcı, Çalışma
+- **İletişim e-postası:** codelabss1@gmail.com · **Web sitesi:** https://studymate-focus-app.web.app
+- **Gizlilik politikası:** https://studymate-focus-app.web.app/privacy
+
+## Uygulama içeriği
+
+| Bölüm | Cevap |
+|---|---|
+| Reklamlar | **Evet, reklam içeriyor** |
+| Uygulama erişimi | **Tüm işlevler özel erişim olmadan kullanılabilir.** Not: "Arkadaş özellikleri için herhangi bir Google hesabıyla giriş yapılabilir; demo hesap gerekmez." |
+| Hedef kitle | **13-15, 16-17, 18+** (13 altını SEÇME: Aile Politikası ve çocuk reklam kuralları devreye girer) · Çocuklara hitap ediyor mu: **Hayır** |
+| İçerik derecelendirmesi (IARC) | Kategori: **Yardımcı program / Verimlilik**. Şiddet, cinsellik, küfür, uyuşturucu, kumar: **Hayır**. Kullanıcılar birbiriyle etkileşebilir mi: **Evet** (hazır mesajlar, dürtme). Kullanıcı konum paylaşır mı: **Hayır**. Dijital satın alma: **Hayır**. |
+| Haber uygulaması | Hayır |
+| COVID / Sağlık | Hayır |
+| Devlet uygulaması | Hayır |
+| Finansal özellikler | Yok |
+| Reklam kimliği (Advertising ID) | **Evet, kullanıyor** · amaç: **Reklam veya pazarlama** |
+
+## Veri güvenliği (Data safety)
+
+- Veri topluyor veya paylaşıyor mu: **Evet**
+- Aktarılan tüm veriler şifreleniyor mu: **Evet**
+- Kullanıcılar veri silme isteğinde bulunabilir mi: **Evet** (uygulamada Ayarlar → Hesabı sil; ayrıca codelabss1@gmail.com)
+- Hesap silme URL'si: https://studymate-focus-app.web.app/support
+
+Toplanan veriler (hepsi "Paylaşılıyor: Hayır", "İsteğe bağlı" sütunu aşağıda):
+
+| Veri türü | Amaç | İsteğe bağlı mı |
+|---|---|---|
+| Kişisel bilgiler → **E-posta adresi** | Uygulama işlevselliği, Hesap yönetimi | Evet (yalnızca giriş yapınca) |
+| Kişisel bilgiler → **Kullanıcı kimlikleri** | Uygulama işlevselliği, Hesap yönetimi | Evet |
+| Kişisel bilgiler → **Ad** (takma ad) | Uygulama işlevselliği | Evet |
+| Mesajlar → **Diğer uygulama içi mesajlar** | Uygulama işlevselliği | Evet |
+| Uygulama etkinliği → **Uygulama etkileşimleri** | Uygulama işlevselliği (odak yedeği), Reklam | Hayır |
+| Konum → **Yaklaşık konum** | Reklam (AdMob, IP'den) | Hayır |
+| Uygulama bilgileri ve performansı → **Kilitlenme günlükleri**, **Teşhis** | Analiz (Crashlytics), Reklam | Hayır |
+| Cihaz veya diğer kimlikler | Reklam (AdMob) | Hayır |
+
+## Yayın öncesi kontrol (Play)
+
+- İlk yükleme **Dahili test** kanalına; sorunsuzsa **Üretim**'e yükselt.
+- Yeni kişisel geliştirici hesaplarında Google, üretimden önce **12 test kullanıcısıyla 14 gün kapalı test** isteyebilir. Hesap kuruluş (organization) hesabıysa bu şart yok. Play Console "Üretim" sekmesi ne istediğini gösterir.
+- "Play Uygulama İmzalama"yı kabul et (varsayılan).
+
+## Kullanım Koşulları / EULA
+
+- Terms of Use URL: https://studymate-focus-app.web.app/terms (ayarlar > Hakkında ve giriş ekranında bağlantılı).
+- App Store Connect > App Information > License Agreement: Apple Standard EULA kalabilir; açıklamanın sonuna "Terms of Use: https://studymate-focus-app.web.app/terms" satırı eklenir.
+- Guideline 1.2: takma ad / misafir adı / oda adı filtresi (NameFilter), şikâyet + engelle, 24 saat içinde inceleme taahhüdü.

@@ -547,5 +547,8 @@
   "coinAdTitle": "Gratis mynt",
   "coinAdBody": "Titta på en kort video och få {coins} mynt. Det går en gång var tredje timme.",
   "coinAdWatch": "Titta på video",
-  "coinAdDone": "+{coins} mynt!"
+  "coinAdDone": "+{coins} mynt!",
+  "nameNotAllowed": "Det här namnet är inte tillåtet. Välj ett annat.",
+  "termsOfUse": "Användarvillkor",
+  "signInAgree": "Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn."
 }

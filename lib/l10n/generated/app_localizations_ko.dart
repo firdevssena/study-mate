@@ -1823,4 +1823,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins 코인!';
   }
+
+  @override
+  String get nameNotAllowed => '이 이름은 사용할 수 없어요. 다른 이름을 골라 주세요.';
+
+  @override
+  String get termsOfUse => '이용약관';
+
+  @override
+  String get signInAgree => '계속하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.';
 }

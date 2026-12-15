@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../avatar/application/character_controller.dart';
@@ -12,6 +13,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../rooms/data/room_service.dart' show roomServiceProvider;
 import '../../rooms/presentation/room_screen.dart' show Avatar;
 import '../application/social_controller.dart';
+import '../domain/name_filter.dart';
 import '../domain/social.dart';
 import 'coffee_hand.dart';
 import 'visit_screen.dart';
@@ -165,6 +167,23 @@ class _SignInButtonsState extends ConsumerState<SignInButtons> {
           icon: const Text('G', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF4285F4))),
           label: Text(l.signInWithGoogle),
         ),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: () => launchUrl(
+            Uri.parse('https://studymate-focus-app.web.app/terms'),
+            mode: LaunchMode.externalApplication,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text(
+              l.signInAgree,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    decoration: TextDecoration.underline,
+                  ),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -193,6 +212,7 @@ class _RoomEntrySheetState extends ConsumerState<_RoomEntrySheet> {
   Future<void> _guest() async {
     final n = _name.text.trim();
     if (n.isEmpty) return;
+    if (!NameFilter.allowed(n)) return _toast(context, context.l10n.nameNotAllowed);
     setState(() => _busy = true);
     final ok = await ref.read(socialProvider.notifier).continueAsGuest(n);
     if (!mounted) return;
@@ -830,6 +850,7 @@ class _NicknameCardState extends ConsumerState<NicknameCard> {
   }
 
   Future<void> _save() async {
+    if (!NameFilter.allowed(_name.text)) return _toast(context, context.l10n.nameNotAllowed);
     setState(() => _busy = true);
     final ok = await ref.read(socialProvider.notifier).saveNickname(_name.text);
     if (!mounted) return;
@@ -945,6 +966,10 @@ class AccountMenu extends ConsumerWidget {
     );
     c.dispose();
     if (name == null) return;
+    if (!NameFilter.allowed(name)) {
+      if (context.mounted) _toast(context, l.nameNotAllowed);
+      return;
+    }
     final ok = await ref.read(socialProvider.notifier).saveNickname(name);
     if (!ok && context.mounted) _toast(context, l.actionFailed);
   }

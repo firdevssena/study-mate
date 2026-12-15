@@ -1882,4 +1882,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String coinAdDone(int coins) {
     return '¡+$coins monedas!';
   }
+
+  @override
+  String get nameNotAllowed => 'Este nombre no está permitido. Elige otro.';
+
+  @override
+  String get termsOfUse => 'Términos de uso';
+
+  @override
+  String get signInAgree =>
+      'Al continuar aceptas los Términos de uso y la Política de privacidad.';
 }

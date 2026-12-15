@@ -1854,4 +1854,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String coinAdDone(int coins) {
     return '+$coins عملة!';
   }
+
+  @override
+  String get nameNotAllowed => 'هذا الاسم غير مسموح به. يرجى اختيار اسم آخر.';
+
+  @override
+  String get termsOfUse => 'شروط الاستخدام';
+
+  @override
+  String get signInAgree =>
+      'بالمتابعة فإنك توافق على شروط الاستخدام وسياسة الخصوصية.';
 }

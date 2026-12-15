@@ -8,6 +8,7 @@ import '../../../core/l10n_x.dart';
 import '../../social/presentation/social_widgets.dart';
 import '../../../core/widgets/polish.dart';
 import '../../social/application/social_controller.dart';
+import '../../social/domain/name_filter.dart';
 import '../../social/domain/social.dart';
 import '../application/together_stats.dart';
 import '../data/room_service.dart';
@@ -637,9 +638,12 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
             decoration: InputDecoration(
               hintText: l.roomNameHint,
               border: const OutlineInputBorder(),
+              errorText: NameFilter.allowed(_name.text) ? null : l.nameNotAllowed,
             ),
             onChanged: (_) => setState(() {}),
-            onSubmitted: (v) => Navigator.pop(context, v),
+            onSubmitted: (v) {
+              if (NameFilter.allowed(v)) Navigator.pop(context, v);
+            },
           ),
           const SizedBox(height: 4),
           Wrap(
@@ -667,7 +671,9 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(
-          onPressed: () => Navigator.pop(context, _name.text),
+          onPressed: NameFilter.allowed(_name.text)
+              ? () => Navigator.pop(context, _name.text)
+              : null,
           child: Text(l.roomCreate),
         ),
       ],

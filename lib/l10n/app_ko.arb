@@ -547,5 +547,8 @@
   "coinAdTitle": "무료 코인",
   "coinAdBody": "짧은 영상을 보고 코인 {coins}개를 받으세요. 3시간마다 한 번 가능해요.",
   "coinAdWatch": "영상 보기",
-  "coinAdDone": "+{coins} 코인!"
+  "coinAdDone": "+{coins} 코인!",
+  "nameNotAllowed": "이 이름은 사용할 수 없어요. 다른 이름을 골라 주세요.",
+  "termsOfUse": "이용약관",
+  "signInAgree": "계속하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다."
 }

@@ -85,6 +85,12 @@ class SocialController extends Notifier<SocialState> {
     });
     if (_remote != null) {
       _subs.add(_remote!.authChanges().listen(_onAuth));
+      // Friends see my character as soon as I change it.
+      ref.listen(myAvatarProvider, (_, avatar) {
+        if (state.account == Account.signedIn) {
+          unawaited(_remote!.setAvatar(avatar).catchError((_) {}));
+        }
+      });
       return const SocialState(myCode: '', account: Account.signedOut);
     }
     return SocialState(

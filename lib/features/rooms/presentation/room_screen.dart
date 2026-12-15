@@ -1098,7 +1098,9 @@ class Avatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (value.startsWith('char:') || value.startsWith(Character.prefix)) {
+    if (value.startsWith('char:') ||
+        value.startsWith(Character.prefix) ||
+        value.startsWith(Character.prefix2)) {
       return CharacterPortrait(
         Character.fromAvatar(value),
         size: size,

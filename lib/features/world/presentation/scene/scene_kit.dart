@@ -165,9 +165,17 @@ void drawPill(Canvas canvas, EmojiCache emoji, String text, double cx, double cy
 /// The mark over a locked item: just a small gold padlock, so a world full
 /// of things still to earn stays calm. What it costs shows on tap.
 /// [label] ("time|price") is kept for callers but not drawn.
-void drawLockTag(Canvas canvas, EmojiCache emoji, String label, double cx, double cy, {double fontSize = 16}) {
+void drawLockTag(Canvas canvas, EmojiCache emoji, String label, double cx, double cy,
+    {double fontSize = 16, Map<String, Rect>? hits, String? id}) {
   final badge = fontSize * 1.7;
   final bc = Offset(cx, cy);
+  if (hits != null && id != null) {
+    // A finger-sized target around the padlock and its video mark.
+    hits[id] = Rect.fromCenter(
+        center: bc + Offset(badge * 0.2, 0),
+        width: math.max(badge * 2.2, 30),
+        height: math.max(badge * 1.8, 30));
+  }
   canvas.drawCircle(bc + Offset(0, badge * 0.08), badge / 2,
       Paint()
         ..color = Colors.black.withValues(alpha: 0.25)

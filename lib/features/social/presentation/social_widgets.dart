@@ -13,6 +13,7 @@ import '../../rooms/data/room_service.dart' show roomServiceProvider;
 import '../../rooms/presentation/room_screen.dart' show Avatar;
 import '../application/social_controller.dart';
 import '../domain/social.dart';
+import 'coffee_hand.dart';
 import 'visit_screen.dart';
 
 const _ink = Color(0xFF2E2A24);
@@ -71,7 +72,8 @@ void pokeFriend(BuildContext context, WidgetRef ref, Friend f) {
 void coffeeFriend(BuildContext context, WidgetRef ref, Friend f) {
   ref.read(socialProvider.notifier).sendCoffee(f.id);
   HapticFeedback.lightImpact();
-  _toast(context, context.l10n.coffeeSent(f.nickname));
+  // My hand holds the coffee out toward my friend.
+  showCoffeeHand(context, fromRight: false, caption: context.l10n.coffeeSent(f.nickname));
 }
 
 /// The name to sit at a shared table with, or null when the player backed

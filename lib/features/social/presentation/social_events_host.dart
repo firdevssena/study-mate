@@ -14,6 +14,7 @@ import '../../timer/data/notification_service.dart';
 import '../../timer/domain/pomodoro.dart';
 import '../../timer/presentation/focus_mode_screen.dart';
 import '../domain/ranking.dart';
+import 'coffee_hand.dart';
 import 'leaderboard_screen.dart';
 import '../application/social_controller.dart';
 import '../domain/social.dart';
@@ -227,6 +228,12 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
       }
       final text = eventText(context.l10n, e, f.nickname);
       if (_resumed) {
+        if (e.kind == EventKind.coffee) {
+          // A friend's hand reaches in with the coffee.
+          HapticFeedback.lightImpact();
+          showCoffeeHand(context, fromRight: true, caption: text);
+          continue;
+        }
         _snack(e, f, text);
       } else if (!social.isRemote && !NudgeRules.quietHours(ref.read(clockProvider)())) {
         // Real friends reach a closed or backgrounded app by push from the

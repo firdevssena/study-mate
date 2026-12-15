@@ -432,6 +432,8 @@ class IsoRenderer extends SceneRenderer {
             cx,
             base - size * 0.62,
             fontSize: 8,
+            hits: lockTagHits,
+            id: p.level.id,
           );
         }
 

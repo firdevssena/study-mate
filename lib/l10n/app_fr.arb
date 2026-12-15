@@ -543,5 +543,9 @@
   "widgetIdle": "Prêt à te concentrer ?",
   "widgetStreak": "Série de {n} jours",
   "watchToUnlock": "Regarder une vidéo pour débloquer",
-  "adNotReady": "La vidéo n'est pas encore prête. Réessaie dans un instant."
+  "adNotReady": "La vidéo n'est pas encore prête. Réessaie dans un instant.",
+  "coinAdTitle": "Pièces gratuites",
+  "coinAdBody": "Regarde une courte vidéo et gagne {coins} pièces. Possible une fois toutes les 3 heures.",
+  "coinAdWatch": "Regarder",
+  "coinAdDone": "+{coins} pièces !"
 }

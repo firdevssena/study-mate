@@ -121,6 +121,13 @@ class FirebaseSocial {
     return (nickname: nickname, avatar: avatar, code: code);
   }
 
+  /// Updates the character my friends see.
+  Future<void> setAvatar(String avatar) async {
+    final id = uid;
+    if (id == null) return;
+    await _user(id).set({'avatar': avatar}, SetOptions(merge: true));
+  }
+
   /// Presence and focus minutes, for friends to see.
   Future<void> setPresence({
     required String presence,

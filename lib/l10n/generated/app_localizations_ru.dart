@@ -1857,4 +1857,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get adNotReady => 'Видео ещё не готово. Попробуй чуть позже.';
+
+  @override
+  String get coinAdTitle => 'Бесплатные монеты';
+
+  @override
+  String coinAdBody(int coins) {
+    return 'Посмотри короткое видео и получи $coins монет. Можно раз в 3 часа.';
+  }
+
+  @override
+  String get coinAdWatch => 'Смотреть видео';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins монет!';
+  }
 }

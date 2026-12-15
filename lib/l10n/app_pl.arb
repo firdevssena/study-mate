@@ -543,5 +543,9 @@
   "widgetIdle": "Gotowy, by się skupić?",
   "widgetStreak": "Seria: {n} dni",
   "watchToUnlock": "Obejrzyj film, aby odblokować",
-  "adNotReady": "Film nie jest jeszcze gotowy. Spróbuj za chwilę."
+  "adNotReady": "Film nie jest jeszcze gotowy. Spróbuj za chwilę.",
+  "coinAdTitle": "Darmowe monety",
+  "coinAdBody": "Obejrzyj krótki film i zdobądź {coins} monet. Możesz to robić raz na 3 godziny.",
+  "coinAdWatch": "Obejrzyj film",
+  "coinAdDone": "+{coins} monet!"
 }

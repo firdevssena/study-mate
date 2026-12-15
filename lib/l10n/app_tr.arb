@@ -543,5 +543,9 @@
   "widgetIdle": "Odaklanmaya hazır mısın?",
   "widgetStreak": "{n} gün seri",
   "watchToUnlock": "Video izle, kilidi aç",
-  "adNotReady": "Video henüz hazır değil. Biraz sonra tekrar dene."
+  "adNotReady": "Video henüz hazır değil. Biraz sonra tekrar dene.",
+  "coinAdTitle": "Bedava coin",
+  "coinAdBody": "Kısa bir video izle, {coins} coin kazan. Bunu 3 saatte bir yapabilirsin.",
+  "coinAdWatch": "Video izle",
+  "coinAdDone": "+{coins} coin!"
 }

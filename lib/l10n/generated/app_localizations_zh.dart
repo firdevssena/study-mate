@@ -1804,4 +1804,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get adNotReady => '视频还没准备好，请稍后再试。';
+
+  @override
+  String get coinAdTitle => '免费金币';
+
+  @override
+  String coinAdBody(int coins) {
+    return '观看一段短视频即可获得 $coins 枚金币。每 3 小时可领取一次。';
+  }
+
+  @override
+  String get coinAdWatch => '观看视频';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins 金币！';
+  }
 }

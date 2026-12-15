@@ -88,7 +88,8 @@ abstract class FreeRenderer extends SceneRenderer {
     final label = labels[a.levelId];
     if (label == null || a.index != 0) return;
     final c = pos(a);
-    drawLockTag(canvas, emoji, label, c.dx, c.dy - radius(a) - 28, fontSize: 16);
+    drawLockTag(canvas, emoji, label, c.dx, c.dy - radius(a) - 28,
+        fontSize: 16, hits: lockTagHits, id: a.levelId);
   }
 
   /// "★3" next to a level built several times.

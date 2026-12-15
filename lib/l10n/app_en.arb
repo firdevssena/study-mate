@@ -1061,5 +1061,11 @@
   },
   "watchToUnlock": "Watch a video to unlock",
   "adNotReady": "The video isn't ready yet. Try again in a moment.",
-  "@watchToUnlock": {"description": "Button: unlock an item by watching a rewarded video ad."}
+  "@watchToUnlock": {"description": "Button: unlock an item by watching a rewarded video ad."},
+  "coinAdTitle": "Free coins",
+  "coinAdBody": "Watch a short video and get {coins} coins. You can do this once every 3 hours.",
+  "@coinAdBody": {"placeholders": {"coins": {"type": "int"}}},
+  "coinAdWatch": "Watch video",
+  "coinAdDone": "+{coins} coins!",
+  "@coinAdDone": {"placeholders": {"coins": {"type": "int"}}}
 }

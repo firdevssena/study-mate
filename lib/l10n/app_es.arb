@@ -543,5 +543,9 @@
   "widgetIdle": "¿Listo para concentrarte?",
   "widgetStreak": "Racha de {n} días",
   "watchToUnlock": "Mira un vídeo para desbloquear",
-  "adNotReady": "El vídeo aún no está listo. Inténtalo en un momento."
+  "adNotReady": "El vídeo aún no está listo. Inténtalo en un momento.",
+  "coinAdTitle": "Monedas gratis",
+  "coinAdBody": "Mira un vídeo corto y consigue {coins} monedas. Puedes hacerlo una vez cada 3 horas.",
+  "coinAdWatch": "Ver vídeo",
+  "coinAdDone": "¡+{coins} monedas!"
 }

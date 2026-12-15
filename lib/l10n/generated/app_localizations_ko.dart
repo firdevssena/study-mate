@@ -1807,4 +1807,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get adNotReady => '동영상이 아직 준비되지 않았어요. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get coinAdTitle => '무료 코인';
+
+  @override
+  String coinAdBody(int coins) {
+    return '짧은 영상을 보고 코인 $coins개를 받으세요. 3시간마다 한 번 가능해요.';
+  }
+
+  @override
+  String get coinAdWatch => '영상 보기';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins 코인!';
+  }
 }

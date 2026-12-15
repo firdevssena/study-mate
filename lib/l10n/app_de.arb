@@ -543,5 +543,9 @@
   "widgetIdle": "Bereit zum Fokussieren?",
   "widgetStreak": "{n} Tage in Folge",
   "watchToUnlock": "Video ansehen & freischalten",
-  "adNotReady": "Das Video ist noch nicht bereit. Versuch es gleich noch einmal."
+  "adNotReady": "Das Video ist noch nicht bereit. Versuch es gleich noch einmal.",
+  "coinAdTitle": "Gratis-Münzen",
+  "coinAdBody": "Sieh dir ein kurzes Video an und erhalte {coins} Münzen. Das geht alle 3 Stunden einmal.",
+  "coinAdWatch": "Video ansehen",
+  "coinAdDone": "+{coins} Münzen!"
 }

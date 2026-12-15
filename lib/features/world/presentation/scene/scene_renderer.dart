@@ -83,6 +83,20 @@ abstract class SceneRenderer {
   /// The level at [p] (scene units), front-most first.
   PlotView? hitTest(Offset p, SceneFrame f);
 
+  /// Where each padlock was last drawn, by level id, so a tap on the
+  /// padlock (or its video mark) opens that item even when it sits over a
+  /// neighbour.
+  final lockTagHits = <String, Rect>{};
+
+  /// The locked level whose padlock is at [p], if any.
+  PlotView? lockTagAt(Offset p) {
+    for (final plot in scene.plots) {
+      if (plot.status != PlotStatus.locked) continue;
+      if (lockTagHits[plot.level.id]?.contains(p) ?? false) return plot;
+    }
+    return null;
+  }
+
   /// The planting date of the item at [p], when items have one (trees).
   DateTime? itemDateAt(Offset p, SceneFrame f) => null;
 

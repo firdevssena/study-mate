@@ -1850,4 +1850,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get adNotReady => 'Video henüz hazır değil. Biraz sonra tekrar dene.';
+
+  @override
+  String get coinAdTitle => 'Bedava coin';
+
+  @override
+  String coinAdBody(int coins) {
+    return 'Kısa bir video izle, $coins coin kazan. Bunu 3 saatte bir yapabilirsin.';
+  }
+
+  @override
+  String get coinAdWatch => 'Video izle';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins coin!';
+  }
 }

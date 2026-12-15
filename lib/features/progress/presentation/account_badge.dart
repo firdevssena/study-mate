@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/ads.dart';
 import '../../../core/l10n_x.dart';
 import '../../avatar/application/character_controller.dart';
 import '../../avatar/presentation/character_view.dart';
@@ -56,6 +59,18 @@ class AccountBadge extends ConsumerWidget {
                   ),
                 ),
               ),
+            if (coins != null && Ads.supported && ref.watch(coinAdReadyProvider).value == true)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: Tooltip(
+                  message: l.coinAdTitle,
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () => _offerCoinAd(context, ref),
+                    child: const _VideoDot(),
+                  ),
+                ),
+              ),
             Tooltip(
               message: l.editCharacter,
               child: InkWell(
@@ -82,4 +97,67 @@ class AccountBadge extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// True when a video may be watched for coins (once every 3 hours).
+final coinAdReadyProvider = FutureProvider.autoDispose<bool>((ref) async {
+  ref.watch(progressProvider);
+  final next = await ref.read(progressServiceProvider).nextAdReward();
+  if (next == null) return true;
+  // Show the button again by itself once the wait is over.
+  final timer = Timer(next.difference(DateTime.now()), ref.invalidateSelf);
+  ref.onDispose(timer.cancel);
+  return false;
+});
+
+Future<void> _offerCoinAd(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  unawaited(Ads.prepare());
+  final watch = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      icon: const Text('🪙', style: TextStyle(fontSize: 36)),
+      title: Text(l.coinAdTitle),
+      content: Text(l.coinAdBody(ProgressService.adCoins), textAlign: TextAlign.center),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.charCancel)),
+        FilledButton.icon(
+          onPressed: () => Navigator.pop(ctx, true),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(l.coinAdWatch),
+        ),
+      ],
+    ),
+  );
+  if (watch != true || !context.mounted) return;
+  final messenger = ScaffoldMessenger.of(context);
+  if (!await Ads.showRewarded()) {
+    messenger.showSnackBar(SnackBar(content: Text(l.adNotReady)));
+    return;
+  }
+  if (await ref.read(progressServiceProvider).awardAdCoins()) {
+    messenger.showSnackBar(SnackBar(content: Text(l.coinAdDone(ProgressService.adCoins))));
+  }
+  ref.invalidate(coinAdReadyProvider);
+}
+
+/// The small red "play" disc beside the coins.
+class _VideoDot extends StatelessWidget {
+  const _VideoDot();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 22,
+        height: 22,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFF5A52), Color(0xFFD9262B)],
+          ),
+          boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 1))],
+        ),
+        child: const Icon(Icons.play_arrow_rounded, size: 16, color: Colors.white),
+      );
 }

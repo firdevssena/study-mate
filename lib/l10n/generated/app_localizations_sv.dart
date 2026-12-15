@@ -1849,4 +1849,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get adNotReady => 'Videon är inte redo än. Försök igen om en stund.';
+
+  @override
+  String get coinAdTitle => 'Gratis mynt';
+
+  @override
+  String coinAdBody(int coins) {
+    return 'Titta på en kort video och få $coins mynt. Det går en gång var tredje timme.';
+  }
+
+  @override
+  String get coinAdWatch => 'Titta på video';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins mynt!';
+  }
 }

@@ -480,6 +480,38 @@ class ProgressService {
     return true;
   }
 
+  /// Coins for watching a video from the coin badge, and how often.
+  static const adCoins = 25;
+  static const adCooldown = Duration(hours: 3);
+
+  /// When the next video reward may be taken; null when it may be now.
+  Future<DateTime?> nextAdReward() async {
+    final last = await (_db.select(_db.coinLedger)
+          ..where((c) => c.reason.equals('ad'))
+          ..orderBy([(c) => OrderingTerm.desc(c.createdAt)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null) return null;
+    final next = last.createdAt.add(adCooldown);
+    return next.isAfter(_ref.read(clockProvider)()) ? next : null;
+  }
+
+  /// Pays [adCoins] for a watched video. False while still cooling down.
+  Future<bool> awardAdCoins() async {
+    if (await nextAdReward() != null) return false;
+    await _db
+        .into(_db.coinLedger)
+        .insert(
+          CoinLedgerCompanion.insert(
+            delta: adCoins,
+            reason: 'ad',
+            createdAt: _ref.read(clockProvider)(),
+          ),
+        );
+    _changed();
+    return true;
+  }
+
   /// Pays a leaderboard prize once per [refId] (e.g. the week). False when
   /// it was already paid.
   Future<bool> awardPrize(int coins, String refId) async {

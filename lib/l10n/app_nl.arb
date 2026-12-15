@@ -543,5 +543,9 @@
   "widgetIdle": "Klaar om te focussen?",
   "widgetStreak": "{n} dagen op rij",
   "watchToUnlock": "Bekijk een video om te ontgrendelen",
-  "adNotReady": "De video is nog niet klaar. Probeer het zo opnieuw."
+  "adNotReady": "De video is nog niet klaar. Probeer het zo opnieuw.",
+  "coinAdTitle": "Gratis munten",
+  "coinAdBody": "Bekijk een korte video en krijg {coins} munten. Dit kan eens per 3 uur.",
+  "coinAdWatch": "Video bekijken",
+  "coinAdDone": "+{coins} munten!"
 }

@@ -1871,4 +1871,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adNotReady =>
       'La vidéo n\'est pas encore prête. Réessaie dans un instant.';
+
+  @override
+  String get coinAdTitle => 'Pièces gratuites';
+
+  @override
+  String coinAdBody(int coins) {
+    return 'Regarde une courte vidéo et gagne $coins pièces. Possible une fois toutes les 3 heures.';
+  }
+
+  @override
+  String get coinAdWatch => 'Regarder';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins pièces !';
+  }
 }

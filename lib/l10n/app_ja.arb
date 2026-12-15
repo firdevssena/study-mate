@@ -543,5 +543,9 @@
   "widgetIdle": "集中する準備はできた？",
   "widgetStreak": "{n}日連続",
   "watchToUnlock": "動画を見てアンロック",
-  "adNotReady": "動画の準備ができていません。少ししてからもう一度お試しください。"
+  "adNotReady": "動画の準備ができていません。少ししてからもう一度お試しください。",
+  "coinAdTitle": "無料コイン",
+  "coinAdBody": "短い動画を見て{coins}コインをゲット。3時間に1回できます。",
+  "coinAdWatch": "動画を見る",
+  "coinAdDone": "+{coins}コイン！"
 }

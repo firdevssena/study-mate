@@ -543,5 +543,9 @@
   "widgetIdle": "Siap fokus?",
   "widgetStreak": "Runtutan {n} hari",
   "watchToUnlock": "Tonton video untuk membuka",
-  "adNotReady": "Video belum siap. Coba lagi sebentar lagi."
+  "adNotReady": "Video belum siap. Coba lagi sebentar lagi.",
+  "coinAdTitle": "Koin gratis",
+  "coinAdBody": "Tonton video singkat dan dapatkan {coins} koin. Bisa sekali setiap 3 jam.",
+  "coinAdWatch": "Tonton video",
+  "coinAdDone": "+{coins} koin!"
 }

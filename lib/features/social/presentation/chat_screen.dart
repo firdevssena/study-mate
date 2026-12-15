@@ -132,6 +132,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 alignment: WrapAlignment.center,
                 children: [
                   for (final (i, q) in [l.quick1, l.quick2, l.quick3, l.quick4].indexed)
+                    if (i != 1)
                     ActionChip(label: Text(q), onPressed: () => _quick(i + 1)),
                   for (final e in quickEmoji)
                     ActionChip(label: Text(e), onPressed: () => _emoji(e)),

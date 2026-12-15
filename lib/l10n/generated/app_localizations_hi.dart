@@ -1848,4 +1848,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get adNotReady =>
       'वीडियो अभी तैयार नहीं है। थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get coinAdTitle => 'मुफ़्त सिक्के';
+
+  @override
+  String coinAdBody(int coins) {
+    return 'एक छोटा वीडियो देखें और $coins सिक्के पाएं। यह हर 3 घंटे में एक बार कर सकते हैं।';
+  }
+
+  @override
+  String get coinAdWatch => 'वीडियो देखें';
+
+  @override
+  String coinAdDone(int coins) {
+    return '+$coins सिक्के!';
+  }
 }

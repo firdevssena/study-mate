@@ -413,6 +413,9 @@ class _WorldSceneViewState extends ConsumerState<WorldSceneView>
             if (tile != null) onTile(tile);
             return;
           }
+          // A padlock wins over whatever it is drawn on top of.
+          final tagged = renderer.lockTagAt(d.localPosition);
+          if (tagged != null) return _tap(tagged, pos: d.localPosition);
           final creature = renderer.ambientAt(d.localPosition, frame);
           if (creature != null) return _react(creature);
           final p = renderer.hitTest(d.localPosition, frame);

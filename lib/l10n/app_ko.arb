@@ -543,5 +543,9 @@
   "widgetIdle": "집중할 준비됐나요?",
   "widgetStreak": "{n}일 연속",
   "watchToUnlock": "동영상 보고 잠금 해제",
-  "adNotReady": "동영상이 아직 준비되지 않았어요. 잠시 후 다시 시도하세요."
+  "adNotReady": "동영상이 아직 준비되지 않았어요. 잠시 후 다시 시도하세요.",
+  "coinAdTitle": "무료 코인",
+  "coinAdBody": "짧은 영상을 보고 코인 {coins}개를 받으세요. 3시간마다 한 번 가능해요.",
+  "coinAdWatch": "영상 보기",
+  "coinAdDone": "+{coins} 코인!"
 }

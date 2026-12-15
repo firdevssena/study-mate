@@ -436,7 +436,10 @@ class OrchardRenderer extends FreeRenderer {
         paintGhost(canvas, null, () => _fullTree(canvas, plot.level.sprite ?? '',
             _seasonOf(plot.level.place!.region ?? 'temperate', f), o, treeSize * 0.55, 0,
             fruit: true, f: f, t: ghost));
-        if (label != null) drawLockTag(canvas, emoji, label, o.dx, o.dy - 64, fontSize: 18);
+        if (label != null) {
+          drawLockTag(canvas, emoji, label, o.dx, o.dy - 64,
+              fontSize: 18, hits: lockTagHits, id: plot.level.id);
+        }
       } else {
         _prop(canvas, 'sprout', '🌱', o.dx, o.dy + 4, 30);
         if (plot.isSelected) {

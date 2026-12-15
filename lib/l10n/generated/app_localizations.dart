@@ -3391,6 +3391,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The video isn\'t ready yet. Try again in a moment.'**
   String get adNotReady;
+
+  /// No description provided for @coinAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free coins'**
+  String get coinAdTitle;
+
+  /// No description provided for @coinAdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short video and get {coins} coins. You can do this once every 3 hours.'**
+  String coinAdBody(int coins);
+
+  /// No description provided for @coinAdWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video'**
+  String get coinAdWatch;
+
+  /// No description provided for @coinAdDone.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins!'**
+  String coinAdDone(int coins);
 }
 
 class _AppLocalizationsDelegate

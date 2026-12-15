@@ -27,7 +27,6 @@ class FocusWidgetProvider : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, FocusWidgetProvider::class.java))
             for (id in ids) manager.updateAppWidget(id, views(context))
-            FriendsWidgetProvider.refresh(context)
         }
 
         /** What the app last sent (empty before its first run). */

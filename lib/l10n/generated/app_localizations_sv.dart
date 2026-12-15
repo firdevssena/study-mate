@@ -10,7 +10,7 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get appTitle => 'Study Mate';
+  String get appTitle => 'Focus: Study Mate';
 
   @override
   String get tabFocus => 'Fokus';
@@ -1235,7 +1235,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Du lämnade appen i strikt läge, så passet räknas inte. Ditt senaste föremål tog lite skada.';
 
   @override
-  String get strictNotifTitle => 'Kom tillbaka till Study Mate!';
+  String get strictNotifTitle => 'Kom tillbaka till Focus: Study Mate!';
 
   @override
   String strictNotifBody(int seconds) {
@@ -1250,7 +1250,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String inviteMessage(String code) {
-    return 'Låt oss fokusera tillsammans i Study Mate! Lägg till mig med min vänkod: $code';
+    return 'Låt oss fokusera tillsammans i Focus: Study Mate! Lägg till mig med min vänkod: $code';
   }
 
   @override
@@ -1761,7 +1761,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String shareRoomMessage(Object code) {
-    return 'Kom till mitt bord i Study Mate! Kod: $code';
+    return 'Kom till mitt bord i Focus: Study Mate! Kod: $code';
   }
 
   @override

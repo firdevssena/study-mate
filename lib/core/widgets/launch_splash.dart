@@ -140,7 +140,7 @@ class _LaunchSplashState extends State<LaunchSplash>
                                 child: Transform.translate(
                                   offset: Offset(0, 14 * (1 - title)),
                                   child: const Text(
-                                    'Study Mate',
+                                    'Focus: Study Mate',
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 30,

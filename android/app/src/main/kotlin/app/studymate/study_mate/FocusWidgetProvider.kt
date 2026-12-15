@@ -48,7 +48,7 @@ class FocusWidgetProvider : AppWidgetProvider() {
             val paused = d.optBoolean("paused")
             val running = d.optBoolean("active") && (paused || endsAt > now)
 
-            v.setTextViewText(R.id.widget_title, if (running) d.optString("title") else "Study Mate")
+            v.setTextViewText(R.id.widget_title, if (running) d.optString("title") else "Focus: Study Mate")
             v.setTextViewText(R.id.widget_streak, d.optString("streakText"))
             if (running && !paused) {
                 v.setViewVisibility(R.id.widget_timer, View.VISIBLE)

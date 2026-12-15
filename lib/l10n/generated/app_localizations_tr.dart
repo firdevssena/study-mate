@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Study Mate';
+  String get appTitle => 'Focus: Study Mate';
 
   @override
   String get tabFocus => 'Odak';
@@ -1231,7 +1231,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Katı moddayken uygulamadan çıktığın için bu oturum sayılmadı. Son eklediğin biraz yıprandı.';
 
   @override
-  String get strictNotifTitle => 'Study Mate\'e geri dön!';
+  String get strictNotifTitle => 'Focus: Study Mate\'e geri dön!';
 
   @override
   String strictNotifBody(int seconds) {
@@ -1246,7 +1246,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String inviteMessage(String code) {
-    return 'Study Mate\'te birlikte odaklanalım! Arkadaş kodumla beni ekle: $code';
+    return 'Focus: Study Mate\'te birlikte odaklanalım! Arkadaş kodumla beni ekle: $code';
   }
 
   @override
@@ -1762,7 +1762,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String shareRoomMessage(Object code) {
-    return 'Study Mate\'de masama gel! Davet kodu: $code';
+    return 'Focus: Study Mate\'de masama gel! Davet kodu: $code';
   }
 
   @override

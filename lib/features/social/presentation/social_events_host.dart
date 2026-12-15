@@ -271,7 +271,7 @@ class _SocialEventsHostState extends ConsumerState<SocialEventsHost> with Widget
       await ref.read(sessionNotifierProvider).init();
       await FlutterLocalNotificationsPlugin().show(
         id: 1000 + id,
-        title: 'Study Mate',
+        title: 'Focus: Study Mate',
         body: text,
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(

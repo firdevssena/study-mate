@@ -98,7 +98,7 @@ class _FocusSurfacesHostState extends ConsumerState<FocusSurfacesHost> {
       'title': title,
       'subtitle': level != null && a?.phase == Phase.focus
           ? l.growing(level.name.of(context.lang))
-          : 'Study Mate',
+          : 'Focus: Study Mate',
       'pausedText': l.widgetPaused,
       'idleText': l.widgetIdle,
       'todayLabel': l.statsToday,

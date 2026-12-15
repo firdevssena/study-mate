@@ -25,7 +25,7 @@ OUT = 'assets/audio/rooms/announce'
 
 TEXT = {
     'tr': {
-        'takeoff': ('Sayın yolcularımız, Study Mate Havayolları\'na hoş geldiniz. '
+        'takeoff': ('Sayın yolcularımız, Focus: Study Mate Havayolları\'na hoş geldiniz. '
                     'Kemerlerinizi bağlayınız, kalkışa hazırlanıyoruz. Odaklı ve keyifli bir uçuş dileriz.'),
         'cruise': ('Seyir irtifamıza ulaştık. Kemer işaretleri kapatılmıştır. '
                    'Çalışmalarınızda başarılar dileriz.'),
@@ -34,7 +34,7 @@ TEXT = {
                     'dik konuma getiriniz. Bizi tercih ettiğiniz için teşekkür ederiz.'),
     },
     'en': {
-        'takeoff': ('Ladies and gentlemen, welcome aboard Study Mate Airlines. '
+        'takeoff': ('Ladies and gentlemen, welcome aboard Focus: Study Mate Airlines. '
                     'Please fasten your seatbelts, we are preparing for take off. Have a focused flight.'),
         'cruise': ('We have reached our cruising altitude. The seatbelt sign is now off. '
                    'Good luck with your studies.'),

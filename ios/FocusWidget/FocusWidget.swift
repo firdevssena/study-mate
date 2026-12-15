@@ -152,7 +152,7 @@ struct TodayWidget: Widget {
         LinearGradient(colors: [brand, brand.opacity(0.75)], startPoint: .top, endPoint: .bottom)
       )
     }
-    .configurationDisplayName("Study Mate")
+    .configurationDisplayName("Focus: Study Mate")
     .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
   }
 }
@@ -191,7 +191,7 @@ struct TodayView: View {
           Label(d?.title ?? "", systemImage: "timer").font(.headline)
           timer.font(.title3.monospacedDigit().weight(.semibold))
         } else {
-          Label("Study Mate", systemImage: "timer").font(.headline)
+          Label("Focus: Study Mate", systemImage: "timer").font(.headline)
           Text("\(d?.todayLabel ?? "") · \(d?.todayMinutes ?? 0) dk")
           Text(d?.streakText ?? "").foregroundStyle(.secondary)
         }
@@ -200,7 +200,7 @@ struct TodayView: View {
       VStack(alignment: .leading, spacing: 6) {
         HStack {
           Image(systemName: "timer")
-          Text(running ? (d?.title ?? "") : "Study Mate").font(.headline)
+          Text(running ? (d?.title ?? "") : "Focus: Study Mate").font(.headline)
           Spacer()
         }
         Spacer(minLength: 0)
@@ -241,7 +241,7 @@ struct FriendsWidget: Widget {
           startPoint: .topLeading, endPoint: .bottomTrailing)
       )
     }
-    .configurationDisplayName("Study Mate · Friends")
+    .configurationDisplayName("Focus: Study Mate · Friends")
     .description("Who is studying right now.")
     .supportedFamilies([.systemMedium, .systemLarge])
   }
@@ -258,7 +258,7 @@ struct FriendsView: View {
     VStack(alignment: .leading, spacing: family == .systemLarge ? 12 : 7) {
       HStack(spacing: 6) {
         Image(systemName: "person.2.fill")
-        Text(d?.friendsTitle ?? "Study Mate").font(.headline)
+        Text(d?.friendsTitle ?? "Focus: Study Mate").font(.headline)
         Spacer()
         let live = all.filter { $0.state == "focusing" || $0.state == "inRoom" }.count
         if live > 0 {

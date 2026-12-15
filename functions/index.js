@@ -25,7 +25,7 @@ exports.notifySignal = onDocumentCreated('users/{uid}/inbox/{id}', async (event)
   const token = push.get('token');
   if (!token) return;
   const t = TEXT[push.get('lang')] ?? TEXT.en;
-  const name = from.get('nickname') ?? 'Study Mate';
+  const name = from.get('nickname') ?? 'Focus: Study Mate';
   const body = s.kind === 'emoji' ? s.emoji : (t[s.kind] ?? t.poke);
   try {
     await getMessaging().send({

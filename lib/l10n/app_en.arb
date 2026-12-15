@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Study Mate",
+  "appTitle": "Focus: Study Mate",
   "tabFocus": "Focus",
   "tabWorld": "My World",
   "tabStats": "Stats",
@@ -752,7 +752,7 @@
   },
   "strictFailedTitle": "Session ended",
   "strictFailedBody": "You left the app in strict mode, so this session didn't count. Your newest piece got a little worn.",
-  "strictNotifTitle": "Come back to Study Mate!",
+  "strictNotifTitle": "Come back to Focus: Study Mate!",
   "strictNotifBody": "Strict mode is on: come back within {seconds} seconds or the session ends.",
   "@strictNotifBody": {
     "placeholders": {
@@ -763,7 +763,7 @@
   },
   "strictLocked": "Leaving the app is turned off until the session ends.",
   "inviteFriend": "Invite a friend",
-  "inviteMessage": "Let's focus together on Study Mate! Add me with my friend code: {code}",
+  "inviteMessage": "Let's focus together on Focus: Study Mate! Add me with my friend code: {code}",
   "@inviteMessage": {
     "placeholders": {
       "code": {
@@ -1027,7 +1027,7 @@
   "weeklyGoalBody": "{done} / {goal} h together",
   "weeklyGoalDone": "Goal reached! +{coins} 🪙",
   "shareRoom": "Share",
-  "shareRoomMessage": "Come to my table on Study Mate! Invite code: {code}",
+  "shareRoomMessage": "Come to my table on Focus: Study Mate! Invite code: {code}",
   "togetherBonus": "+{coins} 🪙 together bonus",
   "togetherBonusHint": "Sessions finished with a friend earn +25% coins",
   "jointStreak": "{count}-day streak together",

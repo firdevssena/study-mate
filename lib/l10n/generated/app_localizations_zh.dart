@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Study Mate';
+  String get appTitle => 'Focus: Study Mate';
 
   @override
   String get tabFocus => '专注';
@@ -1203,7 +1203,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get strictFailedBody => '你在严格模式下离开了应用，因此本次不计入。你最新的作品有点受损了。';
 
   @override
-  String get strictNotifTitle => '回到 Study Mate！';
+  String get strictNotifTitle => '回到 Focus: Study Mate！';
 
   @override
   String strictNotifBody(int seconds) {
@@ -1218,7 +1218,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String inviteMessage(String code) {
-    return '一起在 Study Mate 专注吧！用我的好友码加我：$code';
+    return '一起在 Focus: Study Mate 专注吧！用我的好友码加我：$code';
   }
 
   @override
@@ -1718,7 +1718,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String shareRoomMessage(Object code) {
-    return '来 Study Mate 我的桌子吧!邀请码:$code';
+    return '来 Focus: Study Mate 我的桌子吧!邀请码:$code';
   }
 
   @override

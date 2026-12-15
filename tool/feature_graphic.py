@@ -48,7 +48,7 @@ def main(lang, out):
     ImageDraw.Draw(m).rounded_rectangle((0, 0, *icon.size), 30, fill=255)
     o.paste(icon, (60, 92), m)
 
-    d.text((60, 250), 'Study Mate', font=ImageFont.truetype(BOLD, 64), fill='white')
+    d.text((60, 250), 'Focus: Study Mate', font=ImageFont.truetype(BOLD, 64), fill='white')
     f = ImageFont.truetype(REG, 30)
     words, line, y = TAG[lang].split(), '', 340
     for w in words:  # wrap to the left column

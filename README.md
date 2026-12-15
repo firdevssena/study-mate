@@ -1,4 +1,4 @@
-# Study Mate
+# Focus: Study Mate
 
 Ücretsiz, oyunlaştırılmış bir pomodoro / odaklanma uygulaması. Çalıştıkça dünyan büyür: bahçene ağaç diker, şehirler keşfeder, akvaryumunu doldurursun.
 

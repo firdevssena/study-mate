@@ -1,10 +1,10 @@
-# App Store bilgileri — Study Mate
+# App Store bilgileri — Focus: Study Mate
 
 App Store Connect'e kopyala-yapıştır için. Karakter sınırları parantez içinde.
 
 ## Genel
 
-- **Uygulama adı** (30): Study Mate
+- **Uygulama adı** (30): Focus: Study Mate
 - **Birincil kategori:** Verimlilik (Productivity)
 - **İkincil kategori:** Eğitim (Education)
 - **Yaş sınırı:** 4+ — anketin tüm sorularına "Hayır / Yok". Tek istisna: "Kullanıcılar arası iletişim" sorusu varsa **Evet** (arkadaşlara dürtme/kısa mesaj). Engelleme ve şikâyet uygulamada var.
@@ -24,7 +24,7 @@ Her odak seansı dünyana yeni bir parça ekler. Arkadaşlarınla sanal kafede b
 odak,pomodoro,ders,çalışma,zamanlayıcı,verimlilik,sayaç,konsantrasyon,öğrenci,sınav,arkadaş,kafe
 
 **Açıklama**
-Study Mate, odaklanmayı keyifli hale getiren bir çalışma arkadaşı.
+Focus: Study Mate, odaklanmayı keyifli hale getiren bir çalışma arkadaşı.
 
 Sayacı başlat ve telefonu bırak: her odak seansı kendi dünyana yeni bir şey katar. Seansı yarıda bırakırsan büyüyen şey solar.
 
@@ -63,7 +63,7 @@ Every focus session adds something to your world. Study with friends in a virtua
 focus,pomodoro,study,timer,productivity,concentration,student,exam,homework,friends,cafe,habit
 
 **Description**
-Study Mate is a study companion that makes focus feel rewarding.
+Focus: Study Mate is a study companion that makes focus feel rewarding.
 
 Start the timer and put your phone down: every focus session adds something new to your own world. Give up halfway and what you were growing withers.
 

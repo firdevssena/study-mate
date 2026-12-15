@@ -131,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Study Mate'**
+  /// **'Focus: Study Mate'**
   String get appTitle;
 
   /// No description provided for @tabFocus.
@@ -2291,7 +2291,7 @@ abstract class AppLocalizations {
   /// No description provided for @strictNotifTitle.
   ///
   /// In en, this message translates to:
-  /// **'Come back to Study Mate!'**
+  /// **'Come back to Focus: Study Mate!'**
   String get strictNotifTitle;
 
   /// No description provided for @strictNotifBody.
@@ -2315,7 +2315,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteMessage.
   ///
   /// In en, this message translates to:
-  /// **'Let\'s focus together on Study Mate! Add me with my friend code: {code}'**
+  /// **'Let\'s focus together on Focus: Study Mate! Add me with my friend code: {code}'**
   String inviteMessage(String code);
 
   /// No description provided for @messageFriend.
@@ -3233,7 +3233,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareRoomMessage.
   ///
   /// In en, this message translates to:
-  /// **'Come to my table on Study Mate! Invite code: {code}'**
+  /// **'Come to my table on Focus: Study Mate! Invite code: {code}'**
   String shareRoomMessage(Object code);
 
   /// No description provided for @togetherBonus.

@@ -43,7 +43,7 @@ class FriendsWidgetProvider : AppWidgetProvider() {
         private fun views(context: Context): RemoteViews {
             val v = RemoteViews(context.packageName, R.layout.friends_widget)
             val d = FocusWidgetProvider.stored(context)
-            v.setTextViewText(R.id.friends_title, d.optString("friendsTitle", "Study Mate"))
+            v.setTextViewText(R.id.friends_title, d.optString("friendsTitle", "Focus: Study Mate"))
             val friends = d.optJSONArray("friends")
             val n = friends?.length() ?: 0
             v.setViewVisibility(R.id.friends_empty, if (n == 0) View.VISIBLE else View.GONE)

@@ -10,7 +10,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'Study Mate';
+  String get appTitle => 'Focus: Study Mate';
 
   @override
   String get tabFocus => '集中';
@@ -1204,7 +1204,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'ストリクトモード中にアプリを離れたため、このセッションはカウントされませんでした。いちばん新しい作品が少し傷みました。';
 
   @override
-  String get strictNotifTitle => 'Study Mateに戻ろう！';
+  String get strictNotifTitle => 'Focus: Study Mateに戻ろう！';
 
   @override
   String strictNotifBody(int seconds) {
@@ -1219,7 +1219,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String inviteMessage(String code) {
-    return 'Study Mateで一緒に集中しよう！フレンドコードで追加してね: $code';
+    return 'Focus: Study Mateで一緒に集中しよう！フレンドコードで追加してね: $code';
   }
 
   @override
@@ -1720,7 +1720,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String shareRoomMessage(Object code) {
-    return 'Study Mateで私のテーブルに来て!招待コード: $code';
+    return 'Focus: Study Mateで私のテーブルに来て!招待コード: $code';
   }
 
   @override

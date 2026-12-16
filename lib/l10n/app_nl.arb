@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} munten!",
   "nameNotAllowed": "Deze naam is niet toegestaan. Kies een andere.",
   "termsOfUse": "Gebruiksvoorwaarden",
-  "signInAgree": "Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid."
+  "signInAgree": "Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid.",
+  "soundCredits": "Geluidsbronnen",
+  "soundCreditsNote": "Opnames in de focusgeluiden, ingekort en herhaald voor de app. Tik erop om de bron te openen."
 }

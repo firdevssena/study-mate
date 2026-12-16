@@ -1877,4 +1877,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get signInAgree =>
       'जारी रखकर आप उपयोग की शर्तों और गोपनीयता नीति से सहमत होते हैं।';
+
+  @override
+  String get soundCredits => 'ध्वनि स्रोत';
+
+  @override
+  String get soundCreditsNote =>
+      'फ़ोकस ध्वनियों में इस्तेमाल रिकॉर्डिंग, ऐप के लिए काटी और लूप की गईं। स्रोत खोलने के लिए टैप करें।';
 }

@@ -7,7 +7,7 @@ App Store Connect'e kopyala-yapıştır için. Karakter sınırları parantez i�
 - **Uygulama adı** (30): Focus: Study Mate
 - **Birincil kategori:** Verimlilik (Productivity)
 - **İkincil kategori:** Eğitim (Education)
-- **Yaş sınırı:** 4+ — anketin tüm sorularına "Hayır / Yok". Tek istisna: "Kullanıcılar arası iletişim" sorusu varsa **Evet** (arkadaşlara dürtme/kısa mesaj). Engelleme ve şikâyet uygulamada var.
+- **Yaş sınırı:** 13+ (kullanım koşulları "13 yaş ve üzeri" dediği için Apple 13+ istiyor). Anket: hepsi "Hayır / Yok"; istisnalar: Messaging and Chat **Evet**, Advertising **Evet**, Contests **Infrequent** (haftalık arkadaş sıralaması).
 - **Fiyat:** Ücretsiz
 - **Gizlilik politikası URL'si:** https://studymate-focus-app.web.app/privacy
 - **Destek URL'si:** https://studymate-focus-app.web.app/support
@@ -105,8 +105,10 @@ amaç **Uygulama İşlevselliği**, **kimliğe bağlı: Evet**, **izleme (tracki
 
 | Kategori | Tür | Neden |
 |---|---|---|
+| İletişim Bilgileri | Ad | Google/Apple girişinde gelen ad (Firebase Auth saklar) |
 | İletişim Bilgileri | E-posta Adresi | Apple/Google ile giriş hesabı (Firebase Auth saklar) |
 | Tanımlayıcılar | Kullanıcı Kimliği (User ID) | Apple/Google ile giriş hesabı |
+| Tanımlayıcılar | Cihaz Kimliği | Bildirim jetonu hesaba bağlı saklanır (ayrıca reklam; kimliğe bağlı: Evet) |
 | Kullanıcı İçeriği | Diğer Kullanıcı İçeriği | Takma ad, avatar, arkadaş listesi |
 | Kullanıcı İçeriği | E-postalar veya Metin Mesajları | Arkadaşlara dürtme/kısa mesaj |
 | Kullanım Verileri | Diğer Kullanım Verileri | Giriş yapınca odak geçmişi ve dünyaların yedeği (cihazlar arası) |
@@ -119,13 +121,13 @@ Reklam (Google AdMob SDK) için ayrıca işaretle — amaç **Üçüncü Taraf R
 | Tanımlayıcılar | Cihaz Kimliği |
 | Kullanım Verileri | Ürün Etkileşimi, Reklam Verileri |
 | Konum | Yaklaşık Konum |
-| Tanılama | Kilitlenme / Performans Verileri |
+| Tanılama | Kilitlenme (Crashlytics için ayrıca Uygulama İşlevselliği) / Performans Verileri |
 
-İşaretleme: gerçek ad, kesin konum, kişi listesi. Giriş yapılmazsa odak geçmişi yalnızca cihazda kalır.
+İşaretleme: kesin konum, kişi listesi. Giriş yapılmazsa odak geçmişi yalnızca cihazda kalır.
 
 ## İnceleme notu (App Review Information → Notes)
 
-The app works fully without an account. Friend features (adding friends, nudges, studying together in the café) and the progress backup across devices require signing in with Apple or Google; any Apple ID works for testing, no demo account is needed. Users can block and report other users from a friend's profile. The café and flight rooms show sample companions when no friends are online.
+The app works fully without an account. Adding friends, nudges and the progress backup across devices require signing in with Apple or Google; any Apple ID works for testing, no demo account is needed. Shared café and flight rooms can also be opened or joined as a guest with just a nickname. Users can block and report other users from a friend's profile. Rooms only show real people, so a room opened on one device stays empty until someone joins with its invite code.
 
 ---
 

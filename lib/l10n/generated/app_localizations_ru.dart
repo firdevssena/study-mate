@@ -1886,4 +1886,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get signInAgree =>
       'Продолжая, вы принимаете Условия использования и Политику конфиденциальности.';
+
+  @override
+  String get soundCredits => 'Источники звуков';
+
+  @override
+  String get soundCreditsNote =>
+      'Записи в звуках для концентрации, обрезаны и зациклены для приложения. Нажмите, чтобы открыть источник.';
 }

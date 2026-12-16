@@ -1071,5 +1071,7 @@
   "@coinAdDone": {"placeholders": {"coins": {"type": "int"}}},
   "nameNotAllowed": "This name is not allowed. Please choose another.",
   "termsOfUse": "Terms of use",
-  "signInAgree": "By continuing you agree to the Terms of Use and Privacy Policy."
+  "signInAgree": "By continuing you agree to the Terms of Use and Privacy Policy.",
+  "soundCredits": "Sound credits",
+  "soundCreditsNote": "Recordings used in the focus sounds, trimmed and looped for the app. Tap one to open its source."
 }

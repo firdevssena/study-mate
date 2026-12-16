@@ -1835,4 +1835,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get signInAgree => '계속하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.';
+
+  @override
+  String get soundCredits => '사운드 출처';
+
+  @override
+  String get soundCreditsNote =>
+      '집중 사운드에 사용된 녹음으로, 앱에 맞게 자르고 반복 처리했습니다. 탭하면 출처가 열립니다.';
 }

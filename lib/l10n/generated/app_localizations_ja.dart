@@ -1835,4 +1835,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get signInAgree => '続行すると、利用規約とプライバシーポリシーに同意したことになります。';
+
+  @override
+  String get soundCredits => '音源クレジット';
+
+  @override
+  String get soundCreditsNote =>
+      '集中サウンドに使用した録音です。アプリ用にカットしてループ加工しています。タップすると出典を開きます。';
 }

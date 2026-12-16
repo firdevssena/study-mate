@@ -1892,4 +1892,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get signInAgree =>
       'Door verder te gaan ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid.';
+
+  @override
+  String get soundCredits => 'Geluidsbronnen';
+
+  @override
+  String get soundCreditsNote =>
+      'Opnames in de focusgeluiden, ingekort en herhaald voor de app. Tik erop om de bron te openen.';
 }

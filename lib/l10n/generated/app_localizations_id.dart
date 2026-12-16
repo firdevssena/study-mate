@@ -1894,4 +1894,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get signInAgree =>
       'Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.';
+
+  @override
+  String get soundCredits => 'Sumber suara';
+
+  @override
+  String get soundCreditsNote =>
+      'Rekaman dalam suara fokus, dipotong dan diulang untuk aplikasi. Ketuk untuk membuka sumbernya.';
 }

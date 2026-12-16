@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} 코인!",
   "nameNotAllowed": "이 이름은 사용할 수 없어요. 다른 이름을 골라 주세요.",
   "termsOfUse": "이용약관",
-  "signInAgree": "계속하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다."
+  "signInAgree": "계속하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.",
+  "soundCredits": "사운드 출처",
+  "soundCreditsNote": "집중 사운드에 사용된 녹음으로, 앱에 맞게 자르고 반복 처리했습니다. 탭하면 출처가 열립니다."
 }

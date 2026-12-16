@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} pièces !",
   "nameNotAllowed": "Ce nom n'est pas autorisé. Choisis-en un autre.",
   "termsOfUse": "Conditions d'utilisation",
-  "signInAgree": "En continuant, tu acceptes les Conditions d'utilisation et la Politique de confidentialité."
+  "signInAgree": "En continuant, tu acceptes les Conditions d'utilisation et la Politique de confidentialité.",
+  "soundCredits": "Crédits sonores",
+  "soundCreditsNote": "Enregistrements utilisés dans les sons de concentration, coupés et mis en boucle pour l'app. Touche-en un pour ouvrir sa source."
 }

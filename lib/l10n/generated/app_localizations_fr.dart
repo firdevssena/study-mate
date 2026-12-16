@@ -1900,4 +1900,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get signInAgree =>
       'En continuant, tu acceptes les Conditions d\'utilisation et la Politique de confidentialité.';
+
+  @override
+  String get soundCredits => 'Crédits sonores';
+
+  @override
+  String get soundCreditsNote =>
+      'Enregistrements utilisés dans les sons de concentration, coupés et mis en boucle pour l\'app. Touche-en un pour ouvrir sa source.';
 }

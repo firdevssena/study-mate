@@ -1895,4 +1895,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get signInAgree =>
       'Al continuar aceptas los Términos de uso y la Política de privacidad.';
+
+  @override
+  String get soundCredits => 'Créditos de sonido';
+
+  @override
+  String get soundCreditsNote =>
+      'Grabaciones usadas en los sonidos de concentración, recortadas y en bucle para la app. Toca una para abrir su fuente.';
 }

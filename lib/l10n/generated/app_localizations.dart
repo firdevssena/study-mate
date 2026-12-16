@@ -3439,6 +3439,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By continuing you agree to the Terms of Use and Privacy Policy.'**
   String get signInAgree;
+
+  /// No description provided for @soundCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound credits'**
+  String get soundCredits;
+
+  /// No description provided for @soundCreditsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings used in the focus sounds, trimmed and looped for the app. Tap one to open its source.'**
+  String get soundCreditsNote;
 }
 
 class _AppLocalizationsDelegate

@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} 金币！",
   "nameNotAllowed": "此名称不可用，请换一个。",
   "termsOfUse": "使用条款",
-  "signInAgree": "继续即表示你同意使用条款和隐私政策。"
+  "signInAgree": "继续即表示你同意使用条款和隐私政策。",
+  "soundCredits": "声音来源",
+  "soundCreditsNote": "专注声音中使用的录音，已为本应用剪辑并循环处理。点按可打开来源。"
 }

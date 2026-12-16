@@ -1885,4 +1885,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get signInAgree =>
       'Kontynuując, akceptujesz Warunki korzystania i Politykę prywatności.';
+
+  @override
+  String get soundCredits => 'Źródła dźwięków';
+
+  @override
+  String get soundCreditsNote =>
+      'Nagrania użyte w dźwiękach skupienia, przycięte i zapętlone na potrzeby aplikacji. Dotknij, aby otworzyć źródło.';
 }

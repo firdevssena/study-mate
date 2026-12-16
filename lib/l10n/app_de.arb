@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} Münzen!",
   "nameNotAllowed": "Dieser Name ist nicht erlaubt. Bitte wähle einen anderen.",
   "termsOfUse": "Nutzungsbedingungen",
-  "signInAgree": "Mit dem Fortfahren stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu."
+  "signInAgree": "Mit dem Fortfahren stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.",
+  "soundCredits": "Tonquellen",
+  "soundCreditsNote": "Aufnahmen in den Fokusklängen, für die App gekürzt und als Schleife bearbeitet. Tippe, um die Quelle zu öffnen."
 }

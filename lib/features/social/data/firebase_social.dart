@@ -83,7 +83,17 @@ class FirebaseSocial {
     if (_auth.currentUser == null) await _auth.signInAnonymously();
   }
 
-  Future<void> signOut() => _auth.signOut();
+  /// Also forgets this phone's push token, so pokes for this account stop
+  /// arriving here. Offline the delete never completes, hence the time limit.
+  Future<void> signOut() async {
+    final id = uid;
+    if (id != null && !isGuest) {
+      try {
+        await _user(id).collection('private').doc('push').delete().timeout(const Duration(seconds: 3));
+      } catch (_) {}
+    }
+    await _auth.signOut();
+  }
 
   /// My profile, or null when I have not picked a nickname yet.
   Future<Profile?> myProfile() async {
@@ -357,7 +367,7 @@ class FirebaseSocial {
     for (final f in friends.docs) {
       await removeFriend(f.id);
     }
-    for (final sub in ['inbox', 'sent', 'blocked', 'backup']) {
+    for (final sub in ['inbox', 'sent', 'blocked', 'backup', 'private']) {
       final docs = await me.collection(sub).get();
       for (final d in docs.docs) {
         await d.reference.delete();

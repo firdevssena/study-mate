@@ -1867,4 +1867,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get signInAgree =>
       'بالمتابعة فإنك توافق على شروط الاستخدام وسياسة الخصوصية.';
+
+  @override
+  String get soundCredits => 'مصادر الأصوات';
+
+  @override
+  String get soundCreditsNote =>
+      'تسجيلات مستخدمة في أصوات التركيز، تم قصها وتكرارها للتطبيق. اضغط على أحدها لفتح مصدره.';
 }

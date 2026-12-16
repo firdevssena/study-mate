@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} mynt!",
   "nameNotAllowed": "Det här namnet är inte tillåtet. Välj ett annat.",
   "termsOfUse": "Användarvillkor",
-  "signInAgree": "Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn."
+  "signInAgree": "Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn.",
+  "soundCredits": "Ljudkällor",
+  "soundCreditsNote": "Inspelningar i fokusljuden, klippta och loopade för appen. Tryck för att öppna källan."
 }

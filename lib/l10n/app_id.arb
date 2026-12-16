@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} koin!",
   "nameNotAllowed": "Nama ini tidak diizinkan. Silakan pilih yang lain.",
   "termsOfUse": "Ketentuan penggunaan",
-  "signInAgree": "Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi."
+  "signInAgree": "Dengan melanjutkan, kamu menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.",
+  "soundCredits": "Sumber suara",
+  "soundCreditsNote": "Rekaman dalam suara fokus, dipotong dan diulang untuk aplikasi. Ketuk untuk membuka sumbernya."
 }

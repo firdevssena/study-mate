@@ -2,20 +2,19 @@
 
   assets/audio/rooms/cabin.wav  airliner cabin: a broad low roar with a
                                 faint engine drone that slowly beats
-  assets/audio/rooms/cafe.wav   a busy café: murmured talk (macOS voices,
-                                blurred until no word is clear), cups,
+  assets/audio/rooms/cafe.wav   a busy café: murmured talk (synthesised
+                                syllables, no real voice or word), cups,
                                 spoons and the odd milk steamer
 
 Both loops are built circularly (noise drawn in the frequency domain,
 sounds that run past the end wrap to the start), so they repeat with no
-seam. macOS only (uses `say`).
+seam.
 
-    python3 tool/make_ambience.py
+    python3 tool/make_ambience.py [cafe]
 """
 
 import os
-import subprocess
-import tempfile
+import sys
 import wave
 
 import numpy as np
@@ -70,37 +69,51 @@ def cabin(seconds=40):
     write(f'{OUT}/cabin.wav', x, peak=0.6)
 
 
-def say_clip(text, voice, rate):
-    with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, 'v.wav')
-        subprocess.run(
-            ['say', '-v', voice, '-r', str(rate), '-o', p,
-             '--file-format=WAVE', f'--data-format=LEI16@{SR}', text],
-            check=True,
-        )
-        with wave.open(p) as w:
-            y = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
-    return y
-
-
-LINES = [
-    ('Yelda', 'Bugün sınav nasıl geçti, anlatsana biraz. Bence çok iyi gitti ama son soru zordu.'),
-    ('Yelda', 'Bir latte alabilir miyim, yulaf sütüyle lütfen. Yanında da bir kurabiye.'),
-    ('Yelda', 'Hafta sonu kampa gidiyoruz, sen de gelsene, çok eğlenceli olacak.'),
-    ('Yelda', 'Bu kitabı bitirdim sonunda, gerçekten çok güzeldi, sana da öneririm.'),
-    ('Daniel', 'I honestly think we should meet again on Thursday and go through the notes.'),
-    ('Samantha', 'Can I get a flat white and a blueberry muffin, please? Thanks so much.'),
-    ('Flo (İngilizce (ABD))', 'No way, she actually said that? I would have laughed so hard.'),
-    ('Eddy (İngilizce (BK))', 'The train was late again this morning, so I just walked here.'),
-    ('Reed (İngilizce (ABD))', 'Yeah, the project is almost done, we only need the slides now.'),
-    ('Sandy (İngilizce (ABD))', 'Oh, I love this song, they played it at the wedding last summer.'),
-    ('Shelley (İngilizce (BK))', 'Shall we sit by the window? It is lovely and sunny over there.'),
-    ('Alice', 'Allora ci vediamo domani mattina al solito posto, va bene?'),
-    ('Anna', 'Ich nehme noch einen Cappuccino, der war wirklich sehr lecker.'),
-    ('Eddy (Fransızca (Fransa))', 'Tu as vu le film hier soir? Moi je me suis endormi au milieu.'),
-    ('Flo (İspanyolca (İspanya))', 'Mañana tengo examen de historia y todavía no he empezado.'),
-    ('Grandpa (İngilizce (ABD))', 'Back in my day this place was a little bookshop, you know.'),
-]
+def murmur(seconds, pitch, formant_scale):
+    """A made-up talker: a buzzing voice source shaped by drifting vowels, cut
+    into syllables and phrases. No recording or speech synthesiser is used,
+    so nobody's voice (or licence) is involved and no word is ever said."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    vowels = [(730, 1090, 2440), (530, 1840, 2480), (390, 1990, 2550),
+              (570, 840, 2410), (440, 1020, 2240), (300, 870, 2240), (500, 1500, 2500)]
+    at = rng.uniform(0, 0.8)
+    while at < seconds - 0.4:
+        # One phrase: the pitch starts a little high and settles.
+        syllables = int(rng.integers(4, 13))
+        start = pitch * rng.uniform(1.0, 1.15)
+        for k in range(syllables):
+            length = rng.uniform(0.11, 0.24)
+            m = int(length * SR)
+            i = int(at * SR)
+            if i + m >= n:
+                break
+            u = t[:m]
+            f0 = start * (1 - 0.18 * k / syllables) * rng.uniform(0.94, 1.07)
+            glide = 1 + rng.uniform(-0.06, 0.06) * u / length
+            phase = 2 * np.pi * np.cumsum(f0 * glide) / SR
+            v, w = (vowels[j] for j in rng.integers(0, len(vowels), 2))
+            mix = u / length
+            y = np.zeros(m)
+            for h in range(1, int(3400 / f0) + 1):
+                f = h * f0
+                g = np.zeros(m)
+                for a, (x0, x1) in enumerate(zip(v, w)):
+                    c = (x0 + (x1 - x0) * mix) * formant_scale
+                    g += (1.0, 0.55, 0.2)[a] / (1 + ((f - c) / (70 + 25 * a)) ** 2)
+                y += (g + 0.02) / h ** 0.6 * np.sin(h * phase)
+            # Soft onset and release, and a breath of consonant noise.
+            env = np.sin(np.pi * np.minimum(1, u / length)) ** 0.7
+            out[i:i + m] += y * env * rng.uniform(0.5, 1)
+            if rng.random() < 0.45:
+                c = int(0.05 * SR)
+                noise = np.diff(rng.standard_normal(c + 1)) * np.hanning(c)
+                j = max(0, i - c // 2)
+                out[j:j + c] += noise[: n - j] * 0.12
+            at += length * rng.uniform(0.85, 1.1)
+        at += rng.uniform(0.35, 1.8)  # listening, sipping
+    return out / max(1e-9, np.max(np.abs(out)))
 
 
 def clink(length=0.35, base=None):
@@ -128,24 +141,18 @@ def add_wrapped(dst, clip, at):
 
 def cafe(seconds=48):
     n = int(seconds * SR)
-    voices = [None] * len(LINES)
     babble = np.zeros(n)
-    # Many overlapping talkers, each at its own distance.
-    for k in range(70):
-        i = k % len(LINES)
-        if voices[i] is None:
-            v, text = LINES[i]
-            try:
-                voices[i] = say_clip(text, v, 175)
-            except subprocess.CalledProcessError:
-                voices[i] = say_clip(text, 'Samantha', 175)
-        y = voices[i]
-        # Speed and pitch vary a little: resample.
-        r = rng.uniform(0.85, 1.15)
-        y = np.interp(np.arange(0, y.size, r), np.arange(y.size), y)
-        add_wrapped(babble, y * rng.uniform(0.15, 0.6), int(rng.random() * n))
-    # Blur the words: soften highs and lows, then a room reverb.
-    babble = circ_filter(babble, lambda f: (f / (f + 180)) / (1 + (f / 1800) ** 2.5))
+    # Many overlapping talkers, each with their own voice and distance.
+    for k in range(15):
+        deep = k % 2 == 0
+        y = murmur(
+            rng.uniform(22, 34),
+            rng.uniform(95, 140) if deep else rng.uniform(170, 235),
+            rng.uniform(0.94, 1.04) if deep else rng.uniform(1.08, 1.2),
+        )
+        add_wrapped(babble, y * rng.uniform(0.12, 0.7), int(rng.random() * n))
+    # Blur the talk: soften highs and lows, then a room reverb.
+    babble = circ_filter(babble, lambda f: (f / (f + 180)) / (1 + (f / 1300) ** 2.5))
     rt = np.arange(int(1.1 * SR)) / SR
     ir = rng.standard_normal(rt.size) * np.exp(-rt * 5.5)
     ir[0] = 2.5
@@ -166,10 +173,11 @@ def cafe(seconds=48):
         add_wrapped(things, steamer() * 0.12, int(rng.random() * n))
     things = circ_filter(things, lambda f: 1 / (1 + (f / 6000) ** 2))
     x = babble + 0.08 * room + 0.12 * things / max(1e-9, np.max(np.abs(things)))
-    write(f'{OUT}/cafe.wav', x, peak=0.6)
+    write(f'{OUT}/cafe.wav', x, peak=0.5)
 
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    cabin()
+    if 'cafe' not in sys.argv[1:]:
+        cabin()
     cafe()

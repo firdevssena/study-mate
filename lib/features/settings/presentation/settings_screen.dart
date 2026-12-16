@@ -10,6 +10,7 @@ import '../../../core/app_theme.dart';
 import '../../../core/l10n_x.dart';
 import '../../timer/domain/pomodoro.dart';
 import '../application/settings_controller.dart';
+import 'sound_credits.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -238,6 +239,11 @@ class SettingsScreen extends ConsumerWidget {
                 mode: LaunchMode.externalApplication,
               ),
             ),
+          ListTile(
+            leading: const Icon(Icons.music_note_rounded),
+            title: Text(l.soundCredits),
+            onTap: () => showSoundCredits(context),
+          ),
           FutureBuilder<bool>(
             future: Ads.privacyOptionsRequired(),
             builder: (context, snap) => snap.data == true

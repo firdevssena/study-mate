@@ -1880,4 +1880,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get signInAgree =>
       'Devam ederek Kullanım Koşulları ve Gizlilik Politikası\'nı kabul etmiş olursun.';
+
+  @override
+  String get soundCredits => 'Ses kaynakları';
+
+  @override
+  String get soundCreditsNote =>
+      'Odak seslerinde kullanılan kayıtlar; uygulama için kırpılıp döngüye alındı. Kaynağını açmak için dokun.';
 }

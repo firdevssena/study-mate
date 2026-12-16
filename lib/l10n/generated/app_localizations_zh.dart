@@ -1832,4 +1832,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get signInAgree => '继续即表示你同意使用条款和隐私政策。';
+
+  @override
+  String get soundCredits => '声音来源';
+
+  @override
+  String get soundCreditsNote => '专注声音中使用的录音，已为本应用剪辑并循环处理。点按可打开来源。';
 }

@@ -1905,4 +1905,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get signInAgree =>
       'Mit dem Fortfahren stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.';
+
+  @override
+  String get soundCredits => 'Tonquellen';
+
+  @override
+  String get soundCreditsNote =>
+      'Aufnahmen in den Fokusklängen, für die App gekürzt und als Schleife bearbeitet. Tippe, um die Quelle zu öffnen.';
 }

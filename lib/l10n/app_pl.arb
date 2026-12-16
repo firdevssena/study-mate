@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} monet!",
   "nameNotAllowed": "Ta nazwa jest niedozwolona. Wybierz inną.",
   "termsOfUse": "Warunki korzystania",
-  "signInAgree": "Kontynuując, akceptujesz Warunki korzystania i Politykę prywatności."
+  "signInAgree": "Kontynuując, akceptujesz Warunki korzystania i Politykę prywatności.",
+  "soundCredits": "Źródła dźwięków",
+  "soundCreditsNote": "Nagrania użyte w dźwiękach skupienia, przycięte i zapętlone na potrzeby aplikacji. Dotknij, aby otworzyć źródło."
 }

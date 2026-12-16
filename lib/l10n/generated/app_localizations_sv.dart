@@ -1879,4 +1879,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get signInAgree =>
       'Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn.';
+
+  @override
+  String get soundCredits => 'Ljudkällor';
+
+  @override
+  String get soundCreditsNote =>
+      'Inspelningar i fokusljuden, klippta och loopade för appen. Tryck för att öppna källan.';
 }

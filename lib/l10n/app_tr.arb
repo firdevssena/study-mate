@@ -551,5 +551,7 @@
   "coinAdDone": "+{coins} coin!",
   "nameNotAllowed": "Bu isme izin verilmiyor. Lütfen başka bir isim seç.",
   "termsOfUse": "Kullanım koşulları",
-  "signInAgree": "Devam ederek Kullanım Koşulları ve Gizlilik Politikası'nı kabul etmiş olursun."
+  "signInAgree": "Devam ederek Kullanım Koşulları ve Gizlilik Politikası'nı kabul etmiş olursun.",
+  "soundCredits": "Ses kaynakları",
+  "soundCreditsNote": "Odak seslerinde kullanılan kayıtlar; uygulama için kırpılıp döngüye alındı. Kaynağını açmak için dokun."
 }

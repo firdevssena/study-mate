@@ -669,7 +669,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cafeCardTitle => '在咖啡馆学习';
 
   @override
-  String get cafeCardBody => '4轮 · 专注25分钟，休息5分钟';
+  String get cafeCardBody => '专注、休息和轮数由你设定';
+
+  @override
+  String get roomRounds => '轮数';
 
   @override
   String get flightCardTitle => '一起飞行';

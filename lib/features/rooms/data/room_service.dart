@@ -14,6 +14,7 @@ abstract class RoomService {
     required String nickname,
     required String avatar,
     required String title,
+    CafePlan plan,
   });
   Future<Room> createFlight({
     required String nickname,
@@ -28,6 +29,10 @@ abstract class RoomService {
     required String nickname,
     required String avatar,
   });
+
+  /// The room I still have a seat in, after the app was closed meanwhile.
+  /// Null when it is gone or I left it.
+  Future<Room?> resume(String code);
   Stream<Room> watch(String code);
   Future<void> start(String code);
   Future<void> react(String code, String emoji);
@@ -165,13 +170,14 @@ class LocalRoomService implements RoomService {
     required String nickname,
     required String avatar,
     required String title,
+    CafePlan plan = const CafePlan(),
   }) async {
     final r = _put(
       Room(
         code: _code(),
         kind: RoomKind.cafe,
         hostId: myId,
-        plan: RoomRules.cafePlan(),
+        plan: plan.segments,
         members: [_me(nickname, avatar, 0)],
         title: title,
       ),
@@ -253,7 +259,14 @@ class LocalRoomService implements RoomService {
   }
 
   @override
-  Stream<Room> watch(String code) {    // Subscribe right away and buffer, so no update is missed between the
+  Future<Room?> resume(String code) async {
+    final r = _rooms[code];
+    return r?.me == null || r!.me!.status == MemberStatus.left ? null : r;
+  }
+
+  @override
+  Stream<Room> watch(String code) {
+    // Subscribe right away and buffer, so no update is missed between the
     // call and the first listen.
     final out = StreamController<Room>();
     final sub = (_streams[code] ??= StreamController<Room>.broadcast()).stream

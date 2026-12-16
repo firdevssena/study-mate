@@ -692,7 +692,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cafeCardTitle => 'Учиться в кафе';
 
   @override
-  String get cafeCardBody => '4 раунда · 25 мин фокуса, 5 мин перерыва';
+  String get cafeCardBody => 'Вы сами задаёте фокус, перерыв и раунды';
+
+  @override
+  String get roomRounds => 'Раунды';
 
   @override
   String get flightCardTitle => 'Лететь вместе';

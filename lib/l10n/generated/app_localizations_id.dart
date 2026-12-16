@@ -694,7 +694,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get cafeCardTitle => 'Belajar di kafe';
 
   @override
-  String get cafeCardBody => '4 putaran · 25 mnt fokus, 5 mnt istirahat';
+  String get cafeCardBody => 'Atur sendiri fokus, istirahat, dan putaran';
+
+  @override
+  String get roomRounds => 'Putaran';
 
   @override
   String get flightCardTitle => 'Terbang bersama';

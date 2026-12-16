@@ -682,7 +682,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cafeCardTitle => 'الدراسة في المقهى';
 
   @override
-  String get cafeCardBody => '٤ جولات · ٢٥ د تركيز، ٥ د استراحة';
+  String get cafeCardBody => 'أنت تحدد مدة التركيز والاستراحة وعدد الجولات';
+
+  @override
+  String get roomRounds => 'الجولات';
 
   @override
   String get flightCardTitle => 'سافروا معًا';

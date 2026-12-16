@@ -1319,8 +1319,14 @@ abstract class AppLocalizations {
   /// No description provided for @cafeCardBody.
   ///
   /// In en, this message translates to:
-  /// **'4 rounds · 25 min focus, 5 min break'**
+  /// **'You set the focus, break and rounds'**
   String get cafeCardBody;
+
+  /// No description provided for @roomRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get roomRounds;
 
   /// No description provided for @flightCardTitle.
   ///

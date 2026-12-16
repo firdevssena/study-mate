@@ -69,6 +69,27 @@ class Segment {
   final int minutes;
 }
 
+/// The café rounds the host picks when opening a table; everyone at the table
+/// follows them.
+class CafePlan {
+  const CafePlan({this.focus = 25, this.rest = 5, this.rounds = 4});
+  final int focus, rest, rounds;
+
+  static const minFocus = 5, maxFocus = 120;
+  static const minRest = 5, maxRest = 30;
+  static const minRounds = 1, maxRounds = 8;
+  static const step = 5;
+
+  CafePlan copyWith({int? focus, int? rest, int? rounds}) => CafePlan(
+    focus: (focus ?? this.focus).clamp(minFocus, maxFocus),
+    rest: (rest ?? this.rest).clamp(minRest, maxRest),
+    rounds: (rounds ?? this.rounds).clamp(minRounds, maxRounds),
+  );
+
+  List<Segment> get segments =>
+      RoomRules.cafePlan(focus: focus, rest: rest, rounds: rounds);
+}
+
 /// Where the shared clock is right now.
 class RoomClock {
   const RoomClock({

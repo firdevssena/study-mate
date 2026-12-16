@@ -687,7 +687,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cafeCardTitle => 'Nauka w kawiarni';
 
   @override
-  String get cafeCardBody => '4 rundy · 25 min skupienia, 5 min przerwy';
+  String get cafeCardBody =>
+      'Ty ustalasz czas skupienia, przerwy i liczbę rund';
+
+  @override
+  String get roomRounds => 'Rundy';
 
   @override
   String get flightCardTitle => 'Lećmy razem';

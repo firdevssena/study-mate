@@ -669,7 +669,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cafeCardTitle => 'カフェで勉強';
 
   @override
-  String get cafeCardBody => '4ラウンド・集中25分、休憩5分';
+  String get cafeCardBody => '集中・休憩・ラウンド数を自分で設定';
+
+  @override
+  String get roomRounds => 'ラウンド';
 
   @override
   String get flightCardTitle => 'いっしょに飛ぶ';

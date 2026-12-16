@@ -687,7 +687,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get cafeCardTitle => 'Plugga på café';
 
   @override
-  String get cafeCardBody => '4 omgångar · 25 min fokus, 5 min paus';
+  String get cafeCardBody => 'Du väljer fokus, paus och omgångar';
+
+  @override
+  String get roomRounds => 'Omgångar';
 
   @override
   String get flightCardTitle => 'Flyg tillsammans';

@@ -682,7 +682,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cafeCardTitle => 'Kafede çalış';
 
   @override
-  String get cafeCardBody => '4 tur · 25 dk odak, 5 dk mola';
+  String get cafeCardBody => 'Odak, mola ve tur sayısını sen ayarla';
+
+  @override
+  String get roomRounds => 'Tur';
 
   @override
   String get flightCardTitle => 'Birlikte uç';

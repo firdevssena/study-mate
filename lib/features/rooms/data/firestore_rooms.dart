@@ -107,9 +107,10 @@ class FirestoreRoomService implements RoomService {
     required String nickname,
     required String avatar,
     required String title,
+    CafePlan plan = const CafePlan(),
   }) => _create({
     'kind': 'cafe',
-    'plan': _planOut(RoomRules.cafePlan()),
+    'plan': _planOut(plan.segments),
     'title': title,
   }, nickname, avatar);
 
@@ -162,6 +163,12 @@ class FirestoreRoomService implements RoomService {
         if (m.id != _uid) m,
       RoomMember(id: _uid, nickname: nickname, avatar: avatar, isMe: true, seat: seat, desk: desk),
     ]);
+  }
+
+  @override
+  Future<Room?> resume(String code) async {
+    final r = await _read(code);
+    return r?.me == null || r!.me!.status == MemberStatus.left ? null : r;
   }
 
   // ---- live room ----------------------------------------------------------

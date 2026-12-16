@@ -20,6 +20,7 @@ import 'features/timer/application/strict_mode.dart';
 import 'features/avatar/presentation/character_screen.dart';
 import 'features/social/presentation/social_events_host.dart';
 import 'features/catalog/presentation/retired_theme_guard.dart';
+import 'features/rooms/application/active_room.dart';
 import 'features/rooms/presentation/flight_planner_screen.dart';
 import 'features/rooms/presentation/room_screen.dart';
 import 'features/rooms/presentation/together_screen.dart';
@@ -188,7 +189,9 @@ class _HomeShell extends StatelessWidget {
           child: StrictModeGuard(
             child: FocusSurfacesHost(
               child: AmbientSoundHost(
-                child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+                child: RoomResumeHost(
+                  child: FadeOnChange(switchKey: shell.currentIndex, child: shell),
+                ),
               ),
             ),
           ),

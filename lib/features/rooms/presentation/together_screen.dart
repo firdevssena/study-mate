@@ -12,6 +12,7 @@ import '../../social/domain/name_filter.dart';
 import '../../social/domain/social.dart';
 import '../application/together_stats.dart';
 import '../data/room_service.dart';
+import '../domain/room.dart';
 
 /// The "Together" tab: open a café table, plan a group flight, or join a
 /// friend with their invite code.
@@ -36,17 +37,19 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
     final l = context.l10n;
     final name = await roomNickname(context, ref);
     if (name == null || !mounted) return;
-    final title = await showDialog<String>(
+    final setup = await showDialog<(String, CafePlan)>(
       context: context,
       builder: (_) => const _RoomNameDialog(),
     );
-    if (title == null || !mounted) return;
+    if (setup == null || !mounted) return;
+    final (title, plan) = setup;
     final room = await ref
         .read(roomServiceProvider)
         .createCafe(
           nickname: name,
           avatar: ref.read(myAvatarProvider),
           title: title.trim().isEmpty ? l.myTable : title.trim(),
+          plan: plan,
         );
     if (mounted) context.push('/room/${room.code}');
   }
@@ -74,8 +77,9 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
       context: context,
       useRootNavigator: true,
       showDragHandle: true,
+      isScrollControlled: true,
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -150,7 +154,8 @@ class _TogetherScreenState extends ConsumerState<TogetherScreen> {
               _SectionTitle(l.liveNow),
               const SizedBox(height: 8),
               SizedBox(
-                height: 92,
+                // Face, name and streak; the two text lines grow with large text.
+                height: 64 + MediaQuery.textScalerOf(context).scale(36),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: friends.length + 1,
@@ -598,6 +603,46 @@ class _ModeCard extends StatelessWidget {
 }
 
 /// Name the café room: type anything or tap a suggestion.
+/// One row of the table's plan: label, minus, value, plus.
+class _PlanStepper extends StatelessWidget {
+  const _PlanStepper({
+    required this.label,
+    required this.value,
+    required this.onMinus,
+    required this.onPlus,
+  });
+  final String label, value;
+  final VoidCallback? onMinus, onPlus;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Row(
+      children: [
+        Expanded(child: Text(label, style: t.bodyLarge)),
+        IconButton(
+          tooltip: '$label −',
+          onPressed: onMinus,
+          icon: const Icon(Icons.remove_circle_outline_rounded),
+        ),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 52),
+          child: Text(
+            value,
+            textAlign: TextAlign.center,
+            style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+        IconButton(
+          tooltip: '$label +',
+          onPressed: onPlus,
+          icon: const Icon(Icons.add_circle_outline_rounded),
+        ),
+      ],
+    );
+  }
+}
+
 class _RoomNameDialog extends StatefulWidget {
   const _RoomNameDialog();
 
@@ -607,6 +652,9 @@ class _RoomNameDialog extends StatefulWidget {
 
 class _RoomNameDialogState extends State<_RoomNameDialog> {
   final _name = TextEditingController();
+  var _plan = const CafePlan();
+
+  void _create() => Navigator.pop(context, (_name.text, _plan));
 
   @override
   void dispose() {
@@ -626,13 +674,13 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
     ];
     return AlertDialog(
       title: Text(l.roomNameTitle),
+      scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TextField(
             controller: _name,
-            autofocus: true,
             maxLength: 32,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
@@ -642,7 +690,7 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
             ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (v) {
-              if (NameFilter.allowed(v)) Navigator.pop(context, v);
+              if (NameFilter.allowed(v)) _create();
             },
           ),
           const SizedBox(height: 4),
@@ -663,6 +711,37 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
                 ),
             ],
           ),
+          const SizedBox(height: 12),
+          _PlanStepper(
+            label: l.roomFocus,
+            value: l.minutesShort(_plan.focus),
+            onMinus: _plan.focus > CafePlan.minFocus
+                ? () => setState(() => _plan = _plan.copyWith(focus: _plan.focus - CafePlan.step))
+                : null,
+            onPlus: _plan.focus < CafePlan.maxFocus
+                ? () => setState(() => _plan = _plan.copyWith(focus: _plan.focus + CafePlan.step))
+                : null,
+          ),
+          _PlanStepper(
+            label: l.roomBreak,
+            value: l.minutesShort(_plan.rest),
+            onMinus: _plan.rounds > 1 && _plan.rest > CafePlan.minRest
+                ? () => setState(() => _plan = _plan.copyWith(rest: _plan.rest - CafePlan.step))
+                : null,
+            onPlus: _plan.rounds > 1 && _plan.rest < CafePlan.maxRest
+                ? () => setState(() => _plan = _plan.copyWith(rest: _plan.rest + CafePlan.step))
+                : null,
+          ),
+          _PlanStepper(
+            label: l.roomRounds,
+            value: '${_plan.rounds}',
+            onMinus: _plan.rounds > CafePlan.minRounds
+                ? () => setState(() => _plan = _plan.copyWith(rounds: _plan.rounds - 1))
+                : null,
+            onPlus: _plan.rounds < CafePlan.maxRounds
+                ? () => setState(() => _plan = _plan.copyWith(rounds: _plan.rounds + 1))
+                : null,
+          ),
         ],
       ),
       actions: [
@@ -672,7 +751,7 @@ class _RoomNameDialogState extends State<_RoomNameDialog> {
         ),
         FilledButton(
           onPressed: NameFilter.allowed(_name.text)
-              ? () => Navigator.pop(context, _name.text)
+              ? _create
               : null,
           child: Text(l.roomCreate),
         ),

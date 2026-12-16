@@ -13,6 +13,7 @@ import '../../progress/application/progress_service.dart';
 import '../../social/application/social_controller.dart';
 import '../../world/application/tour_map_provider.dart';
 import '../../world/domain/tour_map.dart';
+import '../application/active_room.dart';
 import '../application/together_stats.dart';
 import '../data/flight_log.dart';
 import 'parachute_jump.dart';
@@ -58,6 +59,16 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
 
   RoomService get _service => ref.read(roomServiceProvider);
 
+  var _remembered = false;
+
+  /// Keeps my seat over a locked phone, even if the system closes the app.
+  /// Sample rooms live only in memory, so there is nothing to come back to.
+  void _remember(Room room) {
+    if (_remembered || _done || _leaving || _service is LocalRoomService) return;
+    _remembered = true;
+    unawaited(ref.read(activeRoomProvider).save(room.code));
+  }
+
   static const _deskKey = 'cafe.desk';
   var _deskApplied = false;
 
@@ -80,7 +91,10 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
           sessionId:
               'room-${room.code}-${room.startedAt!.millisecondsSinceEpoch}',
           startedAt: room.startedAt!,
-          endedAt: DateTime.now(),
+          // It may have ended while the phone was locked.
+          endedAt: room.startedAt!.add(
+            Duration(minutes: RoomRules.totalMinutesOf(room.plan)),
+          ),
           plannedSeconds: minutes * 60,
         );
     final withFriends = room.members.any(
@@ -110,6 +124,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         ),
       );
     }
+    await ref.read(activeRoomProvider).clear();
     await _service.leave(room.code);
     if (!mounted) return;
     final toPassport = await showDialog<bool>(
@@ -205,6 +220,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
       }
     }
     _leaving = true;
+    await ref.read(activeRoomProvider).clear();
     await _service.leave(room.code);
     if (mounted) context.pop();
   }
@@ -238,6 +254,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         ? '${room.from!.emoji} ${room.from!.name(context.lang)} → ${room.to!.emoji} ${room.to!.name(context.lang)}'
         : '☕ ${room.title ?? l.cafeCardTitle}';
     final present = room.me != null && room.me!.status != MemberStatus.left;
+    if (present) _remember(room);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _social.setMyRoom(present ? room.code : null, present ? title : null),
     );
@@ -272,6 +289,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                 _CodeChip(code: room.code, seatsLeft: room.seatsLeft),
                 const SizedBox(height: 8),
                 _ClockView(room: room, clock: clock, flight: flight),
+                if (!flight && room.startedAt == null) _PlanLine(plan: room.plan),
                 const SizedBox(height: 8),
                 Expanded(
                   child: flight
@@ -371,6 +389,31 @@ class _CodeChip extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
+    );
+  }
+}
+
+/// The rounds the host chose, shown to everyone until the start.
+class _PlanLine extends StatelessWidget {
+  const _PlanLine({required this.plan});
+  final List<Segment> plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final focus = plan.where((s) => s.focus);
+    final rest = plan.where((s) => !s.focus).firstOrNull;
+    if (focus.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6, left: 16, right: 16),
+      child: Text(
+        [
+          '${focus.length} × ${l.minutesShort(focus.first.minutes)}',
+          if (rest != null) '${l.roomBreak}: ${l.minutesShort(rest.minutes)}',
+        ].join(' · '),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
     );
   }
 }

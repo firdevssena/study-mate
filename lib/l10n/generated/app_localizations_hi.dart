@@ -683,7 +683,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cafeCardTitle => 'कैफ़े में पढ़ें';
 
   @override
-  String get cafeCardBody => '4 राउंड · 25 मिनट फ़ोकस, 5 मिनट ब्रेक';
+  String get cafeCardBody => 'फ़ोकस, ब्रेक और राउंड आप तय करें';
+
+  @override
+  String get roomRounds => 'राउंड';
 
   @override
   String get flightCardTitle => 'साथ उड़ें';

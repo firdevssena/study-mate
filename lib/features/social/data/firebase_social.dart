@@ -43,6 +43,9 @@ class FirebaseSocial {
   /// Presence older than this counts as offline (the app was closed).
   static const stale = Duration(minutes: 10);
 
+  /// Inside a room the phone is often locked, so presence goes quiet longer.
+  static const staleInRoom = Duration(hours: 2);
+
   String? get uid => _auth.currentUser?.uid;
   Stream<User?> authChanges() => _auth.authStateChanges();
 
@@ -195,7 +198,9 @@ class FirebaseSocial {
 
   static Friend _friendOf(String id, Map<String, dynamic> d) {
     final seen = (d['seen'] as Timestamp?)?.toDate();
-    final fresh = seen != null && DateTime.now().difference(seen) < stale;
+    // Someone in a room may have locked the phone, which stops the updates.
+    final limit = d['roomCode'] == null ? stale : staleInRoom;
+    final fresh = seen != null && DateTime.now().difference(seen) < limit;
     final presence = !fresh
         ? Presence.offline
         : switch (d['presence']) {

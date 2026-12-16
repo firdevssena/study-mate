@@ -618,13 +618,14 @@ class SocialController extends Notifier<SocialState> {
     }
     unawaited(r
         .setPresence(
-          presence: focusing ? 'focusing' : (_foreground ? 'online' : 'offline'),
+          presence: focusing ? 'focusing' : (_foreground || _roomCode != null ? 'online' : 'offline'),
           today: today,
           week: minutes(RankPeriod.week),
           month: minutes(RankPeriod.month),
           total: minutes(RankPeriod.all),
-          roomCode: _foreground ? _roomCode : null,
-          roomTitle: _foreground ? _roomTitle : null,
+          // A locked phone still sits at the table.
+          roomCode: _roomCode,
+          roomTitle: _roomTitle,
         )
         .catchError((_) {}));
   }

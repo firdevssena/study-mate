@@ -669,7 +669,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cafeCardTitle => '카페에서 공부하기';
 
   @override
-  String get cafeCardBody => '4라운드 · 집중 25분, 휴식 5분';
+  String get cafeCardBody => '집중, 휴식, 라운드를 직접 설정하세요';
+
+  @override
+  String get roomRounds => '라운드';
 
   @override
   String get flightCardTitle => '함께 비행하기';

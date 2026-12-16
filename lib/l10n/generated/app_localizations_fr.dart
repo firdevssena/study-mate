@@ -695,8 +695,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cafeCardTitle => 'Étudier au café';
 
   @override
-  String get cafeCardBody =>
-      '4 tours · 25 min de concentration, 5 min de pause';
+  String get cafeCardBody => 'Choisis la concentration, la pause et les tours';
+
+  @override
+  String get roomRounds => 'Tours';
 
   @override
   String get flightCardTitle => 'Voler ensemble';

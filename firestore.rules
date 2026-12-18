@@ -14,8 +14,11 @@ service cloud.firestore {
       return exists(/databases/$(db)/documents/users/$(owner)/blocked/$(other));
     }
 
+    // A profile is read one at a time, only by its owner or a friend. Nobody
+    // may list the collection, so the profiles cannot be enumerated.
     match /users/{uid} {
-      allow read: if signedIn();
+      allow get: if me(uid) || (signedIn() && friends(uid, request.auth.uid));
+      allow list: if false;
       allow create, update: if me(uid)
         && request.resource.data.nickname is string
         && request.resource.data.nickname.size() > 0
@@ -71,8 +74,10 @@ service cloud.firestore {
     }
 
     // Friend code -> uid. Codes are claimed once and never reused by others.
+    // Looked up by the exact code only; the codes cannot be listed.
     match /codes/{code} {
-      allow read: if signedIn();
+      allow get: if signedIn();
+      allow list: if false;
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
@@ -80,8 +85,10 @@ service cloud.firestore {
     // Shared study rooms (café tables, group flights), opened by invite code.
     // Anyone signed in who knows the code may read and join; only the host
     // creates it, and the only later change is the one-time start.
+    // A room is opened by its exact code; the rooms cannot be listed.
     match /rooms/{code} {
-      allow read: if signedIn();
+      allow get: if signedIn();
+      allow list: if false;
       allow create: if signedIn()
         && code.size() == 6
         && request.resource.data.hostId == request.auth.uid
